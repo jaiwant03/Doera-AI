@@ -1,6 +1,6 @@
 # DOERA AI — General-Purpose Offline Knowledge Library Architecture
 
-> **Status Notice:** Of the 12 domain directories introduced in this architecture expansion, **`education/` (`10` files, `1,154` records)**, **`career/` (`10` files, `1,082` records)**, **`lifestyle/` (`10` files, `1,035` records)**, **`health/` (`10` files, `1,034` records)**, **`entertainment/` (`10` files, `1,037` records)**, **`society/` (`10` files, `1,038` records)**, **`practical/` (`10` files, `1,048` records)**, and **`environment/` (`10` files, `1,029` records)** are now populated (`contentStatus: "populated"`). The remaining **4 domains (`40` files)** remain **empty scaffolds only (`records: []`, `recordCount: 0`)** awaiting separate content prompts.
+> **Status Notice:** Of the 12 domain directories introduced in this architecture expansion, **`education/` (`10` files, `1,154` records)**, **`career/` (`10` files, `1,082` records)**, **`lifestyle/` (`10` files, `1,035` records)**, **`health/` (`10` files, `1,034` records)**, **`entertainment/` (`10` files, `1,037` records)**, **`society/` (`10` files, `1,038` records)**, **`practical/` (`10` files, `1,048` records)**, **`environment/` (`10` files, `1,029` records)**, and **`creative/` (`10` files, `1,007` records)** are now populated (`contentStatus: "populated"`). The remaining **3 domains (`30` files)** remain **empty scaffolds only (`records: []`, `recordCount: 0`)** awaiting separate content prompts.
 
 All datasets are stored strictly as local UTF-8 JSON files under `backend/data/dictionary/` (zero MongoDB dictionary storage, zero external AI APIs, zero downloaded LLM weights).
 
@@ -154,17 +154,17 @@ All new files follow the versioned `schemaVersion: "1.0.0"` container:
 - `environment/weather_and_climate.json` — Weather and Climate *(99 records)*
 - `environment/natural_resources.json` — Natural Resources *(100 records)*
 
-#### `creative/` — Creative Knowledge and Content Creation (priority 68, 10 files)
-- `creative/creative_writing.json` — Creative Writing *(0 records, scaffold)*
-- `creative/communication_and_speeches.json` — Communication and Speeches *(0 records, scaffold)*
-- `creative/design_and_creativity.json` — Design and Creativity *(0 records, scaffold)*
-- `creative/content_creation.json` — Content Creation *(0 records, scaffold)*
-- `creative/photography_and_video.json` — Photography and Video *(0 records, scaffold)*
-- `creative/graphic_and_ui_design.json` — Graphic and UI Design *(0 records, scaffold)*
-- `creative/poetry_and_storytelling.json` — Poetry and Storytelling *(0 records, scaffold)*
-- `creative/marketing_content.json` — Marketing Content *(0 records, scaffold)*
-- `creative/art_and_crafts.json` — Art and Crafts *(0 records, scaffold)*
-- `creative/presentation_and_documentation.json` — Presentation and Documentation *(0 records, scaffold)*
+#### `creative/` — Creative Knowledge and Content Creation (priority 41, 10 files — **POPULATED: 1,007 records**)
+- `creative/creative_writing.json` — Creative Writing *(102 records)*
+- `creative/poetry_and_storytelling.json` — Poetry and Storytelling *(101 records)*
+- `creative/communication_and_speeches.json` — Communication and Speeches *(100 records)*
+- `creative/design_and_creativity.json` — Design and Creativity *(102 records)*
+- `creative/graphic_and_ui_design.json` — Graphic and UI Design *(102 records)*
+- `creative/photography_and_video.json` — Photography and Video *(100 records)*
+- `creative/art_and_crafts.json` — Art and Crafts *(100 records)*
+- `creative/content_creation.json` — Content Creation *(100 records)*
+- `creative/marketing_content.json` — Marketing Content *(100 records)*
+- `creative/presentation_and_documentation.json` — Presentation and Documentation *(100 records)*
 
 #### `reasoning/` — Reasoning and Problem Solving (priority 69, 10 files)
 - `reasoning/logic_and_reasoning.json` — Logic and Reasoning *(0 records, scaffold)*

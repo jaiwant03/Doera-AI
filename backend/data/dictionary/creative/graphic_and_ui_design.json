@@ -8,14 +8,14 @@
     "domainLabel": "Creative Knowledge and Content Creation",
     "description": "Typography, grids, layout hierarchy, UX heuristics, accessibility contrast, and design systems.",
     "schemaVersion": "1.0.0",
-    "datasetVersion": "0.1.0",
+    "datasetVersion": "1.0.0",
     "language": [
       "en"
     ],
-    "recordCount": 0,
-    "contentStatus": "scaffold_empty",
-    "lastUpdated": "2026-12-26",
-    "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+    "recordCount": 102,
+    "contentStatus": "populated",
+    "lastUpdated": "2026-12-27",
+    "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
     "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
     "specializedFieldsNote": "Optional specialized fields: designToken, accessibilityGuideline, toolAgnosticPattern.",
     "recordSchema": {
@@ -42,5 +42,3474 @@
       ]
     }
   },
-  "records": []
+  "records": [
+    {
+      "id": "cr_gui_ui_vs_ux",
+      "canonicalName": "UI Design vs. UX Design (Key Difference)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "UX Foundations",
+      "definition": "**UX (User Experience)** solves *how smoothly and usefully* a product works end-to-end; **UI (User Interface)** crafts *how clearly and delightfully* it looks and responds pixel by pixel!",
+      "simpleExplanation": "**UX (User Experience)** solves *how smoothly and usefully* a product works end-to-end; **UI (User Interface)** crafts *how clearly and delightfully* it looks and responds pixel by pixel!",
+      "detailedExplanation": "**UX (User Experience)** solves *how smoothly and usefully* a product works end-to-end; **UI (User Interface)** crafts *how clearly and delightfully* it looks and responds pixel by pixel!\n\n**Design Token / Spec:** Visual Surface vs. End-to-End Flow\n\n**Accessibility Note:** Both prioritize inclusive human ease!\n\n**Pattern / Guideline:** UX = structure, research & flows; UI = typography, colors, spacing & interactive polish.",
+      "practicalExample": "Applying **UI Design vs. UX Design (Key Difference)** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Visual Surface vs. End-to-End Flow",
+      "accessibilityGuideline": "Both prioritize inclusive human ease!",
+      "toolAgnosticPattern": "UX = structure, research & flows; UI = typography, colors, spacing & interactive polish.",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is ui design vs. ux design (key difference)?",
+        "How do I use ui design vs. ux design (key difference)?"
+      ],
+      "searchKeywords": [
+        "ui design vs. ux design (key difference)",
+        "ux foundations"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_typography_basics",
+      "canonicalName": "Typography Fundamentals (Serif, Sans-Serif, Mono)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "Typography",
+      "definition": "**Serif** (classic editorial warmth), **Sans-serif** (crisp screen clarity), **Monospace** (aligned code & numbers). Pair purposefully with generous spacing and crisp contrast!",
+      "simpleExplanation": "**Serif** (classic editorial warmth), **Sans-serif** (crisp screen clarity), **Monospace** (aligned code & numbers). Pair purposefully with generous spacing and crisp contrast!",
+      "detailedExplanation": "**Serif** (classic editorial warmth), **Sans-serif** (crisp screen clarity), **Monospace** (aligned code & numbers). Pair purposefully with generous spacing and crisp contrast!\n\n**Design Token / Spec:** Font families & scale\n\n**Accessibility Note:** 16px+ comfortable body size; ~1.5 line-height\n\n**Pattern / Guideline:** Max 2 font families paired cleanly (Display/Heading + Calm Body)",
+      "practicalExample": "Applying **Typography Fundamentals (Serif, Sans-Serif, Mono)** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Font families & scale",
+      "accessibilityGuideline": "16px+ comfortable body size; ~1.5 line-height",
+      "toolAgnosticPattern": "Max 2 font families paired cleanly (Display/Heading + Calm Body)",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is typography fundamentals (serif, sans-serif, mono)?",
+        "How do I use typography fundamentals (serif, sans-serif, mono)?"
+      ],
+      "searchKeywords": [
+        "typography fundamentals (serif, sans-serif, mono)",
+        "typography"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_type_scale_ratio",
+      "canonicalName": "Modular Type Scale (H1–Body–Caption)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "Typography",
+      "definition": "Mathematical sizing ladder ensuring effortless instant reading order across mobile and desktop alike.",
+      "simpleExplanation": "Mathematical sizing ladder ensuring effortless instant reading order across mobile and desktop alike.",
+      "detailedExplanation": "Mathematical sizing ladder ensuring effortless instant reading order across mobile and desktop alike.\n\n**Design Token / Spec:** 1.20–1.333× progressive steps\n\n**Accessibility Note:** Never shrink critical labels under ~12 px!\n\n**Pattern / Guideline:** Consistent predictable hierarchy (`H1`, `H2`, `H3`, `Body`, `Caption`)",
+      "practicalExample": "Applying **Modular Type Scale (H1–Body–Caption)** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "1.20–1.333× progressive steps",
+      "accessibilityGuideline": "Never shrink critical labels under ~12 px!",
+      "toolAgnosticPattern": "Consistent predictable hierarchy (`H1`, `H2`, `H3`, `Body`, `Caption`)",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is modular type scale (h1–body–caption)?",
+        "How do I use modular type scale (h1–body–caption)?"
+      ],
+      "searchKeywords": [
+        "modular type scale (h1–body–caption)",
+        "typography"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_line_length_measure",
+      "canonicalName": "Optimal Reading Line Length (50–75 Chars)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "Typography",
+      "definition": "Single fastest layout upgrade transforming tiring walls of web prose into soothing magazine comfort!",
+      "simpleExplanation": "Single fastest layout upgrade transforming tiring walls of web prose into soothing magazine comfort!",
+      "detailedExplanation": "Single fastest layout upgrade transforming tiring walls of web prose into soothing magazine comfort!\n\n**Design Token / Spec:** `max-width: 65ch` prose column\n\n**Accessibility Note:** Huge edge-to-edge text exhausts eyes & dyslexic readers!\n\n**Pattern / Guideline:** Center calm readable narrow text columns inside wide monitors!",
+      "practicalExample": "Applying **Optimal Reading Line Length (50–75 Chars)** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "`max-width: 65ch` prose column",
+      "accessibilityGuideline": "Huge edge-to-edge text exhausts eyes & dyslexic readers!",
+      "toolAgnosticPattern": "Center calm readable narrow text columns inside wide monitors!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is optimal reading line length (50–75 chars)?",
+        "How do I use optimal reading line length (50–75 chars)?"
+      ],
+      "searchKeywords": [
+        "optimal reading line length (50–75 chars)",
+        "typography"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_wcag_contrast",
+      "canonicalName": "WCAG Color Contrast Ratios (AA / AAA)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "Accessibility",
+      "definition": "Global readability benchmark turning sleek faint hipster text into genuinely usable inclusive design!",
+      "simpleExplanation": "Global readability benchmark turning sleek faint hipster text into genuinely usable inclusive design!",
+      "detailedExplanation": "Global readability benchmark turning sleek faint hipster text into genuinely usable inclusive design!\n\n**Design Token / Spec:** 4.5:1 normal text | 3:1 large text & UI icons\n\n**Accessibility Note:** Protects low-vision users & bright-sunlight phone readers!\n\n**Pattern / Guideline:** Test foreground vs. background pairs objectively—never guess subtle grey-on-grey!",
+      "practicalExample": "Applying **WCAG Color Contrast Ratios (AA / AAA)** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "4.5:1 normal text | 3:1 large text & UI icons",
+      "accessibilityGuideline": "Protects low-vision users & bright-sunlight phone readers!",
+      "toolAgnosticPattern": "Test foreground vs. background pairs objectively—never guess subtle grey-on-grey!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is wcag color contrast ratios (aa / aaa)?",
+        "How do I use wcag color contrast ratios (aa / aaa)?"
+      ],
+      "searchKeywords": [
+        "wcag color contrast ratios (aa / aaa)",
+        "accessibility"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_wireframe_vs_mockup",
+      "canonicalName": "Wireframe vs. Mockup vs. Prototype",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "UX Process",
+      "definition": "Matches fidelity smartly to uncertainty so teams never waste weeks shading doomed layouts!",
+      "simpleExplanation": "Matches fidelity smartly to uncertainty so teams never waste weeks shading doomed layouts!",
+      "detailedExplanation": "Matches fidelity smartly to uncertainty so teams never waste weeks shading doomed layouts!\n\n**Design Token / Spec:** Low-Fi → Mid-Fi → High-Fi Clickable\n\n**Accessibility Note:** Validate keyboard flow early!\n\n**Pattern / Guideline:** Sketch grey boxes FIRST → refine styled visuals → link interactive click paths!",
+      "practicalExample": "Applying **Wireframe vs. Mockup vs. Prototype** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Low-Fi → Mid-Fi → High-Fi Clickable",
+      "accessibilityGuideline": "Validate keyboard flow early!",
+      "toolAgnosticPattern": "Sketch grey boxes FIRST → refine styled visuals → link interactive click paths!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is wireframe vs. mockup vs. prototype?",
+        "How do I use wireframe vs. mockup vs. prototype?"
+      ],
+      "searchKeywords": [
+        "wireframe vs. mockup vs. prototype",
+        "ux process"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_user_persona_journey",
+      "canonicalName": "User Personas & Journey Maps",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "UX Research",
+      "definition": "Anchors real team empathy onto genuine human struggles rather than guessing silently from office chairs!",
+      "simpleExplanation": "Anchors real team empathy onto genuine human struggles rather than guessing silently from office chairs!",
+      "detailedExplanation": "Anchors real team empathy onto genuine human struggles rather than guessing silently from office chairs!\n\n**Design Token / Spec:** Research synthesis\n\n**Accessibility Note:** Include diverse ages, devices & accessibility needs!\n\n**Pattern / Guideline:** Trace Before → During → After feelings, friction points & delight moments!",
+      "practicalExample": "Applying **User Personas & Journey Maps** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Research synthesis",
+      "accessibilityGuideline": "Include diverse ages, devices & accessibility needs!",
+      "toolAgnosticPattern": "Trace Before → During → After feelings, friction points & delight moments!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is user personas & journey maps?",
+        "How do I use user personas & journey maps?"
+      ],
+      "searchKeywords": [
+        "user personas & journey maps",
+        "ux research"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_information_architecture",
+      "canonicalName": "Information Architecture (IA) & Card Sorting",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "UX Foundations",
+      "definition": "Clean skeleton guaranteeing visitors find answers inside 2 calm effortless clicks!",
+      "simpleExplanation": "Clean skeleton guaranteeing visitors find answers inside 2 calm effortless clicks!",
+      "detailedExplanation": "Clean skeleton guaranteeing visitors find answers inside 2 calm effortless clicks!\n\n**Design Token / Spec:** Sitemap & nav grouping\n\n**Accessibility Note:** Clear plain labels users naturally predict—never clever mystery jargon!\n\n**Pattern / Guideline:** Group menu items intuitively matching user mental models!",
+      "practicalExample": "Applying **Information Architecture (IA) & Card Sorting** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Sitemap & nav grouping",
+      "accessibilityGuideline": "Clear plain labels users naturally predict—never clever mystery jargon!",
+      "toolAgnosticPattern": "Group menu items intuitively matching user mental models!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is information architecture (ia) & card sorting?",
+        "How do I use information architecture (ia) & card sorting?"
+      ],
+      "searchKeywords": [
+        "information architecture (ia) & card sorting",
+        "ux foundations"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_touch_target_size",
+      "canonicalName": "Minimum Mobile Touch Target Size",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "UI Components",
+      "definition": "Stops maddening accidental \"Cancel\" taps beside tiny cramped icons!",
+      "simpleExplanation": "Stops maddening accidental \"Cancel\" taps beside tiny cramped icons!",
+      "detailedExplanation": "Stops maddening accidental \"Cancel\" taps beside tiny cramped icons!\n\n**Design Token / Spec:** 44×44 pt (iOS) / 48×48 dp (Material)\n\n**Accessibility Note:** Crucial for thumbs, tremors & moving commutes!\n\n**Pattern / Guideline:** Keep generous invisible tap padding + spacing separating destructive buttons!",
+      "practicalExample": "Applying **Minimum Mobile Touch Target Size** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "44×44 pt (iOS) / 48×48 dp (Material)",
+      "accessibilityGuideline": "Crucial for thumbs, tremors & moving commutes!",
+      "toolAgnosticPattern": "Keep generous invisible tap padding + spacing separating destructive buttons!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is minimum mobile touch target size?",
+        "How do I use minimum mobile touch target size?"
+      ],
+      "searchKeywords": [
+        "minimum mobile touch target size",
+        "ui components"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_empty_loading_error_states",
+      "canonicalName": "Designing Empty, Loading & Error States",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "UI States",
+      "definition": "Often ignored states separating thoughtful pro apps from brittle bare happy-path demos!",
+      "simpleExplanation": "Often ignored states separating thoughtful pro apps from brittle bare happy-path demos!",
+      "detailedExplanation": "Often ignored states separating thoughtful pro apps from brittle bare happy-path demos!\n\n**Design Token / Spec:** Skeleton loaders, warm empty cards, helpful errors\n\n**Accessibility Note:** Announce dynamic updates politely via `aria-live`!\n\n**Pattern / Guideline:** Explain *what* happened + *exact next click* to recover calmly!",
+      "practicalExample": "Applying **Designing Empty, Loading & Error States** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Skeleton loaders, warm empty cards, helpful errors",
+      "accessibilityGuideline": "Announce dynamic updates politely via `aria-live`!",
+      "toolAgnosticPattern": "Explain *what* happened + *exact next click* to recover calmly!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is designing empty, loading & error states?",
+        "How do I use designing empty, loading & error states?"
+      ],
+      "searchKeywords": [
+        "designing empty, loading & error states",
+        "ui states"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_responsive_design",
+      "canonicalName": "Mobile-First Responsive Design",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "Layout & Grid",
+      "definition": "Forces ruthless prioritization right from the start—eliminating bloated desktop clutter!",
+      "simpleExplanation": "Forces ruthless prioritization right from the start—eliminating bloated desktop clutter!",
+      "detailedExplanation": "Forces ruthless prioritization right from the start—eliminating bloated desktop clutter!\n\n**Design Token / Spec:** Fluid %, Flexbox, CSS Grid, Breakpoints\n\n**Accessibility Note:** Support zoom up to 200%+ without clipping text!\n\n**Pattern / Guideline:** Design tight single-column mobile FIRST, then expand gracefully onto tablet/desktop!",
+      "practicalExample": "Applying **Mobile-First Responsive Design** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Fluid %, Flexbox, CSS Grid, Breakpoints",
+      "accessibilityGuideline": "Support zoom up to 200%+ without clipping text!",
+      "toolAgnosticPattern": "Design tight single-column mobile FIRST, then expand gracefully onto tablet/desktop!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is mobile-first responsive design?",
+        "How do I use mobile-first responsive design?"
+      ],
+      "searchKeywords": [
+        "mobile-first responsive design",
+        "layout & grid"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_progressive_disclosure",
+      "canonicalName": "Progressive Disclosure (Reduce Cognitive Load)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "UX Principles",
+      "definition": "Keeps powerful feature-rich software feeling delightfully simple and calm!",
+      "simpleExplanation": "Keeps powerful feature-rich software feeling delightfully simple and calm!",
+      "detailedExplanation": "Keeps powerful feature-rich software feeling delightfully simple and calm!\n\n**Design Token / Spec:** Basic defaults first; Advanced toggle below\n\n**Accessibility Note:** Prevents overwhelming screen-reader & new users!\n\n**Pattern / Guideline:** Keep common 80% path effortless; tuck rare power settings cleanly behind neat drawers!",
+      "practicalExample": "Applying **Progressive Disclosure (Reduce Cognitive Load)** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Basic defaults first; Advanced toggle below",
+      "accessibilityGuideline": "Prevents overwhelming screen-reader & new users!",
+      "toolAgnosticPattern": "Keep common 80% path effortless; tuck rare power settings cleanly behind neat drawers!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is progressive disclosure (reduce cognitive load)?",
+        "How do I use progressive disclosure (reduce cognitive load)?"
+      ],
+      "searchKeywords": [
+        "progressive disclosure (reduce cognitive load)",
+        "ux principles"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_fitts_hicks_laws",
+      "canonicalName": "Fitts’s Law & Hick’s Law in UI",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "UX Principles",
+      "definition": "Timeless human-factors math powering crisp mobile bottom bars and clean checkout flows!",
+      "simpleExplanation": "Timeless human-factors math powering crisp mobile bottom bars and clean checkout flows!",
+      "detailedExplanation": "Timeless human-factors math powering crisp mobile bottom bars and clean checkout flows!\n\n**Design Token / Spec:** Target size/distance & Choice count\n\n**Accessibility Note:** Spacious reachable key buttons + concise clean menus!\n\n**Pattern / Guideline:** Bigger closer targets click faster; fewer clear choices decide faster!",
+      "practicalExample": "Applying **Fitts’s Law & Hick’s Law in UI** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Target size/distance & Choice count",
+      "accessibilityGuideline": "Spacious reachable key buttons + concise clean menus!",
+      "toolAgnosticPattern": "Bigger closer targets click faster; fewer clear choices decide faster!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is fitts’s law & hick’s law in ui?",
+        "How do I use fitts’s law & hick’s law in ui?"
+      ],
+      "searchKeywords": [
+        "fitts’s law & hick’s law in ui",
+        "ux principles"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_jakobs_law",
+      "canonicalName": "Jakob’s Law (Familiar Patterns Beat Ego)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "UX Principles",
+      "definition": "Users spend most hours on *other* apps—familiar flows feel magically effortless immediately!",
+      "simpleExplanation": "Users spend most hours on *other* apps—familiar flows feel magically effortless immediately!",
+      "detailedExplanation": "Users spend most hours on *other* apps—familiar flows feel magically effortless immediately!\n\n**Design Token / Spec:** Standard placement (logo top-left, cart top-right)\n\n**Accessibility Note:** Predictable conventions aid cognitive accessibility!\n\n**Pattern / Guideline:** Spend innovation budget on *solving user value*—NOT reinventing basic scrollbars!",
+      "practicalExample": "Applying **Jakob’s Law (Familiar Patterns Beat Ego)** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Standard placement (logo top-left, cart top-right)",
+      "accessibilityGuideline": "Predictable conventions aid cognitive accessibility!",
+      "toolAgnosticPattern": "Spend innovation budget on *solving user value*—NOT reinventing basic scrollbars!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is jakob’s law (familiar patterns beat ego)?",
+        "How do I use jakob’s law (familiar patterns beat ego)?"
+      ],
+      "searchKeywords": [
+        "jakob’s law (familiar patterns beat ego)",
+        "ux principles"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_form_design_ux",
+      "canonicalName": "Clean Accessible Form Design",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "UI Components",
+      "definition": "Cuts frustrating abandoned signups dramatically while feeling kind and fast!",
+      "simpleExplanation": "Cuts frustrating abandoned signups dramatically while feeling kind and fast!",
+      "detailedExplanation": "Cuts frustrating abandoned signups dramatically while feeling kind and fast!\n\n**Design Token / Spec:** Single column, visible top labels, inline hints\n\n**Accessibility Note:** NEVER rely on disappearing placeholder text as the *only* label!\n\n**Pattern / Guideline:** Ask strictly required fields; show clear real-time errors beside the exact box!",
+      "practicalExample": "Applying **Clean Accessible Form Design** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Single column, visible top labels, inline hints",
+      "accessibilityGuideline": "NEVER rely on disappearing placeholder text as the *only* label!",
+      "toolAgnosticPattern": "Ask strictly required fields; show clear real-time errors beside the exact box!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is clean accessible form design?",
+        "How do I use clean accessible form design?"
+      ],
+      "searchKeywords": [
+        "clean accessible form design",
+        "ui components"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_button_hierarchy",
+      "canonicalName": "Primary, Secondary & Tertiary Button Hierarchy",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "UI Components",
+      "definition": "Guides decisive effortless clicks instead of forcing timid hunts across five matching loud buttons!",
+      "simpleExplanation": "Guides decisive effortless clicks instead of forcing timid hunts across five matching loud buttons!",
+      "detailedExplanation": "Guides decisive effortless clicks instead of forcing timid hunts across five matching loud buttons!\n\n**Design Token / Spec:** 1 solid Primary • outlined Secondary • quiet text Tertiary\n\n**Accessibility Note:** Ensure clear focus rings & action labels (\"Save Changes\" not \"Submit\")!\n\n**Pattern / Guideline:** Limit to **one bold Primary CTA** per visual section!",
+      "practicalExample": "Applying **Primary, Secondary & Tertiary Button Hierarchy** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "1 solid Primary • outlined Secondary • quiet text Tertiary",
+      "accessibilityGuideline": "Ensure clear focus rings & action labels (\"Save Changes\" not \"Submit\")!",
+      "toolAgnosticPattern": "Limit to **one bold Primary CTA** per visual section!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is primary, secondary & tertiary button hierarchy?",
+        "How do I use primary, secondary & tertiary button hierarchy?"
+      ],
+      "searchKeywords": [
+        "primary, secondary & tertiary button hierarchy",
+        "ui components"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_keyboard_navigation",
+      "canonicalName": "Keyboard Accessibility & Focus Rings",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "Accessibility",
+      "definition": "Indispensable for screen-reader users, power users, and temporary injuries alike!",
+      "simpleExplanation": "Indispensable for screen-reader users, power users, and temporary injuries alike!",
+      "detailedExplanation": "Indispensable for screen-reader users, power users, and temporary injuries alike!\n\n**Design Token / Spec:** Visible high-contrast `:focus-visible` outlines\n\n**Accessibility Note:** Tab order must match logical visual reading flow!\n\n**Pattern / Guideline:** Every button, modal, menu & dialog usable cleanly with zero mouse required!",
+      "practicalExample": "Applying **Keyboard Accessibility & Focus Rings** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Visible high-contrast `:focus-visible` outlines",
+      "accessibilityGuideline": "Tab order must match logical visual reading flow!",
+      "toolAgnosticPattern": "Every button, modal, menu & dialog usable cleanly with zero mouse required!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is keyboard accessibility & focus rings?",
+        "How do I use keyboard accessibility & focus rings?"
+      ],
+      "searchKeywords": [
+        "keyboard accessibility & focus rings",
+        "accessibility"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_usability_testing",
+      "canonicalName": "Five-User Quick Usability Testing",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "UX Research",
+      "definition": "Replaces endless hypothetical team debates with humble crystal-clear real truth!",
+      "simpleExplanation": "Replaces endless hypothetical team debates with humble crystal-clear real truth!",
+      "detailedExplanation": "Replaces endless hypothetical team debates with humble crystal-clear real truth!\n\n**Design Token / Spec:** Give realistic task + watch silently!\n\n**Accessibility Note:** Invite participants spanning varied tech comfort & abilities!\n\n**Pattern / Guideline:** Fix the exact spot 3 of 5 people pause or sigh—zero fancy lab required!",
+      "practicalExample": "Applying **Five-User Quick Usability Testing** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Give realistic task + watch silently!",
+      "accessibilityGuideline": "Invite participants spanning varied tech comfort & abilities!",
+      "toolAgnosticPattern": "Fix the exact spot 3 of 5 people pause or sigh—zero fancy lab required!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is five-user quick usability testing?",
+        "How do I use five-user quick usability testing?"
+      ],
+      "searchKeywords": [
+        "five-user quick usability testing",
+        "ux research"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_microcopy_ux_writing",
+      "canonicalName": "UX Microcopy (Clear Helpful UI Text)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "UX Writing",
+      "definition": "Tiny 3-word phrases reducing support tickets and boosting joyful user trust!",
+      "simpleExplanation": "Tiny 3-word phrases reducing support tickets and boosting joyful user trust!",
+      "detailedExplanation": "Tiny 3-word phrases reducing support tickets and boosting joyful user trust!\n\n**Design Token / Spec:** Concise action labels, warm confirmations, clear warnings\n\n**Accessibility Note:** Avoid blame (\"Invalid input!\"); say \"Enter an 8+ character password.\"\n\n**Pattern / Guideline:** Write like a calm kind human guiding a friend right beside their elbow!",
+      "practicalExample": "Applying **UX Microcopy (Clear Helpful UI Text)** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Concise action labels, warm confirmations, clear warnings",
+      "accessibilityGuideline": "Avoid blame (\"Invalid input!\"); say \"Enter an 8+ character password.\"",
+      "toolAgnosticPattern": "Write like a calm kind human guiding a friend right beside their elbow!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is ux microcopy (clear helpful ui text)?",
+        "How do I use ux microcopy (clear helpful ui text)?"
+      ],
+      "searchKeywords": [
+        "ux microcopy (clear helpful ui text)",
+        "ux writing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_design_tokens",
+      "canonicalName": "Design Tokens (Named Semantic Variables)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "Design Systems",
+      "definition": "Single source of truth keeping Figma/mockups and production CSS forever synchronized!",
+      "simpleExplanation": "Single source of truth keeping Figma/mockups and production CSS forever synchronized!",
+      "detailedExplanation": "Single source of truth keeping Figma/mockups and production CSS forever synchronized!\n\n**Design Token / Spec:** `--color-bg`, `--space-4`, `--radius-md`\n\n**Accessibility Note:** Makes seamless high-contrast & dark-mode themes trivial!\n\n**Pattern / Guideline:** Reference *purpose* (`bg-surface`), never hard-coded `#F8F7FA` everywhere!",
+      "practicalExample": "Applying **Design Tokens (Named Semantic Variables)** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "`--color-bg`, `--space-4`, `--radius-md`",
+      "accessibilityGuideline": "Makes seamless high-contrast & dark-mode themes trivial!",
+      "toolAgnosticPattern": "Reference *purpose* (`bg-surface`), never hard-coded `#F8F7FA` everywhere!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is design tokens (named semantic variables)?",
+        "How do I use design tokens (named semantic variables)?"
+      ],
+      "searchKeywords": [
+        "design tokens (named semantic variables)",
+        "design systems"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_affordance_signifiers",
+      "canonicalName": "Affordances & Visual Signifiers",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "UX Principles",
+      "definition": "Eliminates frustrating guesswork tapping dead decorative graphics!",
+      "simpleExplanation": "Eliminates frustrating guesswork tapping dead decorative graphics!",
+      "detailedExplanation": "Eliminates frustrating guesswork tapping dead decorative graphics!\n\n**Design Token / Spec:** Shadows, underlines, cursors, chevrons\n\n**Accessibility Note:** Links distinguishable visually without color alone!\n\n**Pattern / Guideline:** Buttons should *look pressable*; sliders should *look draggable*!",
+      "practicalExample": "Applying **Affordances & Visual Signifiers** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Shadows, underlines, cursors, chevrons",
+      "accessibilityGuideline": "Links distinguishable visually without color alone!",
+      "toolAgnosticPattern": "Buttons should *look pressable*; sliders should *look draggable*!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is affordances & visual signifiers?",
+        "How do I use affordances & visual signifiers?"
+      ],
+      "searchKeywords": [
+        "affordances & visual signifiers",
+        "ux principles"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_feedback_microinteractions",
+      "canonicalName": "Instant Feedback & Gentle Micro-Interactions",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "UI Craft",
+      "definition": "Reassures anxious users the app *heard* them cleanly with zero frantic double-clicking!",
+      "simpleExplanation": "Reassures anxious users the app *heard* them cleanly with zero frantic double-clicking!",
+      "detailedExplanation": "Reassures anxious users the app *heard* them cleanly with zero frantic double-clicking!\n\n**Design Token / Spec:** 150–300 ms ease transitions\n\n**Accessibility Note:** Honor `prefers-reduced-motion` OS setting!\n\n**Pattern / Guideline:** Show subtle ripple, check, or toast confirming every save/delete immediately!",
+      "practicalExample": "Applying **Instant Feedback & Gentle Micro-Interactions** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "150–300 ms ease transitions",
+      "accessibilityGuideline": "Honor `prefers-reduced-motion` OS setting!",
+      "toolAgnosticPattern": "Show subtle ripple, check, or toast confirming every save/delete immediately!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is instant feedback & gentle micro-interactions?",
+        "How do I use instant feedback & gentle micro-interactions?"
+      ],
+      "searchKeywords": [
+        "instant feedback & gentle micro-interactions",
+        "ui craft"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_undo_over_confirm",
+      "canonicalName": "Undo Toasts vs. Annoying Confirm Popups",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "UX Principles",
+      "definition": "Protects safety smoothly without training busy users to blindly smack \"OK\" on every alert!",
+      "simpleExplanation": "Protects safety smoothly without training busy users to blindly smack \"OK\" on every alert!",
+      "detailedExplanation": "Protects safety smoothly without training busy users to blindly smack \"OK\" on every alert!\n\n**Design Token / Spec:** 5-sec \"Archived — Undo\" toast\n\n**Accessibility Note:** Keep Undo toast accessible long enough for keyboard users!\n\n**Pattern / Guideline:** Reserve stern modal dialogs strictly for *irreversible destructive* wipes!",
+      "practicalExample": "Applying **Undo Toasts vs. Annoying Confirm Popups** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "5-sec \"Archived — Undo\" toast",
+      "accessibilityGuideline": "Keep Undo toast accessible long enough for keyboard users!",
+      "toolAgnosticPattern": "Reserve stern modal dialogs strictly for *irreversible destructive* wipes!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is undo toasts vs. annoying confirm popups?",
+        "How do I use undo toasts vs. annoying confirm popups?"
+      ],
+      "searchKeywords": [
+        "undo toasts vs. annoying confirm popups",
+        "ux principles"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_navigation_patterns",
+      "canonicalName": "Top Bar vs. Sidebar vs. Bottom Tab Bar",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "Navigation",
+      "definition": "Matches navigation real estate cleanly to information depth and thumb reach!",
+      "simpleExplanation": "Matches navigation real estate cleanly to information depth and thumb reach!",
+      "detailedExplanation": "Matches navigation real estate cleanly to information depth and thumb reach!\n\n**Design Token / Spec:** Max 4–5 items in mobile bottom tab bar\n\n**Accessibility Note:** Mark active page with `aria-current=\"page\"`!\n\n**Pattern / Guideline:** Simple shallow apps → top/bottom tabs; deep multi-view suites → collapsible sidebar!",
+      "practicalExample": "Applying **Top Bar vs. Sidebar vs. Bottom Tab Bar** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Max 4–5 items in mobile bottom tab bar",
+      "accessibilityGuideline": "Mark active page with `aria-current=\"page\"`!",
+      "toolAgnosticPattern": "Simple shallow apps → top/bottom tabs; deep multi-view suites → collapsible sidebar!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is top bar vs. sidebar vs. bottom tab bar?",
+        "How do I use top bar vs. sidebar vs. bottom tab bar?"
+      ],
+      "searchKeywords": [
+        "top bar vs. sidebar vs. bottom tab bar",
+        "navigation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_breadcrumb_nav",
+      "canonicalName": "Breadcrumb Navigation Trails",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "Navigation",
+      "definition": "Prevents trapped lost feelings allowing effortless 1-click upward jumps!",
+      "simpleExplanation": "Prevents trapped lost feelings allowing effortless 1-click upward jumps!",
+      "detailedExplanation": "Prevents trapped lost feelings allowing effortless 1-click upward jumps!\n\n**Design Token / Spec:** `Home > Electronics > Monitors`\n\n**Accessibility Note:** Wrap cleanly inside `<nav aria-label=\"Breadcrumb\">`\n\n**Pattern / Guideline:** Show clear location context inside deep multi-level hierarchies!",
+      "practicalExample": "Applying **Breadcrumb Navigation Trails** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "`Home > Electronics > Monitors`",
+      "accessibilityGuideline": "Wrap cleanly inside `<nav aria-label=\"Breadcrumb\">`",
+      "toolAgnosticPattern": "Show clear location context inside deep multi-level hierarchies!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is breadcrumb navigation trails?",
+        "How do I use breadcrumb navigation trails?"
+      ],
+      "searchKeywords": [
+        "breadcrumb navigation trails",
+        "navigation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_modal_drawer_toast",
+      "canonicalName": "Modal vs. Side Drawer vs. Inline Banner vs. Toast",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "UI Components",
+      "definition": "Keeps workflows calm instead of barraging screens with intrusive pop-up walls!",
+      "simpleExplanation": "Keeps workflows calm instead of barraging screens with intrusive pop-up walls!",
+      "detailedExplanation": "Keeps workflows calm instead of barraging screens with intrusive pop-up walls!\n\n**Design Token / Spec:** Match interruption weight carefully!\n\n**Accessibility Note:** Trap focus cleanly inside open modals; close on `Esc`!\n\n**Pattern / Guideline:** Toast = brief FYI; Banner = persistent alert; Drawer = contextual details; Modal = urgent decision!",
+      "practicalExample": "Applying **Modal vs. Side Drawer vs. Inline Banner vs. Toast** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Match interruption weight carefully!",
+      "accessibilityGuideline": "Trap focus cleanly inside open modals; close on `Esc`!",
+      "toolAgnosticPattern": "Toast = brief FYI; Banner = persistent alert; Drawer = contextual details; Modal = urgent decision!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is modal vs. side drawer vs. inline banner vs. toast?",
+        "How do I use modal vs. side drawer vs. inline banner vs. toast?"
+      ],
+      "searchKeywords": [
+        "modal vs. side drawer vs. inline banner vs. toast",
+        "ui components"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_card_layout_design",
+      "canonicalName": "Designing Clean Scannable Cards",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "UI Components",
+      "definition": "Modular building block gracefully snapping from 1 mobile column into 4 wide desktop grids!",
+      "simpleExplanation": "Modular building block gracefully snapping from 1 mobile column into 4 wide desktop grids!",
+      "detailedExplanation": "Modular building block gracefully snapping from 1 mobile column into 4 wide desktop grids!\n\n**Design Token / Spec:** 16–24 px padding, crisp rounded corners, max 3–4 info bites\n\n**Accessibility Note:** Ensure entire clickable card avoids nested conflicting links!\n\n**Pattern / Guideline:** Image/Icon + Title + 1-line Summary + Subtle Meta/Action!",
+      "practicalExample": "Applying **Designing Clean Scannable Cards** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "16–24 px padding, crisp rounded corners, max 3–4 info bites",
+      "accessibilityGuideline": "Ensure entire clickable card avoids nested conflicting links!",
+      "toolAgnosticPattern": "Image/Icon + Title + 1-line Summary + Subtle Meta/Action!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is designing clean scannable cards?",
+        "How do I use designing clean scannable cards?"
+      ],
+      "searchKeywords": [
+        "designing clean scannable cards",
+        "ui components"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_table_ui_design",
+      "canonicalName": "Readable Data Table UI Guidelines",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "UI Components",
+      "definition": "Turns intimidating spreadsheets into calm executive decision views!",
+      "simpleExplanation": "Turns intimidating spreadsheets into calm executive decision views!",
+      "detailedExplanation": "Turns intimidating spreadsheets into calm executive decision views!\n\n**Design Token / Spec:** Left-align text • Right-align tabular numbers • Zebra/border subtleness\n\n**Accessibility Note:** Use proper `<th>` headers + horizontal scroll wrapper on phones!\n\n**Pattern / Guideline:** Keep sticky headers & crisp sort arrows for multi-column scanning!",
+      "practicalExample": "Applying **Readable Data Table UI Guidelines** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Left-align text • Right-align tabular numbers • Zebra/border subtleness",
+      "accessibilityGuideline": "Use proper `<th>` headers + horizontal scroll wrapper on phones!",
+      "toolAgnosticPattern": "Keep sticky headers & crisp sort arrows for multi-column scanning!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is readable data table ui guidelines?",
+        "How do I use readable data table ui guidelines?"
+      ],
+      "searchKeywords": [
+        "readable data table ui guidelines",
+        "ui components"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_search_filter_ux",
+      "canonicalName": "Search, Autocomplete & Filter UX",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "UI Components",
+      "definition": "Respects purposeful goal-oriented visitors helping them succeed in seconds!",
+      "simpleExplanation": "Respects purposeful goal-oriented visitors helping them succeed in seconds!",
+      "detailedExplanation": "Respects purposeful goal-oriented visitors helping them succeed in seconds!\n\n**Design Token / Spec:** Instant clear `×` button + result count + active filter chips\n\n**Accessibility Note:** Label search input clearly for assistive tech!\n\n**Pattern / Guideline:** Show helpful suggestions & zero-result recovery ideas (never blank dead ends)!",
+      "practicalExample": "Applying **Search, Autocomplete & Filter UX** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Instant clear `×` button + result count + active filter chips",
+      "accessibilityGuideline": "Label search input clearly for assistive tech!",
+      "toolAgnosticPattern": "Show helpful suggestions & zero-result recovery ideas (never blank dead ends)!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is search, autocomplete & filter ux?",
+        "How do I use search, autocomplete & filter ux?"
+      ],
+      "searchKeywords": [
+        "search, autocomplete & filter ux",
+        "ui components"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_alt_text_images",
+      "canonicalName": "Writing Helpful Image Alt Text",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "Accessibility",
+      "definition": "Opens rich visual content seamlessly to blind and low-vision readers!",
+      "simpleExplanation": "Opens rich visual content seamlessly to blind and low-vision readers!",
+      "detailedExplanation": "Opens rich visual content seamlessly to blind and low-vision readers!\n\n**Design Token / Spec:** Concise description of *meaning/purpose* (skip \"image of...\")\n\n**Accessibility Note:** Decorative flourishes use empty `alt=\"\"` cleanly!\n\n**Pattern / Guideline:** Describe charts with the *key trend insight*, not just \"bar chart\"!",
+      "practicalExample": "Applying **Writing Helpful Image Alt Text** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Concise description of *meaning/purpose* (skip \"image of...\")",
+      "accessibilityGuideline": "Decorative flourishes use empty `alt=\"\"` cleanly!",
+      "toolAgnosticPattern": "Describe charts with the *key trend insight*, not just \"bar chart\"!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is writing helpful image alt text?",
+        "How do I use writing helpful image alt text?"
+      ],
+      "searchKeywords": [
+        "writing helpful image alt text",
+        "accessibility"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_spacing_scale_ui",
+      "canonicalName": "Consistent 4px / 8px Spacing Scale",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "Design Systems",
+      "definition": "Instant visual rhythm keeping complex dashboards effortlessly scannable!",
+      "simpleExplanation": "Instant visual rhythm keeping complex dashboards effortlessly scannable!",
+      "detailedExplanation": "Instant visual rhythm keeping complex dashboards effortlessly scannable!\n\n**Design Token / Spec:** `4, 8, 12, 16, 24, 32, 48, 64 px`\n\n**Accessibility Note:** Generous breathing room lowers cognitive fatigue!\n\n**Pattern / Guideline:** Tighter gaps *inside* groups; wider gaps *between* distinct groups!",
+      "practicalExample": "Applying **Consistent 4px / 8px Spacing Scale** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "`4, 8, 12, 16, 24, 32, 48, 64 px`",
+      "accessibilityGuideline": "Generous breathing room lowers cognitive fatigue!",
+      "toolAgnosticPattern": "Tighter gaps *inside* groups; wider gaps *between* distinct groups!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is consistent 4px / 8px spacing scale?",
+        "How do I use consistent 4px / 8px spacing scale?"
+      ],
+      "searchKeywords": [
+        "consistent 4px / 8px spacing scale",
+        "design systems"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_elevation_shadows",
+      "canonicalName": "Subtle Depth & Elevation Shadows",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "UI Craft",
+      "definition": "Separates floating menus and dialogs gracefully from calm background sheets!",
+      "simpleExplanation": "Separates floating menus and dialogs gracefully from calm background sheets!",
+      "detailedExplanation": "Separates floating menus and dialogs gracefully from calm background sheets!\n\n**Design Token / Spec:** Soft diffuse layered shadows (low opacity)\n\n**Accessibility Note:** Preserve crisp border contrast inside high-contrast modes!\n\n**Pattern / Guideline:** Keep subtle—heavy black drop-shadows feel dated & muddy!",
+      "practicalExample": "Applying **Subtle Depth & Elevation Shadows** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Soft diffuse layered shadows (low opacity)",
+      "accessibilityGuideline": "Preserve crisp border contrast inside high-contrast modes!",
+      "toolAgnosticPattern": "Keep subtle—heavy black drop-shadows feel dated & muddy!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is subtle depth & elevation shadows?",
+        "How do I use subtle depth & elevation shadows?"
+      ],
+      "searchKeywords": [
+        "subtle depth & elevation shadows",
+        "ui craft"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_onboarding_empty_first",
+      "canonicalName": "Frictionless First-Time Onboarding",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "UX Flows",
+      "definition": "Keeps excited brand-new visitors smoothly engaged straight through minute one!",
+      "simpleExplanation": "Keeps excited brand-new visitors smoothly engaged straight through minute one!",
+      "detailedExplanation": "Keeps excited brand-new visitors smoothly engaged straight through minute one!\n\n**Design Token / Spec:** Show value *before* demanding long sign-up forms!\n\n**Accessibility Note:** Provide quick \"Skip\" buttons on every intro carousel!\n\n**Pattern / Guideline:** One joyful \"aha!\" quick win beats 7 exhausting feature lecture tooltips!",
+      "practicalExample": "Applying **Frictionless First-Time Onboarding** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Show value *before* demanding long sign-up forms!",
+      "accessibilityGuideline": "Provide quick \"Skip\" buttons on every intro carousel!",
+      "toolAgnosticPattern": "One joyful \"aha!\" quick win beats 7 exhausting feature lecture tooltips!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is frictionless first-time onboarding?",
+        "How do I use frictionless first-time onboarding?"
+      ],
+      "searchKeywords": [
+        "frictionless first-time onboarding",
+        "ux flows"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_skeleton_vs_spinner",
+      "canonicalName": "Skeleton Screens vs. Spinning Loaders",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "UI States",
+      "definition": "Makes identical 2-second waits *feel* dramatically faster and calmer!",
+      "simpleExplanation": "Makes identical 2-second waits *feel* dramatically faster and calmer!",
+      "detailedExplanation": "Makes identical 2-second waits *feel* dramatically faster and calmer!\n\n**Design Token / Spec:** Matching soft gray pulsing shapes\n\n**Accessibility Note:** Indicate `aria-busy=\"true\"` politely!\n\n**Pattern / Guideline:** Use skeletons for predictable layouts; crisp progress % for slow uploads!",
+      "practicalExample": "Applying **Skeleton Screens vs. Spinning Loaders** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Matching soft gray pulsing shapes",
+      "accessibilityGuideline": "Indicate `aria-busy=\"true\"` politely!",
+      "toolAgnosticPattern": "Use skeletons for predictable layouts; crisp progress % for slow uploads!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is skeleton screens vs. spinning loaders?",
+        "How do I use skeleton screens vs. spinning loaders?"
+      ],
+      "searchKeywords": [
+        "skeleton screens vs. spinning loaders",
+        "ui states"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_zero_data_dashboard",
+      "canonicalName": "Zero-Data Dashboard Design",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "UI States",
+      "definition": "Invites confident immediate momentum from the very first login!",
+      "simpleExplanation": "Invites confident immediate momentum from the very first login!",
+      "detailedExplanation": "Invites confident immediate momentum from the very first login!\n\n**Design Token / Spec:** Friendly illustration + 1 crisp \"Create First…\" CTA\n\n**Accessibility Note:** Clear action path without jargon!\n\n**Pattern / Guideline:** Never greet brand-new accounts with depressing dead `0 / 0 / 0` blanks!",
+      "practicalExample": "Applying **Zero-Data Dashboard Design** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Friendly illustration + 1 crisp \"Create First…\" CTA",
+      "accessibilityGuideline": "Clear action path without jargon!",
+      "toolAgnosticPattern": "Never greet brand-new accounts with depressing dead `0 / 0 / 0` blanks!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is zero-data dashboard design?",
+        "How do I use zero-data dashboard design?"
+      ],
+      "searchKeywords": [
+        "zero-data dashboard design",
+        "ui states"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_system_fonts_perf",
+      "canonicalName": "Web Fonts vs. System Font Stacks",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "Typography",
+      "definition": "Balances bespoke brand warmth with snappy lightning-fast page speeds!",
+      "simpleExplanation": "Balances bespoke brand warmth with snappy lightning-fast page speeds!",
+      "detailedExplanation": "Balances bespoke brand warmth with snappy lightning-fast page speeds!\n\n**Design Token / Spec:** Limit custom weights (Regular/Medium/Bold) + `font-display: swap`\n\n**Accessibility Note:** Ensure readable crisp glyphs across multilingual scripts!\n\n**Pattern / Guideline:** System stacks load instantaneously at **0 KB** cost!",
+      "practicalExample": "Applying **Web Fonts vs. System Font Stacks** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Limit custom weights (Regular/Medium/Bold) + `font-display: swap`",
+      "accessibilityGuideline": "Ensure readable crisp glyphs across multilingual scripts!",
+      "toolAgnosticPattern": "System stacks load instantaneously at **0 KB** cost!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is web fonts vs. system font stacks?",
+        "How do I use web fonts vs. system font stacks?"
+      ],
+      "searchKeywords": [
+        "web fonts vs. system font stacks",
+        "typography"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_dark_mode_surface",
+      "canonicalName": "Dark Mode Layer Elevation Hierarchy",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "UI Craft",
+      "definition": "Cozy polished night reading without muddy unreadable black blobs!",
+      "simpleExplanation": "Cozy polished night reading without muddy unreadable black blobs!",
+      "detailedExplanation": "Cozy polished night reading without muddy unreadable black blobs!\n\n**Design Token / Spec:** Slightly *lighter* charcoal surfaces rise higher visually!\n\n**Accessibility Note:** Verify WCAG contrast of secondary muted text on dark surfaces!\n\n**Pattern / Guideline:** Use soft crisp off-whites (`#ECEAF2`) avoiding harsh vibrating pure white glare!",
+      "practicalExample": "Applying **Dark Mode Layer Elevation Hierarchy** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Slightly *lighter* charcoal surfaces rise higher visually!",
+      "accessibilityGuideline": "Verify WCAG contrast of secondary muted text on dark surfaces!",
+      "toolAgnosticPattern": "Use soft crisp off-whites (`#ECEAF2`) avoiding harsh vibrating pure white glare!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is dark mode layer elevation hierarchy?",
+        "How do I use dark mode layer elevation hierarchy?"
+      ],
+      "searchKeywords": [
+        "dark mode layer elevation hierarchy",
+        "ui craft"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_icon_button_labels",
+      "canonicalName": "Always Label Icon-Only Buttons for Screen Readers",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "Accessibility",
+      "definition": "Prevents mysterious cryptic mystery-meat navigation!",
+      "simpleExplanation": "Prevents mysterious cryptic mystery-meat navigation!",
+      "detailedExplanation": "Prevents mysterious cryptic mystery-meat navigation!\n\n**Design Token / Spec:** `aria-label=\"Close dialog\"` + hover tooltip\n\n**Accessibility Note:** Vital for keyboard & voice-control navigation!\n\n**Pattern / Guideline:** Pair unfamiliar icons visibly with crisp 1-word captions!",
+      "practicalExample": "Applying **Always Label Icon-Only Buttons for Screen Readers** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "`aria-label=\"Close dialog\"` + hover tooltip",
+      "accessibilityGuideline": "Vital for keyboard & voice-control navigation!",
+      "toolAgnosticPattern": "Pair unfamiliar icons visibly with crisp 1-word captions!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is always label icon-only buttons for screen readers?",
+        "How do I use always label icon-only buttons for screen readers?"
+      ],
+      "searchKeywords": [
+        "always label icon-only buttons for screen readers",
+        "accessibility"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_notification_restraint",
+      "canonicalName": "Respectful Notification & Badge Design",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "UX Ethics",
+      "definition": "Earns cherished trust by protecting user peace and deep focus!",
+      "simpleExplanation": "Earns cherished trust by protecting user peace and deep focus!",
+      "detailedExplanation": "Earns cherished trust by protecting user peace and deep focus!\n\n**Design Token / Spec:** Reserve loud red badges strictly for urgent human action!\n\n**Accessibility Note:** Offer granular quiet-hour opt-in toggles!\n\n**Pattern / Guideline:** Batch low-priority digests politely instead of pinging nonstop!",
+      "practicalExample": "Applying **Respectful Notification & Badge Design** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Reserve loud red badges strictly for urgent human action!",
+      "accessibilityGuideline": "Offer granular quiet-hour opt-in toggles!",
+      "toolAgnosticPattern": "Batch low-priority digests politely instead of pinging nonstop!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is respectful notification & badge design?",
+        "How do I use respectful notification & badge design?"
+      ],
+      "searchKeywords": [
+        "respectful notification & badge design",
+        "ux ethics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_checkout_trust_ux",
+      "canonicalName": "Clear Transparent Checkout UX",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "UX Flows",
+      "definition": "Slashes surprise-fee cart abandonment while honoring consumer trust!",
+      "simpleExplanation": "Slashes surprise-fee cart abandonment while honoring consumer trust!",
+      "detailedExplanation": "Slashes surprise-fee cart abandonment while honoring consumer trust!\n\n**Design Token / Spec:** Show total final price + shipping + taxes + cancel policy upfront!\n\n**Accessibility Note:** Easy autofill input attributes (`autocomplete`)!\n\n**Pattern / Guideline:** Allow calm guest checkout without forced account walls!",
+      "practicalExample": "Applying **Clear Transparent Checkout UX** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Show total final price + shipping + taxes + cancel policy upfront!",
+      "accessibilityGuideline": "Easy autofill input attributes (`autocomplete`)!",
+      "toolAgnosticPattern": "Allow calm guest checkout without forced account walls!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is clear transparent checkout ux?",
+        "How do I use clear transparent checkout ux?"
+      ],
+      "searchKeywords": [
+        "clear transparent checkout ux",
+        "ux flows"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_design_handoff_states",
+      "canonicalName": "Documenting Interactive Component States",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "Design Systems",
+      "definition": "Bridges designer intent cleanly straight into resilient live code!",
+      "simpleExplanation": "Bridges designer intent cleanly straight into resilient live code!",
+      "detailedExplanation": "Bridges designer intent cleanly straight into resilient live code!\n\n**Design Token / Spec:** Default • Hover • Focus • Active • Disabled • Loading • Error\n\n**Accessibility Note:** Check Focus & Error contrast carefully!\n\n**Pattern / Guideline:** Specs covering all 7 states cut UI bugs dramatically during engineering!",
+      "practicalExample": "Applying **Documenting Interactive Component States** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Default • Hover • Focus • Active • Disabled • Loading • Error",
+      "accessibilityGuideline": "Check Focus & Error contrast carefully!",
+      "toolAgnosticPattern": "Specs covering all 7 states cut UI bugs dramatically during engineering!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is documenting interactive component states?",
+        "How do I use documenting interactive component states?"
+      ],
+      "searchKeywords": [
+        "documenting interactive component states",
+        "design systems"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_heuristic_eval_nielsen",
+      "canonicalName": "Nielsen’s 10 Usability Heuristics (Core Ideas)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "UX Evaluation",
+      "definition": "Timeless 30-year UX checklist still catching modern app bugs effortlessly!",
+      "simpleExplanation": "Timeless 30-year UX checklist still catching modern app bugs effortlessly!",
+      "detailedExplanation": "Timeless 30-year UX checklist still catching modern app bugs effortlessly!\n\n**Design Token / Spec:** Visibility, match real world, undo, consistency, prevent errors, recognition, flexibility, minimalism, clear errors, help\n\n**Accessibility Note:** Fast zero-cost expert audit before coding!\n\n**Pattern / Guideline:** Spot glaring friction traps in under 30 minutes!",
+      "practicalExample": "Applying **Nielsen’s 10 Usability Heuristics (Core Ideas)** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Visibility, match real world, undo, consistency, prevent errors, recognition, flexibility, minimalism, clear errors, help",
+      "accessibilityGuideline": "Fast zero-cost expert audit before coding!",
+      "toolAgnosticPattern": "Spot glaring friction traps in under 30 minutes!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is nielsen’s 10 usability heuristics (core ideas)?",
+        "How do I use nielsen’s 10 usability heuristics (core ideas)?"
+      ],
+      "searchKeywords": [
+        "nielsen’s 10 usability heuristics (core ideas)",
+        "ux evaluation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_recognition_vs_recall",
+      "canonicalName": "Recognition Over Recall",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "UX Principles",
+      "definition": "Makes complex tools feel immediately intuitive and kindly forgiving!",
+      "simpleExplanation": "Makes complex tools feel immediately intuitive and kindly forgiving!",
+      "detailedExplanation": "Makes complex tools feel immediately intuitive and kindly forgiving!\n\n**Design Token / Spec:** Show recent searches, clear previews & helpful dropdowns!\n\n**Accessibility Note:** Lessens memory strain across neurodivergent & older users!\n\n**Pattern / Guideline:** Never force humans to memorize cryptic codes from three screens ago!",
+      "practicalExample": "Applying **Recognition Over Recall** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Show recent searches, clear previews & helpful dropdowns!",
+      "accessibilityGuideline": "Lessens memory strain across neurodivergent & older users!",
+      "toolAgnosticPattern": "Never force humans to memorize cryptic codes from three screens ago!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is recognition over recall?",
+        "How do I use recognition over recall?"
+      ],
+      "searchKeywords": [
+        "recognition over recall",
+        "ux principles"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_error_prevention",
+      "canonicalName": "Error Prevention Before Error Messages",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "UX Principles",
+      "definition": "Eliminates frustrating red-banner loops silently before they ever happen!",
+      "simpleExplanation": "Eliminates frustrating red-banner loops silently before they ever happen!",
+      "detailedExplanation": "Eliminates frustrating red-banner loops silently before they ever happen!\n\n**Design Token / Spec:** Smart input masks, disabled impossible dates, clear units (`kg` vs `lb`)!\n\n**Accessibility Note:** Pair clear gentle constraints with forgiving recovery!\n\n**Pattern / Guideline:** Better than lecturing users *after* they submit a wrong format!",
+      "practicalExample": "Applying **Error Prevention Before Error Messages** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Smart input masks, disabled impossible dates, clear units (`kg` vs `lb`)!",
+      "accessibilityGuideline": "Pair clear gentle constraints with forgiving recovery!",
+      "toolAgnosticPattern": "Better than lecturing users *after* they submit a wrong format!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is error prevention before error messages?",
+        "How do I use error prevention before error messages?"
+      ],
+      "searchKeywords": [
+        "error prevention before error messages",
+        "ux principles"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_typography_multilingual",
+      "canonicalName": "Designing for Multilingual & Indic Scripts",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "Typography",
+      "definition": "Essential craft building truly respectful global South Asian digital experiences!",
+      "simpleExplanation": "Essential craft building truly respectful global South Asian digital experiences!",
+      "detailedExplanation": "Essential craft building truly respectful global South Asian digital experiences!\n\n**Design Token / Spec:** Allow generous vertical line-height & button width (+25–40% expansion!)\n\n**Accessibility Note:** Verify proper font shaping for Tamil, Devanagari, Telugu, Kannada, Malayalam!\n\n**Pattern / Guideline:** Never clip tall ascenders/matras inside tight fixed-height boxes!",
+      "practicalExample": "Applying **Designing for Multilingual & Indic Scripts** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Allow generous vertical line-height & button width (+25–40% expansion!)",
+      "accessibilityGuideline": "Verify proper font shaping for Tamil, Devanagari, Telugu, Kannada, Malayalam!",
+      "toolAgnosticPattern": "Never clip tall ascenders/matras inside tight fixed-height boxes!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is designing for multilingual & indic scripts?",
+        "How do I use designing for multilingual & indic scripts?"
+      ],
+      "searchKeywords": [
+        "designing for multilingual & indic scripts",
+        "typography"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_avatar_fallback_ui",
+      "canonicalName": "Graceful User Avatar Fallbacks",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "UI Components",
+      "definition": "Tiny thoughtful touch keeping comment lists and headers spotless!",
+      "simpleExplanation": "Tiny thoughtful touch keeping comment lists and headers spotless!",
+      "detailedExplanation": "Tiny thoughtful touch keeping comment lists and headers spotless!\n\n**Design Token / Spec:** Deterministic clean initials badge when photo missing/fails\n\n**Accessibility Note:** Ensure crisp contrast on colored initial discs!\n\n**Pattern / Guideline:** Never show ugly broken-image icon squares!",
+      "practicalExample": "Applying **Graceful User Avatar Fallbacks** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Deterministic clean initials badge when photo missing/fails",
+      "accessibilityGuideline": "Ensure crisp contrast on colored initial discs!",
+      "toolAgnosticPattern": "Never show ugly broken-image icon squares!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is graceful user avatar fallbacks?",
+        "How do I use graceful user avatar fallbacks?"
+      ],
+      "searchKeywords": [
+        "graceful user avatar fallbacks",
+        "ui components"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_responsive_images",
+      "canonicalName": "Handling Responsive Images & Aspect Ratios",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "Graphic Design",
+      "definition": "Delivers crisp gallery polish even on modest mobile data connections!",
+      "simpleExplanation": "Delivers crisp gallery polish even on modest mobile data connections!",
+      "detailedExplanation": "Delivers crisp gallery polish even on modest mobile data connections!\n\n**Design Token / Spec:** `object-cover` + explicit `aspect-ratio` reserves layout height!\n\n**Accessibility Note:** Prevents annoying jumping layout shifts (CLS) while loading!\n\n**Pattern / Guideline:** Compress modern WebP/AVIF keeping photos crisp and blazing fast!",
+      "practicalExample": "Applying **Handling Responsive Images & Aspect Ratios** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "`object-cover` + explicit `aspect-ratio` reserves layout height!",
+      "accessibilityGuideline": "Prevents annoying jumping layout shifts (CLS) while loading!",
+      "toolAgnosticPattern": "Compress modern WebP/AVIF keeping photos crisp and blazing fast!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is handling responsive images & aspect ratios?",
+        "How do I use handling responsive images & aspect ratios?"
+      ],
+      "searchKeywords": [
+        "handling responsive images & aspect ratios",
+        "graphic design"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_css_grid_vs_flex_concept",
+      "canonicalName": "1D Flexbox vs. 2D Grid Mental Model",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "Layout & Grid",
+      "definition": "Solves responsive cards, headers, and dashboards with crystal zero-hack simplicity!",
+      "simpleExplanation": "Solves responsive cards, headers, and dashboards with crystal zero-hack simplicity!",
+      "detailedExplanation": "Solves responsive cards, headers, and dashboards with crystal zero-hack simplicity!\n\n**Design Token / Spec:** Row/column strip = Flex; full row+column matrix = Grid\n\n**Accessibility Note:** Keep DOM reading order logically aligned with visual order!\n\n**Pattern / Guideline:** Tool-agnostic layout mental model uniting designers and engineers cleanly!",
+      "practicalExample": "Applying **1D Flexbox vs. 2D Grid Mental Model** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Row/column strip = Flex; full row+column matrix = Grid",
+      "accessibilityGuideline": "Keep DOM reading order logically aligned with visual order!",
+      "toolAgnosticPattern": "Tool-agnostic layout mental model uniting designers and engineers cleanly!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is 1d flexbox vs. 2d grid mental model?",
+        "How do I use 1d flexbox vs. 2d grid mental model?"
+      ],
+      "searchKeywords": [
+        "1d flexbox vs. 2d grid mental model",
+        "layout & grid"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_svg_icon_export",
+      "canonicalName": "Clean SVG Export & Optimization",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "Graphic Design",
+      "definition": "Eliminates blurry oversized PNG buttons instantly!",
+      "simpleExplanation": "Eliminates blurry oversized PNG buttons instantly!",
+      "detailedExplanation": "Eliminates blurry oversized PNG buttons instantly!\n\n**Design Token / Spec:** Flatten strokes, clean viewBox (`0 0 24 24`), strip unused hidden groups\n\n**Accessibility Note:** Use `currentColor` so icons inherit theme colors cleanly!\n\n**Pattern / Guideline:** Tiny crisp vector icons scaling razor-sharp on every retina screen!",
+      "practicalExample": "Applying **Clean SVG Export & Optimization** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Flatten strokes, clean viewBox (`0 0 24 24`), strip unused hidden groups",
+      "accessibilityGuideline": "Use `currentColor` so icons inherit theme colors cleanly!",
+      "toolAgnosticPattern": "Tiny crisp vector icons scaling razor-sharp on every retina screen!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is clean svg export & optimization?",
+        "How do I use clean svg export & optimization?"
+      ],
+      "searchKeywords": [
+        "clean svg export & optimization",
+        "graphic design"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_print_layout_margins",
+      "canonicalName": "Designing Readable Multi-Page Print Layouts",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "Graphic Design",
+      "definition": "Turns digital PDFs into tactile books, brochures, and handouts people adore holding!",
+      "simpleExplanation": "Turns digital PDFs into tactile books, brochures, and handouts people adore holding!",
+      "detailedExplanation": "Turns digital PDFs into tactile books, brochures, and handouts people adore holding!\n\n**Design Token / Spec:** Generous inner binding gutter + running headers + crisp page numbers\n\n**Accessibility Note:** Prefer high-contrast crisp dark grey/black inks on light matte paper!\n\n**Pattern / Guideline:** Test-print 1 physical sample page checking true font size before mass copying!",
+      "practicalExample": "Applying **Designing Readable Multi-Page Print Layouts** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Generous inner binding gutter + running headers + crisp page numbers",
+      "accessibilityGuideline": "Prefer high-contrast crisp dark grey/black inks on light matte paper!",
+      "toolAgnosticPattern": "Test-print 1 physical sample page checking true font size before mass copying!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is designing readable multi-page print layouts?",
+        "How do I use designing readable multi-page print layouts?"
+      ],
+      "searchKeywords": [
+        "designing readable multi-page print layouts",
+        "graphic design"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_stepper_wizard_ux",
+      "canonicalName": "Multi-Step Wizard / Stepper UX",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "UX Flows",
+      "definition": "Lowers anxiety sharply compared to endless scrolling walls of 40 inputs!",
+      "simpleExplanation": "Lowers anxiety sharply compared to endless scrolling walls of 40 inputs!",
+      "detailedExplanation": "Lowers anxiety sharply compared to endless scrolling walls of 40 inputs!\n\n**Design Token / Spec:** Numbered steps + progress indicator + Save Draft\n\n**Accessibility Note:** Announce current step clearly for screen readers!\n\n**Pattern / Guideline:** Use when breaking long intimidating tasks (taxes, bookings) into calm bite-sized pages!",
+      "practicalExample": "Applying **Multi-Step Wizard / Stepper UX** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Numbered steps + progress indicator + Save Draft",
+      "accessibilityGuideline": "Announce current step clearly for screen readers!",
+      "toolAgnosticPattern": "Use when breaking long intimidating tasks (taxes, bookings) into calm bite-sized pages!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is multi-step wizard / stepper ux?",
+        "How do I use multi-step wizard / stepper ux?"
+      ],
+      "searchKeywords": [
+        "multi-step wizard / stepper ux",
+        "ux flows"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_tooltip_popover_ux",
+      "canonicalName": "Tooltips vs. Popovers vs. Inline Help",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "UI Components",
+      "definition": "Prevents hiding essential guidance behind invisible mouse-only tricks!",
+      "simpleExplanation": "Prevents hiding essential guidance behind invisible mouse-only tricks!",
+      "detailedExplanation": "Prevents hiding essential guidance behind invisible mouse-only tricks!\n\n**Design Token / Spec:** Tooltips = short label hints (never critical required instructions!)\n\n**Accessibility Note:** Trigger cleanly on focus AND hover; dismiss on `Esc`!\n\n**Pattern / Guideline:** Put vital hints visibly right beneath fields—mobile touch has no hover!",
+      "practicalExample": "Applying **Tooltips vs. Popovers vs. Inline Help** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Tooltips = short label hints (never critical required instructions!)",
+      "accessibilityGuideline": "Trigger cleanly on focus AND hover; dismiss on `Esc`!",
+      "toolAgnosticPattern": "Put vital hints visibly right beneath fields—mobile touch has no hover!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is tooltips vs. popovers vs. inline help?",
+        "How do I use tooltips vs. popovers vs. inline help?"
+      ],
+      "searchKeywords": [
+        "tooltips vs. popovers vs. inline help",
+        "ui components"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_tabs_vs_accordion",
+      "canonicalName": "Tabs vs. Accordions",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "UI Components",
+      "definition": "Organizes dense dashboards gracefully without dizzying page reloads!",
+      "simpleExplanation": "Organizes dense dashboards gracefully without dizzying page reloads!",
+      "detailedExplanation": "Organizes dense dashboards gracefully without dizzying page reloads!\n\n**Design Token / Spec:** Tabs = peer views inside same context; Accordions = FAQs/optional depth\n\n**Accessibility Note:** Arrow-key navigation inside tab lists!\n\n**Pattern / Guideline:** Keep max 5–6 concise single-line tabs (never wrapping messy rows)!",
+      "practicalExample": "Applying **Tabs vs. Accordions** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Tabs = peer views inside same context; Accordions = FAQs/optional depth",
+      "accessibilityGuideline": "Arrow-key navigation inside tab lists!",
+      "toolAgnosticPattern": "Keep max 5–6 concise single-line tabs (never wrapping messy rows)!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is tabs vs. accordions?",
+        "How do I use tabs vs. accordions?"
+      ],
+      "searchKeywords": [
+        "tabs vs. accordions",
+        "ui components"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_pagination_vs_infinite",
+      "canonicalName": "Pagination vs. \"Load More\" vs. Infinite Scroll",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "UX Flows",
+      "definition": "Ends maddening \"chasing an ever-running-away footer\" forever!",
+      "simpleExplanation": "Ends maddening \"chasing an ever-running-away footer\" forever!",
+      "detailedExplanation": "Ends maddening \"chasing an ever-running-away footer\" forever!\n\n**Design Token / Spec:** Footer access needed? Use Pagination or Load More!\n\n**Accessibility Note:** Announce newly loaded batches politely!\n\n**Pattern / Guideline:** Infinite scroll suits breezy feeds; Pagination suits reference tables & shopping!",
+      "practicalExample": "Applying **Pagination vs. \"Load More\" vs. Infinite Scroll** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Footer access needed? Use Pagination or Load More!",
+      "accessibilityGuideline": "Announce newly loaded batches politely!",
+      "toolAgnosticPattern": "Infinite scroll suits breezy feeds; Pagination suits reference tables & shopping!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is pagination vs. \"load more\" vs. infinite scroll?",
+        "How do I use pagination vs. \"load more\" vs. infinite scroll?"
+      ],
+      "searchKeywords": [
+        "pagination vs. \"load more\" vs. infinite scroll",
+        "ux flows"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_empty_state_search",
+      "canonicalName": "Helpful Zero-Result Search Screens",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "UI States",
+      "definition": "Recovers lost sessions gracefully with genuine helpfulness!",
+      "simpleExplanation": "Recovers lost sessions gracefully with genuine helpfulness!",
+      "detailedExplanation": "Recovers lost sessions gracefully with genuine helpfulness!\n\n**Design Token / Spec:** Check typos • broaden terms • show top popular categories!\n\n**Accessibility Note:** Keep warm encouraging copy—never cold blank error boxes!\n\n**Pattern / Guideline:** Rescue frustrated explorers smoothly straight back onto live content!",
+      "practicalExample": "Applying **Helpful Zero-Result Search Screens** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Check typos • broaden terms • show top popular categories!",
+      "accessibilityGuideline": "Keep warm encouraging copy—never cold blank error boxes!",
+      "toolAgnosticPattern": "Rescue frustrated explorers smoothly straight back onto live content!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is helpful zero-result search screens?",
+        "How do I use helpful zero-result search screens?"
+      ],
+      "searchKeywords": [
+        "helpful zero-result search screens",
+        "ui states"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_destructive_action_safety",
+      "canonicalName": "Safe Destructive Actions (Delete / Reset)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "UI Components",
+      "definition": "Prevents tragic accidental clicks while staying calm and humane!",
+      "simpleExplanation": "Prevents tragic accidental clicks while staying calm and humane!",
+      "detailedExplanation": "Prevents tragic accidental clicks while staying calm and humane!\n\n**Design Token / Spec:** Clear red outline + specific verb (\"Delete Draft\" not \"Yes\")\n\n**Accessibility Note:** Keep far from safe primary buttons!\n\n**Pattern / Guideline:** Type confirmation name strictly for irreversible account/database deletions!",
+      "practicalExample": "Applying **Safe Destructive Actions (Delete / Reset)** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Clear red outline + specific verb (\"Delete Draft\" not \"Yes\")",
+      "accessibilityGuideline": "Keep far from safe primary buttons!",
+      "toolAgnosticPattern": "Type confirmation name strictly for irreversible account/database deletions!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is safe destructive actions (delete / reset)?",
+        "How do I use safe destructive actions (delete / reset)?"
+      ],
+      "searchKeywords": [
+        "safe destructive actions (delete / reset)",
+        "ui components"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_toggle_vs_checkbox",
+      "canonicalName": "Toggle Switch vs. Checkbox (When to Use Each)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "UI Components",
+      "definition": "Tiny accurate convention creating magical predictable polish!",
+      "simpleExplanation": "Tiny accurate convention creating magical predictable polish!",
+      "detailedExplanation": "Tiny accurate convention creating magical predictable polish!\n\n**Design Token / Spec:** **Toggle**: instant immediate ON/OFF setting; **Checkbox**: waits for \"Save\" button!\n\n**Accessibility Note:** Clear visible ON/OFF text or state signifier!\n\n**Pattern / Guideline:** Don’t force users to press Save after flipping a crisp instant Wi-Fi toggle!",
+      "practicalExample": "Applying **Toggle Switch vs. Checkbox (When to Use Each)** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "**Toggle**: instant immediate ON/OFF setting; **Checkbox**: waits for \"Save\" button!",
+      "accessibilityGuideline": "Clear visible ON/OFF text or state signifier!",
+      "toolAgnosticPattern": "Don’t force users to press Save after flipping a crisp instant Wi-Fi toggle!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is toggle switch vs. checkbox (when to use each)?",
+        "How do I use toggle switch vs. checkbox (when to use each)?"
+      ],
+      "searchKeywords": [
+        "toggle switch vs. checkbox (when to use each)",
+        "ui components"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_radio_vs_dropdown",
+      "canonicalName": "Radio Buttons vs. Dropdown Select",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "UI Components",
+      "definition": "Cuts friction instantly inside crisp forms and surveys!",
+      "simpleExplanation": "Cuts friction instantly inside crisp forms and surveys!",
+      "detailedExplanation": "Cuts friction instantly inside crisp forms and surveys!\n\n**Design Token / Spec:** 2–5 options? Show visibly as **Radio Buttons**! 7+ long options? **Searchable Dropdown**!\n\n**Accessibility Note:** Group radios inside `<fieldset>` + `<legend>`!\n\n**Pattern / Guideline:** Visible choices eliminate tedious needless dropdown clicks!",
+      "practicalExample": "Applying **Radio Buttons vs. Dropdown Select** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "2–5 options? Show visibly as **Radio Buttons**! 7+ long options? **Searchable Dropdown**!",
+      "accessibilityGuideline": "Group radios inside `<fieldset>` + `<legend>`!",
+      "toolAgnosticPattern": "Visible choices eliminate tedious needless dropdown clicks!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is radio buttons vs. dropdown select?",
+        "How do I use radio buttons vs. dropdown select?"
+      ],
+      "searchKeywords": [
+        "radio buttons vs. dropdown select",
+        "ui components"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_badge_chip_tag",
+      "canonicalName": "Badges vs. Tags vs. Filter Chips",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "UI Components",
+      "definition": "Adds effortless visual scanning across cards and search results!",
+      "simpleExplanation": "Adds effortless visual scanning across cards and search results!",
+      "detailedExplanation": "Adds effortless visual scanning across cards and search results!\n\n**Design Token / Spec:** Badges = tiny status count; Tags = static category; Chips = interactive filter/toggle!\n\n**Accessibility Note:** Use crisp legible high-contrast tints!\n\n**Pattern / Guideline:** Keep labels 1–2 concise words cleanly aligned!",
+      "practicalExample": "Applying **Badges vs. Tags vs. Filter Chips** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Badges = tiny status count; Tags = static category; Chips = interactive filter/toggle!",
+      "accessibilityGuideline": "Use crisp legible high-contrast tints!",
+      "toolAgnosticPattern": "Keep labels 1–2 concise words cleanly aligned!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is badges vs. tags vs. filter chips?",
+        "How do I use badges vs. tags vs. filter chips?"
+      ],
+      "searchKeywords": [
+        "badges vs. tags vs. filter chips",
+        "ui components"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_contrast_text_over_photo",
+      "canonicalName": "Legible Text Over Photos (Scrim Technique)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "Graphic Design",
+      "definition": "Effortless magazine-quality hero headers every single time!",
+      "simpleExplanation": "Effortless magazine-quality hero headers every single time!",
+      "detailedExplanation": "Effortless magazine-quality hero headers every single time!\n\n**Design Token / Spec:** Soft gradient overlay (`rgba(0,0,0,0.45–0.7)`) OR solid frosted pill behind type\n\n**Accessibility Note:** Verify WCAG contrast against the *busiest bright patch* underneath!\n\n**Pattern / Guideline:** Never toss naked white text directly onto patchy sunny leaves!",
+      "practicalExample": "Applying **Legible Text Over Photos (Scrim Technique)** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Soft gradient overlay (`rgba(0,0,0,0.45–0.7)`) OR solid frosted pill behind type",
+      "accessibilityGuideline": "Verify WCAG contrast against the *busiest bright patch* underneath!",
+      "toolAgnosticPattern": "Never toss naked white text directly onto patchy sunny leaves!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is legible text over photos (scrim technique)?",
+        "How do I use legible text over photos (scrim technique)?"
+      ],
+      "searchKeywords": [
+        "legible text over photos (scrim technique)",
+        "graphic design"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_optical_spacing_buttons",
+      "canonicalName": "Button Horizontal Padding Rule",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "UI Components",
+      "definition": "Subtle designer proportion separating sleek crisp buttons from clunky tight boxes!",
+      "simpleExplanation": "Subtle designer proportion separating sleek crisp buttons from clunky tight boxes!",
+      "detailedExplanation": "Subtle designer proportion separating sleek crisp buttons from clunky tight boxes!\n\n**Design Token / Spec:** Horizontal padding ≈ **~2× vertical padding** (e.g., `10px 20px`)!\n\n**Accessibility Note:** Keep concise action labels preventing awkward wrapping!\n\n**Pattern / Guideline:** Gives buttons calm balanced pill/rectangle posture!",
+      "practicalExample": "Applying **Button Horizontal Padding Rule** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Horizontal padding ≈ **~2× vertical padding** (e.g., `10px 20px`)!",
+      "accessibilityGuideline": "Keep concise action labels preventing awkward wrapping!",
+      "toolAgnosticPattern": "Gives buttons calm balanced pill/rectangle posture!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is button horizontal padding rule?",
+        "How do I use button horizontal padding rule?"
+      ],
+      "searchKeywords": [
+        "button horizontal padding rule",
+        "ui components"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_icon_grid_keylines",
+      "canonicalName": "Designing Icons on Square Keyline Grids",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "Graphic Design",
+      "definition": "True industrial precision for custom bespoke icon libraries!",
+      "simpleExplanation": "True industrial precision for custom bespoke icon libraries!",
+      "detailedExplanation": "True industrial precision for custom bespoke icon libraries!\n\n**Design Token / Spec:** 24×24 grid with consistent 2px live-area margin & optical circle/square guides\n\n**Accessibility Note:** Maintain crisp pixel snapping eliminating fuzzy half-pixel strokes!\n\n**Pattern / Guideline:** Circles look smaller than squares at exact width—let circles breathe 1–2px wider!",
+      "practicalExample": "Applying **Designing Icons on Square Keyline Grids** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "24×24 grid with consistent 2px live-area margin & optical circle/square guides",
+      "accessibilityGuideline": "Maintain crisp pixel snapping eliminating fuzzy half-pixel strokes!",
+      "toolAgnosticPattern": "Circles look smaller than squares at exact width—let circles breathe 1–2px wider!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is designing icons on square keyline grids?",
+        "How do I use designing icons on square keyline grids?"
+      ],
+      "searchKeywords": [
+        "designing icons on square keyline grids",
+        "graphic design"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_brand_favicon_app_icon",
+      "canonicalName": "Designing Memorable App Icons & Favicons",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "Graphic Design",
+      "definition": "Wins instant proud recognition across crowded phone docks!",
+      "simpleExplanation": "Wins instant proud recognition across crowded phone docks!",
+      "detailedExplanation": "Wins instant proud recognition across crowded phone docks!\n\n**Design Token / Spec:** Bold simple central glyph • generous safe margin • works tiny at 16px!\n\n**Accessibility Note:** Avoid cramming tiny unreadable words inside launcher squares!\n\n**Pattern / Guideline:** Test directly alongside real home-screen icons!",
+      "practicalExample": "Applying **Designing Memorable App Icons & Favicons** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Bold simple central glyph • generous safe margin • works tiny at 16px!",
+      "accessibilityGuideline": "Avoid cramming tiny unreadable words inside launcher squares!",
+      "toolAgnosticPattern": "Test directly alongside real home-screen icons!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is designing memorable app icons & favicons?",
+        "How do I use designing memorable app icons & favicons?"
+      ],
+      "searchKeywords": [
+        "designing memorable app icons & favicons",
+        "graphic design"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_content_first_wireframe",
+      "canonicalName": "Design With Real Copy—Not Endless \"Lorem Ipsum\"",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "UX Process",
+      "definition": "Transforms hollow pretty mockups into rock-solid real-world products!",
+      "simpleExplanation": "Transforms hollow pretty mockups into rock-solid real-world products!",
+      "detailedExplanation": "Transforms hollow pretty mockups into rock-solid real-world products!\n\n**Design Token / Spec:** Test real awkward long names, multi-line headlines & zero-data counts!\n\n**Accessibility Note:** Catches clipped buttons & broken alignments *before* launch day!\n\n**Pattern / Guideline:** Real copy immediately exposes missing steps dummy Latin hides completely!",
+      "practicalExample": "Applying **Design With Real Copy—Not Endless \"Lorem Ipsum\"** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Test real awkward long names, multi-line headlines & zero-data counts!",
+      "accessibilityGuideline": "Catches clipped buttons & broken alignments *before* launch day!",
+      "toolAgnosticPattern": "Real copy immediately exposes missing steps dummy Latin hides completely!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is design with real copy—not endless \"lorem ipsum\"?",
+        "How do I use design with real copy—not endless \"lorem ipsum\"?"
+      ],
+      "searchKeywords": [
+        "design with real copy—not endless \"lorem ipsum\"",
+        "ux process"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_tabular_numbers_ui",
+      "canonicalName": "Tabular (Monospaced) Numerals in Data UI",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "Typography",
+      "definition": "Subtle pro refinement instantly elevating fintech & analytics dashboards!",
+      "simpleExplanation": "Subtle pro refinement instantly elevating fintech & analytics dashboards!",
+      "detailedExplanation": "Subtle pro refinement instantly elevating fintech & analytics dashboards!\n\n**Design Token / Spec:** `font-variant-numeric: tabular-nums`\n\n**Accessibility Note:** Aligns decimal points straight vertically in pricing & stats!\n\n**Pattern / Guideline:** Eliminates jittery jumping numbers inside live timers & counters!",
+      "practicalExample": "Applying **Tabular (Monospaced) Numerals in Data UI** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "`font-variant-numeric: tabular-nums`",
+      "accessibilityGuideline": "Aligns decimal points straight vertically in pricing & stats!",
+      "toolAgnosticPattern": "Eliminates jittery jumping numbers inside live timers & counters!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is tabular (monospaced) numerals in data ui?",
+        "How do I use tabular (monospaced) numerals in data ui?"
+      ],
+      "searchKeywords": [
+        "tabular (monospaced) numerals in data ui",
+        "typography"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_user_flow_diagram",
+      "canonicalName": "Mapping User Flows (Happy + Edge Paths)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "UX Process",
+      "definition": "Aligns product, design, and engineering clearly before coding Sprint 1!",
+      "simpleExplanation": "Aligns product, design, and engineering clearly before coding Sprint 1!",
+      "detailedExplanation": "Aligns product, design, and engineering clearly before coding Sprint 1!\n\n**Design Token / Spec:** Rectangles (screens) • Diamonds (decisions) • Arrows (transitions)\n\n**Accessibility Note:** Include \"forgot password\", \"offline\", and \"permission denied\" branches!\n\n**Pattern / Guideline:** Spots confusing dead-end loops on a whiteboard in 10 minutes!",
+      "practicalExample": "Applying **Mapping User Flows (Happy + Edge Paths)** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Rectangles (screens) • Diamonds (decisions) • Arrows (transitions)",
+      "accessibilityGuideline": "Include \"forgot password\", \"offline\", and \"permission denied\" branches!",
+      "toolAgnosticPattern": "Spots confusing dead-end loops on a whiteboard in 10 minutes!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is mapping user flows (happy + edge paths)?",
+        "How do I use mapping user flows (happy + edge paths)?"
+      ],
+      "searchKeywords": [
+        "mapping user flows (happy + edge paths)",
+        "ux process"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_information_scent",
+      "canonicalName": "Information Scent (Clear Link Labels)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "UX Principles",
+      "definition": "Builds immediate quiet trust across websites, docs, and emails!",
+      "simpleExplanation": "Builds immediate quiet trust across websites, docs, and emails!",
+      "detailedExplanation": "Builds immediate quiet trust across websites, docs, and emails!\n\n**Design Token / Spec:** Say \"Download Annual Report (PDF, 2.4 MB)\" instead of vague \"Click here\"!\n\n**Accessibility Note:** Vital for screen-reader link lists!\n\n**Pattern / Guideline:** Honest crystal labels eliminate hesitation and wasted wrong clicks!",
+      "practicalExample": "Applying **Information Scent (Clear Link Labels)** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Say \"Download Annual Report (PDF, 2.4 MB)\" instead of vague \"Click here\"!",
+      "accessibilityGuideline": "Vital for screen-reader link lists!",
+      "toolAgnosticPattern": "Honest crystal labels eliminate hesitation and wasted wrong clicks!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is information scent (clear link labels)?",
+        "How do I use information scent (clear link labels)?"
+      ],
+      "searchKeywords": [
+        "information scent (clear link labels)",
+        "ux principles"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_color_token_scales",
+      "canonicalName": "Neutral Grey Ramps (50–950 Scale)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "Design Systems",
+      "definition": "Secret behind effortlessly polished modern interfaces!",
+      "simpleExplanation": "Secret behind effortlessly polished modern interfaces!",
+      "detailedExplanation": "Secret behind effortlessly polished modern interfaces!\n\n**Design Token / Spec:** 10–12 gentle luminance steps tinted subtly warm or cool\n\n**Accessibility Note:** Guarantees dependable accessible pairings across cards, borders & text!\n\n**Pattern / Guideline:** Tint greys microscopically toward brand hue for lush refined harmony!",
+      "practicalExample": "Applying **Neutral Grey Ramps (50–950 Scale)** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "10–12 gentle luminance steps tinted subtly warm or cool",
+      "accessibilityGuideline": "Guarantees dependable accessible pairings across cards, borders & text!",
+      "toolAgnosticPattern": "Tint greys microscopically toward brand hue for lush refined harmony!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is neutral grey ramps (50–950 scale)?",
+        "How do I use neutral grey ramps (50–950 scale)?"
+      ],
+      "searchKeywords": [
+        "neutral grey ramps (50–950 scale)",
+        "design systems"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_focus_management_spa",
+      "canonicalName": "Managing Focus Smoothly After Actions",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "Accessibility",
+      "definition": "Respects every user gliding cleanly without a mouse!",
+      "simpleExplanation": "Respects every user gliding cleanly without a mouse!",
+      "detailedExplanation": "Respects every user gliding cleanly without a mouse!\n\n**Design Token / Spec:** Move focus smoothly into opened dialogs & back to trigger on close!\n\n**Accessibility Note:** Skip frustrating jumps straight back to page top!\n\n**Pattern / Guideline:** Makes single-page web apps feel remarkably fluid and thoughtful!",
+      "practicalExample": "Applying **Managing Focus Smoothly After Actions** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Move focus smoothly into opened dialogs & back to trigger on close!",
+      "accessibilityGuideline": "Skip frustrating jumps straight back to page top!",
+      "toolAgnosticPattern": "Makes single-page web apps feel remarkably fluid and thoughtful!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is managing focus smoothly after actions?",
+        "How do I use managing focus smoothly after actions?"
+      ],
+      "searchKeywords": [
+        "managing focus smoothly after actions",
+        "accessibility"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_font_weight_pairing",
+      "canonicalName": "Using Font Weight Contrast Cleanly",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "Typography",
+      "definition": "Zero extra font download cost, lightning speed, timeless elegance!",
+      "simpleExplanation": "Zero extra font download cost, lightning speed, timeless elegance!",
+      "detailedExplanation": "Zero extra font download cost, lightning speed, timeless elegance!\n\n**Design Token / Spec:** Regular (400) body • Medium (500) UI labels • Bold (700) headings\n\n**Accessibility Note:** Avoid wispy ultralight 100–200 weights for tiny body copy!\n\n**Pattern / Guideline:** Weight contrast alone builds dazzling calm hierarchy inside a single font family!",
+      "practicalExample": "Applying **Using Font Weight Contrast Cleanly** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Regular (400) body • Medium (500) UI labels • Bold (700) headings",
+      "accessibilityGuideline": "Avoid wispy ultralight 100–200 weights for tiny body copy!",
+      "toolAgnosticPattern": "Weight contrast alone builds dazzling calm hierarchy inside a single font family!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is using font weight contrast cleanly?",
+        "How do I use using font weight contrast cleanly?"
+      ],
+      "searchKeywords": [
+        "using font weight contrast cleanly",
+        "typography"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_component_reuse_dry",
+      "canonicalName": "Atomic Design Methodology (Brad Frost Concept)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "Design Systems",
+      "definition": "Scalable mental architecture powering calm coherent digital ecosystems!",
+      "simpleExplanation": "Scalable mental architecture powering calm coherent digital ecosystems!",
+      "detailedExplanation": "Scalable mental architecture powering calm coherent digital ecosystems!\n\n**Design Token / Spec:** Atoms → Molecules → Organisms → Templates → Pages\n\n**Accessibility Note:** Consistent inclusive accessibility baked straight inside base atoms!\n\n**Pattern / Guideline:** Fix once cleanly at the base button; upgrade 100 screens automatically!",
+      "practicalExample": "Applying **Atomic Design Methodology (Brad Frost Concept)** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Atoms → Molecules → Organisms → Templates → Pages",
+      "accessibilityGuideline": "Consistent inclusive accessibility baked straight inside base atoms!",
+      "toolAgnosticPattern": "Fix once cleanly at the base button; upgrade 100 screens automatically!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is atomic design methodology (brad frost concept)?",
+        "How do I use atomic design methodology (brad frost concept)?"
+      ],
+      "searchKeywords": [
+        "atomic design methodology (brad frost concept)",
+        "design systems"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_print_flyer_fold_types",
+      "canonicalName": "Brochure Fold Basics (Bi-Fold & Tri-Fold)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "Graphic Design",
+      "definition": "Prevents awkward misaligned crease folds right down the middle of portraits!",
+      "simpleExplanation": "Prevents awkward misaligned crease folds right down the middle of portraits!",
+      "detailedExplanation": "Prevents awkward misaligned crease folds right down the middle of portraits!\n\n**Design Token / Spec:** Account carefully for slightly narrower inner *tuck* panel on tri-folds!\n\n**Accessibility Note:** Check reading sequence unfolded AND folded front cover!\n\n**Pattern / Guideline:** Keep front cover bold, clean & irresistible!",
+      "practicalExample": "Applying **Brochure Fold Basics (Bi-Fold & Tri-Fold)** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Account carefully for slightly narrower inner *tuck* panel on tri-folds!",
+      "accessibilityGuideline": "Check reading sequence unfolded AND folded front cover!",
+      "toolAgnosticPattern": "Keep front cover bold, clean & irresistible!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is brochure fold basics (bi-fold & tri-fold)?",
+        "How do I use brochure fold basics (bi-fold & tri-fold)?"
+      ],
+      "searchKeywords": [
+        "brochure fold basics (bi-fold & tri-fold)",
+        "graphic design"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_dashboard_kpis_limit",
+      "canonicalName": "Clean Executive Dashboard Hierarchy",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "UI Craft",
+      "definition": "Turns overwhelming sensor walls into crisp calm clarity!",
+      "simpleExplanation": "Turns overwhelming sensor walls into crisp calm clarity!",
+      "detailedExplanation": "Turns overwhelming sensor walls into crisp calm clarity!\n\n**Design Token / Spec:** Top row: 3–5 vital KPIs → Middle: main trend chart → Bottom: actionable table!\n\n**Accessibility Note:** Never rely on tiny unreadable pie charts with 14 slices!\n\n**Pattern / Guideline:** Lead clearly with *what changed* & *what needs attention today*!",
+      "practicalExample": "Applying **Clean Executive Dashboard Hierarchy** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Top row: 3–5 vital KPIs → Middle: main trend chart → Bottom: actionable table!",
+      "accessibilityGuideline": "Never rely on tiny unreadable pie charts with 14 slices!",
+      "toolAgnosticPattern": "Lead clearly with *what changed* & *what needs attention today*!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is clean executive dashboard hierarchy?",
+        "How do I use clean executive dashboard hierarchy?"
+      ],
+      "searchKeywords": [
+        "clean executive dashboard hierarchy",
+        "ui craft"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_ui_whitespace_cards_mobile",
+      "canonicalName": "Designing Comfortable Mobile Padding",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "Layout & Grid",
+      "definition": "Instant breathable mobile elegance inviting relaxed thumb scrolling!",
+      "simpleExplanation": "Instant breathable mobile elegance inviting relaxed thumb scrolling!",
+      "detailedExplanation": "Instant breathable mobile elegance inviting relaxed thumb scrolling!\n\n**Design Token / Spec:** 16–20 px outer horizontal screen margins on phones\n\n**Accessibility Note:** Keep edge text softly clear of rounded screen corners & gestures!\n\n**Pattern / Guideline:** Never slam body prose flush against glass edges!",
+      "practicalExample": "Applying **Designing Comfortable Mobile Padding** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "16–20 px outer horizontal screen margins on phones",
+      "accessibilityGuideline": "Keep edge text softly clear of rounded screen corners & gestures!",
+      "toolAgnosticPattern": "Never slam body prose flush against glass edges!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is designing comfortable mobile padding?",
+        "How do I use designing comfortable mobile padding?"
+      ],
+      "searchKeywords": [
+        "designing comfortable mobile padding",
+        "layout & grid"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_graphic_mockup_context",
+      "canonicalName": "Presenting Designs in Realistic Mockup Context",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "Graphic Design",
+      "definition": "Elevates portfolio storytelling & client approvals effortlessly!",
+      "simpleExplanation": "Elevates portfolio storytelling & client approvals effortlessly!",
+      "detailedExplanation": "Elevates portfolio storytelling & client approvals effortlessly!\n\n**Design Token / Spec:** Show posters on walls, logos on tote bags, apps inside clean hand-held frames!\n\n**Accessibility Note:** Check real viewing distance legibility honestly!\n\n**Pattern / Guideline:** Helps non-designers immediately picture real-world pride and scale!",
+      "practicalExample": "Applying **Presenting Designs in Realistic Mockup Context** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Show posters on walls, logos on tote bags, apps inside clean hand-held frames!",
+      "accessibilityGuideline": "Check real viewing distance legibility honestly!",
+      "toolAgnosticPattern": "Helps non-designers immediately picture real-world pride and scale!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is presenting designs in realistic mockup context?",
+        "How do I use presenting designs in realistic mockup context?"
+      ],
+      "searchKeywords": [
+        "presenting designs in realistic mockup context",
+        "graphic design"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_aria_landmarks_basic",
+      "canonicalName": "Semantic HTML & Landmark Regions for Designers",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "Accessibility",
+      "definition": "Win-win for accessibility, SEO, AND maintainable code!",
+      "simpleExplanation": "Win-win for accessibility, SEO, AND maintainable code!",
+      "detailedExplanation": "Win-win for accessibility, SEO, AND maintainable code!\n\n**Design Token / Spec:** `header`, `nav`, `main`, `aside`, `footer` clearly defined\n\n**Accessibility Note:** Lets screen-reader users leap straight to main content in 1 keypress!\n\n**Pattern / Guideline:** Clean visual hierarchy mirrors clean semantic structure!",
+      "practicalExample": "Applying **Semantic HTML & Landmark Regions for Designers** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "`header`, `nav`, `main`, `aside`, `footer` clearly defined",
+      "accessibilityGuideline": "Lets screen-reader users leap straight to main content in 1 keypress!",
+      "toolAgnosticPattern": "Clean visual hierarchy mirrors clean semantic structure!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is semantic html & landmark regions for designers?",
+        "How do I use semantic html & landmark regions for designers?"
+      ],
+      "searchKeywords": [
+        "semantic html & landmark regions for designers",
+        "accessibility"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_banner_ad_clarity",
+      "canonicalName": "Designing High-Clarity Digital Banners",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "Graphic Design",
+      "definition": "Respects fleeting eye glances gracefully!",
+      "simpleExplanation": "Respects fleeting eye glances gracefully!",
+      "detailedExplanation": "Respects fleeting eye glances gracefully!\n\n**Design Token / Spec:** Logo + Crisp Offer/Benefit + High-Contrast Button (keep text <20% area when airy!)\n\n**Accessibility Note:** Check legible font sizes at tiny mobile banner heights!\n\n**Pattern / Guideline:** Single clear message beats crammed microscopic disclaimer soup!",
+      "practicalExample": "Applying **Designing High-Clarity Digital Banners** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Logo + Crisp Offer/Benefit + High-Contrast Button (keep text <20% area when airy!)",
+      "accessibilityGuideline": "Check legible font sizes at tiny mobile banner heights!",
+      "toolAgnosticPattern": "Single clear message beats crammed microscopic disclaimer soup!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is designing high-clarity digital banners?",
+        "How do I use designing high-clarity digital banners?"
+      ],
+      "searchKeywords": [
+        "designing high-clarity digital banners",
+        "graphic design"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_ux_research_ethics",
+      "canonicalName": "Ethical UX Research & Consent",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "UX Research",
+      "definition": "Responsible bedrock of genuine human-centered design!",
+      "simpleExplanation": "Responsible bedrock of genuine human-centered design!",
+      "detailedExplanation": "Responsible bedrock of genuine human-centered design!\n\n**Design Token / Spec:** Ask informed permission before recording • protect anonymity • zero pressure!\n\n**Accessibility Note:** Offer accessible equitable testing spaces & formats!\n\n**Pattern / Guideline:** Honors participant dignity, privacy, and honest trust!",
+      "practicalExample": "Applying **Ethical UX Research & Consent** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Ask informed permission before recording • protect anonymity • zero pressure!",
+      "accessibilityGuideline": "Offer accessible equitable testing spaces & formats!",
+      "toolAgnosticPattern": "Honors participant dignity, privacy, and honest trust!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is ethical ux research & consent?",
+        "How do I use ethical ux research & consent?"
+      ],
+      "searchKeywords": [
+        "ethical ux research & consent",
+        "ux research"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_ui_motion_purpose",
+      "canonicalName": "Purposeful UI Motion Guidelines",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "UI Craft",
+      "definition": "Delights gently like smooth hinges on fine cabinetry!",
+      "simpleExplanation": "Delights gently like smooth hinges on fine cabinetry!",
+      "detailedExplanation": "Delights gently like smooth hinges on fine cabinetry!\n\n**Design Token / Spec:** Motion should *guide spatial context*—never stall busy users with 2-sec flourishes!\n\n**Accessibility Note:** Respect OS `prefers-reduced-motion` toggling instant calm fades!\n\n**Pattern / Guideline:** Fast snappy ease-out entrances feel lighter and more responsive!",
+      "practicalExample": "Applying **Purposeful UI Motion Guidelines** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Motion should *guide spatial context*—never stall busy users with 2-sec flourishes!",
+      "accessibilityGuideline": "Respect OS `prefers-reduced-motion` toggling instant calm fades!",
+      "toolAgnosticPattern": "Fast snappy ease-out entrances feel lighter and more responsive!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is purposeful ui motion guidelines?",
+        "How do I use purposeful ui motion guidelines?"
+      ],
+      "searchKeywords": [
+        "purposeful ui motion guidelines",
+        "ui craft"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_font_license_awareness",
+      "canonicalName": "Checking Font Licensing Before Commercial Use",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "Typography",
+      "definition": "Protects designers and startups cleanly from expensive legal surprises!",
+      "simpleExplanation": "Protects designers and startups cleanly from expensive legal surprises!",
+      "detailedExplanation": "Protects designers and startups cleanly from expensive legal surprises!\n\n**Design Token / Spec:** OFL / Apache (open commercial safe) vs. Personal-Use-Only vs. Paid\n\n**Accessibility Note:** Never redistribute commercial font files publicly inside repos!\n\n**Pattern / Guideline:** Check license PDF cleanly before embedding fonts in apps or client logos!",
+      "practicalExample": "Applying **Checking Font Licensing Before Commercial Use** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "OFL / Apache (open commercial safe) vs. Personal-Use-Only vs. Paid",
+      "accessibilityGuideline": "Never redistribute commercial font files publicly inside repos!",
+      "toolAgnosticPattern": "Check license PDF cleanly before embedding fonts in apps or client logos!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is checking font licensing before commercial use?",
+        "How do I use checking font licensing before commercial use?"
+      ],
+      "searchKeywords": [
+        "checking font licensing before commercial use",
+        "typography"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_ui_ux_summary",
+      "canonicalName": "Five Core Pillars of Great UI/UX Design",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "UX Foundations",
+      "definition": "Durable north star across every interface you ever dream up!",
+      "simpleExplanation": "Durable north star across every interface you ever dream up!",
+      "detailedExplanation": "Durable north star across every interface you ever dream up!\n\n**Design Token / Spec:** Useful • Usable • Accessible • Consistent • Delightful\n\n**Accessibility Note:** Never ship core journeys untested with real humans!\n\n**Pattern / Guideline:** Solve genuine needs simply, verify contrast & keyboard, stay predictable, polish kindly!",
+      "practicalExample": "Applying **Five Core Pillars of Great UI/UX Design** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Useful • Usable • Accessible • Consistent • Delightful",
+      "accessibilityGuideline": "Never ship core journeys untested with real humans!",
+      "toolAgnosticPattern": "Solve genuine needs simply, verify contrast & keyboard, stay predictable, polish kindly!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is five core pillars of great ui/ux design?",
+        "How do I use five core pillars of great ui/ux design?"
+      ],
+      "searchKeywords": [
+        "five core pillars of great ui/ux design",
+        "ux foundations"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_social_graphic_safe_zone",
+      "canonicalName": "Social Media Safe-Zone Framing",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "Graphic Design",
+      "definition": "Saves cropped logos and hidden subtitles across every vertical feed!",
+      "simpleExplanation": "Saves cropped logos and hidden subtitles across every vertical feed!",
+      "detailedExplanation": "Saves cropped logos and hidden subtitles across every vertical feed!\n\n**Design Token / Spec:** Keep headlines/logos clear of UI overlay buttons (bottom caption & right icon rail!)\n\n**Accessibility Note:** Verify readable captions on bright mobile screens!\n\n**Pattern / Guideline:** Reels/Shorts cover important text along bottom 20% and right edge!",
+      "practicalExample": "Applying **Social Media Safe-Zone Framing** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Keep headlines/logos clear of UI overlay buttons (bottom caption & right icon rail!)",
+      "accessibilityGuideline": "Verify readable captions on bright mobile screens!",
+      "toolAgnosticPattern": "Reels/Shorts cover important text along bottom 20% and right edge!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is social media safe-zone framing?",
+        "How do I use social media safe-zone framing?"
+      ],
+      "searchKeywords": [
+        "social media safe-zone framing",
+        "graphic design"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_high_contrast_support",
+      "canonicalName": "Supporting High-Contrast & Zoom Preferences",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "Accessibility",
+      "definition": "Hallmark engineering-design harmony!",
+      "simpleExplanation": "Hallmark engineering-design harmony!",
+      "detailedExplanation": "Hallmark engineering-design harmony!\n\n**Design Token / Spec:** Use flexible relative units (`rem`/`%`), crisp borders, zero clipped overflow!\n\n**Accessibility Note:** Test 200% browser zoom cleanly without overlapping boxes!\n\n**Pattern / Guideline:** Truly resilient layouts adapt gracefully to every human eye!",
+      "practicalExample": "Applying **Supporting High-Contrast & Zoom Preferences** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Use flexible relative units (`rem`/`%`), crisp borders, zero clipped overflow!",
+      "accessibilityGuideline": "Test 200% browser zoom cleanly without overlapping boxes!",
+      "toolAgnosticPattern": "Truly resilient layouts adapt gracefully to every human eye!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is supporting high-contrast & zoom preferences?",
+        "How do I use supporting high-contrast & zoom preferences?"
+      ],
+      "searchKeywords": [
+        "supporting high-contrast & zoom preferences",
+        "accessibility"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_ux_copy_empty_permissions",
+      "canonicalName": "Explaining Permission Prompts Before System Pop-Up",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "UX Flows",
+      "definition": "Boosts trust and acceptance calmly with zero sneaky coercion!",
+      "simpleExplanation": "Boosts trust and acceptance calmly with zero sneaky coercion!",
+      "detailedExplanation": "Boosts trust and acceptance calmly with zero sneaky coercion!\n\n**Design Token / Spec:** Brief warm pre-prompt explaining *why* Location/Camera/Mic helps!\n\n**Accessibility Note:** Never ambush cold visitors on second 1 with cryptic system dialogs!\n\n**Pattern / Guideline:** Always allow graceful manual fallback when user declines!",
+      "practicalExample": "Applying **Explaining Permission Prompts Before System Pop-Up** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Brief warm pre-prompt explaining *why* Location/Camera/Mic helps!",
+      "accessibilityGuideline": "Never ambush cold visitors on second 1 with cryptic system dialogs!",
+      "toolAgnosticPattern": "Always allow graceful manual fallback when user declines!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is explaining permission prompts before system pop-up?",
+        "How do I use explaining permission prompts before system pop-up?"
+      ],
+      "searchKeywords": [
+        "explaining permission prompts before system pop-up",
+        "ux flows"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_graphic_dpi_upscale_note",
+      "canonicalName": "Avoiding Blurry Upscaled Graphics",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "Graphic Design",
+      "definition": "Simple pre-flight sanity check saving costly reprints!",
+      "simpleExplanation": "Simple pre-flight sanity check saving costly reprints!",
+      "detailedExplanation": "Simple pre-flight sanity check saving costly reprints!\n\n**Design Token / Spec:** Start with crisp high-res source assets or scalable SVGs!\n\n**Accessibility Note:** Check actual pixel dimensions—never blow a 300 px thumbnail across a billboard!\n\n**Pattern / Guideline:** Keeps printed banners, booths, and retina headers dazzlingly sharp!",
+      "practicalExample": "Applying **Avoiding Blurry Upscaled Graphics** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Start with crisp high-res source assets or scalable SVGs!",
+      "accessibilityGuideline": "Check actual pixel dimensions—never blow a 300 px thumbnail across a billboard!",
+      "toolAgnosticPattern": "Keeps printed banners, booths, and retina headers dazzlingly sharp!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is avoiding blurry upscaled graphics?",
+        "How do I use avoiding blurry upscaled graphics?"
+      ],
+      "searchKeywords": [
+        "avoiding blurry upscaled graphics",
+        "graphic design"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_micro_alignment_baselines",
+      "canonicalName": "Aligning Icons & Labels to Optical Baseline",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "UI Craft",
+      "definition": "Finishing touch setting truly crafted interfaces apart!",
+      "simpleExplanation": "Finishing touch setting truly crafted interfaces apart!",
+      "detailedExplanation": "Finishing touch setting truly crafted interfaces apart!\n\n**Design Token / Spec:** Center vertically using flex alignment + check icon visual center nudge!\n\n**Accessibility Note:** Consistent vertical rhythm aids effortless fast reading!\n\n**Pattern / Guideline:** Tiny misalignments scream sloppy; dead-on alignment whispers luxury!",
+      "practicalExample": "Applying **Aligning Icons & Labels to Optical Baseline** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Center vertically using flex alignment + check icon visual center nudge!",
+      "accessibilityGuideline": "Consistent vertical rhythm aids effortless fast reading!",
+      "toolAgnosticPattern": "Tiny misalignments scream sloppy; dead-on alignment whispers luxury!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is aligning icons & labels to optical baseline?",
+        "How do I use aligning icons & labels to optical baseline?"
+      ],
+      "searchKeywords": [
+        "aligning icons & labels to optical baseline",
+        "ui craft"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_dark_pattern_avoid_ux",
+      "canonicalName": "Replacing Dark Patterns With Transparent UX",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "UX Ethics",
+      "definition": "Sustainable integrity powering admired enduring brands!",
+      "simpleExplanation": "Sustainable integrity powering admired enduring brands!",
+      "detailedExplanation": "Sustainable integrity powering admired enduring brands!\n\n**Design Token / Spec:** Clear cancel flows, honest timers, unchecked optional add-ons!\n\n**Accessibility Note:** Honest design creates lifelong proud word-of-mouth fans!\n\n**Pattern / Guideline:** Treat every user with the exact respect you hope to receive online!",
+      "practicalExample": "Applying **Replacing Dark Patterns With Transparent UX** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Clear cancel flows, honest timers, unchecked optional add-ons!",
+      "accessibilityGuideline": "Honest design creates lifelong proud word-of-mouth fans!",
+      "toolAgnosticPattern": "Treat every user with the exact respect you hope to receive online!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is replacing dark patterns with transparent ux?",
+        "How do I use replacing dark patterns with transparent ux?"
+      ],
+      "searchKeywords": [
+        "replacing dark patterns with transparent ux",
+        "ux ethics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_ux_portfolio_metrics",
+      "canonicalName": "Connecting UX Changes to Honest Outcomes",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "UX Process",
+      "definition": "Turns UX craft into trusted executive strategy!",
+      "simpleExplanation": "Turns UX craft into trusted executive strategy!",
+      "detailedExplanation": "Turns UX craft into trusted executive strategy!\n\n**Design Token / Spec:** Track real task-completion rate, time-on-task & error drops (never fabricated numbers!)\n\n**Accessibility Note:** Pair quantitative trends with real quoted user relief!\n\n**Pattern / Guideline:** Proves genuine business & human value beyond pretty Dribbble shots!",
+      "practicalExample": "Applying **Connecting UX Changes to Honest Outcomes** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Track real task-completion rate, time-on-task & error drops (never fabricated numbers!)",
+      "accessibilityGuideline": "Pair quantitative trends with real quoted user relief!",
+      "toolAgnosticPattern": "Proves genuine business & human value beyond pretty Dribbble shots!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is connecting ux changes to honest outcomes?",
+        "How do I use connecting ux changes to honest outcomes?"
+      ],
+      "searchKeywords": [
+        "connecting ux changes to honest outcomes",
+        "ux process"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_design_qa_checklist",
+      "canonicalName": "Quick Pre-Launch UI/UX QA Checklist",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "Design Systems",
+      "definition": "Dependable final gate before greeting the world!",
+      "simpleExplanation": "Dependable final gate before greeting the world!",
+      "detailedExplanation": "Dependable final gate before greeting the world!\n\n**Design Token / Spec:** Contrast • Keyboard • Mobile 360px • Empty/Error • Real Copy • Zoom 200%\n\n**Accessibility Note:** Run with one teammate tapping cold without hints!\n\n**Pattern / Guideline:** Catches 90% of embarrassing launch glitches in fifteen calm minutes!",
+      "practicalExample": "Applying **Quick Pre-Launch UI/UX QA Checklist** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Contrast • Keyboard • Mobile 360px • Empty/Error • Real Copy • Zoom 200%",
+      "accessibilityGuideline": "Run with one teammate tapping cold without hints!",
+      "toolAgnosticPattern": "Catches 90% of embarrassing launch glitches in fifteen calm minutes!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is quick pre-launch ui/ux qa checklist?",
+        "How do I use quick pre-launch ui/ux qa checklist?"
+      ],
+      "searchKeywords": [
+        "quick pre-launch ui/ux qa checklist",
+        "design systems"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_color_contrast_icons",
+      "canonicalName": "Non-Text UI Contrast (Borders, Inputs & Icons)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "Accessibility",
+      "definition": "Completes inclusive accessibility far beyond paragraphs alone!",
+      "simpleExplanation": "Completes inclusive accessibility far beyond paragraphs alone!",
+      "detailedExplanation": "Completes inclusive accessibility far beyond paragraphs alone!\n\n**Design Token / Spec:** Minimum **3:1** contrast for input borders, focus rings & functional icons!\n\n**Accessibility Note:** Faint ghostly input lines vanish on cheap office monitors!\n\n**Pattern / Guideline:** Crisp gentle borders make clickable boxes instantly obvious!",
+      "practicalExample": "Applying **Non-Text UI Contrast (Borders, Inputs & Icons)** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Minimum **3:1** contrast for input borders, focus rings & functional icons!",
+      "accessibilityGuideline": "Faint ghostly input lines vanish on cheap office monitors!",
+      "toolAgnosticPattern": "Crisp gentle borders make clickable boxes instantly obvious!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is non-text ui contrast (borders, inputs & icons)?",
+        "How do I use non-text ui contrast (borders, inputs & icons)?"
+      ],
+      "searchKeywords": [
+        "non-text ui contrast (borders, inputs & icons)",
+        "accessibility"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_readable_pdf_forms",
+      "canonicalName": "Accessible Tagging in Exported PDFs",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "Accessibility",
+      "definition": "Professional polish essential for public reports, resumes & e-books!",
+      "simpleExplanation": "Professional polish essential for public reports, resumes & e-books!",
+      "detailedExplanation": "Professional polish essential for public reports, resumes & e-books!\n\n**Design Token / Spec:** Keep live selectable text, proper heading order & alt text—never flat raster screenshots!\n\n**Accessibility Note:** Verify reading order inside screen-reader preview!\n\n**Pattern / Guideline:** Smaller files, sharper zoom, searchable words & inclusive reach!",
+      "practicalExample": "Applying **Accessible Tagging in Exported PDFs** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Keep live selectable text, proper heading order & alt text—never flat raster screenshots!",
+      "accessibilityGuideline": "Verify reading order inside screen-reader preview!",
+      "toolAgnosticPattern": "Smaller files, sharper zoom, searchable words & inclusive reach!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is accessible tagging in exported pdfs?",
+        "How do I use accessible tagging in exported pdfs?"
+      ],
+      "searchKeywords": [
+        "accessible tagging in exported pdfs",
+        "accessibility"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_user_satisfaction_delight",
+      "canonicalName": "Subtle Genuine Moments of Delight",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "UI Craft",
+      "definition": "Emotional intelligence weaving genuine human warmth into helpful software!",
+      "simpleExplanation": "Emotional intelligence weaving genuine human warmth into helpful software!",
+      "detailedExplanation": "Emotional intelligence weaving genuine human warmth into helpful software!\n\n**Design Token / Spec:** Warm empty-state cheer, smooth checkmark, kind confirmation copy!\n\n**Accessibility Note:** Delight never blocks urgent serious tasks or mocks stressed users!\n\n**Pattern / Guideline:** Save playful sparkles for celebratory wins; stay calm & crisp during errors!",
+      "practicalExample": "Applying **Subtle Genuine Moments of Delight** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Warm empty-state cheer, smooth checkmark, kind confirmation copy!",
+      "accessibilityGuideline": "Delight never blocks urgent serious tasks or mocks stressed users!",
+      "toolAgnosticPattern": "Save playful sparkles for celebratory wins; stay calm & crisp during errors!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is subtle genuine moments of delight?",
+        "How do I use subtle genuine moments of delight?"
+      ],
+      "searchKeywords": [
+        "subtle genuine moments of delight",
+        "ui craft"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_design_critique_owner",
+      "canonicalName": "Presenting Work Effectively for Critique",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "Design Process",
+      "definition": "Turns intimidating review rooms into joyful growth engines!",
+      "simpleExplanation": "Turns intimidating review rooms into joyful growth engines!",
+      "detailedExplanation": "Turns intimidating review rooms into joyful growth engines!\n\n**Design Token / Spec:** Share context + specific stage + exact feedback question *first*!\n\n**Accessibility Note:** Don’t apologize or defend—jot notes calmly and reflect afterward!\n\n**Pattern / Guideline:** Unlocks sharpest honest feedback from busy collaborators!",
+      "practicalExample": "Applying **Presenting Work Effectively for Critique** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Share context + specific stage + exact feedback question *first*!",
+      "accessibilityGuideline": "Don’t apologize or defend—jot notes calmly and reflect afterward!",
+      "toolAgnosticPattern": "Unlocks sharpest honest feedback from busy collaborators!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is presenting work effectively for critique?",
+        "How do I use presenting work effectively for critique?"
+      ],
+      "searchKeywords": [
+        "presenting work effectively for critique",
+        "design process"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_typography_hyphen_orphans",
+      "canonicalName": "Fixing Widows, Orphans & Ragged Edges",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "Typography",
+      "definition": "Prevents lonely dangling single words (**orphans/widows**) sitting awkwardly at the end of headings or paragraphs.",
+      "simpleExplanation": "Prevents lonely dangling single words (**orphans/widows**) sitting awkwardly at the end of headings or paragraphs.",
+      "detailedExplanation": "Prevents lonely dangling single words (**orphans/widows**) sitting awkwardly at the end of headings or paragraphs.\n\n**Design Token / Spec:** `text-wrap: balance` / `pretty`\n\n**Accessibility Note:** Keeps short headings visually compact & dignified!\n\n**Pattern / Guideline:** Tiny 1-line polish creating smooth effortless luxury across landing pages!",
+      "practicalExample": "Applying **Fixing Widows, Orphans & Ragged Edges** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "`text-wrap: balance` / `pretty`",
+      "accessibilityGuideline": "Keeps short headings visually compact & dignified!",
+      "toolAgnosticPattern": "Tiny 1-line polish creating smooth effortless luxury across landing pages!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is fixing widows, orphans & ragged edges?",
+        "How do I use fixing widows, orphans & ragged edges?"
+      ],
+      "searchKeywords": [
+        "fixing widows, orphans & ragged edges",
+        "typography"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_spacing_proximity_footer",
+      "canonicalName": "Calm Structured Website Footers",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "Navigation",
+      "definition": "Calm dignified ending echoing crisp overall site craftsmanship!",
+      "simpleExplanation": "Calm dignified ending echoing crisp overall site craftsmanship!",
+      "detailedExplanation": "Calm dignified ending echoing crisp overall site craftsmanship!\n\n**Design Token / Spec:** Group clear links (Product, Resources, Legal, Contact) + crisp copyright + accessible contrast!\n\n**Accessibility Note:** Never dump 120 chaotic link soup rows!\n\n**Pattern / Guideline:** Reliable helpful safety net catching visitors reaching the bottom of any page!",
+      "practicalExample": "Applying **Calm Structured Website Footers** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Group clear links (Product, Resources, Legal, Contact) + crisp copyright + accessible contrast!",
+      "accessibilityGuideline": "Never dump 120 chaotic link soup rows!",
+      "toolAgnosticPattern": "Reliable helpful safety net catching visitors reaching the bottom of any page!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is calm structured website footers?",
+        "How do I use calm structured website footers?"
+      ],
+      "searchKeywords": [
+        "calm structured website footers",
+        "navigation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_component_documentation",
+      "canonicalName": "Writing Concise Component Usage Docs",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "Design Systems",
+      "definition": "Living bridge turning design taste into durable team leverage!",
+      "simpleExplanation": "Living bridge turning design taste into durable team leverage!",
+      "detailedExplanation": "Living bridge turning design taste into durable team leverage!\n\n**Design Token / Spec:** When to use • When NOT to use • Do / Don’t visual pair • Accessibility note!\n\n**Accessibility Note:** Keep practical and skimmable—avoid 10-page academic manuals!\n\n**Pattern / Guideline:** Empowers whole teams to ship cohesive quality independently!",
+      "practicalExample": "Applying **Writing Concise Component Usage Docs** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "When to use • When NOT to use • Do / Don’t visual pair • Accessibility note!",
+      "accessibilityGuideline": "Keep practical and skimmable—avoid 10-page academic manuals!",
+      "toolAgnosticPattern": "Empowers whole teams to ship cohesive quality independently!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is writing concise component usage docs?",
+        "How do I use writing concise component usage docs?"
+      ],
+      "searchKeywords": [
+        "writing concise component usage docs",
+        "design systems"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_responsive_table_cards",
+      "canonicalName": "Turning Dense Tables Into Stacked Mobile Cards",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "Layout & Grid",
+      "definition": "Kind thoughtful responsiveness honoring mobile readers!",
+      "simpleExplanation": "Kind thoughtful responsiveness honoring mobile readers!",
+      "detailedExplanation": "Kind thoughtful responsiveness honoring mobile readers!\n\n**Design Token / Spec:** Stack key row header + label:value pairs cleanly below ~640 px!\n\n**Accessibility Note:** Preserve clear semantic labels beside each metric!\n\n**Pattern / Guideline:** Ends maddening tiny sideways spreadsheet pinching on phones!",
+      "practicalExample": "Applying **Turning Dense Tables Into Stacked Mobile Cards** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Stack key row header + label:value pairs cleanly below ~640 px!",
+      "accessibilityGuideline": "Preserve clear semantic labels beside each metric!",
+      "toolAgnosticPattern": "Ends maddening tiny sideways spreadsheet pinching on phones!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is turning dense tables into stacked mobile cards?",
+        "How do I use turning dense tables into stacked mobile cards?"
+      ],
+      "searchKeywords": [
+        "turning dense tables into stacked mobile cards",
+        "layout & grid"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_ux_trust_signals",
+      "canonicalName": "Authentic Trust Signals in UI",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "UX Principles",
+      "definition": "Quiet confidence uniting aesthetics, usability, and ethics!",
+      "simpleExplanation": "Quiet confidence uniting aesthetics, usability, and ethics!",
+      "detailedExplanation": "Quiet confidence uniting aesthetics, usability, and ethics!\n\n**Design Token / Spec:** Transparent pricing, real privacy links, crisp grammar, clear support email!\n\n**Accessibility Note:** Skip fake countdown banners & stock-photo award badges!\n\n**Pattern / Guideline:** Calm honest clarity earns vastly deeper conversion trust than flashy hype!",
+      "practicalExample": "Applying **Authentic Trust Signals in UI** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Transparent pricing, real privacy links, crisp grammar, clear support email!",
+      "accessibilityGuideline": "Skip fake countdown banners & stock-photo award badges!",
+      "toolAgnosticPattern": "Calm honest clarity earns vastly deeper conversion trust than flashy hype!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is authentic trust signals in ui?",
+        "How do I use authentic trust signals in ui?"
+      ],
+      "searchKeywords": [
+        "authentic trust signals in ui",
+        "ux principles"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_design_debt_cleanup",
+      "canonicalName": "Managing Visual & UX Debt Regularly",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "Design Systems",
+      "definition": "Mature sustainable product stewardship!",
+      "simpleExplanation": "Mature sustainable product stewardship!",
+      "detailedExplanation": "Mature sustainable product stewardship!\n\n**Design Token / Spec:** Dedicate 10% of sprints retiring duplicate stray styles & confusing old screens!\n\n**Accessibility Note:** Keeps product nimble, cohesive & joyful to expand over years!\n\n**Pattern / Guideline:** Prevents charming crisp v1 apps from drifting into chaotic Frankenstein monsters!",
+      "practicalExample": "Applying **Managing Visual & UX Debt Regularly** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Dedicate 10% of sprints retiring duplicate stray styles & confusing old screens!",
+      "accessibilityGuideline": "Keeps product nimble, cohesive & joyful to expand over years!",
+      "toolAgnosticPattern": "Prevents charming crisp v1 apps from drifting into chaotic Frankenstein monsters!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is managing visual & ux debt regularly?",
+        "How do I use managing visual & ux debt regularly?"
+      ],
+      "searchKeywords": [
+        "managing visual & ux debt regularly",
+        "design systems"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_accessibility_win_everyone",
+      "canonicalName": "Curb-Cut Effect (Accessibility Helps Everyone!)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "Accessibility",
+      "definition": "Inspiring guiding truth capping every thoughtful digital creation!",
+      "simpleExplanation": "Inspiring guiding truth capping every thoughtful digital creation!",
+      "detailedExplanation": "Inspiring guiding truth capping every thoughtful digital creation!\n\n**Design Token / Spec:** Captions help commuters on loud trains; high contrast helps sunny patios; keyboard helps pros!\n\n**Accessibility Note:** Design inclusively from day one—retrofits cost 10× more!\n\n**Pattern / Guideline:** Kind accessible design isn’t extra charity work; it is simply *better design for all humanity*!",
+      "practicalExample": "Applying **Curb-Cut Effect (Accessibility Helps Everyone!)** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Captions help commuters on loud trains; high contrast helps sunny patios; keyboard helps pros!",
+      "accessibilityGuideline": "Design inclusively from day one—retrofits cost 10× more!",
+      "toolAgnosticPattern": "Kind accessible design isn’t extra charity work; it is simply *better design for all humanity*!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is curb-cut effect (accessibility helps everyone!)?",
+        "How do I use curb-cut effect (accessibility helps everyone!)?"
+      ],
+      "searchKeywords": [
+        "curb-cut effect (accessibility helps everyone!)",
+        "accessibility"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_wireframe_annotating",
+      "canonicalName": "Simple Functional Wireframe Annotations",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "UX Process",
+      "definition": "Fast crisp communication glue connecting product vision to launch!",
+      "simpleExplanation": "Fast crisp communication glue connecting product vision to launch!",
+      "detailedExplanation": "Fast crisp communication glue connecting product vision to launch!\n\n**Design Token / Spec:** Short numbered notes explaining scroll, validation, empty state & tap actions!\n\n**Accessibility Note:** Avoid burying flows inside giant external prose essays!\n\n**Pattern / Guideline:** Turns static boxes into living crystal blueprints teams build effortlessly!",
+      "practicalExample": "Applying **Simple Functional Wireframe Annotations** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Short numbered notes explaining scroll, validation, empty state & tap actions!",
+      "accessibilityGuideline": "Avoid burying flows inside giant external prose essays!",
+      "toolAgnosticPattern": "Turns static boxes into living crystal blueprints teams build effortlessly!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is simple functional wireframe annotations?",
+        "How do I use simple functional wireframe annotations?"
+      ],
+      "searchKeywords": [
+        "simple functional wireframe annotations",
+        "ux process"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_gui_design_curiosity_loop",
+      "canonicalName": "Continuous Learning in Visual & UX Craft",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "topic": "Design Process",
+      "definition": "Durable joyful career fuel across decades of evolving tools!",
+      "simpleExplanation": "Durable joyful career fuel across decades of evolving tools!",
+      "detailedExplanation": "Durable joyful career fuel across decades of evolving tools!\n\n**Design Token / Spec:** Curiosity • Observation • Practice\n\n**Accessibility Note:** Keep curious across real users, print books, architecture, nature & accessibility tech!\n\n**Pattern / Guideline:** Trends fade quickly; human eyes, clarity & kindness stay timeless forever!",
+      "practicalExample": "Applying **Continuous Learning in Visual & UX Craft** keeps interfaces crisp, fast, inclusive, and effortless to scan.",
+      "designToken": "Curiosity • Observation • Practice",
+      "accessibilityGuideline": "Keep curious across real users, print books, architecture, nature & accessibility tech!",
+      "toolAgnosticPattern": "Trends fade quickly; human eyes, clarity & kindness stay timeless forever!",
+      "relatedConcepts": [
+        "cr_dc_visual_hierarchy",
+        "cr_dc_color_theory"
+      ],
+      "commonQuestions": [
+        "What is continuous learning in visual & ux craft?",
+        "How do I use continuous learning in visual & ux craft?"
+      ],
+      "searchKeywords": [
+        "continuous learning in visual & ux craft",
+        "design process"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
+      "lastVerifiedDate": "2026-12-27"
+    }
+  ]
 }

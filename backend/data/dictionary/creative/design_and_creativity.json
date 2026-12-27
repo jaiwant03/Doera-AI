@@ -8,14 +8,14 @@
     "domainLabel": "Creative Knowledge and Content Creation",
     "description": "Design thinking, color theory, ideation methods, composition, and creative problem solving.",
     "schemaVersion": "1.0.0",
-    "datasetVersion": "0.1.0",
+    "datasetVersion": "1.0.0",
     "language": [
       "en"
     ],
-    "recordCount": 0,
-    "contentStatus": "scaffold_empty",
-    "lastUpdated": "2026-12-26",
-    "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+    "recordCount": 102,
+    "contentStatus": "populated",
+    "lastUpdated": "2026-12-27",
+    "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
     "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
     "specializedFieldsNote": "Optional specialized fields: designPrinciple, ideationMethod, critiqueCriteria.",
     "recordSchema": {
@@ -42,5 +42,3581 @@
       ]
     }
   },
-  "records": []
+  "records": [
+    {
+      "id": "cr_dc_color_theory",
+      "canonicalName": "Color Theory (Complete Fundamentals)",
+      "aliases": [
+        "Explain color theory",
+        "Color wheel"
+      ],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Color Theory",
+      "definition": "Science and art of how hues interact visually and emotionally. Built on the **color wheel**: **Primary** (red, yellow, blue in pigment; RGB in light), **Secondary** (green, orange, purple), and **Tertiary** blends. Key dimensions: **Hue** (pure color), **Saturation** (vividness), and **Value/Lightness** (bright vs. dark). Core harmonies: **Complementary** (opposites for energy), **Analogous** (neighbors for calm), **Triadic** (balanced trio), and **Monochromatic** (refined tints/shades).",
+      "simpleExplanation": "Science and art of how hues interact visually and emotionally. Built on the **color wheel**: **Primary** (red, yellow, blue in pigment; RGB in light), **Secondary** (green, orange, purple), and **Tertiary** blends. Key dimensions: **Hue** (pure color), **Saturation** (vividness), and **Value/Lightness** (bright vs. dark). Core harmonies: **Complementary** (opposites for energy), **Analogous** (neighbors for calm), **Triadic** (balanced trio), and **Monochromatic** (refined tints/shades).",
+      "detailedExplanation": "Science and art of how hues interact visually and emotionally. Built on the **color wheel**: **Primary** (red, yellow, blue in pigment; RGB in light), **Secondary** (green, orange, purple), and **Tertiary** blends. Key dimensions: **Hue** (pure color), **Saturation** (vividness), and **Value/Lightness** (bright vs. dark). Core harmonies: **Complementary** (opposites for energy), **Analogous** (neighbors for calm), **Triadic** (balanced trio), and **Monochromatic** (refined tints/shades).\n\n**Design Principle:** Color Harmony & Perception\n\n**Application / Ideation:** Start with 1 dominant mood color + 1 supporting neutral + 1 crisp accent (**60-30-10 rule**)!\n\n**Critique Criteria:** Check readability contrast, cultural mood & colorblind accessibility.",
+      "practicalExample": "Applying **Color Theory (Complete Fundamentals)** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Color Harmony & Perception",
+      "ideationMethod": "Start with 1 dominant mood color + 1 supporting neutral + 1 crisp accent (**60-30-10 rule**)!",
+      "critiqueCriteria": "Check readability contrast, cultural mood & colorblind accessibility.",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is color theory (complete fundamentals)?",
+        "Explain color theory (complete fundamentals)"
+      ],
+      "searchKeywords": [
+        "color theory (complete fundamentals)",
+        "color theory",
+        "color harmony & perception",
+        "explain color theory",
+        "color wheel"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_color_60_30_10",
+      "canonicalName": "The 60–30–10 Color Balance Rule",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Color Theory",
+      "definition": "Effortless interior, web, and slide palette formula preventing chaotic rainbow clutter instantly.",
+      "simpleExplanation": "Effortless interior, web, and slide palette formula preventing chaotic rainbow clutter instantly.",
+      "detailedExplanation": "Effortless interior, web, and slide palette formula preventing chaotic rainbow clutter instantly.\n\n**Design Principle:** Proportion\n\n**Application / Ideation:** Pick 60% calm background, 30% secondary structure, 10% vivid call-to-action accent!\n\n**Critique Criteria:** If everything shouts neon bright, nothing stands out!",
+      "practicalExample": "Applying **The 60–30–10 Color Balance Rule** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Proportion",
+      "ideationMethod": "Pick 60% calm background, 30% secondary structure, 10% vivid call-to-action accent!",
+      "critiqueCriteria": "If everything shouts neon bright, nothing stands out!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is the 60–30–10 color balance rule?",
+        "Explain the 60–30–10 color balance rule"
+      ],
+      "searchKeywords": [
+        "the 60–30–10 color balance rule",
+        "color theory",
+        "proportion"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_warm_vs_cool_colors",
+      "canonicalName": "Warm vs. Cool Colors",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Color Theory",
+      "definition": "Visual psychology shaping perceived energy, calm, closeness, and seasonal atmosphere effortlessly.",
+      "simpleExplanation": "Visual psychology shaping perceived energy, calm, closeness, and seasonal atmosphere effortlessly.",
+      "detailedExplanation": "Visual psychology shaping perceived energy, calm, closeness, and seasonal atmosphere effortlessly.\n\n**Design Principle:** Temperature & Mood\n\n**Application / Ideation:** Use warm tones (amber, coral) to advance joyfully; cool tones (teal, navy) to calm & recede.\n\n**Critique Criteria:** Match color temperature honestly to brand mood & emotional tone.",
+      "practicalExample": "Applying **Warm vs. Cool Colors** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Temperature & Mood",
+      "ideationMethod": "Use warm tones (amber, coral) to advance joyfully; cool tones (teal, navy) to calm & recede.",
+      "critiqueCriteria": "Match color temperature honestly to brand mood & emotional tone.",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is warm vs. cool colors?",
+        "Explain warm vs. cool colors"
+      ],
+      "searchKeywords": [
+        "warm vs. cool colors",
+        "color theory",
+        "temperature & mood"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_rgb_vs_cmyk",
+      "canonicalName": "RGB (Screens) vs. CMYK (Print)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Color Theory",
+      "definition": "Essential technical split preventing nasty dull color surprises when moving designs from glowing monitors to paper!",
+      "simpleExplanation": "Essential technical split preventing nasty dull color surprises when moving designs from glowing monitors to paper!",
+      "detailedExplanation": "Essential technical split preventing nasty dull color surprises when moving designs from glowing monitors to paper!\n\n**Design Principle:** Color Modes\n\n**Application / Ideation:** Design web/apps in **RGB** (additive light); prep posters/books in **CMYK** (subtractive ink).\n\n**Critique Criteria:** Convert carefully & proof print samples—neon RGB blues often print duller in CMYK!",
+      "practicalExample": "Applying **RGB (Screens) vs. CMYK (Print)** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Color Modes",
+      "ideationMethod": "Design web/apps in **RGB** (additive light); prep posters/books in **CMYK** (subtractive ink).",
+      "critiqueCriteria": "Convert carefully & proof print samples—neon RGB blues often print duller in CMYK!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is rgb (screens) vs. cmyk (print)?",
+        "Explain rgb (screens) vs. cmyk (print)"
+      ],
+      "searchKeywords": [
+        "rgb (screens) vs. cmyk (print)",
+        "color theory",
+        "color modes"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_tints_shades_tones",
+      "canonicalName": "Tints, Shades & Tones",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Color Theory",
+      "definition": "Prevents harsh amateur rainbow UIs by generating airy soft backgrounds and rich crisp darks systematically.",
+      "simpleExplanation": "Prevents harsh amateur rainbow UIs by generating airy soft backgrounds and rich crisp darks systematically.",
+      "detailedExplanation": "Prevents harsh amateur rainbow UIs by generating airy soft backgrounds and rich crisp darks systematically.\n\n**Design Principle:** Value Modulation\n\n**Application / Ideation:** Tint = Hue + White | Shade = Hue + Black | Tone = Hue + Grey.\n\n**Critique Criteria:** Build entire harmonious brand UI ramps smoothly from just ONE single base hue!",
+      "practicalExample": "Applying **Tints, Shades & Tones** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Value Modulation",
+      "ideationMethod": "Tint = Hue + White | Shade = Hue + Black | Tone = Hue + Grey.",
+      "critiqueCriteria": "Build entire harmonious brand UI ramps smoothly from just ONE single base hue!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is tints, shades & tones?",
+        "Explain tints, shades & tones"
+      ],
+      "searchKeywords": [
+        "tints, shades & tones",
+        "color theory",
+        "value modulation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_complementary_analogous",
+      "canonicalName": "Color Harmonies (Complementary, Analogous, Triadic)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Color Theory",
+      "definition": "Geometric wheel formulas yielding reliable pleasing color partnerships in seconds.",
+      "simpleExplanation": "Geometric wheel formulas yielding reliable pleasing color partnerships in seconds.",
+      "detailedExplanation": "Geometric wheel formulas yielding reliable pleasing color partnerships in seconds.\n\n**Design Principle:** Harmony Systems\n\n**Application / Ideation:** Pair **Analogous** for peaceful backgrounds + subtle **Complementary** pop for key CTA buttons.\n\n**Critique Criteria:** Always check value contrast—two equal-brightness opposites vibrate painfully on eyes!",
+      "practicalExample": "Applying **Color Harmonies (Complementary, Analogous, Triadic)** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Harmony Systems",
+      "ideationMethod": "Pair **Analogous** for peaceful backgrounds + subtle **Complementary** pop for key CTA buttons.",
+      "critiqueCriteria": "Always check value contrast—two equal-brightness opposites vibrate painfully on eyes!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is color harmonies (complementary, analogous, triadic)?",
+        "Explain color harmonies (complementary, analogous, triadic)"
+      ],
+      "searchKeywords": [
+        "color harmonies (complementary, analogous, triadic)",
+        "color theory",
+        "harmony systems"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_visual_hierarchy",
+      "canonicalName": "Visual Hierarchy (Guiding Eyes First→Second→Third)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Design Principles",
+      "definition": "Arranging **size, weight, contrast, color, and spacing** so viewers absorb key messages in exact intended order within 2 seconds!",
+      "simpleExplanation": "Arranging **size, weight, contrast, color, and spacing** so viewers absorb key messages in exact intended order within 2 seconds!",
+      "detailedExplanation": "Arranging **size, weight, contrast, color, and spacing** so viewers absorb key messages in exact intended order within 2 seconds!\n\n**Design Principle:** Attention Flow\n\n**Application / Ideation:** Squint test: blur your eyes slightly—what ONE element still pops loudest?\n\n**Critique Criteria:** Clear #1 Focal Title → #2 Supporting Context → #3 Fine Metadata.",
+      "practicalExample": "Applying **Visual Hierarchy (Guiding Eyes First→Second→Third)** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Attention Flow",
+      "ideationMethod": "Squint test: blur your eyes slightly—what ONE element still pops loudest?",
+      "critiqueCriteria": "Clear #1 Focal Title → #2 Supporting Context → #3 Fine Metadata.",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is visual hierarchy (guiding eyes first→second→third)?",
+        "Explain visual hierarchy (guiding eyes first→second→third)"
+      ],
+      "searchKeywords": [
+        "visual hierarchy (guiding eyes first→second→third)",
+        "design principles",
+        "attention flow"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_crap_principles",
+      "canonicalName": "Contrast, Repetition, Alignment & Proximity",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Design Principles",
+      "definition": "Timeless graphic-design bedrock transforming scattered boxes into crisp executive visual polish.",
+      "simpleExplanation": "Timeless graphic-design bedrock transforming scattered boxes into crisp executive visual polish.",
+      "detailedExplanation": "Timeless graphic-design bedrock transforming scattered boxes into crisp executive visual polish.\n\n**Design Principle:** Foundational Quartet\n\n**Application / Ideation:** Group related facts close; align edges cleanly on invisible rails; repeat accents; punch contrast!\n\n**Critique Criteria:** Fix amateur messy posters fastest by checking Alignment & Proximity *first*.",
+      "practicalExample": "Applying **Contrast, Repetition, Alignment & Proximity** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Foundational Quartet",
+      "ideationMethod": "Group related facts close; align edges cleanly on invisible rails; repeat accents; punch contrast!",
+      "critiqueCriteria": "Fix amateur messy posters fastest by checking Alignment & Proximity *first*.",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is contrast, repetition, alignment & proximity?",
+        "Explain contrast, repetition, alignment & proximity"
+      ],
+      "searchKeywords": [
+        "contrast, repetition, alignment & proximity",
+        "design principles",
+        "foundational quartet"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_whitespace_negative_space",
+      "canonicalName": "White Space (Negative Space)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Design Principles",
+      "definition": "Invisible luxury frame directing effortless attention straight onto what genuinely matters most.",
+      "simpleExplanation": "Invisible luxury frame directing effortless attention straight onto what genuinely matters most.",
+      "detailedExplanation": "Invisible luxury frame directing effortless attention straight onto what genuinely matters most.\n\n**Design Principle:** Breathing Room\n\n**Application / Ideation:** Leave 30–40%+ calm open space around headlines, cards, and photos!\n\n**Critique Criteria:** Empty space radiates elegance, clarity & focus—NOT wasted room!",
+      "practicalExample": "Applying **White Space (Negative Space)** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Breathing Room",
+      "ideationMethod": "Leave 30–40%+ calm open space around headlines, cards, and photos!",
+      "critiqueCriteria": "Empty space radiates elegance, clarity & focus—NOT wasted room!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is white space (negative space)?",
+        "Explain white space (negative space)"
+      ],
+      "searchKeywords": [
+        "white space (negative space)",
+        "design principles",
+        "breathing room"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_rule_of_thirds_design",
+      "canonicalName": "Rule of Thirds Composition",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Composition",
+      "definition": "Classic visual shortcut producing harmonious lively balance instantly!",
+      "simpleExplanation": "Classic visual shortcut producing harmonious lively balance instantly!",
+      "detailedExplanation": "Classic visual shortcut producing harmonious lively balance instantly!\n\n**Design Principle:** Grid Framing\n\n**Application / Ideation:** Divide frame into 3×3 tic-tac-toe grid; place key eyes/horizon along lines or intersections!\n\n**Critique Criteria:** Beats static dead-center framing for energetic dynamic posters, photos & hero banners.",
+      "practicalExample": "Applying **Rule of Thirds Composition** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Grid Framing",
+      "ideationMethod": "Divide frame into 3×3 tic-tac-toe grid; place key eyes/horizon along lines or intersections!",
+      "critiqueCriteria": "Beats static dead-center framing for energetic dynamic posters, photos & hero banners.",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is rule of thirds composition?",
+        "Explain rule of thirds composition"
+      ],
+      "searchKeywords": [
+        "rule of thirds composition",
+        "composition",
+        "grid framing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_golden_ratio_design",
+      "canonicalName": "Golden Ratio & Visual Balance",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Composition",
+      "definition": "Time-honored mathematical harmony echoing spiral shells, architecture, and balanced layouts.",
+      "simpleExplanation": "Time-honored mathematical harmony echoing spiral shells, architecture, and balanced layouts.",
+      "detailedExplanation": "Time-honored mathematical harmony echoing spiral shells, architecture, and balanced layouts.\n\n**Design Principle:** Proportion (~1:1.618)\n\n**Application / Ideation:** Use pleasing nested proportions for margins, card widths & type scales.\n\n**Critique Criteria:** Helpful inspiration guide—never a rigid prison over intuitive optical balance!",
+      "practicalExample": "Applying **Golden Ratio & Visual Balance** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Proportion (~1:1.618)",
+      "ideationMethod": "Use pleasing nested proportions for margins, card widths & type scales.",
+      "critiqueCriteria": "Helpful inspiration guide—never a rigid prison over intuitive optical balance!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is golden ratio & visual balance?",
+        "Explain golden ratio & visual balance"
+      ],
+      "searchKeywords": [
+        "golden ratio & visual balance",
+        "composition",
+        "proportion (~1:1.618)"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_symmetrical_vs_asymmetrical",
+      "canonicalName": "Symmetrical vs. Asymmetrical Balance",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Composition",
+      "definition": "Two equal paths achieving poise—static harmony vs. kinetic modern spark!",
+      "simpleExplanation": "Two equal paths achieving poise—static harmony vs. kinetic modern spark!",
+      "detailedExplanation": "Two equal paths achieving poise—static harmony vs. kinetic modern spark!\n\n**Design Principle:** Equilibrium\n\n**Application / Ideation:** **Symmetry**: calm formal elegance (wedding invites, emblems); **Asymmetry**: lively modern energy (editorials, UIs).\n\n**Critique Criteria:** Weight a bold small dark accent cleanly against airy large light space!",
+      "practicalExample": "Applying **Symmetrical vs. Asymmetrical Balance** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Equilibrium",
+      "ideationMethod": "**Symmetry**: calm formal elegance (wedding invites, emblems); **Asymmetry**: lively modern energy (editorials, UIs).",
+      "critiqueCriteria": "Weight a bold small dark accent cleanly against airy large light space!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is symmetrical vs. asymmetrical balance?",
+        "Explain symmetrical vs. asymmetrical balance"
+      ],
+      "searchKeywords": [
+        "symmetrical vs. asymmetrical balance",
+        "composition",
+        "equilibrium"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_gestalt_proximity_similarity",
+      "canonicalName": "Gestalt Principles (Proximity, Similarity, Closure)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Design Principles",
+      "definition": "Explains effortlessly how human eyes decode interfaces, charts, and logos instantaneously.",
+      "simpleExplanation": "Explains effortlessly how human eyes decode interfaces, charts, and logos instantaneously.",
+      "detailedExplanation": "Explains effortlessly how human eyes decode interfaces, charts, and logos instantaneously.\n\n**Design Principle:** Perception Psychology\n\n**Application / Ideation:** Brains group nearby or matching shapes *automatically* as single families!\n\n**Critique Criteria:** Cut unnecessary heavy boxes/borders—clean spacing alone groups cards cleanly!",
+      "practicalExample": "Applying **Gestalt Principles (Proximity, Similarity, Closure)** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Perception Psychology",
+      "ideationMethod": "Brains group nearby or matching shapes *automatically* as single families!",
+      "critiqueCriteria": "Cut unnecessary heavy boxes/borders—clean spacing alone groups cards cleanly!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is gestalt principles (proximity, similarity, closure)?",
+        "Explain gestalt principles (proximity, similarity, closure)"
+      ],
+      "searchKeywords": [
+        "gestalt principles (proximity, similarity, closure)",
+        "design principles",
+        "perception psychology"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_figure_ground",
+      "canonicalName": "Figure–Ground Relationship",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Design Principles",
+      "definition": "Prevents invisible frustrating headlines lost inside sparkling noisy imagery.",
+      "simpleExplanation": "Prevents invisible frustrating headlines lost inside sparkling noisy imagery.",
+      "detailedExplanation": "Prevents invisible frustrating headlines lost inside sparkling noisy imagery.\n\n**Design Principle:** Depth & Legibility\n\n**Application / Ideation:** Keep foreground icons/text unmistakably separated from busy photo backdrops!\n\n**Critique Criteria:** Add subtle dark gradient scrims under white hero text over busy photos.",
+      "practicalExample": "Applying **Figure–Ground Relationship** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Depth & Legibility",
+      "ideationMethod": "Keep foreground icons/text unmistakably separated from busy photo backdrops!",
+      "critiqueCriteria": "Add subtle dark gradient scrims under white hero text over busy photos.",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is figure–ground relationship?",
+        "Explain figure–ground relationship"
+      ],
+      "searchKeywords": [
+        "figure–ground relationship",
+        "design principles",
+        "depth & legibility"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_focal_point_emphasis",
+      "canonicalName": "Creating One Clear Focal Point",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Composition",
+      "definition": "Deliberate discipline honoring viewer attention with generous calm focus.",
+      "simpleExplanation": "Deliberate discipline honoring viewer attention with generous calm focus.",
+      "detailedExplanation": "Deliberate discipline honoring viewer attention with generous calm focus.\n\n**Design Principle:** Emphasis\n\n**Application / Ideation:** Make every element *except* one slightly quieter in size, contrast, or color.\n\n**Critique Criteria:** If a poster shouts 5 giant starbursts at once, viewers skim straight past all five!",
+      "practicalExample": "Applying **Creating One Clear Focal Point** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Emphasis",
+      "ideationMethod": "Make every element *except* one slightly quieter in size, contrast, or color.",
+      "critiqueCriteria": "If a poster shouts 5 giant starbursts at once, viewers skim straight past all five!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is creating one clear focal point?",
+        "Explain creating one clear focal point"
+      ],
+      "searchKeywords": [
+        "creating one clear focal point",
+        "composition",
+        "emphasis"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_brand_vs_logo",
+      "canonicalName": "Brand Identity vs. Logo (Key Difference)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Branding",
+      "definition": "One small symbol alone never saves confusing unreliable experiences—cohesive trust builds enduring brands.",
+      "simpleExplanation": "One small symbol alone never saves confusing unreliable experiences—cohesive trust builds enduring brands.",
+      "detailedExplanation": "One small symbol alone never saves confusing unreliable experiences—cohesive trust builds enduring brands.\n\n**Design Principle:** Strategy\n\n**Application / Ideation:** A **logo** is the quick badge; a **brand** is the *entire feeling, promise, voice & trust* people carry!\n\n**Critique Criteria:** Check consistency across colors, tone, support kindness, packaging & icons.",
+      "practicalExample": "Applying **Brand Identity vs. Logo (Key Difference)** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Strategy",
+      "ideationMethod": "A **logo** is the quick badge; a **brand** is the *entire feeling, promise, voice & trust* people carry!",
+      "critiqueCriteria": "Check consistency across colors, tone, support kindness, packaging & icons.",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is brand identity vs. logo (key difference)?",
+        "Explain brand identity vs. logo (key difference)"
+      ],
+      "searchKeywords": [
+        "brand identity vs. logo (key difference)",
+        "branding",
+        "strategy"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_logo_design_principles",
+      "canonicalName": "Five Principles of Great Logo Design",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Logo Design",
+      "definition": "Durable marks stay crystal crisp stitched on uniforms, shrunken in phone icons, or painted across billboards!",
+      "simpleExplanation": "Durable marks stay crystal crisp stitched on uniforms, shrunken in phone icons, or painted across billboards!",
+      "detailedExplanation": "Durable marks stay crystal crisp stitched on uniforms, shrunken in phone icons, or painted across billboards!\n\n**Design Principle:** Identity Craft\n\n**Application / Ideation:** Simple • Memorable • Timeless • Versatile • Appropriate!\n\n**Critique Criteria:** Test tiny at **16×16 px favicon** AND strictly in **pure 1-color black & white**!",
+      "practicalExample": "Applying **Five Principles of Great Logo Design** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Identity Craft",
+      "ideationMethod": "Simple • Memorable • Timeless • Versatile • Appropriate!",
+      "critiqueCriteria": "Test tiny at **16×16 px favicon** AND strictly in **pure 1-color black & white**!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is five principles of great logo design?",
+        "Explain five principles of great logo design"
+      ],
+      "searchKeywords": [
+        "five principles of great logo design",
+        "logo design",
+        "identity craft"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_logo_types",
+      "canonicalName": "Logo Types (Wordmark, Monogram, Pictorial, Abstract, Emblem)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Logo Design",
+      "definition": "Practical taxonomy guiding clear uncluttered visual identity decisions.",
+      "simpleExplanation": "Practical taxonomy guiding clear uncluttered visual identity decisions.",
+      "detailedExplanation": "Practical taxonomy guiding clear uncluttered visual identity decisions.\n\n**Design Principle:** Classification\n\n**Application / Ideation:** Match mark type to name length & industry vibe cleanly.\n\n**Critique Criteria:** Short iconic names suit **wordmarks**; long names thrive with crisp **monograms/icons**.",
+      "practicalExample": "Applying **Logo Types (Wordmark, Monogram, Pictorial, Abstract, Emblem)** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Classification",
+      "ideationMethod": "Match mark type to name length & industry vibe cleanly.",
+      "critiqueCriteria": "Short iconic names suit **wordmarks**; long names thrive with crisp **monograms/icons**.",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is logo types (wordmark, monogram, pictorial, abstract, emblem)?",
+        "Explain logo types (wordmark, monogram, pictorial, abstract, emblem)"
+      ],
+      "searchKeywords": [
+        "logo types (wordmark, monogram, pictorial, abstract, emblem)",
+        "logo design",
+        "classification"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_brand_guidelines_kit",
+      "canonicalName": "Creating a Simple Brand Style Guide",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Branding",
+      "definition": "Shared visual playbook keeping slides, reels, websites, and posters unmistakably unified.",
+      "simpleExplanation": "Shared visual playbook keeping slides, reels, websites, and posters unmistakably unified.",
+      "detailedExplanation": "Shared visual playbook keeping slides, reels, websites, and posters unmistakably unified.\n\n**Design Principle:** Consistency\n\n**Application / Ideation:** Bundle logo rules, hex/CMYK colors, 2 paired fonts, tone voice & do/don’t examples.\n\n**Critique Criteria:** Even a crisp 1-page mini guide saves huge brand drift across growing teams!",
+      "practicalExample": "Applying **Creating a Simple Brand Style Guide** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Consistency",
+      "ideationMethod": "Bundle logo rules, hex/CMYK colors, 2 paired fonts, tone voice & do/don’t examples.",
+      "critiqueCriteria": "Even a crisp 1-page mini guide saves huge brand drift across growing teams!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is creating a simple brand style guide?",
+        "Explain creating a simple brand style guide"
+      ],
+      "searchKeywords": [
+        "creating a simple brand style guide",
+        "branding",
+        "consistency"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_design_thinking_steps",
+      "canonicalName": "Design Thinking (5 Human-Centered Stages)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Ideation & Process",
+      "definition": "Proven creative engine spanning app UX, physical products, classroom services, and community innovations.",
+      "simpleExplanation": "Proven creative engine spanning app UX, physical products, classroom services, and community innovations.",
+      "detailedExplanation": "Proven creative engine spanning app UX, physical products, classroom services, and community innovations.\n\n**Design Principle:** Problem Solving\n\n**Application / Ideation:** Empathize → Define → Ideate → Prototype → Test (iterate!)\n\n**Critique Criteria:** Fall deeply in love with the *user’s real problem* before falling in love with solution #1!",
+      "practicalExample": "Applying **Design Thinking (5 Human-Centered Stages)** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Problem Solving",
+      "ideationMethod": "Empathize → Define → Ideate → Prototype → Test (iterate!)",
+      "critiqueCriteria": "Fall deeply in love with the *user’s real problem* before falling in love with solution #1!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is design thinking (5 human-centered stages)?",
+        "Explain design thinking (5 human-centered stages)"
+      ],
+      "searchKeywords": [
+        "design thinking (5 human-centered stages)",
+        "ideation & process",
+        "problem solving"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_brainstorming_crazy_8s",
+      "canonicalName": "Crazy 8s Rapid Ideation Sketching",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Ideation & Process",
+      "definition": "Playful fast antidote killing perfectionist design paralysis instantly.",
+      "simpleExplanation": "Playful fast antidote killing perfectionist design paralysis instantly.",
+      "detailedExplanation": "Playful fast antidote killing perfectionist design paralysis instantly.\n\n**Design Principle:** Divergent Thinking\n\n**Application / Ideation:** Fold paper into 8 boxes; sketch **8 distinct rough ideas in 8 minutes**!\n\n**Critique Criteria:** Zero polish allowed—quantity unlocks wild fresh gems beyond obvious cliché #1!",
+      "practicalExample": "Applying **Crazy 8s Rapid Ideation Sketching** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Divergent Thinking",
+      "ideationMethod": "Fold paper into 8 boxes; sketch **8 distinct rough ideas in 8 minutes**!",
+      "critiqueCriteria": "Zero polish allowed—quantity unlocks wild fresh gems beyond obvious cliché #1!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is crazy 8s rapid ideation sketching?",
+        "Explain crazy 8s rapid ideation sketching"
+      ],
+      "searchKeywords": [
+        "crazy 8s rapid ideation sketching",
+        "ideation & process",
+        "divergent thinking"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_moodboard_craft",
+      "canonicalName": "Building Focused Visual Moodboards",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Design Process",
+      "definition": "Saves endless costly redesign loops by agreeing on visual mood smoothly upfront.",
+      "simpleExplanation": "Saves endless costly redesign loops by agreeing on visual mood smoothly upfront.",
+      "detailedExplanation": "Saves endless costly redesign loops by agreeing on visual mood smoothly upfront.\n\n**Design Principle:** Direction\n\n**Application / Ideation:** Gather 8–12 textures, palettes, lighting photos & type vibes *before* opening design files!\n\n**Critique Criteria:** Explain *why* each reference fits—align stakeholders early before investing days!",
+      "practicalExample": "Applying **Building Focused Visual Moodboards** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Direction",
+      "ideationMethod": "Gather 8–12 textures, palettes, lighting photos & type vibes *before* opening design files!",
+      "critiqueCriteria": "Explain *why* each reference fits—align stakeholders early before investing days!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is building focused visual moodboards?",
+        "Explain building focused visual moodboards"
+      ],
+      "searchKeywords": [
+        "building focused visual moodboards",
+        "design process",
+        "direction"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_scamper_creativity",
+      "canonicalName": "SCAMPER Creative Prompt Method",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Ideation & Process",
+      "definition": "Structured creativity toolkit shaking loose startlingly original breakthroughs on command.",
+      "simpleExplanation": "Structured creativity toolkit shaking loose startlingly original breakthroughs on command.",
+      "detailedExplanation": "Structured creativity toolkit shaking loose startlingly original breakthroughs on command.\n\n**Design Principle:** Divergent Thinking\n\n**Application / Ideation:** Substitute • Combine • Adapt • Modify • Put to another use • Eliminate • Reverse!\n\n**Critique Criteria:** Run any stale product or campaign idea through all 7 playful lenses!",
+      "practicalExample": "Applying **SCAMPER Creative Prompt Method** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Divergent Thinking",
+      "ideationMethod": "Substitute • Combine • Adapt • Modify • Put to another use • Eliminate • Reverse!",
+      "critiqueCriteria": "Run any stale product or campaign idea through all 7 playful lenses!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is scamper creative prompt method?",
+        "Explain scamper creative prompt method"
+      ],
+      "searchKeywords": [
+        "scamper creative prompt method",
+        "ideation & process",
+        "divergent thinking"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_grid_systems_layout",
+      "canonicalName": "Grid Systems (Columns, Gutters & Margins)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Layout",
+      "definition": "Invisible architectural scaffolding creating effortless magazine-grade harmony!",
+      "simpleExplanation": "Invisible architectural scaffolding creating effortless magazine-grade harmony!",
+      "detailedExplanation": "Invisible architectural scaffolding creating effortless magazine-grade harmony!\n\n**Design Principle:** Structure\n\n**Application / Ideation:** Align text, photos & cards consistently along clean 12-col/8-col/modular grids.\n\n**Critique Criteria:** Break the grid *occasionally* on purpose only once baseline order feels rock-solid!",
+      "practicalExample": "Applying **Grid Systems (Columns, Gutters & Margins)** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Structure",
+      "ideationMethod": "Align text, photos & cards consistently along clean 12-col/8-col/modular grids.",
+      "critiqueCriteria": "Break the grid *occasionally* on purpose only once baseline order feels rock-solid!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is grid systems (columns, gutters & margins)?",
+        "Explain grid systems (columns, gutters & margins)"
+      ],
+      "searchKeywords": [
+        "grid systems (columns, gutters & margins)",
+        "layout",
+        "structure"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_visual_flow_z_f",
+      "canonicalName": "F-Pattern & Z-Pattern Reading Flow",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Layout",
+      "definition": "Matches real human eye momentum instead of forcing awkward zigzag hunts.",
+      "simpleExplanation": "Matches real human eye momentum instead of forcing awkward zigzag hunts.",
+      "detailedExplanation": "Matches real human eye momentum instead of forcing awkward zigzag hunts.\n\n**Design Principle:** Eye Tracking\n\n**Application / Ideation:** Text-heavy pages scan like **F**; sparse hero posters scan like **Z** (top-left → top-right → diagonal → CTA!).\n\n**Critique Criteria:** Place core logo/headline/button naturally right along resting corners!",
+      "practicalExample": "Applying **F-Pattern & Z-Pattern Reading Flow** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Eye Tracking",
+      "ideationMethod": "Text-heavy pages scan like **F**; sparse hero posters scan like **Z** (top-left → top-right → diagonal → CTA!).",
+      "critiqueCriteria": "Place core logo/headline/button naturally right along resting corners!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is f-pattern & z-pattern reading flow?",
+        "Explain f-pattern & z-pattern reading flow"
+      ],
+      "searchKeywords": [
+        "f-pattern & z-pattern reading flow",
+        "layout",
+        "eye tracking"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_illustration_styles",
+      "canonicalName": "Popular Illustration Styles Overview",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Illustration",
+      "definition": "Expands brand personality warmly far beyond generic repetitive stock business photos!",
+      "simpleExplanation": "Expands brand personality warmly far beyond generic repetitive stock business photos!",
+      "detailedExplanation": "Expands brand personality warmly far beyond generic repetitive stock business photos!\n\n**Design Principle:** Visual Art\n\n**Application / Ideation:** Flat vector, editorial line-art, isometric, watercolor, botanical, cel-shaded\n\n**Critique Criteria:** Pick *one* cohesive visual dialect matching story warmth & target age!",
+      "practicalExample": "Applying **Popular Illustration Styles Overview** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Visual Art",
+      "ideationMethod": "Flat vector, editorial line-art, isometric, watercolor, botanical, cel-shaded",
+      "critiqueCriteria": "Pick *one* cohesive visual dialect matching story warmth & target age!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is popular illustration styles overview?",
+        "Explain popular illustration styles overview"
+      ],
+      "searchKeywords": [
+        "popular illustration styles overview",
+        "illustration",
+        "visual art"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_digital_art_layers",
+      "canonicalName": "Digital Art Workflow (Sketch → Line → Flat → Shade → Polish)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Digital Art",
+      "definition": "Non-destructive pro discipline keeping edits joyful, fast, and stress-free.",
+      "simpleExplanation": "Non-destructive pro discipline keeping edits joyful, fast, and stress-free.",
+      "detailedExplanation": "Non-destructive pro discipline keeping edits joyful, fast, and stress-free.\n\n**Design Principle:** Process\n\n**Application / Ideation:** Keep Sketch, Ink, Flats, Shadows & Highlights cleanly on separate named layers!\n\n**Critique Criteria:** Flip canvas horizontally periodically to catch subtle wonky symmetry errors instantly!",
+      "practicalExample": "Applying **Digital Art Workflow (Sketch → Line → Flat → Shade → Polish)** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Process",
+      "ideationMethod": "Keep Sketch, Ink, Flats, Shadows & Highlights cleanly on separate named layers!",
+      "critiqueCriteria": "Flip canvas horizontally periodically to catch subtle wonky symmetry errors instantly!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is digital art workflow (sketch → line → flat → shade → polish)?",
+        "Explain digital art workflow (sketch → line → flat → shade → polish)"
+      ],
+      "searchKeywords": [
+        "digital art workflow (sketch → line → flat → shade → polish)",
+        "digital art",
+        "process"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_light_shadow_form",
+      "canonicalName": "Understanding Light, Core Shadow & Bounce Light",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Digital Art",
+      "definition": "Turns flat paper outlines swiftly into luminous breathing 3D volume!",
+      "simpleExplanation": "Turns flat paper outlines swiftly into luminous breathing 3D volume!",
+      "detailedExplanation": "Turns flat paper outlines swiftly into luminous breathing 3D volume!\n\n**Design Principle:** Rendering\n\n**Application / Ideation:** Lock ONE consistent light-source arrow before painting a single shadow!\n\n**Critique Criteria:** Avoid muddy pure-black shadows—tint shadows slightly *cool* or *rich*!",
+      "practicalExample": "Applying **Understanding Light, Core Shadow & Bounce Light** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Rendering",
+      "ideationMethod": "Lock ONE consistent light-source arrow before painting a single shadow!",
+      "critiqueCriteria": "Avoid muddy pure-black shadows—tint shadows slightly *cool* or *rich*!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is understanding light, core shadow & bounce light?",
+        "Explain understanding light, core shadow & bounce light"
+      ],
+      "searchKeywords": [
+        "understanding light, core shadow & bounce light",
+        "digital art",
+        "rendering"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_composition_leading_lines",
+      "canonicalName": "Leading Lines & Framing in Composition",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Composition",
+      "definition": "Effortless storytelling trick elevating both smartphone photos and sleek poster banners.",
+      "simpleExplanation": "Effortless storytelling trick elevating both smartphone photos and sleek poster banners.",
+      "detailedExplanation": "Effortless storytelling trick elevating both smartphone photos and sleek poster banners.\n\n**Design Principle:** Eye Guidance\n\n**Application / Ideation:** Use roads, hallways, shadows, or arches guiding eyes straight toward your subject!\n\n**Critique Criteria:** Natural sub-frames (doorways, windows, tree arcs) add cinematic depth instantly!",
+      "practicalExample": "Applying **Leading Lines & Framing in Composition** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Eye Guidance",
+      "ideationMethod": "Use roads, hallways, shadows, or arches guiding eyes straight toward your subject!",
+      "critiqueCriteria": "Natural sub-frames (doorways, windows, tree arcs) add cinematic depth instantly!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is leading lines & framing in composition?",
+        "Explain leading lines & framing in composition"
+      ],
+      "searchKeywords": [
+        "leading lines & framing in composition",
+        "composition",
+        "eye guidance"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_design_critique_etiquette",
+      "canonicalName": "Running Constructive Design Critiques",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Design Process",
+      "definition": "Transforms tense subjective ego battles into joyful collaborative upgrades!",
+      "simpleExplanation": "Transforms tense subjective ego battles into joyful collaborative upgrades!",
+      "detailedExplanation": "Transforms tense subjective ego battles into joyful collaborative upgrades!\n\n**Design Principle:** Critique\n\n**Application / Ideation:** Tie feedback directly to **user goals & hierarchy**—not vague personal taste (\"make it pop\"!).\n\n**Critique Criteria:** Ask: \"What did you notice first?\" and \"What feels confusing here?\"",
+      "practicalExample": "Applying **Running Constructive Design Critiques** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Critique",
+      "ideationMethod": "Tie feedback directly to **user goals & hierarchy**—not vague personal taste (\"make it pop\"!).",
+      "critiqueCriteria": "Ask: \"What did you notice first?\" and \"What feels confusing here?\"",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is running constructive design critiques?",
+        "Explain running constructive design critiques"
+      ],
+      "searchKeywords": [
+        "running constructive design critiques",
+        "design process",
+        "critique"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_sketchnoting_visual",
+      "canonicalName": "Sketchnoting & Visual Thinking",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Visual Communication",
+      "definition": "Doubles memory retention during lectures, brainstorms, and client discovery calls!",
+      "simpleExplanation": "Doubles memory retention during lectures, brainstorms, and client discovery calls!",
+      "detailedExplanation": "Doubles memory retention during lectures, brainstorms, and client discovery calls!\n\n**Design Principle:** Note-Taking\n\n**Application / Ideation:** Combine tiny simple icons, arrows, containers & crisp keywords.\n\n**Critique Criteria:** Draw simple shapes (boxes, clouds, stick figures)—art perfection NOT required!",
+      "practicalExample": "Applying **Sketchnoting & Visual Thinking** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Note-Taking",
+      "ideationMethod": "Combine tiny simple icons, arrows, containers & crisp keywords.",
+      "critiqueCriteria": "Draw simple shapes (boxes, clouds, stick figures)—art perfection NOT required!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is sketchnoting & visual thinking?",
+        "Explain sketchnoting & visual thinking"
+      ],
+      "searchKeywords": [
+        "sketchnoting & visual thinking",
+        "visual communication",
+        "note-taking"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_infographic_principles",
+      "canonicalName": "Designing Clear Infographics",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Visual Communication",
+      "definition": "Makes dense research effortlessly shareable, readable, and deeply trustworthy!",
+      "simpleExplanation": "Makes dense research effortlessly shareable, readable, and deeply trustworthy!",
+      "detailedExplanation": "Makes dense research effortlessly shareable, readable, and deeply trustworthy!\n\n**Design Principle:** Data Layout\n\n**Application / Ideation:** 1 core story + clean section rhythm + truthful proportional charts + source credit!\n\n**Critique Criteria:** Never distort bar heights or overload 30 tiny rainbow icons on one tall sheet!",
+      "practicalExample": "Applying **Designing Clear Infographics** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Data Layout",
+      "ideationMethod": "1 core story + clean section rhythm + truthful proportional charts + source credit!",
+      "critiqueCriteria": "Never distort bar heights or overload 30 tiny rainbow icons on one tall sheet!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is designing clear infographics?",
+        "Explain designing clear infographics"
+      ],
+      "searchKeywords": [
+        "designing clear infographics",
+        "visual communication",
+        "data layout"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_iconography_consistency",
+      "canonicalName": "Cohesive Icon System Rules",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Visual Communication",
+      "definition": "Quiet precision lending apps and slide decks unmistakable bespoke craftsmanship.",
+      "simpleExplanation": "Quiet precision lending apps and slide decks unmistakable bespoke craftsmanship.",
+      "detailedExplanation": "Quiet precision lending apps and slide decks unmistakable bespoke craftsmanship.\n\n**Design Principle:** UI / Graphic\n\n**Application / Ideation:** Match consistent stroke weight, corner radius, grid box & optical visual size!\n\n**Critique Criteria:** Avoid mixing chunky filled cartoons beside razor-thin wire icons!",
+      "practicalExample": "Applying **Cohesive Icon System Rules** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "UI / Graphic",
+      "ideationMethod": "Match consistent stroke weight, corner radius, grid box & optical visual size!",
+      "critiqueCriteria": "Avoid mixing chunky filled cartoons beside razor-thin wire icons!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is cohesive icon system rules?",
+        "Explain cohesive icon system rules"
+      ],
+      "searchKeywords": [
+        "cohesive icon system rules",
+        "visual communication",
+        "ui / graphic"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_packaging_design_basics",
+      "canonicalName": "Functional Packaging Design Principles",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Branding",
+      "definition": "Turns everyday parcels into delightful memorable brand touchpoints sustainably.",
+      "simpleExplanation": "Turns everyday parcels into delightful memorable brand touchpoints sustainably.",
+      "detailedExplanation": "Turns everyday parcels into delightful memorable brand touchpoints sustainably.\n\n**Design Principle:** Physical Design\n\n**Application / Ideation:** Protect item safely + shelf pop in 2 sec + clear honest label + eco-minimal materials!\n\n**Critique Criteria:** Verify unboxing feel AND clean recycling separation instructions.",
+      "practicalExample": "Applying **Functional Packaging Design Principles** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Physical Design",
+      "ideationMethod": "Protect item safely + shelf pop in 2 sec + clear honest label + eco-minimal materials!",
+      "critiqueCriteria": "Verify unboxing feel AND clean recycling separation instructions.",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is functional packaging design principles?",
+        "Explain functional packaging design principles"
+      ],
+      "searchKeywords": [
+        "functional packaging design principles",
+        "branding",
+        "physical design"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_poster_hierarchy_3sec",
+      "canonicalName": "The 3-Second Poster Readability Test",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Layout",
+      "definition": "Kills cluttered overcrowded flyer walls ensuring real people actually *remember* your event!",
+      "simpleExplanation": "Kills cluttered overcrowded flyer walls ensuring real people actually *remember* your event!",
+      "detailedExplanation": "Kills cluttered overcrowded flyer walls ensuring real people actually *remember* your event!\n\n**Design Principle:** Print / Event\n\n**Application / Ideation:** 3 ft/3 sec rule: Headline (what?) → Date/Place (when/where?) → Quick CTA/QR!\n\n**Critique Criteria:** Check legibility standing 3 meters back across a room!",
+      "practicalExample": "Applying **The 3-Second Poster Readability Test** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Print / Event",
+      "ideationMethod": "3 ft/3 sec rule: Headline (what?) → Date/Place (when/where?) → Quick CTA/QR!",
+      "critiqueCriteria": "Check legibility standing 3 meters back across a room!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is the 3-second poster readability test?",
+        "Explain the 3-second poster readability test"
+      ],
+      "searchKeywords": [
+        "the 3-second poster readability test",
+        "layout",
+        "print / event"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_scale_contrast_drama",
+      "canonicalName": "Dramatic Scale Contrast",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Design Principles",
+      "definition": "Instant editorial magazine poise from just two decisive size choices!",
+      "simpleExplanation": "Instant editorial magazine poise from just two decisive size choices!",
+      "detailedExplanation": "Instant editorial magazine poise from just two decisive size choices!\n\n**Design Principle:** Hierarchy\n\n**Application / Ideation:** Pair *genuinely bold large* headings beside *calm petite* metadata (3:1+ ratio!).\n\n**Critique Criteria:** Timid tiny bumps (18 pt vs 16 pt) look like messy accidents rather than design!",
+      "practicalExample": "Applying **Dramatic Scale Contrast** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Hierarchy",
+      "ideationMethod": "Pair *genuinely bold large* headings beside *calm petite* metadata (3:1+ ratio!).",
+      "critiqueCriteria": "Timid tiny bumps (18 pt vs 16 pt) look like messy accidents rather than design!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is dramatic scale contrast?",
+        "Explain dramatic scale contrast"
+      ],
+      "searchKeywords": [
+        "dramatic scale contrast",
+        "design principles",
+        "hierarchy"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_optical_vs_math_alignment",
+      "canonicalName": "Optical Alignment vs. Mathematical Center",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Design Principles",
+      "definition": "Subtle master craft separating good layouts from breathtaking perfection.",
+      "simpleExplanation": "Subtle master craft separating good layouts from breathtaking perfection.",
+      "detailedExplanation": "Subtle master craft separating good layouts from breathtaking perfection.\n\n**Design Principle:** Precision\n\n**Application / Ideation:** Triangles (like Play icons!) look lopsided centered mathematically—nudge 1–2 px toward point!\n\n**Critique Criteria:** Trust calm trained human eyes alongside ruler coordinates!",
+      "practicalExample": "Applying **Optical Alignment vs. Mathematical Center** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Precision",
+      "ideationMethod": "Triangles (like Play icons!) look lopsided centered mathematically—nudge 1–2 px toward point!",
+      "critiqueCriteria": "Trust calm trained human eyes alongside ruler coordinates!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is optical alignment vs. mathematical center?",
+        "Explain optical alignment vs. mathematical center"
+      ],
+      "searchKeywords": [
+        "optical alignment vs. mathematical center",
+        "design principles",
+        "precision"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_color_accessibility_daltonism",
+      "canonicalName": "Designing Colorblind-Safe Palettes",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Color Theory",
+      "definition": "Includes ~8% of male viewers effortlessly while making dashboards cleaner for *everyone*!",
+      "simpleExplanation": "Includes ~8% of male viewers effortlessly while making dashboards cleaner for *everyone*!",
+      "detailedExplanation": "Includes ~8% of male viewers effortlessly while making dashboards cleaner for *everyone*!\n\n**Design Principle:** Accessibility\n\n**Application / Ideation:** Never signal status using *red vs. green alone*—pair color + icon/label/pattern!\n\n**Critique Criteria:** Preview charts inside grayscale or deuteranopia simulators regularly!",
+      "practicalExample": "Applying **Designing Colorblind-Safe Palettes** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Accessibility",
+      "ideationMethod": "Never signal status using *red vs. green alone*—pair color + icon/label/pattern!",
+      "critiqueCriteria": "Preview charts inside grayscale or deuteranopia simulators regularly!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is designing colorblind-safe palettes?",
+        "Explain designing colorblind-safe palettes"
+      ],
+      "searchKeywords": [
+        "designing colorblind-safe palettes",
+        "color theory",
+        "accessibility"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_minimalism_vs_emptiness",
+      "canonicalName": "Thoughtful Minimalism vs. Confusing Emptiness",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Design Principles",
+      "definition": "Celebrates intentional calm simplicity rather than stark cold puzzles!",
+      "simpleExplanation": "Celebrates intentional calm simplicity rather than stark cold puzzles!",
+      "detailedExplanation": "Celebrates intentional calm simplicity rather than stark cold puzzles!\n\n**Design Principle:** Balance\n\n**Application / Ideation:** Trim decorative *noise*—NEVER strip helpful labels or clear affordances!\n\n**Critique Criteria:** Simple clarity serves users; hiding mystery buttons hurts usability!",
+      "practicalExample": "Applying **Thoughtful Minimalism vs. Confusing Emptiness** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Balance",
+      "ideationMethod": "Trim decorative *noise*—NEVER strip helpful labels or clear affordances!",
+      "critiqueCriteria": "Simple clarity serves users; hiding mystery buttons hurts usability!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is thoughtful minimalism vs. confusing emptiness?",
+        "Explain thoughtful minimalism vs. confusing emptiness"
+      ],
+      "searchKeywords": [
+        "thoughtful minimalism vs. confusing emptiness",
+        "design principles",
+        "balance"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_pattern_texture_depth",
+      "canonicalName": "Adding Subtle Texture & Tactile Warmth",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Digital Art",
+      "definition": "Injects human handcrafted soul into crisp modern digital graphics.",
+      "simpleExplanation": "Injects human handcrafted soul into crisp modern digital graphics.",
+      "detailedExplanation": "Injects human handcrafted soul into crisp modern digital graphics.\n\n**Design Principle:** Surface\n\n**Application / Ideation:** Delicate paper grain, halftone dots, or soft organic shadows warm sterile flat vectors!\n\n**Critique Criteria:** Keep subtle (5–15% opacity) so text stays crisp effortlessly!",
+      "practicalExample": "Applying **Adding Subtle Texture & Tactile Warmth** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Surface",
+      "ideationMethod": "Delicate paper grain, halftone dots, or soft organic shadows warm sterile flat vectors!",
+      "critiqueCriteria": "Keep subtle (5–15% opacity) so text stays crisp effortlessly!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is adding subtle texture & tactile warmth?",
+        "Explain adding subtle texture & tactile warmth"
+      ],
+      "searchKeywords": [
+        "adding subtle texture & tactile warmth",
+        "digital art",
+        "surface"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_vector_vs_raster",
+      "canonicalName": "Vector (SVG/AI) vs. Raster (PNG/JPG)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Graphic Design",
+      "definition": "Saves endless pixelated print banners and fuzzy avatar regrets!",
+      "simpleExplanation": "Saves endless pixelated print banners and fuzzy avatar regrets!",
+      "detailedExplanation": "Saves endless pixelated print banners and fuzzy avatar regrets!\n\n**Design Principle:** Formats\n\n**Application / Ideation:** **Vector** = math paths scaling infinitely razor-sharp (logos, icons). **Raster** = pixel grids (photos).\n\n**Critique Criteria:** Never save a crisp logo solely as a blurry low-res JPG!",
+      "practicalExample": "Applying **Vector (SVG/AI) vs. Raster (PNG/JPG)** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Formats",
+      "ideationMethod": "**Vector** = math paths scaling infinitely razor-sharp (logos, icons). **Raster** = pixel grids (photos).",
+      "critiqueCriteria": "Never save a crisp logo solely as a blurry low-res JPG!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is vector (svg/ai) vs. raster (png/jpg)?",
+        "Explain vector (svg/ai) vs. raster (png/jpg)"
+      ],
+      "searchKeywords": [
+        "vector (svg/ai) vs. raster (png/jpg)",
+        "graphic design",
+        "formats"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_dpi_ppi_print_web",
+      "canonicalName": "PPI (Screens) vs. DPI (Print Resolution)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Graphic Design",
+      "definition": "Prevents fuzzy jagged prints right before big launches and exhibitions.",
+      "simpleExplanation": "Prevents fuzzy jagged prints right before big launches and exhibitions.",
+      "detailedExplanation": "Prevents fuzzy jagged prints right before big launches and exhibitions.\n\n**Design Principle:** Production\n\n**Application / Ideation:** Web graphics: 72–144 ppi @ 1x/2x px; Print posters/books: **300 DPI** at actual physical size + bleed!\n\n**Critique Criteria:** Include ~3 mm **bleed margin** so trimmed edges never flash awkward white strips!",
+      "practicalExample": "Applying **PPI (Screens) vs. DPI (Print Resolution)** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Production",
+      "ideationMethod": "Web graphics: 72–144 ppi @ 1x/2x px; Print posters/books: **300 DPI** at actual physical size + bleed!",
+      "critiqueCriteria": "Include ~3 mm **bleed margin** so trimmed edges never flash awkward white strips!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is ppi (screens) vs. dpi (print resolution)?",
+        "Explain ppi (screens) vs. dpi (print resolution)"
+      ],
+      "searchKeywords": [
+        "ppi (screens) vs. dpi (print resolution)",
+        "graphic design",
+        "production"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_visual_rhythm_repetition",
+      "canonicalName": "Visual Rhythm (Regular, Alternating, Progressive)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Design Principles",
+      "definition": "Creates instant unmistakable trust—consistency whispers \"crafted with care.\"",
+      "simpleExplanation": "Creates instant unmistakable trust—consistency whispers \"crafted with care.\"",
+      "detailedExplanation": "Creates instant unmistakable trust—consistency whispers \"crafted with care.\"\n\n**Design Principle:** Flow\n\n**Application / Ideation:** Repeat calm card grids, margins, and corner radii smoothly down scrolling pages.\n\n**Critique Criteria:** Visual music makes long websites feel cohesive and soothing rather than chaotic.",
+      "practicalExample": "Applying **Visual Rhythm (Regular, Alternating, Progressive)** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Flow",
+      "ideationMethod": "Repeat calm card grids, margins, and corner radii smoothly down scrolling pages.",
+      "critiqueCriteria": "Visual music makes long websites feel cohesive and soothing rather than chaotic.",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is visual rhythm (regular, alternating, progressive)?",
+        "Explain visual rhythm (regular, alternating, progressive)"
+      ],
+      "searchKeywords": [
+        "visual rhythm (regular, alternating, progressive)",
+        "design principles",
+        "flow"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_divergent_vs_convergent",
+      "canonicalName": "Divergent vs. Convergent Creative Thinking",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Ideation & Process",
+      "definition": "Core secret separating productive creative teams from endless exhausting debate loops.",
+      "simpleExplanation": "Core secret separating productive creative teams from endless exhausting debate loops.",
+      "detailedExplanation": "Core secret separating productive creative teams from endless exhausting debate loops.\n\n**Design Principle:** Workflow\n\n**Application / Ideation:** First *widen* freely without judgment (explore 20 ideas); THEN *narrow* sharply with criteria!\n\n**Critique Criteria:** Mixing both simultaneously strangles fresh ideas prematurely!",
+      "practicalExample": "Applying **Divergent vs. Convergent Creative Thinking** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Workflow",
+      "ideationMethod": "First *widen* freely without judgment (explore 20 ideas); THEN *narrow* sharply with criteria!",
+      "critiqueCriteria": "Mixing both simultaneously strangles fresh ideas prematurely!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is divergent vs. convergent creative thinking?",
+        "Explain divergent vs. convergent creative thinking"
+      ],
+      "searchKeywords": [
+        "divergent vs. convergent creative thinking",
+        "ideation & process",
+        "workflow"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_character_silhouette_art",
+      "canonicalName": "Strong Character Design Silhouettes",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Illustration",
+      "definition": "Classic animation magic powering unforgettable iconic heroes worldwide!",
+      "simpleExplanation": "Classic animation magic powering unforgettable iconic heroes worldwide!",
+      "detailedExplanation": "Classic animation magic powering unforgettable iconic heroes worldwide!\n\n**Design Principle:** Concept Art\n\n**Application / Ideation:** Fill your drawn character solid black—still instantly recognizable by shape alone?\n\n**Critique Criteria:** Pair expressive varied proportions (tall/angular vs. round/warm) to whisper personality!",
+      "practicalExample": "Applying **Strong Character Design Silhouettes** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Concept Art",
+      "ideationMethod": "Fill your drawn character solid black—still instantly recognizable by shape alone?",
+      "critiqueCriteria": "Pair expressive varied proportions (tall/angular vs. round/warm) to whisper personality!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is strong character design silhouettes?",
+        "Explain strong character design silhouettes"
+      ],
+      "searchKeywords": [
+        "strong character design silhouettes",
+        "illustration",
+        "concept art"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_shape_psychology",
+      "canonicalName": "Basic Shape Psychology (Circle, Square, Triangle)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Visual Communication",
+      "definition": "Silent subconscious vocabulary understood instantly across every culture!",
+      "simpleExplanation": "Silent subconscious vocabulary understood instantly across every culture!",
+      "detailedExplanation": "Silent subconscious vocabulary understood instantly across every culture!\n\n**Design Principle:** Semiotics\n\n**Application / Ideation:** Circles = warm/friendly/unity; Squares = sturdy/trustworthy; Triangles = energetic/dynamic/direction!\n\n**Critique Criteria:** Align icon corners & logo geometry naturally to desired brand emotion!",
+      "practicalExample": "Applying **Basic Shape Psychology (Circle, Square, Triangle)** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Semiotics",
+      "ideationMethod": "Circles = warm/friendly/unity; Squares = sturdy/trustworthy; Triangles = energetic/dynamic/direction!",
+      "critiqueCriteria": "Align icon corners & logo geometry naturally to desired brand emotion!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is basic shape psychology (circle, square, triangle)?",
+        "Explain basic shape psychology (circle, square, triangle)"
+      ],
+      "searchKeywords": [
+        "basic shape psychology (circle, square, triangle)",
+        "visual communication",
+        "semiotics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_iterative_thumbnailing",
+      "canonicalName": "Thumbnail Sketching Before Final Rendering",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Illustration",
+      "definition": "Single biggest time-saver used by veteran storyboarders, painters, and UI designers.",
+      "simpleExplanation": "Single biggest time-saver used by veteran storyboarders, painters, and UI designers.",
+      "detailedExplanation": "Single biggest time-saver used by veteran storyboarders, painters, and UI designers.\n\n**Design Principle:** Process\n\n**Application / Ideation:** Draw 6 tiny 2-inch rough composition boxes in 5 minutes before detailing!\n\n**Critique Criteria:** Catch boring flat angles early when redoing takes 10 seconds instead of 10 hours!",
+      "practicalExample": "Applying **Thumbnail Sketching Before Final Rendering** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Process",
+      "ideationMethod": "Draw 6 tiny 2-inch rough composition boxes in 5 minutes before detailing!",
+      "critiqueCriteria": "Catch boring flat angles early when redoing takes 10 seconds instead of 10 hours!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is thumbnail sketching before final rendering?",
+        "Explain thumbnail sketching before final rendering"
+      ],
+      "searchKeywords": [
+        "thumbnail sketching before final rendering",
+        "illustration",
+        "process"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_color_palette_moods",
+      "canonicalName": "Emotional Associations of Colors (Context-Aware!)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Color Theory",
+      "definition": "Respectful nuance prevents awkward cross-cultural branding blunders.",
+      "simpleExplanation": "Respectful nuance prevents awkward cross-cultural branding blunders.",
+      "detailedExplanation": "Respectful nuance prevents awkward cross-cultural branding blunders.\n\n**Design Principle:** Psychology\n\n**Application / Ideation:** Blue (trust/calm), Green (growth/nature), Amber (warmth/joy), Red (urgency/passion), Violet (imagination).\n\n**Critique Criteria:** Always verify regional meanings—white signals purity in some cultures, mourning in others!",
+      "practicalExample": "Applying **Emotional Associations of Colors (Context-Aware!)** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Psychology",
+      "ideationMethod": "Blue (trust/calm), Green (growth/nature), Amber (warmth/joy), Red (urgency/passion), Violet (imagination).",
+      "critiqueCriteria": "Always verify regional meanings—white signals purity in some cultures, mourning in others!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is emotional associations of colors (context-aware!)?",
+        "Explain emotional associations of colors (context-aware!)"
+      ],
+      "searchKeywords": [
+        "emotional associations of colors (context-aware!)",
+        "color theory",
+        "psychology"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_swiss_design_grid",
+      "canonicalName": "Swiss / International Typographic Style",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Layout",
+      "definition": "Century-old modernist foundation still shaping nearly every sleek app interface today.",
+      "simpleExplanation": "Century-old modernist foundation still shaping nearly every sleek app interface today.",
+      "detailedExplanation": "Century-old modernist foundation still shaping nearly every sleek app interface today.\n\n**Design Principle:** Movement\n\n**Application / Ideation:** Asymmetric math grids, crisp sans-serif type, clean photography & generous white space!\n\n**Critique Criteria:** Timeless clarity shining effortlessly across wayfinding signs, tech docs & modern web.",
+      "practicalExample": "Applying **Swiss / International Typographic Style** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Movement",
+      "ideationMethod": "Asymmetric math grids, crisp sans-serif type, clean photography & generous white space!",
+      "critiqueCriteria": "Timeless clarity shining effortlessly across wayfinding signs, tech docs & modern web.",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is swiss / international typographic style?",
+        "Explain swiss / international typographic style"
+      ],
+      "searchKeywords": [
+        "swiss / international typographic style",
+        "layout",
+        "movement"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_bauhaus_form_function",
+      "canonicalName": "Form Follows Function Principle",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Design Principles",
+      "definition": "Enduring North Star uniting architecture, industrial design, UI/UX, and product craft.",
+      "simpleExplanation": "Enduring North Star uniting architecture, industrial design, UI/UX, and product craft.",
+      "detailedExplanation": "Enduring North Star uniting architecture, industrial design, UI/UX, and product craft.\n\n**Design Principle:** Philosophy\n\n**Application / Ideation:** Solve real human usefulness *first*; let genuine beauty arise naturally from honest simplicity!\n\n**Critique Criteria:** Never disguise confusing controls behind flashy decorative chrome!",
+      "practicalExample": "Applying **Form Follows Function Principle** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Philosophy",
+      "ideationMethod": "Solve real human usefulness *first*; let genuine beauty arise naturally from honest simplicity!",
+      "critiqueCriteria": "Never disguise confusing controls behind flashy decorative chrome!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is form follows function principle?",
+        "Explain form follows function principle"
+      ],
+      "searchKeywords": [
+        "form follows function principle",
+        "design principles",
+        "philosophy"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_negative_space_logos",
+      "canonicalName": "Clever Negative-Space Storytelling in Logos",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Logo Design",
+      "definition": "Delights sharp observers with an unforgettable joyful \"aha!\" smile!",
+      "simpleExplanation": "Delights sharp observers with an unforgettable joyful \"aha!\" smile!",
+      "detailedExplanation": "Delights sharp observers with an unforgettable joyful \"aha!\" smile!\n\n**Design Principle:** Craft\n\n**Application / Ideation:** Look for hidden harmonious shared shapes forming subtly between edges!\n\n**Critique Criteria:** Keep effortless—if viewers need 5 minutes of explaining, simplify gently!",
+      "practicalExample": "Applying **Clever Negative-Space Storytelling in Logos** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Craft",
+      "ideationMethod": "Look for hidden harmonious shared shapes forming subtly between edges!",
+      "critiqueCriteria": "Keep effortless—if viewers need 5 minutes of explaining, simplify gently!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is clever negative-space storytelling in logos?",
+        "Explain clever negative-space storytelling in logos"
+      ],
+      "searchKeywords": [
+        "clever negative-space storytelling in logos",
+        "logo design",
+        "craft"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_creative_steal_like_artist",
+      "canonicalName": "Ethical Visual Inspiration (Remix, Never Trace!)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Creative Process",
+      "definition": "Cultivates authentic evolving taste while respecting fellow creators fiercely!",
+      "simpleExplanation": "Cultivates authentic evolving taste while respecting fellow creators fiercely!",
+      "detailedExplanation": "Cultivates authentic evolving taste while respecting fellow creators fiercely!\n\n**Design Principle:** Ethics\n\n**Application / Ideation:** Blend traits from 3–5 unrelated sources (botany + architecture + retro maps) into fresh original voice!\n\n**Critique Criteria:** Never trace living artists’ work or claim stock templates as custom art.",
+      "practicalExample": "Applying **Ethical Visual Inspiration (Remix, Never Trace!)** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Ethics",
+      "ideationMethod": "Blend traits from 3–5 unrelated sources (botany + architecture + retro maps) into fresh original voice!",
+      "critiqueCriteria": "Never trace living artists’ work or claim stock templates as custom art.",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is ethical visual inspiration (remix, never trace!)?",
+        "Explain ethical visual inspiration (remix, never trace!)"
+      ],
+      "searchKeywords": [
+        "ethical visual inspiration (remix, never trace!)",
+        "creative process",
+        "ethics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_bleed_crop_safe_margins",
+      "canonicalName": "Print Bleed, Trim & Safe Margin Zones",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Layout",
+      "definition": "Eliminates heartbreaking chopped-off phone numbers and white sliver borders!",
+      "simpleExplanation": "Eliminates heartbreaking chopped-off phone numbers and white sliver borders!",
+      "detailedExplanation": "Eliminates heartbreaking chopped-off phone numbers and white sliver borders!\n\n**Design Principle:** Print Prep\n\n**Application / Ideation:** Extend full-bleed background photos past trim line; keep critical text comfortably *inside* safe margin!\n\n**Critique Criteria:** Verify PDF press export before printing 500 flyers!",
+      "practicalExample": "Applying **Print Bleed, Trim & Safe Margin Zones** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Print Prep",
+      "ideationMethod": "Extend full-bleed background photos past trim line; keep critical text comfortably *inside* safe margin!",
+      "critiqueCriteria": "Verify PDF press export before printing 500 flyers!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is print bleed, trim & safe margin zones?",
+        "Explain print bleed, trim & safe margin zones"
+      ],
+      "searchKeywords": [
+        "print bleed, trim & safe margin zones",
+        "layout",
+        "print prep"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_visual_story_arc_slides",
+      "canonicalName": "Visual Tension & Release Across Slide Decks",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Visual Communication",
+      "definition": "Keeps room eyes bright and curious smoothly through every chapter!",
+      "simpleExplanation": "Keeps room eyes bright and curious smoothly through every chapter!",
+      "detailedExplanation": "Keeps room eyes bright and curious smoothly through every chapter!\n\n**Design Principle:** Pacing\n\n**Application / Ideation:** Alternate airy full-bleed image moments with structured crisp 3-bullet grids.\n\n**Critique Criteria:** Monotonous identical walls of bullet slides glaze audiences over by slide 4!",
+      "practicalExample": "Applying **Visual Tension & Release Across Slide Decks** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Pacing",
+      "ideationMethod": "Alternate airy full-bleed image moments with structured crisp 3-bullet grids.",
+      "critiqueCriteria": "Monotonous identical walls of bullet slides glaze audiences over by slide 4!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is visual tension & release across slide decks?",
+        "Explain visual tension & release across slide decks"
+      ],
+      "searchKeywords": [
+        "visual tension & release across slide decks",
+        "visual communication",
+        "pacing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_contrast_types_design",
+      "canonicalName": "Five Ways to Create Visual Contrast",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Design Principles",
+      "definition": "Instant toolkit rescuing flat forgettable visuals!",
+      "simpleExplanation": "Instant toolkit rescuing flat forgettable visuals!",
+      "detailedExplanation": "Instant toolkit rescuing flat forgettable visuals!\n\n**Design Principle:** Hierarchy\n\n**Application / Ideation:** Size • Color/Value • Font Weight • Shape • Texture/Density!\n\n**Critique Criteria:** Try combining *two* crisp contrasts clearly rather than timid nudges!",
+      "practicalExample": "Applying **Five Ways to Create Visual Contrast** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Hierarchy",
+      "ideationMethod": "Size • Color/Value • Font Weight • Shape • Texture/Density!",
+      "critiqueCriteria": "Try combining *two* crisp contrasts clearly rather than timid nudges!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is five ways to create visual contrast?",
+        "Explain five ways to create visual contrast"
+      ],
+      "searchKeywords": [
+        "five ways to create visual contrast",
+        "design principles",
+        "hierarchy"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_design_systems_overview",
+      "canonicalName": "Introduction to Design Systems",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Design Process",
+      "definition": "Transforms heroic one-off designs into calm durable living product ecosystems.",
+      "simpleExplanation": "Transforms heroic one-off designs into calm durable living product ecosystems.",
+      "detailedExplanation": "Transforms heroic one-off designs into calm durable living product ecosystems.\n\n**Design Principle:** Scalability\n\n**Application / Ideation:** Shared reusable tokens (colors, spacing, type) + components + crisp usage rules!\n\n**Critique Criteria:** Speeds teams massively while eliminating mismatched rogue buttons!",
+      "practicalExample": "Applying **Introduction to Design Systems** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Scalability",
+      "ideationMethod": "Shared reusable tokens (colors, spacing, type) + components + crisp usage rules!",
+      "critiqueCriteria": "Speeds teams massively while eliminating mismatched rogue buttons!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is introduction to design systems?",
+        "Explain introduction to design systems"
+      ],
+      "searchKeywords": [
+        "introduction to design systems",
+        "design process",
+        "scalability"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_creative_constraints_design",
+      "canonicalName": "Embracing Two-Color / One-Font Design Challenges",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Creative Process",
+      "definition": "Fastest gym exercise leveling up visual taste sharply!",
+      "simpleExplanation": "Fastest gym exercise leveling up visual taste sharply!",
+      "detailedExplanation": "Fastest gym exercise leveling up visual taste sharply!\n\n**Design Principle:** Skill Drill\n\n**Application / Ideation:** Design one gorgeous poster using strictly 1 typeface + 2 colors + pure geometry!\n\n**Critique Criteria:** Forces mastery over spacing, scale & balance instead of hiding behind rainbow gradients!",
+      "practicalExample": "Applying **Embracing Two-Color / One-Font Design Challenges** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Skill Drill",
+      "ideationMethod": "Design one gorgeous poster using strictly 1 typeface + 2 colors + pure geometry!",
+      "critiqueCriteria": "Forces mastery over spacing, scale & balance instead of hiding behind rainbow gradients!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is embracing two-color / one-font design challenges?",
+        "Explain embracing two-color / one-font design challenges"
+      ],
+      "searchKeywords": [
+        "embracing two-color / one-font design challenges",
+        "creative process",
+        "skill drill"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_perspective_1_2_3_point",
+      "canonicalName": "1-Point, 2-Point & 3-Point Perspective",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Illustration",
+      "definition": "Unlocks believable grounded 3D architecture instantly on flat pages!",
+      "simpleExplanation": "Unlocks believable grounded 3D architecture instantly on flat pages!",
+      "detailedExplanation": "Unlocks believable grounded 3D architecture instantly on flat pages!\n\n**Design Principle:** Spatial Depth\n\n**Application / Ideation:** Lock horizon eye-line + vanishing points lightly before drawing buildings or rooms!\n\n**Critique Criteria:** 1-pt: hallway straight on; 2-pt: street corner; 3-pt: towering skyscraper drama!",
+      "practicalExample": "Applying **1-Point, 2-Point & 3-Point Perspective** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Spatial Depth",
+      "ideationMethod": "Lock horizon eye-line + vanishing points lightly before drawing buildings or rooms!",
+      "critiqueCriteria": "1-pt: hallway straight on; 2-pt: street corner; 3-pt: towering skyscraper drama!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is 1-point, 2-point & 3-point perspective?",
+        "Explain 1-point, 2-point & 3-point perspective"
+      ],
+      "searchKeywords": [
+        "1-point, 2-point & 3-point perspective",
+        "illustration",
+        "spatial depth"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_atmospheric_perspective",
+      "canonicalName": "Atmospheric (Aerial) Perspective",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Digital Art",
+      "definition": "Easy nature trick mimicking tiny air-haze scattering across real miles!",
+      "simpleExplanation": "Easy nature trick mimicking tiny air-haze scattering across real miles!",
+      "detailedExplanation": "Easy nature trick mimicking tiny air-haze scattering across real miles!\n\n**Design Principle:** Depth\n\n**Application / Ideation:** Distant mountains grow *lighter, softer, lower-contrast & slightly cooler/bluer*!\n\n**Critique Criteria:** Instant cinematic depth across landscapes, game backgrounds & book covers!",
+      "practicalExample": "Applying **Atmospheric (Aerial) Perspective** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Depth",
+      "ideationMethod": "Distant mountains grow *lighter, softer, lower-contrast & slightly cooler/bluer*!",
+      "critiqueCriteria": "Instant cinematic depth across landscapes, game backgrounds & book covers!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is atmospheric (aerial) perspective?",
+        "Explain atmospheric (aerial) perspective"
+      ],
+      "searchKeywords": [
+        "atmospheric (aerial) perspective",
+        "digital art",
+        "depth"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_color_value_grayscale_check",
+      "canonicalName": "The Grayscale Value Test",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Color Theory",
+      "definition": "Single fastest objective X-ray catching weak contrast instantly!",
+      "simpleExplanation": "Single fastest objective X-ray catching weak contrast instantly!",
+      "detailedExplanation": "Single fastest objective X-ray catching weak contrast instantly!\n\n**Design Principle:** Contrast Check\n\n**Application / Ideation:** Convert your finished design or painting strictly to **black & white**!\n\n**Critique Criteria:** If focal hero melts into the background, boost light-vs-dark value separation!",
+      "practicalExample": "Applying **The Grayscale Value Test** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Contrast Check",
+      "ideationMethod": "Convert your finished design or painting strictly to **black & white**!",
+      "critiqueCriteria": "If focal hero melts into the background, boost light-vs-dark value separation!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is the grayscale value test?",
+        "Explain the grayscale value test"
+      ],
+      "searchKeywords": [
+        "the grayscale value test",
+        "color theory",
+        "contrast check"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_aspect_ratios_guide",
+      "canonicalName": "Common Aspect Ratios Cheat-Sheet",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Layout",
+      "definition": "Prevents awkward sliced heads and cropped logos across platforms!",
+      "simpleExplanation": "Prevents awkward sliced heads and cropped logos across platforms!",
+      "detailedExplanation": "Prevents awkward sliced heads and cropped logos across platforms!\n\n**Design Principle:** Dimensions\n\n**Application / Ideation:** 1:1 (square), 4:5 (portrait feed), 16:9 (landscape video/slides), 9:16 (vertical reels/stories), A4/Letter (print).\n\n**Critique Criteria:** Design hero focus near center safe zone if repurposing across formats!",
+      "practicalExample": "Applying **Common Aspect Ratios Cheat-Sheet** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Dimensions",
+      "ideationMethod": "1:1 (square), 4:5 (portrait feed), 16:9 (landscape video/slides), 9:16 (vertical reels/stories), A4/Letter (print).",
+      "critiqueCriteria": "Design hero focus near center safe zone if repurposing across formats!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is common aspect ratios cheat-sheet?",
+        "Explain common aspect ratios cheat-sheet"
+      ],
+      "searchKeywords": [
+        "common aspect ratios cheat-sheet",
+        "layout",
+        "dimensions"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_mind_mapping_creative",
+      "canonicalName": "Visual Mind Mapping for Big Ideas",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Ideation & Process",
+      "definition": "Calm panoramic thinking canvas ideal for essays, campaigns, and thesis outlines!",
+      "simpleExplanation": "Calm panoramic thinking canvas ideal for essays, campaigns, and thesis outlines!",
+      "detailedExplanation": "Calm panoramic thinking canvas ideal for essays, campaigns, and thesis outlines!\n\n**Design Principle:** Brainstorming\n\n**Application / Ideation:** Center core topic → branch 4–6 bold main spokes → sprout quick twigs freely!\n\n**Critique Criteria:** Use color accents & tiny doodles unlocking associative sparks linear lists miss!",
+      "practicalExample": "Applying **Visual Mind Mapping for Big Ideas** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Brainstorming",
+      "ideationMethod": "Center core topic → branch 4–6 bold main spokes → sprout quick twigs freely!",
+      "critiqueCriteria": "Use color accents & tiny doodles unlocking associative sparks linear lists miss!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is visual mind mapping for big ideas?",
+        "Explain visual mind mapping for big ideas"
+      ],
+      "searchKeywords": [
+        "visual mind mapping for big ideas",
+        "ideation & process",
+        "brainstorming"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_design_critique_sandwich_alt",
+      "canonicalName": "Goal-First Critique Questions",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Design Process",
+      "definition": "Builds brave thriving creative cultures welcoming honest refinement.",
+      "simpleExplanation": "Builds brave thriving creative cultures welcoming honest refinement.",
+      "detailedExplanation": "Builds brave thriving creative cultures welcoming honest refinement.\n\n**Design Principle:** Feedback\n\n**Application / Ideation:** 1. What goal is this trying to solve? 2. What’s working strongly? 3. What distracts or confuses?\n\n**Critique Criteria:** Keep praise sincere and critiques kindly actionable!",
+      "practicalExample": "Applying **Goal-First Critique Questions** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Feedback",
+      "ideationMethod": "1. What goal is this trying to solve? 2. What’s working strongly? 3. What distracts or confuses?",
+      "critiqueCriteria": "Keep praise sincere and critiques kindly actionable!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is goal-first critique questions?",
+        "Explain goal-first critique questions"
+      ],
+      "searchKeywords": [
+        "goal-first critique questions",
+        "design process",
+        "feedback"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_creative_rest_incubation",
+      "canonicalName": "Incubation Effect (Why Breaks Spark Ideas)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Creative Process",
+      "definition": "Rest isn’t laziness—it is literally half of creative brilliance!",
+      "simpleExplanation": "Rest isn’t laziness—it is literally half of creative brilliance!",
+      "detailedExplanation": "Rest isn’t laziness—it is literally half of creative brilliance!\n\n**Design Principle:** Psychology\n\n**Application / Ideation:** Step away for a quiet shower, walk, or nap after filling your head with research!\n\n**Critique Criteria:** Background diffuse memory links surprising fresh combos automatically!",
+      "practicalExample": "Applying **Incubation Effect (Why Breaks Spark Ideas)** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Psychology",
+      "ideationMethod": "Step away for a quiet shower, walk, or nap after filling your head with research!",
+      "critiqueCriteria": "Background diffuse memory links surprising fresh combos automatically!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is incubation effect (why breaks spark ideas)?",
+        "Explain incubation effect (why breaks spark ideas)"
+      ],
+      "searchKeywords": [
+        "incubation effect (why breaks spark ideas)",
+        "creative process",
+        "psychology"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_editorial_drop_caps",
+      "canonicalName": "Editorial Pull Quotes & Drop Caps",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Layout",
+      "definition": "Classic magazine warmth translating effortlessly into blogs and case studies.",
+      "simpleExplanation": "Classic magazine warmth translating effortlessly into blogs and case studies.",
+      "detailedExplanation": "Classic magazine warmth translating effortlessly into blogs and case studies.\n\n**Design Principle:** Publishing\n\n**Application / Ideation:** Float crisp giant opening letter OR punchy highlighted 1-line pull quote.\n\n**Critique Criteria:** Guides skimmers directly inside long articles inviting full deep reading!",
+      "practicalExample": "Applying **Editorial Pull Quotes & Drop Caps** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Publishing",
+      "ideationMethod": "Float crisp giant opening letter OR punchy highlighted 1-line pull quote.",
+      "critiqueCriteria": "Guides skimmers directly inside long articles inviting full deep reading!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is editorial pull quotes & drop caps?",
+        "Explain editorial pull quotes & drop caps"
+      ],
+      "searchKeywords": [
+        "editorial pull quotes & drop caps",
+        "layout",
+        "publishing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_brand_voice_archetypes",
+      "canonicalName": "Defining Brand Voice (3–4 Paired Traits)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Branding",
+      "definition": "Turns vague adjectives into practical crisp copy guidance every writer follows smoothly.",
+      "simpleExplanation": "Turns vague adjectives into practical crisp copy guidance every writer follows smoothly.",
+      "detailedExplanation": "Turns vague adjectives into practical crisp copy guidance every writer follows smoothly.\n\n**Design Principle:** Verbal Identity\n\n**Application / Ideation:** \"Warm, *not* cheesy • Clear, *not* cold • Playful, *not* chaotic.\"\n\n**Critique Criteria:** Explicit *not* boundaries prevent extreme off-tone jokes!",
+      "practicalExample": "Applying **Defining Brand Voice (3–4 Paired Traits)** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Verbal Identity",
+      "ideationMethod": "\"Warm, *not* cheesy • Clear, *not* cold • Playful, *not* chaotic.\"",
+      "critiqueCriteria": "Explicit *not* boundaries prevent extreme off-tone jokes!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is defining brand voice (3–4 paired traits)?",
+        "Explain defining brand voice (3–4 paired traits)"
+      ],
+      "searchKeywords": [
+        "defining brand voice (3–4 paired traits)",
+        "branding",
+        "verbal identity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_visual_story_pacing_comics",
+      "canonicalName": "Panel Pacing in Comics & Storyboards",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Illustration",
+      "definition": "Pure cinematic time-control printed cleanly onto flat paper!",
+      "simpleExplanation": "Pure cinematic time-control printed cleanly onto flat paper!",
+      "detailedExplanation": "Pure cinematic time-control printed cleanly onto flat paper!\n\n**Design Principle:** Sequential\n\n**Application / Ideation:** Tight narrow panels = fast ticks; wide sweeping borderless panels = calm timeless awe!\n\n**Critique Criteria:** Gutter space between frames lets readers’ imaginations fill motion magically!",
+      "practicalExample": "Applying **Panel Pacing in Comics & Storyboards** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Sequential",
+      "ideationMethod": "Tight narrow panels = fast ticks; wide sweeping borderless panels = calm timeless awe!",
+      "critiqueCriteria": "Gutter space between frames lets readers’ imaginations fill motion magically!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is panel pacing in comics & storyboards?",
+        "Explain panel pacing in comics & storyboards"
+      ],
+      "searchKeywords": [
+        "panel pacing in comics & storyboards",
+        "illustration",
+        "sequential"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_design_documentation_hand",
+      "canonicalName": "Clean Design Handoff Notes",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Design Process",
+      "definition": "Saves hours of frustrated developer back-and-forth during product launches!",
+      "simpleExplanation": "Saves hours of frustrated developer back-and-forth during product launches!",
+      "detailedExplanation": "Saves hours of frustrated developer back-and-forth during product launches!\n\n**Design Principle:** Collaboration\n\n**Application / Ideation:** Document hover/active/empty/error states + responsive breakpoints + export formats!\n\n**Critique Criteria:** Anticipate real edge cases (long translated text, missing photos)!",
+      "practicalExample": "Applying **Clean Design Handoff Notes** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Collaboration",
+      "ideationMethod": "Document hover/active/empty/error states + responsive breakpoints + export formats!",
+      "critiqueCriteria": "Anticipate real edge cases (long translated text, missing photos)!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is clean design handoff notes?",
+        "Explain clean design handoff notes"
+      ],
+      "searchKeywords": [
+        "clean design handoff notes",
+        "design process",
+        "collaboration"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_color_palette_dark_mode",
+      "canonicalName": "Adapting Palettes Thoughtfully for Dark Mode",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Color Theory",
+      "definition": "Protects comfortable midnight reading while preserving calm unmistakable brand identity!",
+      "simpleExplanation": "Protects comfortable midnight reading while preserving calm unmistakable brand identity!",
+      "detailedExplanation": "Protects comfortable midnight reading while preserving calm unmistakable brand identity!\n\n**Design Principle:** UI Craft\n\n**Application / Ideation:** Use deep charcoal/plum (not harsh pure `#000000`?) + slightly *desaturated* lighter accents!\n\n**Critique Criteria:** Watch glowing neon eye fatigue on dark backgrounds!",
+      "practicalExample": "Applying **Adapting Palettes Thoughtfully for Dark Mode** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "UI Craft",
+      "ideationMethod": "Use deep charcoal/plum (not harsh pure `#000000`?) + slightly *desaturated* lighter accents!",
+      "critiqueCriteria": "Watch glowing neon eye fatigue on dark backgrounds!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is adapting palettes thoughtfully for dark mode?",
+        "Explain adapting palettes thoughtfully for dark mode"
+      ],
+      "searchKeywords": [
+        "adapting palettes thoughtfully for dark mode",
+        "color theory",
+        "ui craft"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_creative_portfolio_curate",
+      "canonicalName": "Curating a Strong Creative Portfolio",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Design Process",
+      "definition": "Proves strategic creative thinking recruiters and clients eagerly hire!",
+      "simpleExplanation": "Proves strategic creative thinking recruiters and clients eagerly hire!",
+      "detailedExplanation": "Proves strategic creative thinking recruiters and clients eagerly hire!\n\n**Design Principle:** Career\n\n**Application / Ideation:** Show **4–6 proud thoughtful case studies** explaining *problem → process → final → outcome*!\n\n**Critique Criteria:** Quality crushes bloated archives of 30 rushed school sketches!",
+      "practicalExample": "Applying **Curating a Strong Creative Portfolio** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Career",
+      "ideationMethod": "Show **4–6 proud thoughtful case studies** explaining *problem → process → final → outcome*!",
+      "critiqueCriteria": "Quality crushes bloated archives of 30 rushed school sketches!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is curating a strong creative portfolio?",
+        "Explain curating a strong creative portfolio"
+      ],
+      "searchKeywords": [
+        "curating a strong creative portfolio",
+        "design process",
+        "career"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_design_summary",
+      "canonicalName": "Timeless Principles of Great Visual Design",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Design Principles",
+      "definition": "Shared timeless compass guiding posters, brand books, UI systems, and visual stories alike.",
+      "simpleExplanation": "Shared timeless compass guiding posters, brand books, UI systems, and visual stories alike.",
+      "detailedExplanation": "Shared timeless compass guiding posters, brand books, UI systems, and visual stories alike.\n\n**Design Principle:** Summary\n\n**Application / Ideation:** Hierarchy • Alignment • Contrast • Space • Consistency • Empathy\n\n**Critique Criteria:** Serve clarity first, honor breathing room, verify contrast objectively, delight softly!",
+      "practicalExample": "Applying **Timeless Principles of Great Visual Design** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Summary",
+      "ideationMethod": "Hierarchy • Alignment • Contrast • Space • Consistency • Empathy",
+      "critiqueCriteria": "Serve clarity first, honor breathing room, verify contrast objectively, delight softly!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is timeless principles of great visual design?",
+        "Explain timeless principles of great visual design"
+      ],
+      "searchKeywords": [
+        "timeless principles of great visual design",
+        "design principles",
+        "summary"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_color_harmony_split_comp",
+      "canonicalName": "Split-Complementary Color Scheme",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Color Theory",
+      "definition": "Smart designer’s favorite trick for lively yet sophisticated palettes!",
+      "simpleExplanation": "Smart designer’s favorite trick for lively yet sophisticated palettes!",
+      "detailedExplanation": "Smart designer’s favorite trick for lively yet sophisticated palettes!\n\n**Design Principle:** Harmony\n\n**Application / Ideation:** Pick 1 base hue + the *two neighbors* flanking its direct opposite!\n\n**Critique Criteria:** Dynamic punchy contrast softer and far easier to balance than harsh direct opposites!",
+      "practicalExample": "Applying **Split-Complementary Color Scheme** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Harmony",
+      "ideationMethod": "Pick 1 base hue + the *two neighbors* flanking its direct opposite!",
+      "critiqueCriteria": "Dynamic punchy contrast softer and far easier to balance than harsh direct opposites!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is split-complementary color scheme?",
+        "Explain split-complementary color scheme"
+      ],
+      "searchKeywords": [
+        "split-complementary color scheme",
+        "color theory",
+        "harmony"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_color_triadic_tetradic",
+      "canonicalName": "Triadic & Tetradic Palettes",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Color Theory",
+      "definition": "Balances exuberant diversity without chaotic clashes.",
+      "simpleExplanation": "Balances exuberant diversity without chaotic clashes.",
+      "detailedExplanation": "Balances exuberant diversity without chaotic clashes.\n\n**Design Principle:** Harmony\n\n**Application / Ideation:** Three evenly spaced wheel hues (let *one* dominate ~70%, whisper the other two!).\n\n**Critique Criteria:** High playful energy perfect for kids, festivals, and bold creative studios!",
+      "practicalExample": "Applying **Triadic & Tetradic Palettes** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Harmony",
+      "ideationMethod": "Three evenly spaced wheel hues (let *one* dominate ~70%, whisper the other two!).",
+      "critiqueCriteria": "High playful energy perfect for kids, festivals, and bold creative studios!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is triadic & tetradic palettes?",
+        "Explain triadic & tetradic palettes"
+      ],
+      "searchKeywords": [
+        "triadic & tetradic palettes",
+        "color theory",
+        "harmony"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_color_monochromatic",
+      "canonicalName": "Monochromatic Palette Power",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Color Theory",
+      "definition": "Effortless elegance across portfolios, tech landings, and luxury packaging.",
+      "simpleExplanation": "Effortless elegance across portfolios, tech landings, and luxury packaging.",
+      "detailedExplanation": "Effortless elegance across portfolios, tech landings, and luxury packaging.\n\n**Design Principle:** Harmony\n\n**Application / Ideation:** Single base hue spanning airy pastel tint through rich midnight shade!\n\n**Critique Criteria:** Zero clash risk—instant sleek architectural calm!",
+      "practicalExample": "Applying **Monochromatic Palette Power** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Harmony",
+      "ideationMethod": "Single base hue spanning airy pastel tint through rich midnight shade!",
+      "critiqueCriteria": "Zero clash risk—instant sleek architectural calm!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is monochromatic palette power?",
+        "Explain monochromatic palette power"
+      ],
+      "searchKeywords": [
+        "monochromatic palette power",
+        "color theory",
+        "harmony"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_color_accents_semantic",
+      "canonicalName": "Semantic Colors (Success, Warning, Error, Info)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Color Theory",
+      "definition": "Reduces cognitive stress instantly inside dashboards and apps.",
+      "simpleExplanation": "Reduces cognitive stress instantly inside dashboards and apps.",
+      "detailedExplanation": "Reduces cognitive stress instantly inside dashboards and apps.\n\n**Design Principle:** UI Systems\n\n**Application / Ideation:** Consistent calm green/amber/crimson/blue cues paired with clear icons & text!\n\n**Critique Criteria:** Never overload your marketing brand crimson onto scary error alerts accidentally!",
+      "practicalExample": "Applying **Semantic Colors (Success, Warning, Error, Info)** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "UI Systems",
+      "ideationMethod": "Consistent calm green/amber/crimson/blue cues paired with clear icons & text!",
+      "critiqueCriteria": "Never overload your marketing brand crimson onto scary error alerts accidentally!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is semantic colors (success, warning, error, info)?",
+        "Explain semantic colors (success, warning, error, info)"
+      ],
+      "searchKeywords": [
+        "semantic colors (success, warning, error, info)",
+        "color theory",
+        "ui systems"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_whitespace_macro_micro",
+      "canonicalName": "Macro vs. Micro White Space",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Layout",
+      "definition": "Twin invisible lungs giving designs effortless readable serenity!",
+      "simpleExplanation": "Twin invisible lungs giving designs effortless readable serenity!",
+      "detailedExplanation": "Twin invisible lungs giving designs effortless readable serenity!\n\n**Design Principle:** Spacing\n\n**Application / Ideation:** **Macro**: broad outer margins & section gaps. **Micro**: crisp line-height & button padding!\n\n**Critique Criteria:** Fix cramped unreadable forms by loosening micro spacing first!",
+      "practicalExample": "Applying **Macro vs. Micro White Space** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Spacing",
+      "ideationMethod": "**Macro**: broad outer margins & section gaps. **Micro**: crisp line-height & button padding!",
+      "critiqueCriteria": "Fix cramped unreadable forms by loosening micro spacing first!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is macro vs. micro white space?",
+        "Explain macro vs. micro white space"
+      ],
+      "searchKeywords": [
+        "macro vs. micro white space",
+        "layout",
+        "spacing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_proximity_grouping_ui",
+      "canonicalName": "Grouping Related Controls Cleanly",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Layout",
+      "definition": "Zero-border elegance rooted straight in Gestalt psychology.",
+      "simpleExplanation": "Zero-border elegance rooted straight in Gestalt psychology.",
+      "detailedExplanation": "Zero-border elegance rooted straight in Gestalt psychology.\n\n**Design Principle:** UI Organization\n\n**Application / Ideation:** Place form labels *closer* to their own input than the field above!\n\n**Critique Criteria:** Prevents frantic guessing which checkbox belongs to which heading!",
+      "practicalExample": "Applying **Grouping Related Controls Cleanly** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "UI Organization",
+      "ideationMethod": "Place form labels *closer* to their own input than the field above!",
+      "critiqueCriteria": "Prevents frantic guessing which checkbox belongs to which heading!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is grouping related controls cleanly?",
+        "Explain grouping related controls cleanly"
+      ],
+      "searchKeywords": [
+        "grouping related controls cleanly",
+        "layout",
+        "ui organization"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_focal_entry_hero",
+      "canonicalName": "Designing Clean Hero Sections",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Layout",
+      "definition": "Earns calm curious scrolling inside the crucial opening 3 seconds!",
+      "simpleExplanation": "Earns calm curious scrolling inside the crucial opening 3 seconds!",
+      "detailedExplanation": "Earns calm curious scrolling inside the crucial opening 3 seconds!\n\n**Design Principle:** Web / Poster\n\n**Application / Ideation:** 1 clear benefit headline + 1 crisp subline + 1 primary button + 1 supporting visual!\n\n**Critique Criteria:** Strip 4 competing buttons and scrolling carousels right above the fold!",
+      "practicalExample": "Applying **Designing Clean Hero Sections** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Web / Poster",
+      "ideationMethod": "1 clear benefit headline + 1 crisp subline + 1 primary button + 1 supporting visual!",
+      "critiqueCriteria": "Strip 4 competing buttons and scrolling carousels right above the fold!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is designing clean hero sections?",
+        "Explain designing clean hero sections"
+      ],
+      "searchKeywords": [
+        "designing clean hero sections",
+        "layout",
+        "web / poster"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_design_reverse_engineer",
+      "canonicalName": "Analyzing Designs You Admire (Study Method)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Creative Process",
+      "definition": "Fastest self-guided art school right inside your browser!",
+      "simpleExplanation": "Fastest self-guided art school right inside your browser!",
+      "detailedExplanation": "Fastest self-guided art school right inside your browser!\n\n**Design Principle:** Learning\n\n**Application / Ideation:** Trace grid columns, measure font ratios & sample palette proportions of one beloved poster!\n\n**Critique Criteria:** Learn *why* beauty works structurally instead of blindly copying pixels!",
+      "practicalExample": "Applying **Analyzing Designs You Admire (Study Method)** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Learning",
+      "ideationMethod": "Trace grid columns, measure font ratios & sample palette proportions of one beloved poster!",
+      "critiqueCriteria": "Learn *why* beauty works structurally instead of blindly copying pixels!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is analyzing designs you admire (study method)?",
+        "Explain analyzing designs you admire (study method)"
+      ],
+      "searchKeywords": [
+        "analyzing designs you admire (study method)",
+        "creative process",
+        "learning"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_logo_scaling_stress_test",
+      "canonicalName": "Logo Stress-Testing Checklist",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Logo Design",
+      "definition": "Guarantees reliable iconic sparkle across every real-world medium!",
+      "simpleExplanation": "Guarantees reliable iconic sparkle across every real-world medium!",
+      "detailedExplanation": "Guarantees reliable iconic sparkle across every real-world medium!\n\n**Design Principle:** QA\n\n**Application / Ideation:** Tiny favicon? Inverted white-on-dark? Embroidery? Blurred at 20 feet? Square avatar crop?\n\n**Critique Criteria:** Spot hairline strokes that vanish instantly before launching publicly!",
+      "practicalExample": "Applying **Logo Stress-Testing Checklist** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "QA",
+      "ideationMethod": "Tiny favicon? Inverted white-on-dark? Embroidery? Blurred at 20 feet? Square avatar crop?",
+      "critiqueCriteria": "Spot hairline strokes that vanish instantly before launching publicly!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is logo stress-testing checklist?",
+        "Explain logo stress-testing checklist"
+      ],
+      "searchKeywords": [
+        "logo stress-testing checklist",
+        "logo design",
+        "qa"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_illustration_color_script",
+      "canonicalName": "Color Scripts for Multi-Scene Stories",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Digital Art",
+      "definition": "Secret planning gem borrowed straight from feature-animation art departments!",
+      "simpleExplanation": "Secret planning gem borrowed straight from feature-animation art departments!",
+      "detailedExplanation": "Secret planning gem borrowed straight from feature-animation art departments!\n\n**Design Principle:** Pacing\n\n**Application / Ideation:** Line tiny flat color swatches showing emotional mood progression across all chapters!\n\n**Critique Criteria:** Ensure climax feels visually distinct from quiet opening scenes!",
+      "practicalExample": "Applying **Color Scripts for Multi-Scene Stories** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Pacing",
+      "ideationMethod": "Line tiny flat color swatches showing emotional mood progression across all chapters!",
+      "critiqueCriteria": "Ensure climax feels visually distinct from quiet opening scenes!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is color scripts for multi-scene stories?",
+        "Explain color scripts for multi-scene stories"
+      ],
+      "searchKeywords": [
+        "color scripts for multi-scene stories",
+        "digital art",
+        "pacing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_design_iteration_versions",
+      "canonicalName": "Save Iterative Copies (`v1`, `v2`, `v3`)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Design Process",
+      "definition": "Fearless safety net encouraging bold creative leaps!",
+      "simpleExplanation": "Fearless safety net encouraging bold creative leaps!",
+      "detailedExplanation": "Fearless safety net encouraging bold creative leaps!\n\n**Design Principle:** Workflow\n\n**Application / Ideation:** Duplicate before major bold experiments—never destroy earlier gold!\n\n**Critique Criteria:** Clients often love crisp clean `v2` after exploring daring `v4`!",
+      "practicalExample": "Applying **Save Iterative Copies (`v1`, `v2`, `v3`)** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Workflow",
+      "ideationMethod": "Duplicate before major bold experiments—never destroy earlier gold!",
+      "critiqueCriteria": "Clients often love crisp clean `v2` after exploring daring `v4`!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is save iterative copies (`v1`, `v2`, `v3`)?",
+        "Explain save iterative copies (`v1`, `v2`, `v3`)"
+      ],
+      "searchKeywords": [
+        "save iterative copies (`v1`, `v2`, `v3`)",
+        "design process",
+        "workflow"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_visual_consistency_audit",
+      "canonicalName": "5-Minute Visual Consistency Audit",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Design Process",
+      "definition": "Final calm polish transforming student projects into dazzling pro deliverables!",
+      "simpleExplanation": "Final calm polish transforming student projects into dazzling pro deliverables!",
+      "detailedExplanation": "Final calm polish transforming student projects into dazzling pro deliverables!\n\n**Design Principle:** QA\n\n**Application / Ideation:** Check uniform button heights, aligned baselines, icon strokes, corner radii & color tokens!\n\n**Critique Criteria:** Small sloppy inconsistencies silently drain perceived quality & trust!",
+      "practicalExample": "Applying **5-Minute Visual Consistency Audit** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "QA",
+      "ideationMethod": "Check uniform button heights, aligned baselines, icon strokes, corner radii & color tokens!",
+      "critiqueCriteria": "Small sloppy inconsistencies silently drain perceived quality & trust!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is 5-minute visual consistency audit?",
+        "Explain 5-minute visual consistency audit"
+      ],
+      "searchKeywords": [
+        "5-minute visual consistency audit",
+        "design process",
+        "qa"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_brand_touchpoints_map",
+      "canonicalName": "Mapping All Brand Touchpoints",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Branding",
+      "definition": "Cohesive thoughtful craft turning happy users into loyal enthusiastic advocates!",
+      "simpleExplanation": "Cohesive thoughtful craft turning happy users into loyal enthusiastic advocates!",
+      "detailedExplanation": "Cohesive thoughtful craft turning happy users into loyal enthusiastic advocates!\n\n**Design Principle:** Holistic View\n\n**Application / Ideation:** Logo, website, onboarding email, support tone, invoice PDF, packaging & social replies!\n\n**Critique Criteria:** Delight often hides inside tiny forgotten corners (404 page, thank-you screen)!",
+      "practicalExample": "Applying **Mapping All Brand Touchpoints** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Holistic View",
+      "ideationMethod": "Logo, website, onboarding email, support tone, invoice PDF, packaging & social replies!",
+      "critiqueCriteria": "Delight often hides inside tiny forgotten corners (404 page, thank-you screen)!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is mapping all brand touchpoints?",
+        "Explain mapping all brand touchpoints"
+      ],
+      "searchKeywords": [
+        "mapping all brand touchpoints",
+        "branding",
+        "holistic view"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_typography_role_poster",
+      "canonicalName": "Expressive Display Type vs. Calm Body Type",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Layout",
+      "definition": "Keeps designs both memorable AND wonderfully kind on tired eyes!",
+      "simpleExplanation": "Keeps designs both memorable AND wonderfully kind on tired eyes!",
+      "detailedExplanation": "Keeps designs both memorable AND wonderfully kind on tired eyes!\n\n**Design Principle:** Type Pairing\n\n**Application / Ideation:** Let headline carry playful personality; keep long reading prose effortlessly calm & plain!\n\n**Critique Criteria:** Match historical/emotional flavor respectfully across pairings.",
+      "practicalExample": "Applying **Expressive Display Type vs. Calm Body Type** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Type Pairing",
+      "ideationMethod": "Let headline carry playful personality; keep long reading prose effortlessly calm & plain!",
+      "critiqueCriteria": "Match historical/emotional flavor respectfully across pairings.",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is expressive display type vs. calm body type?",
+        "Explain expressive display type vs. calm body type"
+      ],
+      "searchKeywords": [
+        "expressive display type vs. calm body type",
+        "layout",
+        "type pairing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_mood_contrast_lighting",
+      "canonicalName": "High-Key vs. Low-Key Visual Mood",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Composition",
+      "definition": "Transforms identical subject setups into wildly contrasting stories!",
+      "simpleExplanation": "Transforms identical subject setups into wildly contrasting stories!",
+      "detailedExplanation": "Transforms identical subject setups into wildly contrasting stories!\n\n**Design Principle:** Lighting Vibe\n\n**Application / Ideation:** **High-key**: bright airy low-shadow optimism; **Low-key**: moody dramatic deep-shadow intrigue!\n\n**Critique Criteria:** Align lighting style immediately with genre & emotional promise!",
+      "practicalExample": "Applying **High-Key vs. Low-Key Visual Mood** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Lighting Vibe",
+      "ideationMethod": "**High-key**: bright airy low-shadow optimism; **Low-key**: moody dramatic deep-shadow intrigue!",
+      "critiqueCriteria": "Align lighting style immediately with genre & emotional promise!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is high-key vs. low-key visual mood?",
+        "Explain high-key vs. low-key visual mood"
+      ],
+      "searchKeywords": [
+        "high-key vs. low-key visual mood",
+        "composition",
+        "lighting vibe"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_design_empathy_interview",
+      "canonicalName": "Asking Better User Discovery Questions",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Ideation & Process",
+      "definition": "Uncovers genuine painful needs saving months building unwanted features!",
+      "simpleExplanation": "Uncovers genuine painful needs saving months building unwanted features!",
+      "detailedExplanation": "Uncovers genuine painful needs saving months building unwanted features!\n\n**Design Principle:** UX Research\n\n**Application / Ideation:** Ask about *past real actions* (\"Show me the last time you...\") instead of hypothetical wishes!\n\n**Critique Criteria:** Avoid leading \"Would you love this shiny button?\" praise traps!",
+      "practicalExample": "Applying **Asking Better User Discovery Questions** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "UX Research",
+      "ideationMethod": "Ask about *past real actions* (\"Show me the last time you...\") instead of hypothetical wishes!",
+      "critiqueCriteria": "Avoid leading \"Would you love this shiny button?\" praise traps!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is asking better user discovery questions?",
+        "Explain asking better user discovery questions"
+      ],
+      "searchKeywords": [
+        "asking better user discovery questions",
+        "ideation & process",
+        "ux research"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_analog_sketch_warmup",
+      "canonicalName": "Two-Minute Paper Sketch Warm-Up",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Creative Process",
+      "definition": "Warms hand-eye creative flow effortlessly like musicians stretching scales!",
+      "simpleExplanation": "Warms hand-eye creative flow effortlessly like musicians stretching scales!",
+      "detailedExplanation": "Warms hand-eye creative flow effortlessly like musicians stretching scales!\n\n**Design Principle:** Habit\n\n**Application / Ideation:** Scribble loose lines, circles & quick gesture shapes before opening digital screens!\n\n**Critique Criteria:** Breaks stiff timid mouse perfectionism right from minute one!",
+      "practicalExample": "Applying **Two-Minute Paper Sketch Warm-Up** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Habit",
+      "ideationMethod": "Scribble loose lines, circles & quick gesture shapes before opening digital screens!",
+      "critiqueCriteria": "Breaks stiff timid mouse perfectionism right from minute one!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is two-minute paper sketch warm-up?",
+        "Explain two-minute paper sketch warm-up"
+      ],
+      "searchKeywords": [
+        "two-minute paper sketch warm-up",
+        "creative process",
+        "habit"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_visual_metaphor_icons",
+      "canonicalName": "Designing Clear Universal Icons",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Visual Communication",
+      "definition": "Cuts hesitation & guessing across international multilingual audiences!",
+      "simpleExplanation": "Cuts hesitation & guessing across international multilingual audiences!",
+      "detailedExplanation": "Cuts hesitation & guessing across international multilingual audiences!\n\n**Design Principle:** Clarity\n\n**Application / Ideation:** Favor familiar everyday metaphors (magnifying glass, home, trash bin, bell)!\n\n**Critique Criteria:** Always pair unfamiliar abstract icons with short crisp text labels!",
+      "practicalExample": "Applying **Designing Clear Universal Icons** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Clarity",
+      "ideationMethod": "Favor familiar everyday metaphors (magnifying glass, home, trash bin, bell)!",
+      "critiqueCriteria": "Always pair unfamiliar abstract icons with short crisp text labels!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is designing clear universal icons?",
+        "Explain designing clear universal icons"
+      ],
+      "searchKeywords": [
+        "designing clear universal icons",
+        "visual communication",
+        "clarity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_golden_minutes_creative",
+      "canonicalName": "Protecting Uninterrupted Deep Creative Time",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Creative Process",
+      "definition": "Simple lifestyle boundary unlocking your finest original work year after year!",
+      "simpleExplanation": "Simple lifestyle boundary unlocking your finest original work year after year!",
+      "detailedExplanation": "Simple lifestyle boundary unlocking your finest original work year after year!\n\n**Design Principle:** Focus\n\n**Application / Ideation:** Batch noisy notifications completely away during your daily 60-min maker block!\n\n**Critique Criteria:** Deep imagination needs quiet runway—fragmented pings yield shallow clones!",
+      "practicalExample": "Applying **Protecting Uninterrupted Deep Creative Time** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Focus",
+      "ideationMethod": "Batch noisy notifications completely away during your daily 60-min maker block!",
+      "critiqueCriteria": "Deep imagination needs quiet runway—fragmented pings yield shallow clones!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is protecting uninterrupted deep creative time?",
+        "Explain protecting uninterrupted deep creative time"
+      ],
+      "searchKeywords": [
+        "protecting uninterrupted deep creative time",
+        "creative process",
+        "focus"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_design_feedback_loop",
+      "canonicalName": "Short Prototype-Test-Learn Loops",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Ideation & Process",
+      "definition": "Humility + curiosity powering every beloved world-class product!",
+      "simpleExplanation": "Humility + curiosity powering every beloved world-class product!",
+      "detailedExplanation": "Humility + curiosity powering every beloved world-class product!\n\n**Design Principle:** Iteration\n\n**Application / Ideation:** Test scrappy clickable boxes *tomorrow* instead of hiding flawless pixels for 3 months!\n\n**Critique Criteria:** Tiny early course-corrections cost pennies compared to post-launch rewrites!",
+      "practicalExample": "Applying **Short Prototype-Test-Learn Loops** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Iteration",
+      "ideationMethod": "Test scrappy clickable boxes *tomorrow* instead of hiding flawless pixels for 3 months!",
+      "critiqueCriteria": "Tiny early course-corrections cost pennies compared to post-launch rewrites!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is short prototype-test-learn loops?",
+        "Explain short prototype-test-learn loops"
+      ],
+      "searchKeywords": [
+        "short prototype-test-learn loops",
+        "ideation & process",
+        "iteration"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_visual_hierarchy_color_mute",
+      "canonicalName": "Using Muted Neutrals to Supercharge One Accent",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Color Theory",
+      "definition": "Instant sophistication achievable in under ten minutes!",
+      "simpleExplanation": "Instant sophistication achievable in under ten minutes!",
+      "detailedExplanation": "Instant sophistication achievable in under ten minutes!\n\n**Design Principle:** Restraint\n\n**Application / Ideation:** Let calm greys, soft creams, or deep slates hold 85% of the stage!\n\n**Critique Criteria:** One jewel-bright accent pops like magic across peaceful stillness!",
+      "practicalExample": "Applying **Using Muted Neutrals to Supercharge One Accent** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Restraint",
+      "ideationMethod": "Let calm greys, soft creams, or deep slates hold 85% of the stage!",
+      "critiqueCriteria": "One jewel-bright accent pops like magic across peaceful stillness!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is using muted neutrals to supercharge one accent?",
+        "Explain using muted neutrals to supercharge one accent"
+      ],
+      "searchKeywords": [
+        "using muted neutrals to supercharge one accent",
+        "color theory",
+        "restraint"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_design_glossary_kerning_note",
+      "canonicalName": "Tracking vs. Kerning vs. Leading (Quick Ref)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Layout",
+      "definition": "Tiny pro adjustments lending typography unmistakable editorial elegance!",
+      "simpleExplanation": "Tiny pro adjustments lending typography unmistakable editorial elegance!",
+      "detailedExplanation": "Tiny pro adjustments lending typography unmistakable editorial elegance!\n\n**Design Principle:** Micro-Type\n\n**Application / Ideation:** Kerning = single pair gap | Tracking = entire word gap | Leading = line-to-line height!\n\n**Critique Criteria:** Tighten giant uppercase headline kerning slightly; breathe generous leading (~1.5×) on body text!",
+      "practicalExample": "Applying **Tracking vs. Kerning vs. Leading (Quick Ref)** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Micro-Type",
+      "ideationMethod": "Kerning = single pair gap | Tracking = entire word gap | Leading = line-to-line height!",
+      "critiqueCriteria": "Tighten giant uppercase headline kerning slightly; breathe generous leading (~1.5×) on body text!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is tracking vs. kerning vs. leading (quick ref)?",
+        "Explain tracking vs. kerning vs. leading (quick ref)"
+      ],
+      "searchKeywords": [
+        "tracking vs. kerning vs. leading (quick ref)",
+        "layout",
+        "micro-type"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_composition_odd_numbers",
+      "canonicalName": "Rule of Odds (3 or 5 Grouped Elements)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Composition",
+      "definition": "Beloved floral, photo, food-styling & icon-cluster composition secret!",
+      "simpleExplanation": "Beloved floral, photo, food-styling & icon-cluster composition secret!",
+      "detailedExplanation": "Beloved floral, photo, food-styling & icon-cluster composition secret!\n\n**Design Principle:** Arrangement\n\n**Application / Ideation:** Group objects in charming uneven trios/fives rather than stiff paired twos!\n\n**Critique Criteria:** Eyes travel gracefully around triangle balance instead of stalling between halves!",
+      "practicalExample": "Applying **Rule of Odds (3 or 5 Grouped Elements)** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Arrangement",
+      "ideationMethod": "Group objects in charming uneven trios/fives rather than stiff paired twos!",
+      "critiqueCriteria": "Eyes travel gracefully around triangle balance instead of stalling between halves!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is rule of odds (3 or 5 grouped elements)?",
+        "Explain rule of odds (3 or 5 grouped elements)"
+      ],
+      "searchKeywords": [
+        "rule of odds (3 or 5 grouped elements)",
+        "composition",
+        "arrangement"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_collage_mixed_media",
+      "canonicalName": "Mixed-Media Visual Exploration",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Digital Art",
+      "definition": "Brings exhilarating handmade warmth cutting straight through glossy sterile AI sameness!",
+      "simpleExplanation": "Brings exhilarating handmade warmth cutting straight through glossy sterile AI sameness!",
+      "detailedExplanation": "Brings exhilarating handmade warmth cutting straight through glossy sterile AI sameness!\n\n**Design Principle:** Experimentation\n\n**Application / Ideation:** Blend torn paper textures, crisp photos, hand marker doodles & bold clean type!\n\n**Critique Criteria:** Anchor playful chaos using ONE calm shared color palette!",
+      "practicalExample": "Applying **Mixed-Media Visual Exploration** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Experimentation",
+      "ideationMethod": "Blend torn paper textures, crisp photos, hand marker doodles & bold clean type!",
+      "critiqueCriteria": "Anchor playful chaos using ONE calm shared color palette!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is mixed-media visual exploration?",
+        "Explain mixed-media visual exploration"
+      ],
+      "searchKeywords": [
+        "mixed-media visual exploration",
+        "digital art",
+        "experimentation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_brand_story_consistency",
+      "canonicalName": "Keeping Design & Copy Speaking One Voice",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Branding",
+      "definition": "Seamless unity creating instant magical human resonance!",
+      "simpleExplanation": "Seamless unity creating instant magical human resonance!",
+      "detailedExplanation": "Seamless unity creating instant magical human resonance!\n\n**Design Principle:** Synergy\n\n**Application / Ideation:** Pair bubbly warm illustrations with friendly human copy—never stiff legalese!\n\n**Critique Criteria:** Designers and writers sit best side-by-side from day one!",
+      "practicalExample": "Applying **Keeping Design & Copy Speaking One Voice** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Synergy",
+      "ideationMethod": "Pair bubbly warm illustrations with friendly human copy—never stiff legalese!",
+      "critiqueCriteria": "Designers and writers sit best side-by-side from day one!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is keeping design & copy speaking one voice?",
+        "Explain keeping design & copy speaking one voice"
+      ],
+      "searchKeywords": [
+        "keeping design & copy speaking one voice",
+        "branding",
+        "synergy"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_creative_joy_play",
+      "canonicalName": "Keeping Curiosity & Play Alive in Craft",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Creative Process",
+      "definition": "Sustainable antidote defending lifelong creators calmly against dry burnout!",
+      "simpleExplanation": "Sustainable antidote defending lifelong creators calmly against dry burnout!",
+      "detailedExplanation": "Sustainable antidote defending lifelong creators calmly against dry burnout!\n\n**Design Principle:** Longevity\n\n**Application / Ideation:** Schedule tiny low-stakes playful side experiments with zero client grades!\n\n**Critique Criteria:** Play replenishes the exact well serious mastery draws from!",
+      "practicalExample": "Applying **Keeping Curiosity & Play Alive in Craft** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Longevity",
+      "ideationMethod": "Schedule tiny low-stakes playful side experiments with zero client grades!",
+      "critiqueCriteria": "Play replenishes the exact well serious mastery draws from!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is keeping curiosity & play alive in craft?",
+        "Explain keeping curiosity & play alive in craft"
+      ],
+      "searchKeywords": [
+        "keeping curiosity & play alive in craft",
+        "creative process",
+        "longevity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_grid_baseline_rhythm",
+      "canonicalName": "8-Point Spacing & Baseline Rhythm",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Layout",
+      "definition": "Smooth harmonious alignment across screens, print, and collaborative teams!",
+      "simpleExplanation": "Smooth harmonious alignment across screens, print, and collaborative teams!",
+      "detailedExplanation": "Smooth harmonious alignment across screens, print, and collaborative teams!\n\n**Design Principle:** Precision\n\n**Application / Ideation:** Snap paddings, margins & heights neatly to consistent multiples (4/8/16/24/32/48)!\n\n**Critique Criteria:** Kills random arbitrary `13px / 19px / 27px` guesswork instantly!",
+      "practicalExample": "Applying **8-Point Spacing & Baseline Rhythm** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Precision",
+      "ideationMethod": "Snap paddings, margins & heights neatly to consistent multiples (4/8/16/24/32/48)!",
+      "critiqueCriteria": "Kills random arbitrary `13px / 19px / 27px` guesswork instantly!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is 8-point spacing & baseline rhythm?",
+        "Explain 8-point spacing & baseline rhythm"
+      ],
+      "searchKeywords": [
+        "8-point spacing & baseline rhythm",
+        "layout",
+        "precision"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_design_ethics_honest",
+      "canonicalName": "Honest Ethical Design (No Dark Patterns)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Design Principles",
+      "definition": "Respectful humane design wins proud lasting loyalty every single time.",
+      "simpleExplanation": "Respectful humane design wins proud lasting loyalty every single time.",
+      "detailedExplanation": "Respectful humane design wins proud lasting loyalty every single time.\n\n**Design Principle:** Integrity\n\n**Application / Ideation:** Make opt-outs clear, prices transparent, and privacy choices respectful!\n\n**Critique Criteria:** Short-term trick clicks poison long-term brand trust irreparably!",
+      "practicalExample": "Applying **Honest Ethical Design (No Dark Patterns)** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Integrity",
+      "ideationMethod": "Make opt-outs clear, prices transparent, and privacy choices respectful!",
+      "critiqueCriteria": "Short-term trick clicks poison long-term brand trust irreparably!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is honest ethical design (no dark patterns)?",
+        "Explain honest ethical design (no dark patterns)"
+      ],
+      "searchKeywords": [
+        "honest ethical design (no dark patterns)",
+        "design principles",
+        "integrity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_visual_story_opening",
+      "canonicalName": "Designing Instant-Understand Thumbnails & Covers",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Visual Communication",
+      "definition": "Earns honest curious clicks without deceptive clickbait clutter!",
+      "simpleExplanation": "Earns honest curious clicks without deceptive clickbait clutter!",
+      "detailedExplanation": "Earns honest curious clicks without deceptive clickbait clutter!\n\n**Design Principle:** Packaging\n\n**Application / Ideation:** Max 3–4 huge crisp words + 1 clear expressive face/object + bold contrast!\n\n**Critique Criteria:** Test shrunk tiny to mobile postage-stamp size before exporting!",
+      "practicalExample": "Applying **Designing Instant-Understand Thumbnails & Covers** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Packaging",
+      "ideationMethod": "Max 3–4 huge crisp words + 1 clear expressive face/object + bold contrast!",
+      "critiqueCriteria": "Test shrunk tiny to mobile postage-stamp size before exporting!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is designing instant-understand thumbnails & covers?",
+        "Explain designing instant-understand thumbnails & covers"
+      ],
+      "searchKeywords": [
+        "designing instant-understand thumbnails & covers",
+        "visual communication",
+        "packaging"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_creative_confidence",
+      "canonicalName": "Building Creative Taste Through Volume & Reflection",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Creative Process",
+      "definition": "Encouraging truth guiding every budding designer, writer, filmmaker, and maker!",
+      "simpleExplanation": "Encouraging truth guiding every budding designer, writer, filmmaker, and maker!",
+      "detailedExplanation": "Encouraging truth guiding every budding designer, writer, filmmaker, and maker!\n\n**Design Principle:** Growth\n\n**Application / Ideation:** Make many honest pieces, critique one calm flaw per piece, keep moving forward!\n\n**Critique Criteria:** Your sharp taste always runs ahead of early hands—practice closes that gap steadily!",
+      "practicalExample": "Applying **Building Creative Taste Through Volume & Reflection** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Growth",
+      "ideationMethod": "Make many honest pieces, critique one calm flaw per piece, keep moving forward!",
+      "critiqueCriteria": "Your sharp taste always runs ahead of early hands—practice closes that gap steadily!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is building creative taste through volume & reflection?",
+        "Explain building creative taste through volume & reflection"
+      ],
+      "searchKeywords": [
+        "building creative taste through volume & reflection",
+        "creative process",
+        "growth"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_dc_design_systems_tokens_link",
+      "canonicalName": "Design Inspiration to Execution Workflow",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "topic": "Design Process",
+      "definition": "Calm repeatable pipeline delivering dependable creative excellence on deadline!",
+      "simpleExplanation": "Calm repeatable pipeline delivering dependable creative excellence on deadline!",
+      "detailedExplanation": "Calm repeatable pipeline delivering dependable creative excellence on deadline!\n\n**Design Principle:** Workflow\n\n**Application / Ideation:** Goal → Research → Moodboard → Rough Sketches → Refined System → Accessibility QA → Export!\n\n**Critique Criteria:** Skipping early steps causes messy costly late backtracking!",
+      "practicalExample": "Applying **Design Inspiration to Execution Workflow** turns cluttered visuals into intuitive, memorable, emotionally resonant work.",
+      "designPrinciple": "Workflow",
+      "ideationMethod": "Goal → Research → Moodboard → Rough Sketches → Refined System → Accessibility QA → Export!",
+      "critiqueCriteria": "Skipping early steps causes messy costly late backtracking!",
+      "relatedConcepts": [
+        "cr_dc_color_theory",
+        "cr_gui_typography_basics"
+      ],
+      "commonQuestions": [
+        "What is design inspiration to execution workflow?",
+        "Explain design inspiration to execution workflow"
+      ],
+      "searchKeywords": [
+        "design inspiration to execution workflow",
+        "design process",
+        "workflow"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
+      "lastVerifiedDate": "2026-12-27"
+    }
+  ]
 }

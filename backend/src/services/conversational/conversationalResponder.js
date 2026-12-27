@@ -21,6 +21,7 @@ import { answerEntertainmentQuery, isExplicitEntertainmentTrigger } from './ente
 import { answerSocietyQuery, isExplicitSocietyTrigger } from './societySupportService.js';
 import { answerPracticalQuery, isExplicitPracticalTrigger, isLivePracticalQuery } from './practicalSupportService.js';
 import { answerEnvironmentQuery, isExplicitEnvironmentTrigger, isLiveEnvironmentQuery } from './environmentSupportService.js';
+import { answerCreativeQuery, isExplicitCreativeTrigger } from './creativeSupportService.js';
 
 export const CONVERSATIONAL_INTENTS = {
     GREETING: 'GREETING',
@@ -766,6 +767,27 @@ export function generateConversationalResponse(text = '', options = {}) {
                 lastDictionaryWord: null,
                 listedItems: envDirect.listedItems && envDirect.listedItems.length > 0
                     ? envDirect.listedItems
+                    : (convState.lastListedItems || []),
+            };
+        }
+    }
+
+    // 2j. High-priority explicit Creative Writing, Design, Content Creation & Documentation requests (incl. original writing tasks!)
+    const isCrFollowUp = Boolean(
+        convState?.lastTopicId?.startsWith('cr:')
+        && /\b(?:it|its|this|that|examples?|exercise|template|more\s+details?)\b/i.test(trimmed)
+    );
+    if (isExplicitCreativeTrigger(trimmed) || isCrFollowUp) {
+        const crDirect = answerCreativeQuery(trimmed, convState, { allowFallbackMatch: isCrFollowUp });
+        if (crDirect && crDirect.handled) {
+            return {
+                conversationalIntent: CONVERSATIONAL_INTENTS.CREATIVE_REQUEST,
+                response: crDirect.answer,
+                topicId: crDirect.topicId || convState.lastTopicId || null,
+                topicTitle: crDirect.topicTitle || convState.lastTopicTitle || null,
+                lastDictionaryWord: null,
+                listedItems: crDirect.listedItems && crDirect.listedItems.length > 0
+                    ? crDirect.listedItems
                     : (convState.lastListedItems || []),
             };
         }

@@ -1,15 +1,15 @@
 {
   "schemaVersion": "2.0.0",
-  "manifestVersion": "2.9.0",
+  "manifestVersion": "3.0.0",
   "lastUpdated": "2026-12-27",
   "storageBackend": "file-based-only (zero MongoDB dictionary/concept storage)",
   "dictionaryRoot": "backend/data/dictionary",
   "totals": {
     "localJsonDatasets": 131,
-    "populatedDatasets": 91,
-    "scaffoldDatasets": 40,
-    "localJsonRecords": 20034,
-    "localJsonBytes": 32389240,
+    "populatedDatasets": 101,
+    "scaffoldDatasets": 30,
+    "localJsonRecords": 21041,
+    "localJsonBytes": 34367307,
     "localJsonByCategory": {
       "abbreviations": 1098,
       "vocabulary": 2402,
@@ -25,7 +25,7 @@
       "society": 1038,
       "practical": 1048,
       "environment": 1029,
-      "creative": 0,
+      "creative": 1007,
       "reasoning": 0,
       "general": 0,
       "languages": 0
@@ -3454,20 +3454,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 102,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 102
       },
-      "byteSize": 1378,
+      "byteSize": 200043,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
-      "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "datasetVersion": "1.0.0",
+      "lastUpdated": "2026-12-27",
+      "provenance": "DOERA AI Original Creative Writing & Craft Reference (zero copyrighted book/script excerpts)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 68,
+      "contentStatus": "populated",
+      "searchPriority": 41,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -3491,20 +3491,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 100,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 100
       },
-      "byteSize": 1392,
+      "byteSize": 184633,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
-      "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "datasetVersion": "1.0.0",
+      "lastUpdated": "2026-12-27",
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 68,
+      "contentStatus": "populated",
+      "searchPriority": 41,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -3528,20 +3528,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 102,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 102
       },
-      "byteSize": 1390,
+      "byteSize": 190972,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
-      "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "datasetVersion": "1.0.0",
+      "lastUpdated": "2026-12-27",
+      "provenance": "DOERA AI Original Design, Creativity & Visual Communication Reference",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 68,
+      "contentStatus": "populated",
+      "searchPriority": 41,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -3565,20 +3565,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 100,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 100
       },
-      "byteSize": 1374,
+      "byteSize": 208899,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
-      "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "datasetVersion": "1.0.0",
+      "lastUpdated": "2026-12-27",
+      "provenance": "DOERA AI Original Content Creation & Digital Media Reference (platform-agnostic evergreen strategies)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 68,
+      "contentStatus": "populated",
+      "searchPriority": 41,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -3602,20 +3602,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 100,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 100
       },
-      "byteSize": 1384,
+      "byteSize": 193552,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
-      "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "datasetVersion": "1.0.0",
+      "lastUpdated": "2026-12-27",
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 68,
+      "contentStatus": "populated",
+      "searchPriority": 41,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -3639,20 +3639,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 102,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 102
       },
-      "byteSize": 1401,
+      "byteSize": 191382,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
-      "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "datasetVersion": "1.0.0",
+      "lastUpdated": "2026-12-27",
+      "provenance": "DOERA AI Original UI/UX & Graphic Design Reference (WCAG-aligned, tool-agnostic principles)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 68,
+      "contentStatus": "populated",
+      "searchPriority": 41,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -3676,20 +3676,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 101,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 101
       },
-      "byteSize": 1404,
+      "byteSize": 200374,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
-      "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "datasetVersion": "1.0.0",
+      "lastUpdated": "2026-12-27",
+      "provenance": "DOERA AI Original Poetry & Storytelling Reference (100% original short excerpts; zero copyrighted lyrics or poems)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 68,
+      "contentStatus": "populated",
+      "searchPriority": 41,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -3713,20 +3713,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 100,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 100
       },
-      "byteSize": 1389,
+      "byteSize": 210964,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
-      "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "datasetVersion": "1.0.0",
+      "lastUpdated": "2026-12-27",
+      "provenance": "DOERA AI Original Copywriting & Ethical Marketing Reference (no fabricated ad metrics or fake scarcity templates)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 68,
+      "contentStatus": "populated",
+      "searchPriority": 41,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -3750,20 +3750,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 100,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 100
       },
-      "byteSize": 1380,
+      "byteSize": 209279,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
-      "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "datasetVersion": "1.0.0",
+      "lastUpdated": "2026-12-27",
+      "provenance": "DOERA AI Original Visual Arts & Crafts Reference (safe evergreen techniques & materials)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 68,
+      "contentStatus": "populated",
+      "searchPriority": 41,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -3787,20 +3787,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 100,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 100
       },
-      "byteSize": 1417,
+      "byteSize": 201878,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
-      "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "datasetVersion": "1.0.0",
+      "lastUpdated": "2026-12-27",
+      "provenance": "DOERA AI Original Technical Writing, Presentation & Documentation Reference",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 68,
+      "contentStatus": "populated",
+      "searchPriority": 41,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",

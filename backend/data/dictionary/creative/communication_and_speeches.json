@@ -8,14 +8,14 @@
     "domainLabel": "Creative Knowledge and Content Creation",
     "description": "Public speaking, speech structures, rhetoric, persuasion, debate, and stage delivery.",
     "schemaVersion": "1.0.0",
-    "datasetVersion": "0.1.0",
+    "datasetVersion": "1.0.0",
     "language": [
       "en"
     ],
-    "recordCount": 0,
-    "contentStatus": "scaffold_empty",
-    "lastUpdated": "2026-12-26",
-    "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+    "recordCount": 100,
+    "contentStatus": "populated",
+    "lastUpdated": "2026-12-27",
+    "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
     "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
     "specializedFieldsNote": "Optional specialized fields: speechType, rhetoricalDevice, deliveryTips.",
     "recordSchema": {
@@ -42,5 +42,3506 @@
       ]
     }
   },
-  "records": []
+  "records": [
+    {
+      "id": "cr_cs_speech_structure",
+      "canonicalName": "Standard Speech Structure (Hook–Body–Close)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Speeches",
+      "definition": "Timeless blueprint: **Opening Hook** (15%) → **3 Core Points** with brief stories/facts (70%) → **Memorable Close & Call to Action** (15%).",
+      "simpleExplanation": "Timeless blueprint: **Opening Hook** (15%) → **3 Core Points** with brief stories/facts (70%) → **Memorable Close & Call to Action** (15%).",
+      "detailedExplanation": "Timeless blueprint: **Opening Hook** (15%) → **3 Core Points** with brief stories/facts (70%) → **Memorable Close & Call to Action** (15%).\n\n**Type / Format:** Universal Speech\n\n**Rhetorical / Structural Tool:** Three clear signposted points + echoing close\n\n**Delivery Tips:** Pause 2 sec before opening line; make calm eye contact scanning left/center/right.",
+      "practicalExample": "Apply **Standard Speech Structure (Hook–Body–Close)** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Universal Speech",
+      "rhetoricalDevice": "Three clear signposted points + echoing close",
+      "deliveryTips": "Pause 2 sec before opening line; make calm eye contact scanning left/center/right.",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is standard speech structure (hook–body–close)?",
+        "How do I deliver standard speech structure (hook–body–close)?"
+      ],
+      "searchKeywords": [
+        "standard speech structure (hook–body–close)",
+        "speeches",
+        "universal speech"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_ethos_pathos_logos",
+      "canonicalName": "Ethos, Pathos & Logos (Aristotle’s Triad)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Rhetoric",
+      "definition": "**Ethos** builds trust & fairness; **Pathos** connects warmly to human values; **Logos** anchors claims firmly with verified facts and reasoning.",
+      "simpleExplanation": "**Ethos** builds trust & fairness; **Pathos** connects warmly to human values; **Logos** anchors claims firmly with verified facts and reasoning.",
+      "detailedExplanation": "**Ethos** builds trust & fairness; **Pathos** connects warmly to human values; **Logos** anchors claims firmly with verified facts and reasoning.\n\n**Type / Format:** Persuasive Speaking\n\n**Rhetorical / Structural Tool:** Credibility + Emotion + Logic\n\n**Delivery Tips:** Blend all three naturally—logic persuades minds while empathy moves action.",
+      "practicalExample": "Apply **Ethos, Pathos & Logos (Aristotle’s Triad)** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Persuasive Speaking",
+      "rhetoricalDevice": "Credibility + Emotion + Logic",
+      "deliveryTips": "Blend all three naturally—logic persuades minds while empathy moves action.",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is ethos, pathos & logos (aristotle’s triad)?",
+        "How do I deliver ethos, pathos & logos (aristotle’s triad)?"
+      ],
+      "searchKeywords": [
+        "ethos, pathos & logos (aristotle’s triad)",
+        "rhetoric",
+        "persuasive speaking"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_monroe_motivated_seq",
+      "canonicalName": "Monroe’s Motivated Sequence",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Speeches",
+      "definition": "Proven persuasive flow: **Attention → Need → Satisfaction (Solution) → Visualization (Future) → Action**.",
+      "simpleExplanation": "Proven persuasive flow: **Attention → Need → Satisfaction (Solution) → Visualization (Future) → Action**.",
+      "detailedExplanation": "Proven persuasive flow: **Attention → Need → Satisfaction (Solution) → Visualization (Future) → Action**.\n\n**Type / Format:** Persuasive Speech\n\n**Rhetorical / Structural Tool:** 5-Step Action Arc\n\n**Delivery Tips:** Keep the Visualization step vivid and concrete!",
+      "practicalExample": "Apply **Monroe’s Motivated Sequence** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Persuasive Speech",
+      "rhetoricalDevice": "5-Step Action Arc",
+      "deliveryTips": "Keep the Visualization step vivid and concrete!",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is monroe’s motivated sequence?",
+        "How do I deliver monroe’s motivated sequence?"
+      ],
+      "searchKeywords": [
+        "monroe’s motivated sequence",
+        "speeches",
+        "persuasive speech"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_informative_speech",
+      "canonicalName": "Informative Speech Structure",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Speeches",
+      "definition": "Aims neutrally to illuminate understanding clearly using logical order (chronological, spatial, topical, or cause-effect).",
+      "simpleExplanation": "Aims neutrally to illuminate understanding clearly using logical order (chronological, spatial, topical, or cause-effect).",
+      "detailedExplanation": "Aims neutrally to illuminate understanding clearly using logical order (chronological, spatial, topical, or cause-effect).\n\n**Type / Format:** Informative\n\n**Rhetorical / Structural Tool:** Clear definitions, analogies & visual signposts\n\n**Delivery Tips:** Avoid jargon dumps—translate numbers into relatable pictures!",
+      "practicalExample": "Apply **Informative Speech Structure** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Informative",
+      "rhetoricalDevice": "Clear definitions, analogies & visual signposts",
+      "deliveryTips": "Avoid jargon dumps—translate numbers into relatable pictures!",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is informative speech structure?",
+        "How do I deliver informative speech structure?"
+      ],
+      "searchKeywords": [
+        "informative speech structure",
+        "speeches",
+        "informative"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_welcome_speech",
+      "canonicalName": "Welcome & Opening Remarks Template",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Speeches",
+      "definition": "Greeting → Warm welcome → Occasion purpose → Brief highlight of what’s ahead → Wishing everyone a wonderful session.",
+      "simpleExplanation": "Greeting → Warm welcome → Occasion purpose → Brief highlight of what’s ahead → Wishing everyone a wonderful session.",
+      "detailedExplanation": "Greeting → Warm welcome → Occasion purpose → Brief highlight of what’s ahead → Wishing everyone a wonderful session.\n\n**Type / Format:** Ceremonial\n\n**Rhetorical / Structural Tool:** Warm inclusive tone + brief purpose\n\n**Delivery Tips:** Smile visibly, keep it crisp (~1–3 min), acknowledge guests respectfully.",
+      "practicalExample": "Apply **Welcome & Opening Remarks Template** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Ceremonial",
+      "rhetoricalDevice": "Warm inclusive tone + brief purpose",
+      "deliveryTips": "Smile visibly, keep it crisp (~1–3 min), acknowledge guests respectfully.",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is welcome & opening remarks template?",
+        "How do I deliver welcome & opening remarks template?"
+      ],
+      "searchKeywords": [
+        "welcome & opening remarks template",
+        "speeches",
+        "ceremonial"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_vote_of_thanks",
+      "canonicalName": "Vote of Thanks Speech Template",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Speeches",
+      "definition": "Acknowledge chief guest, organizers, behind-the-scenes volunteers, audience, and inspiring closing wish.",
+      "simpleExplanation": "Acknowledge chief guest, organizers, behind-the-scenes volunteers, audience, and inspiring closing wish.",
+      "detailedExplanation": "Acknowledge chief guest, organizers, behind-the-scenes volunteers, audience, and inspiring closing wish.\n\n**Type / Format:** Ceremonial\n\n**Rhetorical / Structural Tool:** Specific sincere gratitude\n\n**Delivery Tips:** Double-check every single name & title pronunciation *before* stepping up!",
+      "practicalExample": "Apply **Vote of Thanks Speech Template** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Ceremonial",
+      "rhetoricalDevice": "Specific sincere gratitude",
+      "deliveryTips": "Double-check every single name & title pronunciation *before* stepping up!",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is vote of thanks speech template?",
+        "How do I deliver vote of thanks speech template?"
+      ],
+      "searchKeywords": [
+        "vote of thanks speech template",
+        "speeches",
+        "ceremonial"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_farewell_speech",
+      "canonicalName": "Farewell & Tribute Speech",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Speeches",
+      "definition": "Pairs 1–2 warm affectionate anecdotes with honest appreciation and optimistic hopes for the next chapter.",
+      "simpleExplanation": "Pairs 1–2 warm affectionate anecdotes with honest appreciation and optimistic hopes for the next chapter.",
+      "detailedExplanation": "Pairs 1–2 warm affectionate anecdotes with honest appreciation and optimistic hopes for the next chapter.\n\n**Type / Format:** Ceremonial\n\n**Rhetorical / Structural Tool:** Shared memory + genuine gratitude + bright wish\n\n**Delivery Tips:** Hold breath gently if emotion rises—sincerity connects infinitely deeper than perfection.",
+      "practicalExample": "Apply **Farewell & Tribute Speech** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Ceremonial",
+      "rhetoricalDevice": "Shared memory + genuine gratitude + bright wish",
+      "deliveryTips": "Hold breath gently if emotion rises—sincerity connects infinitely deeper than perfection.",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is farewell & tribute speech?",
+        "How do I deliver farewell & tribute speech?"
+      ],
+      "searchKeywords": [
+        "farewell & tribute speech",
+        "speeches",
+        "ceremonial"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_impromptu_prep",
+      "canonicalName": "PREP Framework for Impromptu Speaking",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Public Speaking",
+      "definition": "Instant mental ladder letting you speak crisply on *any* surprise interview, stage, or meeting question!",
+      "simpleExplanation": "Instant mental ladder letting you speak crisply on *any* surprise interview, stage, or meeting question!",
+      "detailedExplanation": "Instant mental ladder letting you speak crisply on *any* surprise interview, stage, or meeting question!\n\n**Type / Format:** Extempore / Q&A\n\n**Rhetorical / Structural Tool:** Point → Reason → Example → Point\n\n**Delivery Tips:** Take 1 calm breath before answering—structure turns panic straight into poise!",
+      "practicalExample": "Apply **PREP Framework for Impromptu Speaking** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Extempore / Q&A",
+      "rhetoricalDevice": "Point → Reason → Example → Point",
+      "deliveryTips": "Take 1 calm breath before answering—structure turns panic straight into poise!",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is prep framework for impromptu speaking?",
+        "How do I deliver prep framework for impromptu speaking?"
+      ],
+      "searchKeywords": [
+        "prep framework for impromptu speaking",
+        "public speaking",
+        "extempore / q&a"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_star_speaking_story",
+      "canonicalName": "STAR Story Frame for Interviews & Talks",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Public Speaking",
+      "definition": "Prevents rambling circles when sharing real achievements and lessons learned.",
+      "simpleExplanation": "Prevents rambling circles when sharing real achievements and lessons learned.",
+      "detailedExplanation": "Prevents rambling circles when sharing real achievements and lessons learned.\n\n**Type / Format:** Structured Story\n\n**Rhetorical / Structural Tool:** Situation → Task → Action → Result\n\n**Delivery Tips:** Emphasize *your* concrete actions and measurable outcome cleanly.",
+      "practicalExample": "Apply **STAR Story Frame for Interviews & Talks** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Structured Story",
+      "rhetoricalDevice": "Situation → Task → Action → Result",
+      "deliveryTips": "Emphasize *your* concrete actions and measurable outcome cleanly.",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is star story frame for interviews & talks?",
+        "How do I deliver star story frame for interviews & talks?"
+      ],
+      "searchKeywords": [
+        "star story frame for interviews & talks",
+        "public speaking",
+        "structured story"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_public_speaking_nerves",
+      "canonicalName": "Managing Stage Fright Practically",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Public Speaking",
+      "definition": "Virtually every seasoned speaker feels butterflies—calm breathing transforms trembling nerves into warm energetic focus.",
+      "simpleExplanation": "Virtually every seasoned speaker feels butterflies—calm breathing transforms trembling nerves into warm energetic focus.",
+      "detailedExplanation": "Virtually every seasoned speaker feels butterflies—calm breathing transforms trembling nerves into warm energetic focus.\n\n**Type / Format:** Confidence\n\n**Rhetorical / Structural Tool:** Reframe adrenaline as excited readiness\n\n**Delivery Tips:** Slow 4-4-6 exhales + arrive early + memorize *only* your opening 2 sentences + closing line!",
+      "practicalExample": "Apply **Managing Stage Fright Practically** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Confidence",
+      "rhetoricalDevice": "Reframe adrenaline as excited readiness",
+      "deliveryTips": "Slow 4-4-6 exhales + arrive early + memorize *only* your opening 2 sentences + closing line!",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is managing stage fright practically?",
+        "How do I deliver managing stage fright practically?"
+      ],
+      "searchKeywords": [
+        "managing stage fright practically",
+        "public speaking",
+        "confidence"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_body_language_stage",
+      "canonicalName": "Confident Stage Body Language",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Public Speaking",
+      "definition": "Physical poise reassures audiences instantly *before* you utter even a single opening phrase.",
+      "simpleExplanation": "Physical poise reassures audiences instantly *before* you utter even a single opening phrase.",
+      "detailedExplanation": "Physical poise reassures audiences instantly *before* you utter even a single opening phrase.\n\n**Type / Format:** Delivery\n\n**Rhetorical / Structural Tool:** Open relaxed posture + purposeful gestures\n\n**Delivery Tips:** Plant feet shoulder-width (avoid nervous swaying); hold natural open palms at waist-chest height.",
+      "practicalExample": "Apply **Confident Stage Body Language** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Delivery",
+      "rhetoricalDevice": "Open relaxed posture + purposeful gestures",
+      "deliveryTips": "Plant feet shoulder-width (avoid nervous swaying); hold natural open palms at waist-chest height.",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is confident stage body language?",
+        "How do I deliver confident stage body language?"
+      ],
+      "searchKeywords": [
+        "confident stage body language",
+        "public speaking",
+        "delivery"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_vocal_variety",
+      "canonicalName": "Vocal Variety (Pace, Pitch, Volume, Pause)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Public Speaking",
+      "definition": "Kills flat sleepy monotone instantly—your voice becomes an expressive musical instrument!",
+      "simpleExplanation": "Kills flat sleepy monotone instantly—your voice becomes an expressive musical instrument!",
+      "detailedExplanation": "Kills flat sleepy monotone instantly—your voice becomes an expressive musical instrument!\n\n**Type / Format:** Delivery\n\n**Rhetorical / Structural Tool:** Contrast keeps ears awake!\n\n**Delivery Tips:** Slow down sharply for key ideas; drop volume gently for intimate points; pause right after big claims.",
+      "practicalExample": "Apply **Vocal Variety (Pace, Pitch, Volume, Pause)** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Delivery",
+      "rhetoricalDevice": "Contrast keeps ears awake!",
+      "deliveryTips": "Slow down sharply for key ideas; drop volume gently for intimate points; pause right after big claims.",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is vocal variety (pace, pitch, volume, pause)?",
+        "How do I deliver vocal variety (pace, pitch, volume, pause)?"
+      ],
+      "searchKeywords": [
+        "vocal variety (pace, pitch, volume, pause)",
+        "public speaking",
+        "delivery"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_eliminating_filler_words",
+      "canonicalName": "Reducing Filler Words (\"Um\", \"Like\", \"Uh\")",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Public Speaking",
+      "definition": "Silence projects *poise and authority*; nervous filler loops leak uncertainty.",
+      "simpleExplanation": "Silence projects *poise and authority*; nervous filler loops leak uncertainty.",
+      "detailedExplanation": "Silence projects *poise and authority*; nervous filler loops leak uncertainty.\n\n**Type / Format:** Polish\n\n**Rhetorical / Structural Tool:** Replace fillers with silent 1-second pauses!\n\n**Delivery Tips:** Record a 60-sec voice memo, count fillers honestly, practice pausing silently at commas.",
+      "practicalExample": "Apply **Reducing Filler Words (\"Um\", \"Like\", \"Uh\")** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Polish",
+      "rhetoricalDevice": "Replace fillers with silent 1-second pauses!",
+      "deliveryTips": "Record a 60-sec voice memo, count fillers honestly, practice pausing silently at commas.",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is reducing filler words (\"um\", \"like\", \"uh\")?",
+        "How do I deliver reducing filler words (\"um\", \"like\", \"uh\")?"
+      ],
+      "searchKeywords": [
+        "reducing filler words (\"um\", \"like\", \"uh\")",
+        "public speaking",
+        "polish"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_eye_contact_triangles",
+      "canonicalName": "Natural Audience Eye Contact",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Public Speaking",
+      "definition": "Makes even a 300-person auditorium feel like one warm honest conversation.",
+      "simpleExplanation": "Makes even a 300-person auditorium feel like one warm honest conversation.",
+      "detailedExplanation": "Makes even a 300-person auditorium feel like one warm honest conversation.\n\n**Type / Format:** Connection\n\n**Rhetorical / Structural Tool:** Hold ~2–4 seconds with one friendly face per thought\n\n**Delivery Tips:** Move gently across room zones rather than sweeping back-and-forth like a windshield wiper.",
+      "practicalExample": "Apply **Natural Audience Eye Contact** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Connection",
+      "rhetoricalDevice": "Hold ~2–4 seconds with one friendly face per thought",
+      "deliveryTips": "Move gently across room zones rather than sweeping back-and-forth like a windshield wiper.",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is natural audience eye contact?",
+        "How do I deliver natural audience eye contact?"
+      ],
+      "searchKeywords": [
+        "natural audience eye contact",
+        "public speaking",
+        "connection"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_debate_format_basics",
+      "canonicalName": "Formal Debate Structure (Pro vs. Con)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Debate",
+      "definition": "Structured civil contest building critical thinking, rapid rebuttal poise, and deep respect for opposing viewpoints.",
+      "simpleExplanation": "Structured civil contest building critical thinking, rapid rebuttal poise, and deep respect for opposing viewpoints.",
+      "detailedExplanation": "Structured civil contest building critical thinking, rapid rebuttal poise, and deep respect for opposing viewpoints.\n\n**Type / Format:** Argumentation\n\n**Rhetorical / Structural Tool:** Claim → Warrant (Reasoning) → Evidence → Impact\n\n**Delivery Tips:** Attack *ideas & evidence* crisply—never attack the opponent personally!",
+      "practicalExample": "Apply **Formal Debate Structure (Pro vs. Con)** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Argumentation",
+      "rhetoricalDevice": "Claim → Warrant (Reasoning) → Evidence → Impact",
+      "deliveryTips": "Attack *ideas & evidence* crisply—never attack the opponent personally!",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is formal debate structure (pro vs. con)?",
+        "How do I deliver formal debate structure (pro vs. con)?"
+      ],
+      "searchKeywords": [
+        "formal debate structure (pro vs. con)",
+        "debate",
+        "argumentation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_rebuttal_technique",
+      "canonicalName": "Four-Step Effective Rebuttal",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Debate",
+      "definition": "Demonstrates intellectual fairness while dismantling weak assumptions decisively.",
+      "simpleExplanation": "Demonstrates intellectual fairness while dismantling weak assumptions decisively.",
+      "detailedExplanation": "Demonstrates intellectual fairness while dismantling weak assumptions decisively.\n\n**Type / Format:** Counter-Argument\n\n**Rhetorical / Structural Tool:** Restate fairly → Pinpoint flaw → Offer counter-evidence → Show impact\n\n**Delivery Tips:** Stay calm and courteous—heated shouting loses judges immediately!",
+      "practicalExample": "Apply **Four-Step Effective Rebuttal** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Counter-Argument",
+      "rhetoricalDevice": "Restate fairly → Pinpoint flaw → Offer counter-evidence → Show impact",
+      "deliveryTips": "Stay calm and courteous—heated shouting loses judges immediately!",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is four-step effective rebuttal?",
+        "How do I deliver four-step effective rebuttal?"
+      ],
+      "searchKeywords": [
+        "four-step effective rebuttal",
+        "debate",
+        "counter-argument"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_group_discussion_gd",
+      "canonicalName": "Group Discussion (GD) Success Guide",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Group Discussions",
+      "definition": "Evaluates calm teamwork, structured reasoning, respect, and clear concise synthesis—NOT loudest shouting volume!",
+      "simpleExplanation": "Evaluates calm teamwork, structured reasoning, respect, and clear concise synthesis—NOT loudest shouting volume!",
+      "detailedExplanation": "Evaluates calm teamwork, structured reasoning, respect, and clear concise synthesis—NOT loudest shouting volume!\n\n**Type / Format:** Collaborative Eval\n\n**Rhetorical / Structural Tool:** Listen actively, add fresh angles, invite quiet voices\n\n**Delivery Tips:** Open warmly or synthesize smartly—never interrupt loudly or hijack the floor!",
+      "practicalExample": "Apply **Group Discussion (GD) Success Guide** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Collaborative Eval",
+      "rhetoricalDevice": "Listen actively, add fresh angles, invite quiet voices",
+      "deliveryTips": "Open warmly or synthesize smartly—never interrupt loudly or hijack the floor!",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is group discussion (gd) success guide?",
+        "How do I deliver group discussion (gd) success guide?"
+      ],
+      "searchKeywords": [
+        "group discussion (gd) success guide",
+        "group discussions",
+        "collaborative eval"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_gd_initiating_concluding",
+      "canonicalName": "Initiating & Summarizing a Group Discussion",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Group Discussions",
+      "definition": "High-impact calm leadership moves demonstrating maturity and holistic awareness.",
+      "simpleExplanation": "High-impact calm leadership moves demonstrating maturity and holistic awareness.",
+      "detailedExplanation": "High-impact calm leadership moves demonstrating maturity and holistic awareness.\n\n**Type / Format:** Roles\n\n**Rhetorical / Structural Tool:** Frame objective neutrally / synthesize shared conclusions fairly\n\n**Delivery Tips:** Speak briefly (~30 sec) inviting peers smoothly: \"Building on Asha’s point...\"",
+      "practicalExample": "Apply **Initiating & Summarizing a Group Discussion** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Roles",
+      "rhetoricalDevice": "Frame objective neutrally / synthesize shared conclusions fairly",
+      "deliveryTips": "Speak briefly (~30 sec) inviting peers smoothly: \"Building on Asha’s point...\"",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is initiating & summarizing a group discussion?",
+        "How do I deliver initiating & summarizing a group discussion?"
+      ],
+      "searchKeywords": [
+        "initiating & summarizing a group discussion",
+        "group discussions",
+        "roles"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_active_listening_comm",
+      "canonicalName": "Active Listening Fundamentals",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Communication",
+      "definition": "Foundation of trust across teams, friendships, interviews, and leadership negotiations alike.",
+      "simpleExplanation": "Foundation of trust across teams, friendships, interviews, and leadership negotiations alike.",
+      "detailedExplanation": "Foundation of trust across teams, friendships, interviews, and leadership negotiations alike.\n\n**Type / Format:** Interpersonal\n\n**Rhetorical / Structural Tool:** Paraphrase, validate feeling, ask open follow-up\n\n**Delivery Tips:** Put phones face-down; resist rehearsing your comeback while the other person is speaking!",
+      "practicalExample": "Apply **Active Listening Fundamentals** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Interpersonal",
+      "rhetoricalDevice": "Paraphrase, validate feeling, ask open follow-up",
+      "deliveryTips": "Put phones face-down; resist rehearsing your comeback while the other person is speaking!",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is active listening fundamentals?",
+        "How do I deliver active listening fundamentals?"
+      ],
+      "searchKeywords": [
+        "active listening fundamentals",
+        "communication",
+        "interpersonal"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_elevator_pitch",
+      "canonicalName": "30-Second Elevator Pitch Formula",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Communication",
+      "definition": "Crisp memorable introduction opening doors cleanly at hackathons, conferences, and networking events.",
+      "simpleExplanation": "Crisp memorable introduction opening doors cleanly at hackathons, conferences, and networking events.",
+      "detailedExplanation": "Crisp memorable introduction opening doors cleanly at hackathons, conferences, and networking events.\n\n**Type / Format:** Pitching\n\n**Rhetorical / Structural Tool:** Who you help + Problem solved + Unique value + Next step\n\n**Delivery Tips:** Practice smoothly until natural—never robotic sales-speak!",
+      "practicalExample": "Apply **30-Second Elevator Pitch Formula** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Pitching",
+      "rhetoricalDevice": "Who you help + Problem solved + Unique value + Next step",
+      "deliveryTips": "Practice smoothly until natural—never robotic sales-speak!",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is 30-second elevator pitch formula?",
+        "How do I deliver 30-second elevator pitch formula?"
+      ],
+      "searchKeywords": [
+        "30-second elevator pitch formula",
+        "communication",
+        "pitching"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_persuasive_writing_basics",
+      "canonicalName": "Persuasive Writing Principles",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Persuasive Writing",
+      "definition": "Moves thoughtful readers from neutral skepticism straight toward confident voluntary action.",
+      "simpleExplanation": "Moves thoughtful readers from neutral skepticism straight toward confident voluntary action.",
+      "detailedExplanation": "Moves thoughtful readers from neutral skepticism straight toward confident voluntary action.\n\n**Type / Format:** Rhetoric\n\n**Rhetorical / Structural Tool:** Lead with reader’s genuine need, back with proof, address doubts honestly\n\n**Delivery Tips:** Replace vague hype (\"best ever!\") with concrete specific benefits.",
+      "practicalExample": "Apply **Persuasive Writing Principles** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Rhetoric",
+      "rhetoricalDevice": "Lead with reader’s genuine need, back with proof, address doubts honestly",
+      "deliveryTips": "Replace vague hype (\"best ever!\") with concrete specific benefits.",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is persuasive writing principles?",
+        "How do I deliver persuasive writing principles?"
+      ],
+      "searchKeywords": [
+        "persuasive writing principles",
+        "persuasive writing",
+        "rhetoric"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_informative_writing_clarity",
+      "canonicalName": "Informative Writing Clarity Rules",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Informative Writing",
+      "definition": "Respects busy readers by delivering accurate digestible insight effortlessly!",
+      "simpleExplanation": "Respects busy readers by delivering accurate digestible insight effortlessly!",
+      "detailedExplanation": "Respects busy readers by delivering accurate digestible insight effortlessly!\n\n**Type / Format:** Expository\n\n**Rhetorical / Structural Tool:** Inverted pyramid: key takeaway first, details next\n\n**Delivery Tips:** Short crisp paragraphs, bold scannable subheads, concrete plain-English terms.",
+      "practicalExample": "Apply **Informative Writing Clarity Rules** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Expository",
+      "rhetoricalDevice": "Inverted pyramid: key takeaway first, details next",
+      "deliveryTips": "Short crisp paragraphs, bold scannable subheads, concrete plain-English terms.",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is informative writing clarity rules?",
+        "How do I deliver informative writing clarity rules?"
+      ],
+      "searchKeywords": [
+        "informative writing clarity rules",
+        "informative writing",
+        "expository"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_formal_tone_vs_casual",
+      "canonicalName": "Matching Tone (Formal vs. Semi-Formal vs. Casual)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Formal Communication",
+      "definition": "Prevents stiff robotic Slack chats *and* sloppy overly casual official letters.",
+      "simpleExplanation": "Prevents stiff robotic Slack chats *and* sloppy overly casual official letters.",
+      "detailedExplanation": "Prevents stiff robotic Slack chats *and* sloppy overly casual official letters.\n\n**Type / Format:** Register\n\n**Rhetorical / Structural Tool:** Audience + Purpose + Channel dictate formality\n\n**Delivery Tips:** Use courteous complete sentences in formal notes; warm natural clarity with teammates.",
+      "practicalExample": "Apply **Matching Tone (Formal vs. Semi-Formal vs. Casual)** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Register",
+      "rhetoricalDevice": "Audience + Purpose + Channel dictate formality",
+      "deliveryTips": "Use courteous complete sentences in formal notes; warm natural clarity with teammates.",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is matching tone (formal vs. semi-formal vs. casual)?",
+        "How do I deliver matching tone (formal vs. semi-formal vs. casual)?"
+      ],
+      "searchKeywords": [
+        "matching tone (formal vs. semi-formal vs. casual)",
+        "formal communication",
+        "register"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_assertion_respectful",
+      "canonicalName": "Assertive vs. Passive vs. Aggressive Communication",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Communication",
+      "definition": "Healthy sustainable adult communication protecting both boundaries and relationships.",
+      "simpleExplanation": "Healthy sustainable adult communication protecting both boundaries and relationships.",
+      "detailedExplanation": "Healthy sustainable adult communication protecting both boundaries and relationships.\n\n**Type / Format:** Style\n\n**Rhetorical / Structural Tool:** \"I\" statements pairing honest needs with mutual respect\n\n**Delivery Tips:** \"I need two days to test this carefully so we ship reliably\" beats blaming or silent resentment.",
+      "practicalExample": "Apply **Assertive vs. Passive vs. Aggressive Communication** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Style",
+      "rhetoricalDevice": "\"I\" statements pairing honest needs with mutual respect",
+      "deliveryTips": "\"I need two days to test this carefully so we ship reliably\" beats blaming or silent resentment.",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is assertive vs. passive vs. aggressive communication?",
+        "How do I deliver assertive vs. passive vs. aggressive communication?"
+      ],
+      "searchKeywords": [
+        "assertive vs. passive vs. aggressive communication",
+        "communication",
+        "style"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_constructive_feedback_sbi",
+      "canonicalName": "SBI Feedback Framework (Situation–Behavior–Impact)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Professional Communication",
+      "definition": "\"In yesterday’s demo (S), skipping the error slide (B) left clients unsure about uptime (I).\"",
+      "simpleExplanation": "\"In yesterday’s demo (S), skipping the error slide (B) left clients unsure about uptime (I).\"",
+      "detailedExplanation": "\"In yesterday’s demo (S), skipping the error slide (B) left clients unsure about uptime (I).\"\n\n**Type / Format:** Feedback\n\n**Rhetorical / Structural Tool:** Objective observable behavior → real impact (no character labels!)\n\n**Delivery Tips:** Deliver praise in public, sensitive coaching privately.",
+      "practicalExample": "Apply **SBI Feedback Framework (Situation–Behavior–Impact)** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Feedback",
+      "rhetoricalDevice": "Objective observable behavior → real impact (no character labels!)",
+      "deliveryTips": "Deliver praise in public, sensitive coaching privately.",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is sbi feedback framework (situation–behavior–impact)?",
+        "How do I deliver sbi feedback framework (situation–behavior–impact)?"
+      ],
+      "searchKeywords": [
+        "sbi feedback framework (situation–behavior–impact)",
+        "professional communication",
+        "feedback"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_qa_handling_difficult",
+      "canonicalName": "Handling Tough Audience Q&A Gracefully",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Public Speaking",
+      "definition": "Turns intimidating curveball questions into moments showcasing calm integrity and mastery.",
+      "simpleExplanation": "Turns intimidating curveball questions into moments showcasing calm integrity and mastery.",
+      "detailedExplanation": "Turns intimidating curveball questions into moments showcasing calm integrity and mastery.\n\n**Type / Format:** Q&A\n\n**Rhetorical / Structural Tool:** Thank → Reframe/Pause → Answer crisply → Check satisfaction\n\n**Delivery Tips:** If you don’t know an exact stat, admit honestly and offer to follow up—NEVER invent facts!",
+      "practicalExample": "Apply **Handling Tough Audience Q&A Gracefully** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Q&A",
+      "rhetoricalDevice": "Thank → Reframe/Pause → Answer crisply → Check satisfaction",
+      "deliveryTips": "If you don’t know an exact stat, admit honestly and offer to follow up—NEVER invent facts!",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is handling tough audience q&a gracefully?",
+        "How do I deliver handling tough audience q&a gracefully?"
+      ],
+      "searchKeywords": [
+        "handling tough audience q&a gracefully",
+        "public speaking",
+        "q&a"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_mic_technique_stage",
+      "canonicalName": "Using Handheld & Lapel Microphones Properly",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Public Speaking",
+      "definition": "Tiny effortless tech polish guaranteeing every clear syllable reaches the final row comfortably.",
+      "simpleExplanation": "Tiny effortless tech polish guaranteeing every clear syllable reaches the final row comfortably.",
+      "detailedExplanation": "Tiny effortless tech polish guaranteeing every clear syllable reaches the final row comfortably.\n\n**Type / Format:** Technical Delivery\n\n**Rhetorical / Structural Tool:** Hold handheld ~a fist away pointed softly toward chin/mouth\n\n**Delivery Tips:** Never blow or tap loudly on live mics—ask gently \"Can everyone in the back hear clearly?\"",
+      "practicalExample": "Apply **Using Handheld & Lapel Microphones Properly** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Technical Delivery",
+      "rhetoricalDevice": "Hold handheld ~a fist away pointed softly toward chin/mouth",
+      "deliveryTips": "Never blow or tap loudly on live mics—ask gently \"Can everyone in the back hear clearly?\"",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is using handheld & lapel microphones properly?",
+        "How do I deliver using handheld & lapel microphones properly?"
+      ],
+      "searchKeywords": [
+        "using handheld & lapel microphones properly",
+        "public speaking",
+        "technical delivery"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_opening_speech_hooks",
+      "canonicalName": "Four Magnetic Speech Openers",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Speeches",
+      "definition": "Wins room trust and curiosity within the golden first 20 seconds!",
+      "simpleExplanation": "Wins room trust and curiosity within the golden first 20 seconds!",
+      "detailedExplanation": "Wins room trust and curiosity within the golden first 20 seconds!\n\n**Type / Format:** Attention\n\n**Rhetorical / Structural Tool:** Bold Statistic • Relatable Question • Micro-Story • Striking Contrast\n\n**Delivery Tips:** Skip boring apologies (\"Sorry I’m nervous / slides are messy\") right at the start!",
+      "practicalExample": "Apply **Four Magnetic Speech Openers** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Attention",
+      "rhetoricalDevice": "Bold Statistic • Relatable Question • Micro-Story • Striking Contrast",
+      "deliveryTips": "Skip boring apologies (\"Sorry I’m nervous / slides are messy\") right at the start!",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is four magnetic speech openers?",
+        "How do I deliver four magnetic speech openers?"
+      ],
+      "searchKeywords": [
+        "four magnetic speech openers",
+        "speeches",
+        "attention"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_closing_speech_punch",
+      "canonicalName": "Ending Speeches Memorable (Never \"That’s All!\")",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Speeches",
+      "definition": "Replaces awkward trailing apologies with lasting resonant applause!",
+      "simpleExplanation": "Replaces awkward trailing apologies with lasting resonant applause!",
+      "detailedExplanation": "Replaces awkward trailing apologies with lasting resonant applause!\n\n**Type / Format:** Closure\n\n**Rhetorical / Structural Tool:** Echo opener • Concrete single next step • Inspiring concise line\n\n**Delivery Tips:** Stop talking cleanly, hold warm eye contact 1–2 seconds, smile, say \"Thank you.\"",
+      "practicalExample": "Apply **Ending Speeches Memorable (Never \"That’s All!\")** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Closure",
+      "rhetoricalDevice": "Echo opener • Concrete single next step • Inspiring concise line",
+      "deliveryTips": "Stop talking cleanly, hold warm eye contact 1–2 seconds, smile, say \"Thank you.\"",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is ending speeches memorable (never \"that’s all!\")?",
+        "How do I deliver ending speeches memorable (never \"that’s all!\")?"
+      ],
+      "searchKeywords": [
+        "ending speeches memorable (never \"that’s all!\")",
+        "speeches",
+        "closure"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_signposting_presentations",
+      "canonicalName": "Verbal Signposting During Talks",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Presentation Skills",
+      "definition": "Invisible vocal headings making complex 20-minute presentations crystal effortless to follow!",
+      "simpleExplanation": "Invisible vocal headings making complex 20-minute presentations crystal effortless to follow!",
+      "detailedExplanation": "Invisible vocal headings making complex 20-minute presentations crystal effortless to follow!\n\n**Type / Format:** Navigation\n\n**Rhetorical / Structural Tool:** \"First…\", \"Now let’s shift to…\", \"Most importantly…\"\n\n**Delivery Tips:** Helps distracted listeners jump effortlessly right back onto your exact roadmap.",
+      "practicalExample": "Apply **Verbal Signposting During Talks** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Navigation",
+      "rhetoricalDevice": "\"First…\", \"Now let’s shift to…\", \"Most importantly…\"",
+      "deliveryTips": "Helps distracted listeners jump effortlessly right back onto your exact roadmap.",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is verbal signposting during talks?",
+        "How do I deliver verbal signposting during talks?"
+      ],
+      "searchKeywords": [
+        "verbal signposting during talks",
+        "presentation skills",
+        "navigation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_nonverbal_cues_comm",
+      "canonicalName": "Nonverbal Communication Basics",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Communication",
+      "definition": "Humans read warmth, nervousness, and sincerity instantaneously across subtle silent cues.",
+      "simpleExplanation": "Humans read warmth, nervousness, and sincerity instantaneously across subtle silent cues.",
+      "detailedExplanation": "Humans read warmth, nervousness, and sincerity instantaneously across subtle silent cues.\n\n**Type / Format:** Body Language\n\n**Rhetorical / Structural Tool:** Facial expression, posture, tone, distance & micro-timing\n\n**Delivery Tips:** Align words smoothly with warm open demeanor—mismatched signals kill trust fast.",
+      "practicalExample": "Apply **Nonverbal Communication Basics** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Body Language",
+      "rhetoricalDevice": "Facial expression, posture, tone, distance & micro-timing",
+      "deliveryTips": "Align words smoothly with warm open demeanor—mismatched signals kill trust fast.",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is nonverbal communication basics?",
+        "How do I deliver nonverbal communication basics?"
+      ],
+      "searchKeywords": [
+        "nonverbal communication basics",
+        "communication",
+        "body language"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_paraphrasing_mirror",
+      "canonicalName": "Reflective Listening (\"So What I Hear Is…\")",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Communication",
+      "definition": "Confirms genuine understanding *before* pitching counter-ideas.",
+      "simpleExplanation": "Confirms genuine understanding *before* pitching counter-ideas.",
+      "detailedExplanation": "Confirms genuine understanding *before* pitching counter-ideas.\n\n**Type / Format:** Conflict Resolution\n\n**Rhetorical / Structural Tool:** Accurate neutral recap before replying\n\n**Delivery Tips:** Drops room temperature instantly during heated project disagreements!",
+      "practicalExample": "Apply **Reflective Listening (\"So What I Hear Is…\")** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Conflict Resolution",
+      "rhetoricalDevice": "Accurate neutral recap before replying",
+      "deliveryTips": "Drops room temperature instantly during heated project disagreements!",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is reflective listening (\"so what i hear is…\")?",
+        "How do I deliver reflective listening (\"so what i hear is…\")?"
+      ],
+      "searchKeywords": [
+        "reflective listening (\"so what i hear is…\")",
+        "communication",
+        "conflict resolution"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_cross_cultural_comm",
+      "canonicalName": "Cross-Cultural Communication Sensitivity",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Professional Communication",
+      "definition": "Prevents accidental offense and costly confusion across diverse worldwide teams.",
+      "simpleExplanation": "Prevents accidental offense and costly confusion across diverse worldwide teams.",
+      "detailedExplanation": "Prevents accidental offense and costly confusion across diverse worldwide teams.\n\n**Type / Format:** Global Teams\n\n**Rhetorical / Structural Tool:** Direct vs. indirect context, time norms, clear jargon-free English\n\n**Delivery Tips:** Avoid obscure local idioms on international calls; confirm key dates in writing!",
+      "practicalExample": "Apply **Cross-Cultural Communication Sensitivity** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Global Teams",
+      "rhetoricalDevice": "Direct vs. indirect context, time norms, clear jargon-free English",
+      "deliveryTips": "Avoid obscure local idioms on international calls; confirm key dates in writing!",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is cross-cultural communication sensitivity?",
+        "How do I deliver cross-cultural communication sensitivity?"
+      ],
+      "searchKeywords": [
+        "cross-cultural communication sensitivity",
+        "professional communication",
+        "global teams"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_executive_bluf",
+      "canonicalName": "BLUF Method (Bottom Line Up Front)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Professional Communication",
+      "definition": "Respects scarce reader attention by flipping slow detective-story memos right-side up!",
+      "simpleExplanation": "Respects scarce reader attention by flipping slow detective-story memos right-side up!",
+      "detailedExplanation": "Respects scarce reader attention by flipping slow detective-story memos right-side up!\n\n**Type / Format:** Conciseness\n\n**Rhetorical / Structural Tool:** State decision/ask FIRST, supporting context SECOND\n\n**Delivery Tips:** Ideal for busy executives, urgent emails & crisp meeting briefs!",
+      "practicalExample": "Apply **BLUF Method (Bottom Line Up Front)** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Conciseness",
+      "rhetoricalDevice": "State decision/ask FIRST, supporting context SECOND",
+      "deliveryTips": "Ideal for busy executives, urgent emails & crisp meeting briefs!",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is bluf method (bottom line up front)?",
+        "How do I deliver bluf method (bottom line up front)?"
+      ],
+      "searchKeywords": [
+        "bluf method (bottom line up front)",
+        "professional communication",
+        "conciseness"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_rhetorical_question",
+      "canonicalName": "Rhetorical Questions in Speeches",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Rhetoric",
+      "definition": "Pulls passive seated spectators straight into active silent participation.",
+      "simpleExplanation": "Pulls passive seated spectators straight into active silent participation.",
+      "detailedExplanation": "Pulls passive seated spectators straight into active silent participation.\n\n**Type / Format:** Device\n\n**Rhetorical / Structural Tool:** Asks thought-provoking question needing NO shouted answer\n\n**Delivery Tips:** Pause 2 full silent seconds letting audience mentally answer!",
+      "practicalExample": "Apply **Rhetorical Questions in Speeches** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Device",
+      "rhetoricalDevice": "Asks thought-provoking question needing NO shouted answer",
+      "deliveryTips": "Pause 2 full silent seconds letting audience mentally answer!",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is rhetorical questions in speeches?",
+        "How do I deliver rhetorical questions in speeches?"
+      ],
+      "searchKeywords": [
+        "rhetorical questions in speeches",
+        "rhetoric",
+        "device"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_rhetorical_tricolon",
+      "canonicalName": "Tricolon (Rule of Three Phrases)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Rhetoric",
+      "definition": "Clear, concise, and compelling—timeless punch making key takeaways effortlessly quotable.",
+      "simpleExplanation": "Clear, concise, and compelling—timeless punch making key takeaways effortlessly quotable.",
+      "detailedExplanation": "Clear, concise, and compelling—timeless punch making key takeaways effortlessly quotable.\n\n**Type / Format:** Device\n\n**Rhetorical / Structural Tool:** Three balanced parallel beats\n\n**Delivery Tips:** Tap subtle rhythm slightly raising final beat.",
+      "practicalExample": "Apply **Tricolon (Rule of Three Phrases)** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Device",
+      "rhetoricalDevice": "Three balanced parallel beats",
+      "deliveryTips": "Tap subtle rhythm slightly raising final beat.",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is tricolon (rule of three phrases)?",
+        "How do I deliver tricolon (rule of three phrases)?"
+      ],
+      "searchKeywords": [
+        "tricolon (rule of three phrases)",
+        "rhetoric",
+        "device"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_rhetorical_antithesis",
+      "canonicalName": "Antithesis (Balanced Contrast)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Rhetoric",
+      "definition": "Memorable symmetrical framing sharpening complex policy or values choices into crystal clarity.",
+      "simpleExplanation": "Memorable symmetrical framing sharpening complex policy or values choices into crystal clarity.",
+      "detailedExplanation": "Memorable symmetrical framing sharpening complex policy or values choices into crystal clarity.\n\n**Type / Format:** Device\n\n**Rhetorical / Structural Tool:** Two crisp parallel opposing ideas\n\n**Delivery Tips:** Pause cleanly between halves for sharp sparkle!",
+      "practicalExample": "Apply **Antithesis (Balanced Contrast)** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Device",
+      "rhetoricalDevice": "Two crisp parallel opposing ideas",
+      "deliveryTips": "Pause cleanly between halves for sharp sparkle!",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is antithesis (balanced contrast)?",
+        "How do I deliver antithesis (balanced contrast)?"
+      ],
+      "searchKeywords": [
+        "antithesis (balanced contrast)",
+        "rhetoric",
+        "device"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_steelman_argument",
+      "canonicalName": "Steelmanning vs. Strawmanning",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Debate",
+      "definition": "Marks mature persuasive leadership grounded in real truth-seeking rather than cheap word games.",
+      "simpleExplanation": "Marks mature persuasive leadership grounded in real truth-seeking rather than cheap word games.",
+      "detailedExplanation": "Marks mature persuasive leadership grounded in real truth-seeking rather than cheap word games.\n\n**Type / Format:** Intellectual Integrity\n\n**Rhetorical / Structural Tool:** Address opponent’s *strongest* fair case rather than a goofy distorted caricature\n\n**Delivery Tips:** Wins deep respect from skeptical smart judges and decision-makers.",
+      "practicalExample": "Apply **Steelmanning vs. Strawmanning** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Intellectual Integrity",
+      "rhetoricalDevice": "Address opponent’s *strongest* fair case rather than a goofy distorted caricature",
+      "deliveryTips": "Wins deep respect from skeptical smart judges and decision-makers.",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is steelmanning vs. strawmanning?",
+        "How do I deliver steelmanning vs. strawmanning?"
+      ],
+      "searchKeywords": [
+        "steelmanning vs. strawmanning",
+        "debate",
+        "intellectual integrity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_logical_fallacies_avoid",
+      "canonicalName": "Key Logical Fallacies to Avoid in Debate",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Debate",
+      "definition": "Keeps persuasive speeches airtight, honest, and defensible under sharp scrutiny.",
+      "simpleExplanation": "Keeps persuasive speeches airtight, honest, and defensible under sharp scrutiny.",
+      "detailedExplanation": "Keeps persuasive speeches airtight, honest, and defensible under sharp scrutiny.\n\n**Type / Format:** Logic\n\n**Rhetorical / Structural Tool:** Ad hominem, strawman, false dilemma, hasty generalization, appeal to fear\n\n**Delivery Tips:** Spot gently using calm evidence rather than smug mocking!",
+      "practicalExample": "Apply **Key Logical Fallacies to Avoid in Debate** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Logic",
+      "rhetoricalDevice": "Ad hominem, strawman, false dilemma, hasty generalization, appeal to fear",
+      "deliveryTips": "Spot gently using calm evidence rather than smug mocking!",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is key logical fallacies to avoid in debate?",
+        "How do I deliver key logical fallacies to avoid in debate?"
+      ],
+      "searchKeywords": [
+        "key logical fallacies to avoid in debate",
+        "debate",
+        "logic"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_persuasive_cta",
+      "canonicalName": "Writing Clear Calls to Action (CTA)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Persuasive Writing",
+      "definition": "Prevents warm inspired listeners from leaving confused about what to actually *do*!",
+      "simpleExplanation": "Prevents warm inspired listeners from leaving confused about what to actually *do*!",
+      "detailedExplanation": "Prevents warm inspired listeners from leaving confused about what to actually *do*!\n\n**Type / Format:** Action Close\n\n**Rhetorical / Structural Tool:** Specific, low-friction, single crisp ask\n\n**Delivery Tips:** Tell audiences *exact* next step (scan QR, sign up, vote, try 1 habit today).",
+      "practicalExample": "Apply **Writing Clear Calls to Action (CTA)** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Action Close",
+      "rhetoricalDevice": "Specific, low-friction, single crisp ask",
+      "deliveryTips": "Tell audiences *exact* next step (scan QR, sign up, vote, try 1 habit today).",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is writing clear calls to action (cta)?",
+        "How do I deliver writing clear calls to action (cta)?"
+      ],
+      "searchKeywords": [
+        "writing clear calls to action (cta)",
+        "persuasive writing",
+        "action close"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_formal_letter_format",
+      "canonicalName": "Formal Letter Structure",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Formal Communication",
+      "definition": "Universal standard for permissions, official requests, complaints, and institutional correspondence.",
+      "simpleExplanation": "Universal standard for permissions, official requests, complaints, and institutional correspondence.",
+      "detailedExplanation": "Universal standard for permissions, official requests, complaints, and institutional correspondence.\n\n**Type / Format:** Written Standard\n\n**Rhetorical / Structural Tool:** Sender/Date → Recipient → Subject → Salutation → Crisp Body → Sign-off\n\n**Delivery Tips:** Keep objective, polite, typed cleanly inside 1 concise page.",
+      "practicalExample": "Apply **Formal Letter Structure** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Written Standard",
+      "rhetoricalDevice": "Sender/Date → Recipient → Subject → Salutation → Crisp Body → Sign-off",
+      "deliveryTips": "Keep objective, polite, typed cleanly inside 1 concise page.",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is formal letter structure?",
+        "How do I deliver formal letter structure?"
+      ],
+      "searchKeywords": [
+        "formal letter structure",
+        "formal communication",
+        "written standard"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_networking_small_talk",
+      "canonicalName": "Warm Natural Conversation Starters",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Communication",
+      "definition": "Makes conferences, campus clubs, and interviews pleasantly effortless even for introverts.",
+      "simpleExplanation": "Makes conferences, campus clubs, and interviews pleasantly effortless even for introverts.",
+      "detailedExplanation": "Makes conferences, campus clubs, and interviews pleasantly effortless even for introverts.\n\n**Type / Format:** Social Ease\n\n**Rhetorical / Structural Tool:** Open curious questions (\"What brought you to this event?\")\n\n**Delivery Tips:** Listen genuinely with warm curiosity—skip robotic interrogation loops!",
+      "practicalExample": "Apply **Warm Natural Conversation Starters** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Social Ease",
+      "rhetoricalDevice": "Open curious questions (\"What brought you to this event?\")",
+      "deliveryTips": "Listen genuinely with warm curiosity—skip robotic interrogation loops!",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is warm natural conversation starters?",
+        "How do I deliver warm natural conversation starters?"
+      ],
+      "searchKeywords": [
+        "warm natural conversation starters",
+        "communication",
+        "social ease"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_saying_no_gracefully",
+      "canonicalName": "Saying \"No\" Politely & Clearly",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Professional Communication",
+      "definition": "Protects focus, honesty, and respect far better than saying \"yes\" and missing deadlines!",
+      "simpleExplanation": "Protects focus, honesty, and respect far better than saying \"yes\" and missing deadlines!",
+      "detailedExplanation": "Protects focus, honesty, and respect far better than saying \"yes\" and missing deadlines!\n\n**Type / Format:** Boundaries\n\n**Rhetorical / Structural Tool:** Thank → Clear boundary → Optional alternative\n\n**Delivery Tips:** \"I’d love to help, yet I’m booked through Friday—I can review Monday morning.\"",
+      "practicalExample": "Apply **Saying \"No\" Politely & Clearly** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Boundaries",
+      "rhetoricalDevice": "Thank → Clear boundary → Optional alternative",
+      "deliveryTips": "\"I’d love to help, yet I’m booked through Friday—I can review Monday morning.\"",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is saying \"no\" politely & clearly?",
+        "How do I deliver saying \"no\" politely & clearly?"
+      ],
+      "searchKeywords": [
+        "saying \"no\" politely & clearly",
+        "professional communication",
+        "boundaries"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_negotiation_win_win",
+      "canonicalName": "Principled Negotiation (Interests vs. Positions)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Professional Communication",
+      "definition": "Creates durable mutually respectful agreements across salaries, vendors, and team scopes.",
+      "simpleExplanation": "Creates durable mutually respectful agreements across salaries, vendors, and team scopes.",
+      "detailedExplanation": "Creates durable mutually respectful agreements across salaries, vendors, and team scopes.\n\n**Type / Format:** Negotiation\n\n**Rhetorical / Structural Tool:** Focus on *underlying shared needs* rather than stubborn rigid demands\n\n**Delivery Tips:** Prepare your fair walk-away alternative (**BATNA**) calmly ahead of talks.",
+      "practicalExample": "Apply **Principled Negotiation (Interests vs. Positions)** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Negotiation",
+      "rhetoricalDevice": "Focus on *underlying shared needs* rather than stubborn rigid demands",
+      "deliveryTips": "Prepare your fair walk-away alternative (**BATNA**) calmly ahead of talks.",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is principled negotiation (interests vs. positions)?",
+        "How do I deliver principled negotiation (interests vs. positions)?"
+      ],
+      "searchKeywords": [
+        "principled negotiation (interests vs. positions)",
+        "professional communication",
+        "negotiation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_crisis_communication",
+      "canonicalName": "Calm Crisis & Apology Communication",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Professional Communication",
+      "definition": "Honest timely accountability rebuilds broken public trust faster than spin ever can!",
+      "simpleExplanation": "Honest timely accountability rebuilds broken public trust faster than spin ever can!",
+      "detailedExplanation": "Honest timely accountability rebuilds broken public trust faster than spin ever can!\n\n**Type / Format:** Trust Repair\n\n**Rhetorical / Structural Tool:** Acknowledge clearly → Own impact → Share concrete fix → Prevent repeat\n\n**Delivery Tips:** Skip hollow defensive phrasing (\"Mistakes were made\" / \"Sorry *if* offended\")!",
+      "practicalExample": "Apply **Calm Crisis & Apology Communication** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Trust Repair",
+      "rhetoricalDevice": "Acknowledge clearly → Own impact → Share concrete fix → Prevent repeat",
+      "deliveryTips": "Skip hollow defensive phrasing (\"Mistakes were made\" / \"Sorry *if* offended\")!",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is calm crisis & apology communication?",
+        "How do I deliver calm crisis & apology communication?"
+      ],
+      "searchKeywords": [
+        "calm crisis & apology communication",
+        "professional communication",
+        "trust repair"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_motivational_speech",
+      "canonicalName": "Structuring a Motivational Speech",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Speeches",
+      "definition": "Lifts weary students, athletes, and teams with grounded genuine warmth instead of empty hype.",
+      "simpleExplanation": "Lifts weary students, athletes, and teams with grounded genuine warmth instead of empty hype.",
+      "detailedExplanation": "Lifts weary students, athletes, and teams with grounded genuine warmth instead of empty hype.\n\n**Type / Format:** Inspirational\n\n**Rhetorical / Structural Tool:** Shared struggle → Turning belief → Practical courage → Hopeful horizon\n\n**Delivery Tips:** Speak *with* the crowd as a fellow traveler—not lecturing from a tall pedestal!",
+      "practicalExample": "Apply **Structuring a Motivational Speech** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Inspirational",
+      "rhetoricalDevice": "Shared struggle → Turning belief → Practical courage → Hopeful horizon",
+      "deliveryTips": "Speak *with* the crowd as a fellow traveler—not lecturing from a tall pedestal!",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is structuring a motivational speech?",
+        "How do I deliver structuring a motivational speech?"
+      ],
+      "searchKeywords": [
+        "structuring a motivational speech",
+        "speeches",
+        "inspirational"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_commencement_speech",
+      "canonicalName": "Graduation / Commencement Speech Arc",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Speeches",
+      "definition": "Marks joyful life milestones with enduring heartfelt perspective.",
+      "simpleExplanation": "Marks joyful life milestones with enduring heartfelt perspective.",
+      "detailedExplanation": "Marks joyful life milestones with enduring heartfelt perspective.\n\n**Type / Format:** Ceremonial\n\n**Rhetorical / Structural Tool:** Gratitude → Honest lesson learned → Future courage\n\n**Delivery Tips:** Light self-deprecating humor early warms crowds instantly!",
+      "practicalExample": "Apply **Graduation / Commencement Speech Arc** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Ceremonial",
+      "rhetoricalDevice": "Gratitude → Honest lesson learned → Future courage",
+      "deliveryTips": "Light self-deprecating humor early warms crowds instantly!",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is graduation / commencement speech arc?",
+        "How do I deliver graduation / commencement speech arc?"
+      ],
+      "searchKeywords": [
+        "graduation / commencement speech arc",
+        "speeches",
+        "ceremonial"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_ted_style_talk",
+      "canonicalName": "Designing a Short \"Idea-Worth-Sharing\" Talk",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Presentation Skills",
+      "definition": "Disciplined storytelling ensuring audiences remember *one life-changing insight* years later.",
+      "simpleExplanation": "Disciplined storytelling ensuring audiences remember *one life-changing insight* years later.",
+      "detailedExplanation": "Disciplined storytelling ensuring audiences remember *one life-changing insight* years later.\n\n**Type / Format:** Short Keynote\n\n**Rhetorical / Structural Tool:** ONE crisp core idea anchored by vivid human proof\n\n**Delivery Tips:** 12–18 min max; cut tangential side quests ruthlessly!",
+      "practicalExample": "Apply **Designing a Short \"Idea-Worth-Sharing\" Talk** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Short Keynote",
+      "rhetoricalDevice": "ONE crisp core idea anchored by vivid human proof",
+      "deliveryTips": "12–18 min max; cut tangential side quests ruthlessly!",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is designing a short \"idea-worth-sharing\" talk?",
+        "How do I deliver designing a short \"idea-worth-sharing\" talk?"
+      ],
+      "searchKeywords": [
+        "designing a short \"idea-worth-sharing\" talk",
+        "presentation skills",
+        "short keynote"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_slide_speaker_balance",
+      "canonicalName": "You Are the Presentation—Not Your Slides",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Presentation Skills",
+      "definition": "Instantly distinguishes charismatic leaders from sleepy slide-readers!",
+      "simpleExplanation": "Instantly distinguishes charismatic leaders from sleepy slide-readers!",
+      "detailedExplanation": "Instantly distinguishes charismatic leaders from sleepy slide-readers!\n\n**Type / Format:** Visual Synergy\n\n**Rhetorical / Structural Tool:** Minimal crisp visuals + YOU deliver insight & warmth\n\n**Delivery Tips:** Never turn your back reading word-dense paragraphs straight off the projector!",
+      "practicalExample": "Apply **You Are the Presentation—Not Your Slides** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Visual Synergy",
+      "rhetoricalDevice": "Minimal crisp visuals + YOU deliver insight & warmth",
+      "deliveryTips": "Never turn your back reading word-dense paragraphs straight off the projector!",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is you are the presentation—not your slides?",
+        "How do I deliver you are the presentation—not your slides?"
+      ],
+      "searchKeywords": [
+        "you are the presentation—not your slides",
+        "presentation skills",
+        "visual synergy"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_handling_interruptions",
+      "canonicalName": "Handling Interruptions Calmly",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Communication",
+      "definition": "Holds room leadership effortlessly across spirited debates and busy executive reviews.",
+      "simpleExplanation": "Holds room leadership effortlessly across spirited debates and busy executive reviews.",
+      "detailedExplanation": "Holds room leadership effortlessly across spirited debates and busy executive reviews.\n\n**Type / Format:** Poise\n\n**Rhetorical / Structural Tool:** \"Hold that great thought—let me finish this point, then I’m eager to hear yours.\"\n\n**Delivery Tips:** Keep vocal tone steady, warm, and unhurried—never rush defensively!",
+      "practicalExample": "Apply **Handling Interruptions Calmly** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Poise",
+      "rhetoricalDevice": "\"Hold that great thought—let me finish this point, then I’m eager to hear yours.\"",
+      "deliveryTips": "Keep vocal tone steady, warm, and unhurried—never rush defensively!",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is handling interruptions calmly?",
+        "How do I deliver handling interruptions calmly?"
+      ],
+      "searchKeywords": [
+        "handling interruptions calmly",
+        "communication",
+        "poise"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_plain_language_principle",
+      "canonicalName": "Plain Language Over Corporate Jargon",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Informative Writing",
+      "definition": "Clarity radiates deep intelligence—hiding behind fog signals insecurity.",
+      "simpleExplanation": "Clarity radiates deep intelligence—hiding behind fog signals insecurity.",
+      "detailedExplanation": "Clarity radiates deep intelligence—hiding behind fog signals insecurity.\n\n**Type / Format:** Accessibility\n\n**Rhetorical / Structural Tool:** Prefer crisp everyday words over hollow buzzwords (\"use\" vs. \"utilize\")\n\n**Delivery Tips:** Makes complex policies usable for every citizen regardless of specialty!",
+      "practicalExample": "Apply **Plain Language Over Corporate Jargon** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Accessibility",
+      "rhetoricalDevice": "Prefer crisp everyday words over hollow buzzwords (\"use\" vs. \"utilize\")",
+      "deliveryTips": "Makes complex policies usable for every citizen regardless of specialty!",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is plain language over corporate jargon?",
+        "How do I deliver plain language over corporate jargon?"
+      ],
+      "searchKeywords": [
+        "plain language over corporate jargon",
+        "informative writing",
+        "accessibility"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_written_apology_email",
+      "canonicalName": "Short Professional Apology Structure",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Formal Communication",
+      "definition": "De-escalates missed deadlines and minor mistakes cleanly in three sincere lines!",
+      "simpleExplanation": "De-escalates missed deadlines and minor mistakes cleanly in three sincere lines!",
+      "detailedExplanation": "De-escalates missed deadlines and minor mistakes cleanly in three sincere lines!\n\n**Type / Format:** Email\n\n**Rhetorical / Structural Tool:** Own error swiftly → Concrete correction → Next check step\n\n**Delivery Tips:** Skip lengthy excuses burying genuine accountability.",
+      "practicalExample": "Apply **Short Professional Apology Structure** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Email",
+      "rhetoricalDevice": "Own error swiftly → Concrete correction → Next check step",
+      "deliveryTips": "Skip lengthy excuses burying genuine accountability.",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is short professional apology structure?",
+        "How do I deliver short professional apology structure?"
+      ],
+      "searchKeywords": [
+        "short professional apology structure",
+        "formal communication",
+        "email"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_meeting_facilitation",
+      "canonicalName": "Facilitating Inclusive Team Meetings",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Professional Communication",
+      "definition": "Turns dreaded meandering calls into sharp energizing collaborative sessions.",
+      "simpleExplanation": "Turns dreaded meandering calls into sharp energizing collaborative sessions.",
+      "detailedExplanation": "Turns dreaded meandering calls into sharp energizing collaborative sessions.\n\n**Type / Format:** Leadership\n\n**Rhetorical / Structural Tool:** Clear agenda → Timebox → Draw out quiet thinkers → Recap owners\n\n**Delivery Tips:** Invite async thoughts beforehand so introverts shine equally!",
+      "practicalExample": "Apply **Facilitating Inclusive Team Meetings** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Leadership",
+      "rhetoricalDevice": "Clear agenda → Timebox → Draw out quiet thinkers → Recap owners",
+      "deliveryTips": "Invite async thoughts beforehand so introverts shine equally!",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is facilitating inclusive team meetings?",
+        "How do I deliver facilitating inclusive team meetings?"
+      ],
+      "searchKeywords": [
+        "facilitating inclusive team meetings",
+        "professional communication",
+        "leadership"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_pitch_deck_narrative",
+      "canonicalName": "Storytelling Flow for Pitch Presentations",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Presentation Skills",
+      "definition": "Keeps judges, mentors, and investors leaning forward from slide 1 to closing Q&A!",
+      "simpleExplanation": "Keeps judges, mentors, and investors leaning forward from slide 1 to closing Q&A!",
+      "detailedExplanation": "Keeps judges, mentors, and investors leaning forward from slide 1 to closing Q&A!\n\n**Type / Format:** Pitching\n\n**Rhetorical / Structural Tool:** Problem → Solution → Proof/Demo → Model/Impact → Clear Ask\n\n**Delivery Tips:** Lead with *customer pain* vividly before unveiling technical diagrams.",
+      "practicalExample": "Apply **Storytelling Flow for Pitch Presentations** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Pitching",
+      "rhetoricalDevice": "Problem → Solution → Proof/Demo → Model/Impact → Clear Ask",
+      "deliveryTips": "Lead with *customer pain* vividly before unveiling technical diagrams.",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is storytelling flow for pitch presentations?",
+        "How do I deliver storytelling flow for pitch presentations?"
+      ],
+      "searchKeywords": [
+        "storytelling flow for pitch presentations",
+        "presentation skills",
+        "pitching"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_debate_prep_both_sides",
+      "canonicalName": "Preparing Both Sides of a Debate Topic",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Debate",
+      "definition": "Sharpens nuance dramatically and eliminates blind-spot surprises on stage.",
+      "simpleExplanation": "Sharpens nuance dramatically and eliminates blind-spot surprises on stage.",
+      "detailedExplanation": "Sharpens nuance dramatically and eliminates blind-spot surprises on stage.\n\n**Type / Format:** Critical Thinking\n\n**Rhetorical / Structural Tool:** Always research the strongest opposing case alongside your own!\n\n**Delivery Tips:** Anticipate counter-questions *before* opponents raise them live.",
+      "practicalExample": "Apply **Preparing Both Sides of a Debate Topic** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Critical Thinking",
+      "rhetoricalDevice": "Always research the strongest opposing case alongside your own!",
+      "deliveryTips": "Anticipate counter-questions *before* opponents raise them live.",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is preparing both sides of a debate topic?",
+        "How do I deliver preparing both sides of a debate topic?"
+      ],
+      "searchKeywords": [
+        "preparing both sides of a debate topic",
+        "debate",
+        "critical thinking"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_tone_match_audience",
+      "canonicalName": "Audience Analysis Before Any Talk",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Public Speaking",
+      "definition": "Single highest-leverage prep step separating forgettable lectures from unforgettable resonance.",
+      "simpleExplanation": "Single highest-leverage prep step separating forgettable lectures from unforgettable resonance.",
+      "detailedExplanation": "Single highest-leverage prep step separating forgettable lectures from unforgettable resonance.\n\n**Type / Format:** Preparation\n\n**Rhetorical / Structural Tool:** Ask: What do they already know, care about, and fear?\n\n**Delivery Tips:** Tailor examples sharply—engineers crave trade-offs; families crave clear human impact.",
+      "practicalExample": "Apply **Audience Analysis Before Any Talk** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Preparation",
+      "rhetoricalDevice": "Ask: What do they already know, care about, and fear?",
+      "deliveryTips": "Tailor examples sharply—engineers crave trade-offs; families crave clear human impact.",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is audience analysis before any talk?",
+        "How do I deliver audience analysis before any talk?"
+      ],
+      "searchKeywords": [
+        "audience analysis before any talk",
+        "public speaking",
+        "preparation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_handout_vs_slide",
+      "canonicalName": "Slide Deck vs. Leave-Behind Document",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Presentation Skills",
+      "definition": "Makes live talks dazzling while giving readers clean thorough post-meeting reference notes.",
+      "simpleExplanation": "Makes live talks dazzling while giving readers clean thorough post-meeting reference notes.",
+      "detailedExplanation": "Makes live talks dazzling while giving readers clean thorough post-meeting reference notes.\n\n**Type / Format:** Medium Split\n\n**Rhetorical / Structural Tool:** Visual punchy slides ON STAGE; detailed reading PDF *after*!\n\n**Delivery Tips:** Ends the dreaded cramped \"slidedoc\" trying (and failing!) to do both jobs at once.",
+      "practicalExample": "Apply **Slide Deck vs. Leave-Behind Document** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Medium Split",
+      "rhetoricalDevice": "Visual punchy slides ON STAGE; detailed reading PDF *after*!",
+      "deliveryTips": "Ends the dreaded cramped \"slidedoc\" trying (and failing!) to do both jobs at once.",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is slide deck vs. leave-behind document?",
+        "How do I deliver slide deck vs. leave-behind document?"
+      ],
+      "searchKeywords": [
+        "slide deck vs. leave-behind document",
+        "presentation skills",
+        "medium split"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_persuasive_analogy",
+      "canonicalName": "Using Relatable Analogies in Talks",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Rhetoric",
+      "definition": "Turns complex algorithms, budgets, or science instantly crystal clear!",
+      "simpleExplanation": "Turns complex algorithms, budgets, or science instantly crystal clear!",
+      "detailedExplanation": "Turns complex algorithms, budgets, or science instantly crystal clear!\n\n**Type / Format:** Clarity\n\n**Rhetorical / Structural Tool:** Bridge unfamiliar tech cleanly onto familiar everyday life\n\n**Delivery Tips:** Acknowledge gently where the analogy stops being exact.",
+      "practicalExample": "Apply **Using Relatable Analogies in Talks** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Clarity",
+      "rhetoricalDevice": "Bridge unfamiliar tech cleanly onto familiar everyday life",
+      "deliveryTips": "Acknowledge gently where the analogy stops being exact.",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is using relatable analogies in talks?",
+        "How do I deliver using relatable analogies in talks?"
+      ],
+      "searchKeywords": [
+        "using relatable analogies in talks",
+        "rhetoric",
+        "clarity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_bridging_technique_qa",
+      "canonicalName": "Ethical Bridging in Q&A & Media",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Public Speaking",
+      "definition": "Keeps fast interviews cleanly anchored on your most meaningful message.",
+      "simpleExplanation": "Keeps fast interviews cleanly anchored on your most meaningful message.",
+      "detailedExplanation": "Keeps fast interviews cleanly anchored on your most meaningful message.\n\n**Type / Format:** Focus\n\n**Rhetorical / Structural Tool:** Answer directly *first*, then smoothly bridge to core takeaway\n\n**Delivery Tips:** Never dodge plainly—respect audience intelligence always!",
+      "practicalExample": "Apply **Ethical Bridging in Q&A & Media** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Focus",
+      "rhetoricalDevice": "Answer directly *first*, then smoothly bridge to core takeaway",
+      "deliveryTips": "Never dodge plainly—respect audience intelligence always!",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is ethical bridging in q&a & media?",
+        "How do I deliver ethical bridging in q&a & media?"
+      ],
+      "searchKeywords": [
+        "ethical bridging in q&a & media",
+        "public speaking",
+        "focus"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_panel_discussion_tips",
+      "canonicalName": "Standing Out Thoughtfully on a Panel",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Public Speaking",
+      "definition": "Makes multi-voice discussions lively, respectful, and generously illuminating.",
+      "simpleExplanation": "Makes multi-voice discussions lively, respectful, and generously illuminating.",
+      "detailedExplanation": "Makes multi-voice discussions lively, respectful, and generously illuminating.\n\n**Type / Format:** Collaborative\n\n**Rhetorical / Structural Tool:** Keep answers punchy (~60–90 sec); build kindly off co-panelists\n\n**Delivery Tips:** Avoid repeating the previous speaker verbatim—add a fresh angle or concrete case!",
+      "practicalExample": "Apply **Standing Out Thoughtfully on a Panel** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Collaborative",
+      "rhetoricalDevice": "Keep answers punchy (~60–90 sec); build kindly off co-panelists",
+      "deliveryTips": "Avoid repeating the previous speaker verbatim—add a fresh angle or concrete case!",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is standing out thoughtfully on a panel?",
+        "How do I deliver standing out thoughtfully on a panel?"
+      ],
+      "searchKeywords": [
+        "standing out thoughtfully on a panel",
+        "public speaking",
+        "collaborative"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_anchor_opening_line",
+      "canonicalName": "Memorize First 20 Seconds & Last 20 Seconds",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Public Speaking",
+      "definition": "Cuts stage anxiety massively while keeping natural spontaneous energy alive!",
+      "simpleExplanation": "Cuts stage anxiety massively while keeping natural spontaneous energy alive!",
+      "detailedExplanation": "Cuts stage anxiety massively while keeping natural spontaneous energy alive!\n\n**Type / Format:** Prep Hack\n\n**Rhetorical / Structural Tool:** Master launch + landing verbatim; converse freely in the middle!\n\n**Delivery Tips:** Eliminates stiff robotic forgetting while keeping eyes warmly on the crowd.",
+      "practicalExample": "Apply **Memorize First 20 Seconds & Last 20 Seconds** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Prep Hack",
+      "rhetoricalDevice": "Master launch + landing verbatim; converse freely in the middle!",
+      "deliveryTips": "Eliminates stiff robotic forgetting while keeping eyes warmly on the crowd.",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is memorize first 20 seconds & last 20 seconds?",
+        "How do I deliver memorize first 20 seconds & last 20 seconds?"
+      ],
+      "searchKeywords": [
+        "memorize first 20 seconds & last 20 seconds",
+        "public speaking",
+        "prep hack"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_voice_breath_diaphragm",
+      "canonicalName": "Diaphragmatic Breathing for Steady Voice",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Public Speaking",
+      "definition": "Produces rich resonant effortless projection without straining your throat.",
+      "simpleExplanation": "Produces rich resonant effortless projection without straining your throat.",
+      "detailedExplanation": "Produces rich resonant effortless projection without straining your throat.\n\n**Type / Format:** Voice Care\n\n**Rhetorical / Structural Tool:** Breathe deep down expanding ribs—avoid tight shallow shoulder gasps!\n\n**Delivery Tips:** Drink room-temp water ahead; relax jaw & neck gently before stepping on.",
+      "practicalExample": "Apply **Diaphragmatic Breathing for Steady Voice** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Voice Care",
+      "rhetoricalDevice": "Breathe deep down expanding ribs—avoid tight shallow shoulder gasps!",
+      "deliveryTips": "Drink room-temp water ahead; relax jaw & neck gently before stepping on.",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is diaphragmatic breathing for steady voice?",
+        "How do I deliver diaphragmatic breathing for steady voice?"
+      ],
+      "searchKeywords": [
+        "diaphragmatic breathing for steady voice",
+        "public speaking",
+        "voice care"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_persuasion_social_proof",
+      "canonicalName": "Ethical Proof (Data, Demos, Testimonials)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Persuasive Writing",
+      "definition": "Durable persuasion always rests cleanly upon verifiable real-world honesty.",
+      "simpleExplanation": "Durable persuasion always rests cleanly upon verifiable real-world honesty.",
+      "detailedExplanation": "Durable persuasion always rests cleanly upon verifiable real-world honesty.\n\n**Type / Format:** Evidence\n\n**Rhetorical / Structural Tool:** Pair *one* human story with *one* honest verified metric!\n\n**Delivery Tips:** Never fabricate fake reviews, cherry-pick graphs, or exaggerate guarantees.",
+      "practicalExample": "Apply **Ethical Proof (Data, Demos, Testimonials)** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Evidence",
+      "rhetoricalDevice": "Pair *one* human story with *one* honest verified metric!",
+      "deliveryTips": "Never fabricate fake reviews, cherry-pick graphs, or exaggerate guarantees.",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is ethical proof (data, demos, testimonials)?",
+        "How do I deliver ethical proof (data, demos, testimonials)?"
+      ],
+      "searchKeywords": [
+        "ethical proof (data, demos, testimonials)",
+        "persuasive writing",
+        "evidence"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_toast_celebration_speech",
+      "canonicalName": "Short Celebration Toast Template",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Speeches",
+      "definition": "Leaves rooms glowing warmly with effortless joyful poise.",
+      "simpleExplanation": "Leaves rooms glowing warmly with effortless joyful poise.",
+      "detailedExplanation": "Leaves rooms glowing warmly with effortless joyful poise.\n\n**Type / Format:** Ceremonial\n\n**Rhetorical / Structural Tool:** Warm moment → Praise quality → Raise glass wish (60–90 sec!)\n\n**Delivery Tips:** Stand briefly, speak heartfelt, finish crisp before ice melts!",
+      "practicalExample": "Apply **Short Celebration Toast Template** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Ceremonial",
+      "rhetoricalDevice": "Warm moment → Praise quality → Raise glass wish (60–90 sec!)",
+      "deliveryTips": "Stand briefly, speak heartfelt, finish crisp before ice melts!",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is short celebration toast template?",
+        "How do I deliver short celebration toast template?"
+      ],
+      "searchKeywords": [
+        "short celebration toast template",
+        "speeches",
+        "ceremonial"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_eulogy_respectful_note",
+      "canonicalName": "Dignified Tribute / Memorial Remarks",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Speeches",
+      "definition": "Honors loved ones gracefully with steady sincere tenderness.",
+      "simpleExplanation": "Honors loved ones gracefully with steady sincere tenderness.",
+      "detailedExplanation": "Honors loved ones gracefully with steady sincere tenderness.\n\n**Type / Format:** Ceremonial\n\n**Rhetorical / Structural Tool:** Keep gentle, honest, warm & grounded in real small memories\n\n**Delivery Tips:** Print large clear font so nervous eyes never lose the line.",
+      "practicalExample": "Apply **Dignified Tribute / Memorial Remarks** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Ceremonial",
+      "rhetoricalDevice": "Keep gentle, honest, warm & grounded in real small memories",
+      "deliveryTips": "Print large clear font so nervous eyes never lose the line.",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is dignified tribute / memorial remarks?",
+        "How do I deliver dignified tribute / memorial remarks?"
+      ],
+      "searchKeywords": [
+        "dignified tribute / memorial remarks",
+        "speeches",
+        "ceremonial"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_gd_body_language",
+      "canonicalName": "Open Group Discussion Body Language",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Group Discussions",
+      "definition": "Signals collaborative executive maturity immediately to silent evaluators.",
+      "simpleExplanation": "Signals collaborative executive maturity immediately to silent evaluators.",
+      "detailedExplanation": "Signals collaborative executive maturity immediately to silent evaluators.\n\n**Type / Format:** Nonverbal\n\n**Rhetorical / Structural Tool:** Lean slightly forward, nod attentively, open hand gesture when entering\n\n**Delivery Tips:** Avoid pointing fingers, crossing arms tightly, or scribbling silently ignoring peers!",
+      "practicalExample": "Apply **Open Group Discussion Body Language** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Nonverbal",
+      "rhetoricalDevice": "Lean slightly forward, nod attentively, open hand gesture when entering",
+      "deliveryTips": "Avoid pointing fingers, crossing arms tightly, or scribbling silently ignoring peers!",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is open group discussion body language?",
+        "How do I deliver open group discussion body language?"
+      ],
+      "searchKeywords": [
+        "open group discussion body language",
+        "group discussions",
+        "nonverbal"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_debate_motion_framing",
+      "canonicalName": "Defining Key Terms in Debate",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Debate",
+      "definition": "Clean intellectual framing demonstrating sharp disciplined thought.",
+      "simpleExplanation": "Clean intellectual framing demonstrating sharp disciplined thought.",
+      "detailedExplanation": "Clean intellectual framing demonstrating sharp disciplined thought.\n\n**Type / Format:** Strategy\n\n**Rhetorical / Structural Tool:** Clarify ambiguous motion words fairly in your very first minute!\n\n**Delivery Tips:** Prevents wasted 10-minute talks arguing completely different definitions.",
+      "practicalExample": "Apply **Defining Key Terms in Debate** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Strategy",
+      "rhetoricalDevice": "Clarify ambiguous motion words fairly in your very first minute!",
+      "deliveryTips": "Prevents wasted 10-minute talks arguing completely different definitions.",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is defining key terms in debate?",
+        "How do I deliver defining key terms in debate?"
+      ],
+      "searchKeywords": [
+        "defining key terms in debate",
+        "debate",
+        "strategy"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_persuasive_contrast_framing",
+      "canonicalName": "Problem–Agitation–Solution (PAS) for Talks",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Speeches",
+      "definition": "Clean energetic arc shining across product pitches, nonprofit appeals, and safety talks.",
+      "simpleExplanation": "Clean energetic arc shining across product pitches, nonprofit appeals, and safety talks.",
+      "detailedExplanation": "Clean energetic arc shining across product pitches, nonprofit appeals, and safety talks.\n\n**Type / Format:** Structure\n\n**Rhetorical / Structural Tool:** Name friction clearly → show real human cost → reveal crisp relief\n\n**Delivery Tips:** Keep urgency honest—never manufacture manipulative panic!",
+      "practicalExample": "Apply **Problem–Agitation–Solution (PAS) for Talks** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Structure",
+      "rhetoricalDevice": "Name friction clearly → show real human cost → reveal crisp relief",
+      "deliveryTips": "Keep urgency honest—never manufacture manipulative panic!",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is problem–agitation–solution (pas) for talks?",
+        "How do I deliver problem–agitation–solution (pas) for talks?"
+      ],
+      "searchKeywords": [
+        "problem–agitation–solution (pas) for talks",
+        "speeches",
+        "structure"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_active_verbs_speech",
+      "canonicalName": "Speaking in Concrete Vivid Verbs",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Public Speaking",
+      "definition": "Easy ear-friendly clarity boosting audience retention dramatically!",
+      "simpleExplanation": "Easy ear-friendly clarity boosting audience retention dramatically!",
+      "detailedExplanation": "Easy ear-friendly clarity boosting audience retention dramatically!\n\n**Type / Format:** Language\n\n**Rhetorical / Structural Tool:** Trade dusty abstractions for live pictures audiences instantly visualize.\n\n**Delivery Tips:** Speak *short crisp sentences*—listeners cannot \"scroll back\" to reread live audio!",
+      "practicalExample": "Apply **Speaking in Concrete Vivid Verbs** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Language",
+      "rhetoricalDevice": "Trade dusty abstractions for live pictures audiences instantly visualize.",
+      "deliveryTips": "Speak *short crisp sentences*—listeners cannot \"scroll back\" to reread live audio!",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is speaking in concrete vivid verbs?",
+        "How do I deliver speaking in concrete vivid verbs?"
+      ],
+      "searchKeywords": [
+        "speaking in concrete vivid verbs",
+        "public speaking",
+        "language"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_rehearsing_smart_timer",
+      "canonicalName": "Smart Rehearsal (Out Loud + Timed!)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Public Speaking",
+      "definition": "Finishing 1 minute *early* wins louder appreciation than dragging 5 minutes late!",
+      "simpleExplanation": "Finishing 1 minute *early* wins louder appreciation than dragging 5 minutes late!",
+      "detailedExplanation": "Finishing 1 minute *early* wins louder appreciation than dragging 5 minutes late!\n\n**Type / Format:** Prep\n\n**Rhetorical / Structural Tool:** Run through standing aloud with a live stopwatch *at least twice*.\n\n**Delivery Tips:** Silent eye-skimming hides clumsy tongue-twisters & makes talks run 30% long!",
+      "practicalExample": "Apply **Smart Rehearsal (Out Loud + Timed!)** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Prep",
+      "rhetoricalDevice": "Run through standing aloud with a live stopwatch *at least twice*.",
+      "deliveryTips": "Silent eye-skimming hides clumsy tongue-twisters & makes talks run 30% long!",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is smart rehearsal (out loud + timed!)?",
+        "How do I deliver smart rehearsal (out loud + timed!)?"
+      ],
+      "searchKeywords": [
+        "smart rehearsal (out loud + timed!)",
+        "public speaking",
+        "prep"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_handling_tech_failure",
+      "canonicalName": "Staying Graceful When Projectors Fail",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Public Speaking",
+      "definition": "Audiences wildly admire unflappable human poise far above fancy animations.",
+      "simpleExplanation": "Audiences wildly admire unflappable human poise far above fancy animations.",
+      "detailedExplanation": "Audiences wildly admire unflappable human poise far above fancy animations.\n\n**Type / Format:** Resilience\n\n**Rhetorical / Structural Tool:** Smile calmly, keep speaking off 3 core points—never freeze apologizing!\n\n**Delivery Tips:** Always carry slides offline on PDF + USB + cloud link!",
+      "practicalExample": "Apply **Staying Graceful When Projectors Fail** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Resilience",
+      "rhetoricalDevice": "Smile calmly, keep speaking off 3 core points—never freeze apologizing!",
+      "deliveryTips": "Always carry slides offline on PDF + USB + cloud link!",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is staying graceful when projectors fail?",
+        "How do I deliver staying graceful when projectors fail?"
+      ],
+      "searchKeywords": [
+        "staying graceful when projectors fail",
+        "public speaking",
+        "resilience"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_inclusive_language_comm",
+      "canonicalName": "Inclusive & Respectful Communication",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Communication",
+      "definition": "Widens trust and belonging naturally across every room you enter!",
+      "simpleExplanation": "Widens trust and belonging naturally across every room you enter!",
+      "detailedExplanation": "Widens trust and belonging naturally across every room you enter!\n\n**Type / Format:** Ethics\n\n**Rhetorical / Structural Tool:** Use accessible welcoming wording honoring diverse ages, abilities & cultures\n\n**Delivery Tips:** Check accessibility: captions, clear fonts, plain speech, patient listening.",
+      "practicalExample": "Apply **Inclusive & Respectful Communication** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Ethics",
+      "rhetoricalDevice": "Use accessible welcoming wording honoring diverse ages, abilities & cultures",
+      "deliveryTips": "Check accessibility: captions, clear fonts, plain speech, patient listening.",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is inclusive & respectful communication?",
+        "How do I deliver inclusive & respectful communication?"
+      ],
+      "searchKeywords": [
+        "inclusive & respectful communication",
+        "communication",
+        "ethics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_clarity_over_complexity",
+      "canonicalName": "Simple Clear Words Beat Fancy Show-Off Talk",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Communication",
+      "definition": "Golden north star unifying speeches, essays, docs, and teaching alike.",
+      "simpleExplanation": "Golden north star unifying speeches, essays, docs, and teaching alike.",
+      "detailedExplanation": "Golden north star unifying speeches, essays, docs, and teaching alike.\n\n**Type / Format:** Philosophy\n\n**Rhetorical / Structural Tool:** Explain a hard idea so an intelligent 12-year-old grasps it cleanly!\n\n**Delivery Tips:** Complexity is easy; effortless crystal clarity takes real mastery.",
+      "practicalExample": "Apply **Simple Clear Words Beat Fancy Show-Off Talk** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Philosophy",
+      "rhetoricalDevice": "Explain a hard idea so an intelligent 12-year-old grasps it cleanly!",
+      "deliveryTips": "Complexity is easy; effortless crystal clarity takes real mastery.",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is simple clear words beat fancy show-off talk?",
+        "How do I deliver simple clear words beat fancy show-off talk?"
+      ],
+      "searchKeywords": [
+        "simple clear words beat fancy show-off talk",
+        "communication",
+        "philosophy"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_story_bank_speakers",
+      "canonicalName": "Building a Personal Speaker Story Bank",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Public Speaking",
+      "definition": "Lifetime secret weapon of effortlessly engaging natural communicators.",
+      "simpleExplanation": "Lifetime secret weapon of effortlessly engaging natural communicators.",
+      "detailedExplanation": "Lifetime secret weapon of effortlessly engaging natural communicators.\n\n**Type / Format:** Prep\n\n**Rhetorical / Structural Tool:** Keep 6–8 short true 60-sec stories tagged by theme (failure, teamwork, joy, grit).\n\n**Delivery Tips:** Swap smoothly into *any* keynote, interview, or mentoring chat with zero scrambling!",
+      "practicalExample": "Apply **Building a Personal Speaker Story Bank** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Prep",
+      "rhetoricalDevice": "Keep 6–8 short true 60-sec stories tagged by theme (failure, teamwork, joy, grit).",
+      "deliveryTips": "Swap smoothly into *any* keynote, interview, or mentoring chat with zero scrambling!",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is building a personal speaker story bank?",
+        "How do I deliver building a personal speaker story bank?"
+      ],
+      "searchKeywords": [
+        "building a personal speaker story bank",
+        "public speaking",
+        "prep"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_debate_note_taking_flow",
+      "canonicalName": "Flowing (Structured Debate Note-Taking)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Debate",
+      "definition": "Disciplined visual tracking keeping fast exchanges razor sharp.",
+      "simpleExplanation": "Disciplined visual tracking keeping fast exchanges razor sharp.",
+      "detailedExplanation": "Disciplined visual tracking keeping fast exchanges razor sharp.\n\n**Type / Format:** Skill\n\n**Rhetorical / Structural Tool:** Write parallel columns side by side: Claim | Response | Rebuttal | Final\n\n**Delivery Tips:** Instantly spot unchallenged points left standing!**",
+      "practicalExample": "Apply **Flowing (Structured Debate Note-Taking)** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Skill",
+      "rhetoricalDevice": "Write parallel columns side by side: Claim | Response | Rebuttal | Final",
+      "deliveryTips": "Instantly spot unchallenged points left standing!**",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is flowing (structured debate note-taking)?",
+        "How do I deliver flowing (structured debate note-taking)?"
+      ],
+      "searchKeywords": [
+        "flowing (structured debate note-taking)",
+        "debate",
+        "skill"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_concise_status_update",
+      "canonicalName": "Three-Line Weekly Status Update",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Professional Communication",
+      "definition": "Compact dependable rhythm loved universally by engineering and project teams.",
+      "simpleExplanation": "Compact dependable rhythm loved universally by engineering and project teams.",
+      "detailedExplanation": "Compact dependable rhythm loved universally by engineering and project teams.\n\n**Type / Format:** Workplace\n\n**Rhetorical / Structural Tool:** Done → Next → Blocked (with exact owner/date!)\n\n**Delivery Tips:** Async clarity saves entire needless hourly status meetings!",
+      "practicalExample": "Apply **Three-Line Weekly Status Update** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Workplace",
+      "rhetoricalDevice": "Done → Next → Blocked (with exact owner/date!)",
+      "deliveryTips": "Async clarity saves entire needless hourly status meetings!",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is three-line weekly status update?",
+        "How do I deliver three-line weekly status update?"
+      ],
+      "searchKeywords": [
+        "three-line weekly status update",
+        "professional communication",
+        "workplace"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_asking_great_questions",
+      "canonicalName": "Asking High-Value Open Questions",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Communication",
+      "definition": "Turns quiet shallow chats into deeply rewarding illuminating exchanges.",
+      "simpleExplanation": "Turns quiet shallow chats into deeply rewarding illuminating exchanges.",
+      "detailedExplanation": "Turns quiet shallow chats into deeply rewarding illuminating exchanges.\n\n**Type / Format:** Curiosity\n\n**Rhetorical / Structural Tool:** Start with *What / How* instead of dead-end *Yes/No* traps\n\n**Delivery Tips:** \"What surprised you most testing that?\" unlocks rich honest gems instantly!",
+      "practicalExample": "Apply **Asking High-Value Open Questions** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Curiosity",
+      "rhetoricalDevice": "Start with *What / How* instead of dead-end *Yes/No* traps",
+      "deliveryTips": "\"What surprised you most testing that?\" unlocks rich honest gems instantly!",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is asking high-value open questions?",
+        "How do I deliver asking high-value open questions?"
+      ],
+      "searchKeywords": [
+        "asking high-value open questions",
+        "communication",
+        "curiosity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_deescalating_tension",
+      "canonicalName": "De-Escalating Heated Conversations",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Communication",
+      "definition": "Calm steady leadership saving friendships and high-pressure launches alike!",
+      "simpleExplanation": "Calm steady leadership saving friendships and high-pressure launches alike!",
+      "detailedExplanation": "Calm steady leadership saving friendships and high-pressure launches alike!\n\n**Type / Format:** Conflict\n\n**Rhetorical / Structural Tool:** Slow voice down slightly • Validate *emotion* • Pivot gently to *shared goal*\n\n**Delivery Tips:** Offer a brief 10-minute breather whenever pulses spike too fast.",
+      "practicalExample": "Apply **De-Escalating Heated Conversations** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Conflict",
+      "rhetoricalDevice": "Slow voice down slightly • Validate *emotion* • Pivot gently to *shared goal*",
+      "deliveryTips": "Offer a brief 10-minute breather whenever pulses spike too fast.",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is de-escalating heated conversations?",
+        "How do I deliver de-escalating heated conversations?"
+      ],
+      "searchKeywords": [
+        "de-escalating heated conversations",
+        "communication",
+        "conflict"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_virtual_presentation_tips",
+      "canonicalName": "Presenting Clearly on Video Calls",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Presentation Skills",
+      "definition": "Reclaims genuine human presence across flat remote laptop rectangles!",
+      "simpleExplanation": "Reclaims genuine human presence across flat remote laptop rectangles!",
+      "detailedExplanation": "Reclaims genuine human presence across flat remote laptop rectangles!\n\n**Type / Format:** Remote\n\n**Rhetorical / Structural Tool:** Look near camera lens occasionally • pause extra beat for lag • invite chat polls\n\n**Delivery Tips:** Tight frame at eye level with soft front lighting warms screens dramatically!",
+      "practicalExample": "Apply **Presenting Clearly on Video Calls** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Remote",
+      "rhetoricalDevice": "Look near camera lens occasionally • pause extra beat for lag • invite chat polls",
+      "deliveryTips": "Tight frame at eye level with soft front lighting warms screens dramatically!",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is presenting clearly on video calls?",
+        "How do I deliver presenting clearly on video calls?"
+      ],
+      "searchKeywords": [
+        "presenting clearly on video calls",
+        "presentation skills",
+        "remote"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_persuasive_email_opener",
+      "canonicalName": "Warm Relevant Communication Openers",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Professional Communication",
+      "definition": "Triples thoughtful response rates cleanly without pushy spam tactics.",
+      "simpleExplanation": "Triples thoughtful response rates cleanly without pushy spam tactics.",
+      "detailedExplanation": "Triples thoughtful response rates cleanly without pushy spam tactics.\n\n**Type / Format:** Outreach\n\n**Rhetorical / Structural Tool:** Open with *them* (specific genuine nod), never generic robotic filler.\n\n**Delivery Tips:** Connect quickly to one shared real problem or interest.",
+      "practicalExample": "Apply **Warm Relevant Communication Openers** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Outreach",
+      "rhetoricalDevice": "Open with *them* (specific genuine nod), never generic robotic filler.",
+      "deliveryTips": "Connect quickly to one shared real problem or interest.",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is warm relevant communication openers?",
+        "How do I deliver warm relevant communication openers?"
+      ],
+      "searchKeywords": [
+        "warm relevant communication openers",
+        "professional communication",
+        "outreach"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_speech_pacing_words_min",
+      "canonicalName": "Ideal Speaking Pace (~120–150 WPM)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Public Speaking",
+      "definition": "Prevents frantic breathless racing guaranteeing audiences absorb every gem smoothly.",
+      "simpleExplanation": "Prevents frantic breathless racing guaranteeing audiences absorb every gem smoothly.",
+      "detailedExplanation": "Prevents frantic breathless racing guaranteeing audiences absorb every gem smoothly.\n\n**Type / Format:** Timing\n\n**Rhetorical / Structural Tool:** 5-min talk ≈ ~650–750 crisp spoken words!\n\n**Delivery Tips:** Never cram a 2,000-word essay into a 5-minute slot—cut cleanly!",
+      "practicalExample": "Apply **Ideal Speaking Pace (~120–150 WPM)** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Timing",
+      "rhetoricalDevice": "5-min talk ≈ ~650–750 crisp spoken words!",
+      "deliveryTips": "Never cram a 2,000-word essay into a 5-minute slot—cut cleanly!",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is ideal speaking pace (~120–150 wpm)?",
+        "How do I deliver ideal speaking pace (~120–150 wpm)?"
+      ],
+      "searchKeywords": [
+        "ideal speaking pace (~120–150 wpm)",
+        "public speaking",
+        "timing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_persuasive_comparison_matrix",
+      "canonicalName": "Comparing Options Fairly in Presentations",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Presentation Skills",
+      "definition": "Accelerates crisp executive decisions instead of drowning boards in fog.",
+      "simpleExplanation": "Accelerates crisp executive decisions instead of drowning boards in fog.",
+      "detailedExplanation": "Accelerates crisp executive decisions instead of drowning boards in fog.\n\n**Type / Format:** Decision Support\n\n**Rhetorical / Structural Tool:** Show 3 options max side by side against shared neutral criteria\n\n**Delivery Tips:** Recommend ONE clearly with honest trade-offs noted!",
+      "practicalExample": "Apply **Comparing Options Fairly in Presentations** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Decision Support",
+      "rhetoricalDevice": "Show 3 options max side by side against shared neutral criteria",
+      "deliveryTips": "Recommend ONE clearly with honest trade-offs noted!",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is comparing options fairly in presentations?",
+        "How do I deliver comparing options fairly in presentations?"
+      ],
+      "searchKeywords": [
+        "comparing options fairly in presentations",
+        "presentation skills",
+        "decision support"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_feedback_asking_specific",
+      "canonicalName": "Asking for Better Feedback (\"One Thing to Improve?\")",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Communication",
+      "definition": "Fastest gentle ladder accelerating speaking and writing craft week by week!",
+      "simpleExplanation": "Fastest gentle ladder accelerating speaking and writing craft week by week!",
+      "detailedExplanation": "Fastest gentle ladder accelerating speaking and writing craft week by week!\n\n**Type / Format:** Growth\n\n**Rhetorical / Structural Tool:** Trade \"Was it good?\" for \"Which single slide felt least clear?\"\n\n**Delivery Tips:** Invites genuinely useful kind honesty instead of polite empty nods!",
+      "practicalExample": "Apply **Asking for Better Feedback (\"One Thing to Improve?\")** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Growth",
+      "rhetoricalDevice": "Trade \"Was it good?\" for \"Which single slide felt least clear?\"",
+      "deliveryTips": "Invites genuinely useful kind honesty instead of polite empty nods!",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is asking for better feedback (\"one thing to improve?\")?",
+        "How do I deliver asking for better feedback (\"one thing to improve?\")?"
+      ],
+      "searchKeywords": [
+        "asking for better feedback (\"one thing to improve?\")",
+        "communication",
+        "growth"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_speech_ending_echo_template",
+      "canonicalName": "Reusable Closing Line Formulas",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Speeches",
+      "definition": "Ready-to-adapt dignity finishing talks firmly on a high unforgettable note.",
+      "simpleExplanation": "Ready-to-adapt dignity finishing talks firmly on a high unforgettable note.",
+      "detailedExplanation": "Ready-to-adapt dignity finishing talks firmly on a high unforgettable note.\n\n**Type / Format:** Closures\n\n**Rhetorical / Structural Tool:** Call to Action • Circular Echo • Hopeful Question • Quiet Promise\n\n**Delivery Tips:** \"Start small today—and watch how far steady courage carries us.\"",
+      "practicalExample": "Apply **Reusable Closing Line Formulas** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Closures",
+      "rhetoricalDevice": "Call to Action • Circular Echo • Hopeful Question • Quiet Promise",
+      "deliveryTips": "\"Start small today—and watch how far steady courage carries us.\"",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is reusable closing line formulas?",
+        "How do I deliver reusable closing line formulas?"
+      ],
+      "searchKeywords": [
+        "reusable closing line formulas",
+        "speeches",
+        "closures"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_audience_participation_tips",
+      "canonicalName": "Safe Inclusive Audience Interaction",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Public Speaking",
+      "definition": "Sparks lively shared energy without intimidating quiet listeners.",
+      "simpleExplanation": "Sparks lively shared energy without intimidating quiet listeners.",
+      "detailedExplanation": "Sparks lively shared energy without intimidating quiet listeners.\n\n**Type / Format:** Engagement\n\n**Rhetorical / Structural Tool:** Simple quick hand-raise polls feel far safer than ambushing shy guests!\n\n**Delivery Tips:** Always thank volunteers warmly and repeat their insight cleanly into the mic.",
+      "practicalExample": "Apply **Safe Inclusive Audience Interaction** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Engagement",
+      "rhetoricalDevice": "Simple quick hand-raise polls feel far safer than ambushing shy guests!",
+      "deliveryTips": "Always thank volunteers warmly and repeat their insight cleanly into the mic.",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is safe inclusive audience interaction?",
+        "How do I deliver safe inclusive audience interaction?"
+      ],
+      "searchKeywords": [
+        "safe inclusive audience interaction",
+        "public speaking",
+        "engagement"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_persuasive_repetition_epistrophe",
+      "canonicalName": "Epistrophe (Repeated Line Endings)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Rhetoric",
+      "definition": "\"We plan with care, we build with care, we lead with care.\"",
+      "simpleExplanation": "\"We plan with care, we build with care, we lead with care.\"",
+      "detailedExplanation": "\"We plan with care, we build with care, we lead with care.\"\n\n**Type / Format:** Device\n\n**Rhetorical / Structural Tool:** Echoing identical ending phrase for soaring emotional punch\n\n**Delivery Tips:** Pause subtly letting repeated closing chime resonate!",
+      "practicalExample": "Apply **Epistrophe (Repeated Line Endings)** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Device",
+      "rhetoricalDevice": "Echoing identical ending phrase for soaring emotional punch",
+      "deliveryTips": "Pause subtly letting repeated closing chime resonate!",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is epistrophe (repeated line endings)?",
+        "How do I deliver epistrophe (repeated line endings)?"
+      ],
+      "searchKeywords": [
+        "epistrophe (repeated line endings)",
+        "rhetoric",
+        "device"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_summarizing_complex_talks",
+      "canonicalName": "Closing a Multi-Speaker Event Smoothly",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Speeches",
+      "definition": "Leaves tired conference audiences energized with clear crystal memory.",
+      "simpleExplanation": "Leaves tired conference audiences energized with clear crystal memory.",
+      "detailedExplanation": "Leaves tired conference audiences energized with clear crystal memory.\n\n**Type / Format:** Moderation\n\n**Rhetorical / Structural Tool:** Distill 3 crisp golden takeaways in under 2 minutes\n\n**Delivery Tips:** Tie distinct voices together honoring every contributor warmly!",
+      "practicalExample": "Apply **Closing a Multi-Speaker Event Smoothly** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Moderation",
+      "rhetoricalDevice": "Distill 3 crisp golden takeaways in under 2 minutes",
+      "deliveryTips": "Tie distinct voices together honoring every contributor warmly!",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is closing a multi-speaker event smoothly?",
+        "How do I deliver closing a multi-speaker event smoothly?"
+      ],
+      "searchKeywords": [
+        "closing a multi-speaker event smoothly",
+        "speeches",
+        "moderation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_clear_pronunciation_enunciation",
+      "canonicalName": "Crisp Enunciation Without Sounding Stiff",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Public Speaking",
+      "definition": "Boosts effortless comprehension across accents and spacious echoing halls alike.",
+      "simpleExplanation": "Boosts effortless comprehension across accents and spacious echoing halls alike.",
+      "detailedExplanation": "Boosts effortless comprehension across accents and spacious echoing halls alike.\n\n**Type / Format:** Voice\n\n**Rhetorical / Structural Tool:** Finish consonant word endings cleanly (\"going\", \"important\")\n\n**Delivery Tips:** Relax tongue/jaw—clarity beats loud booming volume every time!",
+      "practicalExample": "Apply **Crisp Enunciation Without Sounding Stiff** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Voice",
+      "rhetoricalDevice": "Finish consonant word endings cleanly (\"going\", \"important\")",
+      "deliveryTips": "Relax tongue/jaw—clarity beats loud booming volume every time!",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is crisp enunciation without sounding stiff?",
+        "How do I deliver crisp enunciation without sounding stiff?"
+      ],
+      "searchKeywords": [
+        "crisp enunciation without sounding stiff",
+        "public speaking",
+        "voice"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_thank_you_stage_etiquette",
+      "canonicalName": "Graceful Stage Entry & Exit Etiquette",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Public Speaking",
+      "definition": "Radiates quiet effortless confidence framing your entire message cleanly.",
+      "simpleExplanation": "Radiates quiet effortless confidence framing your entire message cleanly.",
+      "detailedExplanation": "Radiates quiet effortless confidence framing your entire message cleanly.\n\n**Type / Format:** Presence\n\n**Rhetorical / Structural Tool:** Walk briskly smiling → pause planted → speak → pause → smile off!\n\n**Delivery Tips:** Never start speaking while still walking awkwardly toward the lectern!",
+      "practicalExample": "Apply **Graceful Stage Entry & Exit Etiquette** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Presence",
+      "rhetoricalDevice": "Walk briskly smiling → pause planted → speak → pause → smile off!",
+      "deliveryTips": "Never start speaking while still walking awkwardly toward the lectern!",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is graceful stage entry & exit etiquette?",
+        "How do I deliver graceful stage entry & exit etiquette?"
+      ],
+      "searchKeywords": [
+        "graceful stage entry & exit etiquette",
+        "public speaking",
+        "presence"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_communication_summary",
+      "canonicalName": "Five Core Habits of Great Communicators",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Communication",
+      "definition": "Universal north star across interviews, stages, boardrooms, and daily kindness.",
+      "simpleExplanation": "Universal north star across interviews, stages, boardrooms, and daily kindness.",
+      "detailedExplanation": "Universal north star across interviews, stages, boardrooms, and daily kindness.\n\n**Type / Format:** Summary\n\n**Rhetorical / Structural Tool:** Clarity • Empathy • Brevity • Honesty • Presence\n\n**Delivery Tips:** Know your listener, lead with clear heart, cut fluff, back claims honestly, listen deeply.",
+      "practicalExample": "Apply **Five Core Habits of Great Communicators** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Summary",
+      "rhetoricalDevice": "Clarity • Empathy • Brevity • Honesty • Presence",
+      "deliveryTips": "Know your listener, lead with clear heart, cut fluff, back claims honestly, listen deeply.",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is five core habits of great communicators?",
+        "How do I deliver five core habits of great communicators?"
+      ],
+      "searchKeywords": [
+        "five core habits of great communicators",
+        "communication",
+        "summary"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_persuasive_pitch_objection",
+      "canonicalName": "Addressing Skepticism Calmly in Pitches",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Persuasive Writing",
+      "definition": "Turns cautious skeptics into thoughtful supporters by respecting real-world risks honestly.",
+      "simpleExplanation": "Turns cautious skeptics into thoughtful supporters by respecting real-world risks honestly.",
+      "detailedExplanation": "Turns cautious skeptics into thoughtful supporters by respecting real-world risks honestly.\n\n**Type / Format:** Pitch Q&A\n\n**Rhetorical / Structural Tool:** Acknowledge concern → Share verified proof → Offer low-risk next step\n\n**Delivery Tips:** Never brush doubts aside defensively—invite them gracefully!",
+      "practicalExample": "Apply **Addressing Skepticism Calmly in Pitches** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Pitch Q&A",
+      "rhetoricalDevice": "Acknowledge concern → Share verified proof → Offer low-risk next step",
+      "deliveryTips": "Never brush doubts aside defensively—invite them gracefully!",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is addressing skepticism calmly in pitches?",
+        "How do I deliver addressing skepticism calmly in pitches?"
+      ],
+      "searchKeywords": [
+        "addressing skepticism calmly in pitches",
+        "persuasive writing",
+        "pitch q&a"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_ceremonial_mc_script",
+      "canonicalName": "Master of Ceremonies (Emcee) Transitions",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Speeches",
+      "definition": "Smooth energetic stage glue making entire college fests and conferences sparkle seamlessly!",
+      "simpleExplanation": "Smooth energetic stage glue making entire college fests and conferences sparkle seamlessly!",
+      "detailedExplanation": "Smooth energetic stage glue making entire college fests and conferences sparkle seamlessly!\n\n**Type / Format:** Event Hosting\n\n**Rhetorical / Structural Tool:** Warm bridge connecting previous highlight straight into next speaker’s excitement\n\n**Delivery Tips:** Keep introductions crisp (~45 sec)—spotlight the *guest*, never yourself!",
+      "practicalExample": "Apply **Master of Ceremonies (Emcee) Transitions** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Event Hosting",
+      "rhetoricalDevice": "Warm bridge connecting previous highlight straight into next speaker’s excitement",
+      "deliveryTips": "Keep introductions crisp (~45 sec)—spotlight the *guest*, never yourself!",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is master of ceremonies (emcee) transitions?",
+        "How do I deliver master of ceremonies (emcee) transitions?"
+      ],
+      "searchKeywords": [
+        "master of ceremonies (emcee) transitions",
+        "speeches",
+        "event hosting"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_persuasive_email_cta",
+      "canonicalName": "Single-Ask Rule in Formal Emails",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Formal Communication",
+      "definition": "Boosts prompt helpful replies immediately across busy teams and professors.",
+      "simpleExplanation": "Boosts prompt helpful replies immediately across busy teams and professors.",
+      "detailedExplanation": "Boosts prompt helpful replies immediately across busy teams and professors.\n\n**Type / Format:** Email Clarity\n\n**Rhetorical / Structural Tool:** State ONE crystal decision or date requested clearly at top/bottom\n\n**Delivery Tips:** Two conflicting asks produce zero replies—keep actions effortless!",
+      "practicalExample": "Apply **Single-Ask Rule in Formal Emails** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Email Clarity",
+      "rhetoricalDevice": "State ONE crystal decision or date requested clearly at top/bottom",
+      "deliveryTips": "Two conflicting asks produce zero replies—keep actions effortless!",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is single-ask rule in formal emails?",
+        "How do I deliver single-ask rule in formal emails?"
+      ],
+      "searchKeywords": [
+        "single-ask rule in formal emails",
+        "formal communication",
+        "email clarity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_debate_opening_statement",
+      "canonicalName": "Strong Debate Opening Statement Template",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Debate",
+      "definition": "Sets crisp analytical architecture winning respect before rebuttals even begin.",
+      "simpleExplanation": "Sets crisp analytical architecture winning respect before rebuttals even begin.",
+      "detailedExplanation": "Sets crisp analytical architecture winning respect before rebuttals even begin.\n\n**Type / Format:** Constructive Speech\n\n**Rhetorical / Structural Tool:** Hook → Clear Term Definitions → Signposted 2–3 Case Pillars → Preview Impact\n\n**Delivery Tips:** Calm steady cadence locks judge notes neatly inside minute one!",
+      "practicalExample": "Apply **Strong Debate Opening Statement Template** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Constructive Speech",
+      "rhetoricalDevice": "Hook → Clear Term Definitions → Signposted 2–3 Case Pillars → Preview Impact",
+      "deliveryTips": "Calm steady cadence locks judge notes neatly inside minute one!",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is strong debate opening statement template?",
+        "How do I deliver strong debate opening statement template?"
+      ],
+      "searchKeywords": [
+        "strong debate opening statement template",
+        "debate",
+        "constructive speech"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_debate_closing_summation",
+      "canonicalName": "Winning Debate Closing Summary",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Debate",
+      "definition": "Leaves adjudicators holding one crystal reason why your team earned the round.",
+      "simpleExplanation": "Leaves adjudicators holding one crystal reason why your team earned the round.",
+      "detailedExplanation": "Leaves adjudicators holding one crystal reason why your team earned the round.\n\n**Type / Format:** Summation Speech\n\n**Rhetorical / Structural Tool:** Compare 2–3 *key clashes* side by side showing why your framing holds strongest\n\n**Delivery Tips:** Never introduce brand-new surprise arguments in closing!",
+      "practicalExample": "Apply **Winning Debate Closing Summary** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Summation Speech",
+      "rhetoricalDevice": "Compare 2–3 *key clashes* side by side showing why your framing holds strongest",
+      "deliveryTips": "Never introduce brand-new surprise arguments in closing!",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is winning debate closing summary?",
+        "How do I deliver winning debate closing summary?"
+      ],
+      "searchKeywords": [
+        "winning debate closing summary",
+        "debate",
+        "summation speech"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_gd_building_on_peers",
+      "canonicalName": "Collaborative Phrases for Group Discussions",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Group Discussions",
+      "definition": "Marks authentic team leadership valued far above noisy aggressive interruptions.",
+      "simpleExplanation": "Marks authentic team leadership valued far above noisy aggressive interruptions.",
+      "detailedExplanation": "Marks authentic team leadership valued far above noisy aggressive interruptions.\n\n**Type / Format:** Dialogue Bridges\n\n**Rhetorical / Structural Tool:** \"Adding to Priya’s point…\", \"What if we also weigh…\", \"Let’s bring Kiran in…\"\n\n**Delivery Tips:** Credits peers generously while lifting whole-group quality effortlessly!",
+      "practicalExample": "Apply **Collaborative Phrases for Group Discussions** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Dialogue Bridges",
+      "rhetoricalDevice": "\"Adding to Priya’s point…\", \"What if we also weigh…\", \"Let’s bring Kiran in…\"",
+      "deliveryTips": "Credits peers generously while lifting whole-group quality effortlessly!",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is collaborative phrases for group discussions?",
+        "How do I deliver collaborative phrases for group discussions?"
+      ],
+      "searchKeywords": [
+        "collaborative phrases for group discussions",
+        "group discussions",
+        "dialogue bridges"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_elevator_student_intro",
+      "canonicalName": "Student Networking Introduction Template",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Public Speaking",
+      "definition": "Turns intimidating career fairs and symposium halls into joyful friendly conversations.",
+      "simpleExplanation": "Turns intimidating career fairs and symposium halls into joyful friendly conversations.",
+      "detailedExplanation": "Turns intimidating career fairs and symposium halls into joyful friendly conversations.\n\n**Type / Format:** Self-Introduction\n\n**Rhetorical / Structural Tool:** Name + Focus/Curiosity + Recent Real Project + Friendly Open Question\n\n**Delivery Tips:** Warm approachable smile beats reciting a stiff bulleted resume aloud!",
+      "practicalExample": "Apply **Student Networking Introduction Template** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Self-Introduction",
+      "rhetoricalDevice": "Name + Focus/Curiosity + Recent Real Project + Friendly Open Question",
+      "deliveryTips": "Warm approachable smile beats reciting a stiff bulleted resume aloud!",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is student networking introduction template?",
+        "How do I deliver student networking introduction template?"
+      ],
+      "searchKeywords": [
+        "student networking introduction template",
+        "public speaking",
+        "self-introduction"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_apology_vs_excuse",
+      "canonicalName": "Real Accountability vs. Defensive Excuses",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Professional Communication",
+      "definition": "Trusted cornerstone of healthy adult engineering, leadership, and friendship.",
+      "simpleExplanation": "Trusted cornerstone of healthy adult engineering, leadership, and friendship.",
+      "detailedExplanation": "Trusted cornerstone of healthy adult engineering, leadership, and friendship.\n\n**Type / Format:** Integrity\n\n**Rhetorical / Structural Tool:** Own exact gap cleanly + state recovery date + prevent repeat\n\n**Delivery Tips:** Skip \"but they didn’t send...\"—clarity earns instant durable respect!",
+      "practicalExample": "Apply **Real Accountability vs. Defensive Excuses** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Integrity",
+      "rhetoricalDevice": "Own exact gap cleanly + state recovery date + prevent repeat",
+      "deliveryTips": "Skip \"but they didn’t send...\"—clarity earns instant durable respect!",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is real accountability vs. defensive excuses?",
+        "How do I deliver real accountability vs. defensive excuses?"
+      ],
+      "searchKeywords": [
+        "real accountability vs. defensive excuses",
+        "professional communication",
+        "integrity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_listening_pause_rule",
+      "canonicalName": "Wait Two Seconds After Someone Finishes Speaking",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Communication",
+      "definition": "Small warm kindness transforming shallow meetings into rich collaborative breakthroughs.",
+      "simpleExplanation": "Small warm kindness transforming shallow meetings into rich collaborative breakthroughs.",
+      "detailedExplanation": "Small warm kindness transforming shallow meetings into rich collaborative breakthroughs.\n\n**Type / Format:** Active Listening\n\n**Rhetorical / Structural Tool:** Silent breath ensuring speaker genuinely finished their full thought\n\n**Delivery Tips:** Encourages shy thoughtful minds to share their very best second sentence!",
+      "practicalExample": "Apply **Wait Two Seconds After Someone Finishes Speaking** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Active Listening",
+      "rhetoricalDevice": "Silent breath ensuring speaker genuinely finished their full thought",
+      "deliveryTips": "Encourages shy thoughtful minds to share their very best second sentence!",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is wait two seconds after someone finishes speaking?",
+        "How do I deliver wait two seconds after someone finishes speaking?"
+      ],
+      "searchKeywords": [
+        "wait two seconds after someone finishes speaking",
+        "communication",
+        "active listening"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_cs_presentation_opening_agenda",
+      "canonicalName": "Crisp 20-Second Presentation Roadmap",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "topic": "Presentation Skills",
+      "definition": "Eliminates impatient phone-glancing right from minute zero!",
+      "simpleExplanation": "Eliminates impatient phone-glancing right from minute zero!",
+      "detailedExplanation": "Eliminates impatient phone-glancing right from minute zero!\n\n**Type / Format:** Navigation\n\n**Rhetorical / Structural Tool:** 1 sentence promise + 3 clear chapter stops (\"Where we are → Why → Next step\")\n\n**Delivery Tips:** Reassures busy audiences their time is genuinely respected!",
+      "practicalExample": "Apply **Crisp 20-Second Presentation Roadmap** cleanly to keep listeners engaged, informed, and inspired from opening to close.",
+      "speechType": "Navigation",
+      "rhetoricalDevice": "1 sentence promise + 3 clear chapter stops (\"Where we are → Why → Next step\")",
+      "deliveryTips": "Reassures busy audiences their time is genuinely respected!",
+      "relatedConcepts": [
+        "cr_cs_speech_structure",
+        "cr_pd_presentation_outline"
+      ],
+      "commonQuestions": [
+        "What is crisp 20-second presentation roadmap?",
+        "How do I deliver crisp 20-second presentation roadmap?"
+      ],
+      "searchKeywords": [
+        "crisp 20-second presentation roadmap",
+        "presentation skills",
+        "navigation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Communication, Rhetoric & Public Speaking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    }
+  ]
 }

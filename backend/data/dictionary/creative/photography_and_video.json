@@ -8,14 +8,14 @@
     "domainLabel": "Creative Knowledge and Content Creation",
     "description": "Exposure, lighting, lenses, framing, video codecs, editing, and audio capture fundamentals.",
     "schemaVersion": "1.0.0",
-    "datasetVersion": "0.1.0",
+    "datasetVersion": "1.0.0",
     "language": [
       "en"
     ],
-    "recordCount": 0,
-    "contentStatus": "scaffold_empty",
-    "lastUpdated": "2026-12-26",
-    "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+    "recordCount": 100,
+    "contentStatus": "populated",
+    "lastUpdated": "2026-12-27",
+    "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
     "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
     "specializedFieldsNote": "Optional specialized fields: cameraSetting, formulaOrRatio, shootingTips.",
     "recordSchema": {
@@ -42,5 +42,3406 @@
       ]
     }
   },
-  "records": []
+  "records": [
+    {
+      "id": "cr_pv_exposure_triangle",
+      "canonicalName": "The Exposure Triangle (Aperture, Shutter, ISO)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Photography Fundamentals",
+      "definition": "Core foundation of photography: **Aperture** controls light + background blur (**bokeh**); **Shutter Speed** controls light + motion freeze/blur; **ISO** amplifies sensor sensitivity (higher = brighter + more digital grain!).",
+      "simpleExplanation": "Core foundation of photography: **Aperture** controls light + background blur (**bokeh**); **Shutter Speed** controls light + motion freeze/blur; **ISO** amplifies sensor sensitivity (higher = brighter + more digital grain!).",
+      "detailedExplanation": "Core foundation of photography: **Aperture** controls light + background blur (**bokeh**); **Shutter Speed** controls light + motion freeze/blur; **ISO** amplifies sensor sensitivity (higher = brighter + more digital grain!).\n\n**Camera / Production Spec:** Manual / Aperture Priority / Shutter Priority\n\n**Formula / Ratio:** Aperture (f-stop) + Shutter Speed (s) + ISO\n\n**Practical Tip:** Change ONE dial consciously based on *depth*, *motion*, or *noise*!",
+      "practicalExample": "Mastering **The Exposure Triangle (Aperture, Shutter, ISO)** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Manual / Aperture Priority / Shutter Priority",
+      "formulaOrRatio": "Aperture (f-stop) + Shutter Speed (s) + ISO",
+      "shootingTips": "Change ONE dial consciously based on *depth*, *motion*, or *noise*!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is the exposure triangle (aperture, shutter, iso)?",
+        "How do I use the exposure triangle (aperture, shutter, iso)?"
+      ],
+      "searchKeywords": [
+        "the exposure triangle (aperture, shutter, iso)",
+        "photography fundamentals"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_aperture_fstop",
+      "canonicalName": "Aperture & Depth of Field (f-stop)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Camera Terminology",
+      "definition": "Adjustable lens iris governing both light volume and how softly background lights melt away.",
+      "simpleExplanation": "Adjustable lens iris governing both light volume and how softly background lights melt away.",
+      "detailedExplanation": "Adjustable lens iris governing both light volume and how softly background lights melt away.\n\n**Camera / Production Spec:** f/1.4–f/2.8 (shallow) vs. f/8–f/16 (deep)\n\n**Formula / Ratio:** Smaller f-number = **wider** opening = **more** light & blur!\n\n**Practical Tip:** Portraits love f/1.8–f/2.8; wide sharp landscapes love f/8–f/11.",
+      "practicalExample": "Mastering **Aperture & Depth of Field (f-stop)** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "f/1.4–f/2.8 (shallow) vs. f/8–f/16 (deep)",
+      "formulaOrRatio": "Smaller f-number = **wider** opening = **more** light & blur!",
+      "shootingTips": "Portraits love f/1.8–f/2.8; wide sharp landscapes love f/8–f/11.",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is aperture & depth of field (f-stop)?",
+        "How do I use aperture & depth of field (f-stop)?"
+      ],
+      "searchKeywords": [
+        "aperture & depth of field (f-stop)",
+        "camera terminology"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_shutter_speed",
+      "canonicalName": "Shutter Speed (Freeze vs. Motion Blur)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Camera Terminology",
+      "definition": "Duration light hits the sensor—freeze flying birds cleanly or paint flowing silky streams deliberately!",
+      "simpleExplanation": "Duration light hits the sensor—freeze flying birds cleanly or paint flowing silky streams deliberately!",
+      "detailedExplanation": "Duration light hits the sensor—freeze flying birds cleanly or paint flowing silky streams deliberately!\n\n**Camera / Production Spec:** 1/1000s (action) vs. 1/30s (blur) vs. 1–30s (long exposure)\n\n**Formula / Ratio:** Handheld floor ≈ `1 / focal length (mm)`\n\n**Practical Tip:** Use sturdy tripod for silky waterfalls, star trails, and night city streaks!",
+      "practicalExample": "Mastering **Shutter Speed (Freeze vs. Motion Blur)** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "1/1000s (action) vs. 1/30s (blur) vs. 1–30s (long exposure)",
+      "formulaOrRatio": "Handheld floor ≈ `1 / focal length (mm)`",
+      "shootingTips": "Use sturdy tripod for silky waterfalls, star trails, and night city streaks!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is shutter speed (freeze vs. motion blur)?",
+        "How do I use shutter speed (freeze vs. motion blur)?"
+      ],
+      "searchKeywords": [
+        "shutter speed (freeze vs. motion blur)",
+        "camera terminology"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_iso_sensitivity",
+      "canonicalName": "ISO & Sensor Noise",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Camera Terminology",
+      "definition": "Electronic sensor gain boosting dark scenes at the gradual cost of speckled color grain and reduced dynamic range.",
+      "simpleExplanation": "Electronic sensor gain boosting dark scenes at the gradual cost of speckled color grain and reduced dynamic range.",
+      "detailedExplanation": "Electronic sensor gain boosting dark scenes at the gradual cost of speckled color grain and reduced dynamic range.\n\n**Camera / Production Spec:** ISO 100–200 (bright sun) up to 3200–6400+ (night)\n\n**Formula / Ratio:** Keep ISO as **low** as lighting cleanly allows!\n\n**Practical Tip:** A slightly grainy sharp memory beats a blurry pitch-dark photo every single time!",
+      "practicalExample": "Mastering **ISO & Sensor Noise** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "ISO 100–200 (bright sun) up to 3200–6400+ (night)",
+      "formulaOrRatio": "Keep ISO as **low** as lighting cleanly allows!",
+      "shootingTips": "A slightly grainy sharp memory beats a blurry pitch-dark photo every single time!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is iso & sensor noise?",
+        "How do I use iso & sensor noise?"
+      ],
+      "searchKeywords": [
+        "iso & sensor noise",
+        "camera terminology"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_focal_length_lenses",
+      "canonicalName": "Focal Length (Wide vs. Standard vs. Telephoto)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Camera Terminology",
+      "definition": "Lens magnification determining field of view, perspective stretch, and intimate subject compression.",
+      "simpleExplanation": "Lens magnification determining field of view, perspective stretch, and intimate subject compression.",
+      "detailedExplanation": "Lens magnification determining field of view, perspective stretch, and intimate subject compression.\n\n**Camera / Production Spec:** 14–24mm (wide) • 35–50mm (natural) • 85–200mm+ (portrait/tele)\n\n**Formula / Ratio:** Wider = sweeping space; Tele = compressed flattering close-up!\n\n**Practical Tip:** Avoid ultra-wide 14mm right on a friend’s nose—steps back + 50–85mm flatters faces naturally!",
+      "practicalExample": "Mastering **Focal Length (Wide vs. Standard vs. Telephoto)** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "14–24mm (wide) • 35–50mm (natural) • 85–200mm+ (portrait/tele)",
+      "formulaOrRatio": "Wider = sweeping space; Tele = compressed flattering close-up!",
+      "shootingTips": "Avoid ultra-wide 14mm right on a friend’s nose—steps back + 50–85mm flatters faces naturally!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is focal length (wide vs. standard vs. telephoto)?",
+        "How do I use focal length (wide vs. standard vs. telephoto)?"
+      ],
+      "searchKeywords": [
+        "focal length (wide vs. standard vs. telephoto)",
+        "camera terminology"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_golden_hour_blue_hour",
+      "canonicalName": "Golden Hour & Blue Hour Lighting",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Lighting",
+      "definition": "Magical natural free cinema lighting softening harsh shadows and flattering every skin tone effortlessly.",
+      "simpleExplanation": "Magical natural free cinema lighting softening harsh shadows and flattering every skin tone effortlessly.",
+      "detailedExplanation": "Magical natural free cinema lighting softening harsh shadows and flattering every skin tone effortlessly.\n\n**Camera / Production Spec:** WB Daylight/Cloudy; watch highlights!\n\n**Formula / Ratio:** ~1 hr after sunrise / before sunset (warm) & just after sunset (cool)\n\n**Practical Tip:** Place subjects side-lit or backlit for luminous warm rim hair glow!",
+      "practicalExample": "Mastering **Golden Hour & Blue Hour Lighting** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "WB Daylight/Cloudy; watch highlights!",
+      "formulaOrRatio": "~1 hr after sunrise / before sunset (warm) & just after sunset (cool)",
+      "shootingTips": "Place subjects side-lit or backlit for luminous warm rim hair glow!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is golden hour & blue hour lighting?",
+        "How do I use golden hour & blue hour lighting?"
+      ],
+      "searchKeywords": [
+        "golden hour & blue hour lighting",
+        "lighting"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_three_point_lighting",
+      "canonicalName": "Three-Point Lighting (Key, Fill, Back/Rim)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Lighting",
+      "definition": "Classic studio portrait & YouTube setup carving crisp friendly 3D separation away from flat dull backgrounds.",
+      "simpleExplanation": "Classic studio portrait & YouTube setup carving crisp friendly 3D separation away from flat dull backgrounds.",
+      "detailedExplanation": "Classic studio portrait & YouTube setup carving crisp friendly 3D separation away from flat dull backgrounds.\n\n**Camera / Production Spec:** Softbox/window + reflector + subtle rim lamp\n\n**Formula / Ratio:** Key:Fill ratio ~2:1 (cheerful) to 4:1–8:1 (dramatic)\n\n**Practical Tip:** Even a sunny window (Key) + white foam board (Fill) transforms interviews instantaneously!",
+      "practicalExample": "Mastering **Three-Point Lighting (Key, Fill, Back/Rim)** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Softbox/window + reflector + subtle rim lamp",
+      "formulaOrRatio": "Key:Fill ratio ~2:1 (cheerful) to 4:1–8:1 (dramatic)",
+      "shootingTips": "Even a sunny window (Key) + white foam board (Fill) transforms interviews instantaneously!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is three-point lighting (key, fill, back/rim)?",
+        "How do I use three-point lighting (key, fill, back/rim)?"
+      ],
+      "searchKeywords": [
+        "three-point lighting (key, fill, back/rim)",
+        "lighting"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_soft_vs_hard_light",
+      "canonicalName": "Hard Light vs. Soft Light",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Lighting",
+      "definition": "Explains instantly why cloudy afternoons produce far gentler flattering portraits than blazing noon overhead sun.",
+      "simpleExplanation": "Explains instantly why cloudy afternoons produce far gentler flattering portraits than blazing noon overhead sun.",
+      "detailedExplanation": "Explains instantly why cloudy afternoons produce far gentler flattering portraits than blazing noon overhead sun.\n\n**Camera / Production Spec:** Larger/closer light source relative to subject = **softer** shadows!\n\n**Formula / Ratio:** Tiny bare bulb = crisp harsh shadow; big overcast sky/softbox = velvety wrap!\n\n**Practical Tip:** Move soft lamps *closer* to faces for dreamy flattering beauty light!",
+      "practicalExample": "Mastering **Hard Light vs. Soft Light** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Larger/closer light source relative to subject = **softer** shadows!",
+      "formulaOrRatio": "Tiny bare bulb = crisp harsh shadow; big overcast sky/softbox = velvety wrap!",
+      "shootingTips": "Move soft lamps *closer* to faces for dreamy flattering beauty light!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is hard light vs. soft light?",
+        "How do I use hard light vs. soft light?"
+      ],
+      "searchKeywords": [
+        "hard light vs. soft light",
+        "lighting"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_white_balance_kelvin",
+      "canonicalName": "White Balance & Color Temperature (Kelvin)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Camera Terminology",
+      "definition": "Keeps crisp white shirts looking genuinely neutral white rather than oddly orange indoors or icy blue in shade.",
+      "simpleExplanation": "Keeps crisp white shirts looking genuinely neutral white rather than oddly orange indoors or icy blue in shade.",
+      "detailedExplanation": "Keeps crisp white shirts looking genuinely neutral white rather than oddly orange indoors or icy blue in shade.\n\n**Camera / Production Spec:** 2700K–3200K (warm bulb) • 5500K (daylight) • 6500K+ (shade)\n\n**Formula / Ratio:** Auto WB for speed; manual/grey card for consistent shoots!\n\n**Practical Tip:** Shoot **RAW** when editing carefully—lets you adjust WB cleanly later with zero loss!",
+      "practicalExample": "Mastering **White Balance & Color Temperature (Kelvin)** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "2700K–3200K (warm bulb) • 5500K (daylight) • 6500K+ (shade)",
+      "formulaOrRatio": "Auto WB for speed; manual/grey card for consistent shoots!",
+      "shootingTips": "Shoot **RAW** when editing carefully—lets you adjust WB cleanly later with zero loss!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is white balance & color temperature (kelvin)?",
+        "How do I use white balance & color temperature (kelvin)?"
+      ],
+      "searchKeywords": [
+        "white balance & color temperature (kelvin)",
+        "camera terminology"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_raw_vs_jpeg",
+      "canonicalName": "RAW vs. JPEG Photography",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Photography Fundamentals",
+      "definition": "RAW is a digital \"film negative\" holding massive editable detail before final color grading.",
+      "simpleExplanation": "RAW is a digital \"film negative\" holding massive editable detail before final color grading.",
+      "detailedExplanation": "RAW is a digital \"film negative\" holding massive editable detail before final color grading.\n\n**Camera / Production Spec:** 12–14 bit uncompressed RAW vs. 8-bit processed JPEG\n\n**Formula / Ratio:** RAW = ~3–5× larger files + huge highlight/shadow recovery!\n\n**Practical Tip:** Use JPEG for instant sharing; shoot RAW for weddings, landscapes & tough mixed light!",
+      "practicalExample": "Mastering **RAW vs. JPEG Photography** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "12–14 bit uncompressed RAW vs. 8-bit processed JPEG",
+      "formulaOrRatio": "RAW = ~3–5× larger files + huge highlight/shadow recovery!",
+      "shootingTips": "Use JPEG for instant sharing; shoot RAW for weddings, landscapes & tough mixed light!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is raw vs. jpeg photography?",
+        "How do I use raw vs. jpeg photography?"
+      ],
+      "searchKeywords": [
+        "raw vs. jpeg photography",
+        "photography fundamentals"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_dynamic_range_histogram",
+      "canonicalName": "Reading a Camera Histogram",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Photography Fundamentals",
+      "definition": "Objective brightness map far more reliable than squinting at dim glowing LCD screens outdoors!",
+      "simpleExplanation": "Objective brightness map far more reliable than squinting at dim glowing LCD screens outdoors!",
+      "detailedExplanation": "Objective brightness map far more reliable than squinting at dim glowing LCD screens outdoors!\n\n**Camera / Production Spec:** Left = Shadows • Middle = Midtones • Right = Highlights\n\n**Formula / Ratio:** Avoid slamming spikes hard off left (crushed black) or right (blown white)!\n\n**Practical Tip:** Exposing gently for bright skies keeps recoverable sunset glow alive!",
+      "practicalExample": "Mastering **Reading a Camera Histogram** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Left = Shadows • Middle = Midtones • Right = Highlights",
+      "formulaOrRatio": "Avoid slamming spikes hard off left (crushed black) or right (blown white)!",
+      "shootingTips": "Exposing gently for bright skies keeps recoverable sunset glow alive!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is reading a camera histogram?",
+        "How do I use reading a camera histogram?"
+      ],
+      "searchKeywords": [
+        "reading a camera histogram",
+        "photography fundamentals"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_leading_lines_photo",
+      "canonicalName": "Leading Lines, Framing & Depth Layers",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Composition",
+      "definition": "Turns flat tourist snapshots into layered immersive frames viewers explore happily for seconds!",
+      "simpleExplanation": "Turns flat tourist snapshots into layered immersive frames viewers explore happily for seconds!",
+      "detailedExplanation": "Turns flat tourist snapshots into layered immersive frames viewers explore happily for seconds!\n\n**Camera / Production Spec:** Foreground + Midground + Background layers\n\n**Formula / Ratio:** Anchor corner-to-corner roads, piers, railings, or foliage arches!\n\n**Practical Tip:** Shoot slightly *low* near railings or puddles for breathtaking sweeping perspective!",
+      "practicalExample": "Mastering **Leading Lines, Framing & Depth Layers** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Foreground + Midground + Background layers",
+      "formulaOrRatio": "Anchor corner-to-corner roads, piers, railings, or foliage arches!",
+      "shootingTips": "Shoot slightly *low* near railings or puddles for breathtaking sweeping perspective!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is leading lines, framing & depth layers?",
+        "How do I use leading lines, framing & depth layers?"
+      ],
+      "searchKeywords": [
+        "leading lines, framing & depth layers",
+        "composition"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_video_frame_rates",
+      "canonicalName": "Video Frame Rates (24, 30, 60, 120 fps)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Video Production",
+      "definition": "Controls cinematic feel, motion cadence, and butter-smooth slow-motion storytelling.",
+      "simpleExplanation": "Controls cinematic feel, motion cadence, and butter-smooth slow-motion storytelling.",
+      "detailedExplanation": "Controls cinematic feel, motion cadence, and butter-smooth slow-motion storytelling.\n\n**Camera / Production Spec:** 24 fps (cinema) • 30 fps (web/TV) • 60–120 fps (smooth/slow-mo)\n\n**Formula / Ratio:** Playback 60 fps footage inside 24/30 fps timeline = silky 2×–2.5× slow-motion!\n\n**Practical Tip:** Lock shutter angle/speed nicely matching frame rate for smooth natural motion!",
+      "practicalExample": "Mastering **Video Frame Rates (24, 30, 60, 120 fps)** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "24 fps (cinema) • 30 fps (web/TV) • 60–120 fps (smooth/slow-mo)",
+      "formulaOrRatio": "Playback 60 fps footage inside 24/30 fps timeline = silky 2×–2.5× slow-motion!",
+      "shootingTips": "Lock shutter angle/speed nicely matching frame rate for smooth natural motion!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is video frame rates (24, 30, 60, 120 fps)?",
+        "How do I use video frame rates (24, 30, 60, 120 fps)?"
+      ],
+      "searchKeywords": [
+        "video frame rates (24, 30, 60, 120 fps)",
+        "video production"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_180_degree_shutter",
+      "canonicalName": "The 180-Degree Shutter Rule",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Video Production",
+      "definition": "Golden cinema secret producing natural silky human-eye motion blur across every frame!",
+      "simpleExplanation": "Golden cinema secret producing natural silky human-eye motion blur across every frame!",
+      "detailedExplanation": "Golden cinema secret producing natural silky human-eye motion blur across every frame!\n\n**Camera / Production Spec:** Shutter speed ≈ **1 / (2 × fps)**\n\n**Formula / Ratio:** 24 fps → 1/50s | 30 fps → 1/60s | 60 fps → 1/125s\n\n**Practical Tip:** Add an **ND filter** outdoors in bright sun so motion never looks jittery & robotic!",
+      "practicalExample": "Mastering **The 180-Degree Shutter Rule** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Shutter speed ≈ **1 / (2 × fps)**",
+      "formulaOrRatio": "24 fps → 1/50s | 30 fps → 1/60s | 60 fps → 1/125s",
+      "shootingTips": "Add an **ND filter** outdoors in bright sun so motion never looks jittery & robotic!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is the 180-degree shutter rule?",
+        "How do I use the 180-degree shutter rule?"
+      ],
+      "searchKeywords": [
+        "the 180-degree shutter rule",
+        "video production"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_shot_sizes_cinema",
+      "canonicalName": "Essential Shot Sizes (Wide to Extreme Close-Up)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Cinematography",
+      "definition": "Visual alphabet guiding audiences smoothly from grand geography straight into silent trembling hands.",
+      "simpleExplanation": "Visual alphabet guiding audiences smoothly from grand geography straight into silent trembling hands.",
+      "detailedExplanation": "Visual alphabet guiding audiences smoothly from grand geography straight into silent trembling hands.\n\n**Camera / Production Spec:** EWS → WS → MS → MCU → CU → ECU\n\n**Formula / Ratio:** Alternate wide context + medium dialogue + tight emotional eyes!\n\n**Practical Tip:** Never shoot an entire 5-minute film locked on one boring medium tripod angle!",
+      "practicalExample": "Mastering **Essential Shot Sizes (Wide to Extreme Close-Up)** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "EWS → WS → MS → MCU → CU → ECU",
+      "formulaOrRatio": "Alternate wide context + medium dialogue + tight emotional eyes!",
+      "shootingTips": "Never shoot an entire 5-minute film locked on one boring medium tripod angle!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is essential shot sizes (wide to extreme close-up)?",
+        "How do I use essential shot sizes (wide to extreme close-up)?"
+      ],
+      "searchKeywords": [
+        "essential shot sizes (wide to extreme close-up)",
+        "cinematography"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_180_degree_line_rule",
+      "canonicalName": "180-Degree Rule (Screen Direction Continuity)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Cinematography",
+      "definition": "Invisible spatial compass preventing viewers from ever feeling dizzy or lost during dialogue cuts!",
+      "simpleExplanation": "Invisible spatial compass preventing viewers from ever feeling dizzy or lost during dialogue cuts!",
+      "detailedExplanation": "Invisible spatial compass preventing viewers from ever feeling dizzy or lost during dialogue cuts!\n\n**Camera / Production Spec:** Keep camera on *one side* of the imaginary line between speakers!\n\n**Formula / Ratio:** Crossing randomly flips characters looking awkwardly the *same* way!\n\n**Practical Tip:** Reset cleanly using a neutral head-on shot or visible smooth camera pan!",
+      "practicalExample": "Mastering **180-Degree Rule (Screen Direction Continuity)** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Keep camera on *one side* of the imaginary line between speakers!",
+      "formulaOrRatio": "Crossing randomly flips characters looking awkwardly the *same* way!",
+      "shootingTips": "Reset cleanly using a neutral head-on shot or visible smooth camera pan!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is 180-degree rule (screen direction continuity)?",
+        "How do I use 180-degree rule (screen direction continuity)?"
+      ],
+      "searchKeywords": [
+        "180-degree rule (screen direction continuity)",
+        "cinematography"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_b_roll_editing",
+      "canonicalName": "A-Roll vs. B-Roll Storytelling",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Video Editing",
+      "definition": "B-roll hides awkward dialogue jump-cuts seamlessly while bringing narration vividly to life!",
+      "simpleExplanation": "B-roll hides awkward dialogue jump-cuts seamlessly while bringing narration vividly to life!",
+      "detailedExplanation": "B-roll hides awkward dialogue jump-cuts seamlessly while bringing narration vividly to life!\n\n**Camera / Production Spec:** A-Roll = main voice/interview; B-Roll = illustrative cutaway visuals\n\n**Formula / Ratio:** Aim for fresh visual shifts every ~4–8 sec in engaging web videos!\n\n**Practical Tip:** Film 5–10 sec steady **still** clips of hands, signs, steam & reactions—never frantic whip pans!",
+      "practicalExample": "Mastering **A-Roll vs. B-Roll Storytelling** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "A-Roll = main voice/interview; B-Roll = illustrative cutaway visuals",
+      "formulaOrRatio": "Aim for fresh visual shifts every ~4–8 sec in engaging web videos!",
+      "shootingTips": "Film 5–10 sec steady **still** clips of hands, signs, steam & reactions—never frantic whip pans!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is a-roll vs. b-roll storytelling?",
+        "How do I use a-roll vs. b-roll storytelling?"
+      ],
+      "searchKeywords": [
+        "a-roll vs. b-roll storytelling",
+        "video editing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_j_cut_l_cut",
+      "canonicalName": "J-Cuts & L-Cuts (Seamless Audio Editing)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Video Editing",
+      "definition": "Creates flowing silky cinema rhythm pulling viewers gracefully across time and place!",
+      "simpleExplanation": "Creates flowing silky cinema rhythm pulling viewers gracefully across time and place!",
+      "detailedExplanation": "Creates flowing silky cinema rhythm pulling viewers gracefully across time and place!\n\n**Camera / Production Spec:** Audio overlaps picture boundary cleanly!\n\n**Formula / Ratio:** **J-cut**: *hear* next scene’s audio early; **L-cut**: *linger* speaker’s voice under B-roll!\n\n**Practical Tip:** Single fastest editor’s trick erasing clunky robotic stop-start transitions!",
+      "practicalExample": "Mastering **J-Cuts & L-Cuts (Seamless Audio Editing)** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Audio overlaps picture boundary cleanly!",
+      "formulaOrRatio": "**J-cut**: *hear* next scene’s audio early; **L-cut**: *linger* speaker’s voice under B-roll!",
+      "shootingTips": "Single fastest editor’s trick erasing clunky robotic stop-start transitions!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is j-cuts & l-cuts (seamless audio editing)?",
+        "How do I use j-cuts & l-cuts (seamless audio editing)?"
+      ],
+      "searchKeywords": [
+        "j-cuts & l-cuts (seamless audio editing)",
+        "video editing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_match_cut_editing",
+      "canonicalName": "Match Cuts & Cut-on-Action",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Video Editing",
+      "definition": "Playful poetic editing staple lifting indie shorts and reels effortlessly!",
+      "simpleExplanation": "Playful poetic editing staple lifting indie shorts and reels effortlessly!",
+      "detailedExplanation": "Playful poetic editing staple lifting indie shorts and reels effortlessly!\n\n**Camera / Production Spec:** Cut right *mid-movement* or between echoed geometric shapes!\n\n**Formula / Ratio:** Closing door → matching transition into fresh room; spinning wheel → spinning vinyl!\n\n**Practical Tip:** Motion naturally masks edit cuts so viewers feel pure magic instead of jolts!",
+      "practicalExample": "Mastering **Match Cuts & Cut-on-Action** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Cut right *mid-movement* or between echoed geometric shapes!",
+      "formulaOrRatio": "Closing door → matching transition into fresh room; spinning wheel → spinning vinyl!",
+      "shootingTips": "Motion naturally masks edit cuts so viewers feel pure magic instead of jolts!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is match cuts & cut-on-action?",
+        "How do I use match cuts & cut-on-action?"
+      ],
+      "searchKeywords": [
+        "match cuts & cut-on-action",
+        "video editing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_storyboarding_basics",
+      "canonicalName": "Storyboarding (Visual Blueprint Before Filming)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Storyboarding",
+      "definition": "Turns written scripts straight into confident organized shoot-day checklists!",
+      "simpleExplanation": "Turns written scripts straight into confident organized shoot-day checklists!",
+      "detailedExplanation": "Turns written scripts straight into confident organized shoot-day checklists!\n\n**Camera / Production Spec:** Panel + Shot Type + Camera Move + Audio/Dialogue + Duration\n\n**Formula / Ratio:** Stick figures are *completely fine*—clarity beats gallery shading!\n\n**Practical Tip:** Catch missing reverse angles & awkward props on paper for ₹0 instead of costly reshoots!",
+      "practicalExample": "Mastering **Storyboarding (Visual Blueprint Before Filming)** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Panel + Shot Type + Camera Move + Audio/Dialogue + Duration",
+      "formulaOrRatio": "Stick figures are *completely fine*—clarity beats gallery shading!",
+      "shootingTips": "Catch missing reverse angles & awkward props on paper for ₹0 instead of costly reshoots!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is storyboarding (visual blueprint before filming)?",
+        "How do I use storyboarding (visual blueprint before filming)?"
+      ],
+      "searchKeywords": [
+        "storyboarding (visual blueprint before filming)",
+        "storyboarding"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_audio_levels_lufs",
+      "canonicalName": "Video & Podcast Audio Levels (dB & LUFS)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Audio Editing",
+      "definition": "Clear balanced voice with gentle soft background ducking feels warmly broadcast-grade!",
+      "simpleExplanation": "Clear balanced voice with gentle soft background ducking feels warmly broadcast-grade!",
+      "detailedExplanation": "Clear balanced voice with gentle soft background ducking feels warmly broadcast-grade!\n\n**Camera / Production Spec:** Dialogue peaks ~−12 to −6 dB; background music ~−24 to −18 dB\n\n**Formula / Ratio:** Target loudness ≈ **−14 LUFS** (YouTube/web) / **−16 LUFS** (stereo podcasts)!\n\n**Practical Tip:** Viewers forgive slightly soft smartphone video—they *close instantly* on harsh crackling audio!",
+      "practicalExample": "Mastering **Video & Podcast Audio Levels (dB & LUFS)** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Dialogue peaks ~−12 to −6 dB; background music ~−24 to −18 dB",
+      "formulaOrRatio": "Target loudness ≈ **−14 LUFS** (YouTube/web) / **−16 LUFS** (stereo podcasts)!",
+      "shootingTips": "Viewers forgive slightly soft smartphone video—they *close instantly* on harsh crackling audio!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is video & podcast audio levels (db & lufs)?",
+        "How do I use video & podcast audio levels (db & lufs)?"
+      ],
+      "searchKeywords": [
+        "video & podcast audio levels (db & lufs)",
+        "audio editing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_animation_12_principles",
+      "canonicalName": "Key Animation Principles (Squash, Stretch, Anticipation)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Animation",
+      "definition": "Timeless physics-inspired secrets bringing stiff geometric shapes alive with breathing soul!",
+      "simpleExplanation": "Timeless physics-inspired secrets bringing stiff geometric shapes alive with breathing soul!",
+      "detailedExplanation": "Timeless physics-inspired secrets bringing stiff geometric shapes alive with breathing soul!\n\n**Camera / Production Spec:** Timing, Ease In/Out, Follow-Through, Arcs, Exaggeration\n\n**Formula / Ratio:** 24 fps (full/on-twos 12 drawings/sec for lush charm!)\n\n**Practical Tip:** Tiny *anticipation crouch* right before a jump sells weight & joyful magic instantly!",
+      "practicalExample": "Mastering **Key Animation Principles (Squash, Stretch, Anticipation)** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Timing, Ease In/Out, Follow-Through, Arcs, Exaggeration",
+      "formulaOrRatio": "24 fps (full/on-twos 12 drawings/sec for lush charm!)",
+      "shootingTips": "Tiny *anticipation crouch* right before a jump sells weight & joyful magic instantly!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is key animation principles (squash, stretch, anticipation)?",
+        "How do I use key animation principles (squash, stretch, anticipation)?"
+      ],
+      "searchKeywords": [
+        "key animation principles (squash, stretch, anticipation)",
+        "animation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_keyframing_easing",
+      "canonicalName": "Keyframes & Smooth Easing Curves",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Animation",
+      "definition": "Instant polish separating sleek modern motion graphics from clunky slideshow zooms!",
+      "simpleExplanation": "Instant polish separating sleek modern motion graphics from clunky slideshow zooms!",
+      "detailedExplanation": "Instant polish separating sleek modern motion graphics from clunky slideshow zooms!\n\n**Camera / Production Spec:** Linear (robotic) vs. Ease-Out / Ease-In-Out (natural!)\n\n**Formula / Ratio:** Start & end motion smoothly matching real mass & friction!\n\n**Practical Tip:** Subtle spring/overshoot adds organic playful sparkle inside UI demos and motion titles!",
+      "practicalExample": "Mastering **Keyframes & Smooth Easing Curves** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Linear (robotic) vs. Ease-Out / Ease-In-Out (natural!)",
+      "formulaOrRatio": "Start & end motion smoothly matching real mass & friction!",
+      "shootingTips": "Subtle spring/overshoot adds organic playful sparkle inside UI demos and motion titles!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is keyframes & smooth easing curves?",
+        "How do I use keyframes & smooth easing curves?"
+      ],
+      "searchKeywords": [
+        "keyframes & smooth easing curves",
+        "animation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_color_correction_vs_grading",
+      "canonicalName": "Color Correction vs. Color Grading",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Video Editing",
+      "definition": "Clean two-stage workflow ensuring cohesive glossy film consistency scene to scene!",
+      "simpleExplanation": "Clean two-stage workflow ensuring cohesive glossy film consistency scene to scene!",
+      "detailedExplanation": "Clean two-stage workflow ensuring cohesive glossy film consistency scene to scene!\n\n**Camera / Production Spec:** Step 1: Neutral match; Step 2: Creative cinematic mood!\n\n**Formula / Ratio:** Fix exposure, skin tones & white balance FIRST across adjacent clips!\n\n**Practical Tip:** Never slap heavy moody teal-orange LUTs onto mismatched yellow/blue cameras!",
+      "practicalExample": "Mastering **Color Correction vs. Color Grading** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Step 1: Neutral match; Step 2: Creative cinematic mood!",
+      "formulaOrRatio": "Fix exposure, skin tones & white balance FIRST across adjacent clips!",
+      "shootingTips": "Never slap heavy moody teal-orange LUTs onto mismatched yellow/blue cameras!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is color correction vs. color grading?",
+        "How do I use color correction vs. color grading?"
+      ],
+      "searchKeywords": [
+        "color correction vs. color grading",
+        "video editing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_mic_types_video",
+      "canonicalName": "Choosing Microphones (Lavalier, Shotgun, Dynamic, Condenser)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Audio Editing",
+      "definition": "Single smartest first upgrade beating spending thousands extra on fancy camera lenses!",
+      "simpleExplanation": "Single smartest first upgrade beating spending thousands extra on fancy camera lenses!",
+      "detailedExplanation": "Single smartest first upgrade beating spending thousands extra on fancy camera lenses!\n\n**Camera / Production Spec:** Lavalier (walk/talk) • Shotgun (boom out-of-frame) • Dynamic (noisy rooms)\n\n**Formula / Ratio:** Get mic **close to mouth**—distance kills voice clarity faster than brand price!\n\n**Practical Tip:** Use a fuzzy furry **deadcat** windscreen outdoors to stop roaring wind rumble!",
+      "practicalExample": "Mastering **Choosing Microphones (Lavalier, Shotgun, Dynamic, Condenser)** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Lavalier (walk/talk) • Shotgun (boom out-of-frame) • Dynamic (noisy rooms)",
+      "formulaOrRatio": "Get mic **close to mouth**—distance kills voice clarity faster than brand price!",
+      "shootingTips": "Use a fuzzy furry **deadcat** windscreen outdoors to stop roaring wind rumble!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is choosing microphones (lavalier, shotgun, dynamic, condenser)?",
+        "How do I use choosing microphones (lavalier, shotgun, dynamic, condenser)?"
+      ],
+      "searchKeywords": [
+        "choosing microphones (lavalier, shotgun, dynamic, condenser)",
+        "audio editing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_rule_of_thirds_photo",
+      "canonicalName": "Horizon Placement & Leveling Photos",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Composition",
+      "definition": "Effortless immediate upgrade for breathtaking travel and beach photography!",
+      "simpleExplanation": "Effortless immediate upgrade for breathtaking travel and beach photography!",
+      "detailedExplanation": "Effortless immediate upgrade for breathtaking travel and beach photography!\n\n**Camera / Production Spec:** Place horizon on upper or lower third line—never awkwardly slicing dead middle!\n\n**Formula / Ratio:** Enable built-in grid + electronic level inside phone/camera settings!\n\n**Practical Tip:** Tilted ocean horizons spill water out of frames visually—straighten cleanly in 2 seconds!",
+      "practicalExample": "Mastering **Horizon Placement & Leveling Photos** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Place horizon on upper or lower third line—never awkwardly slicing dead middle!",
+      "formulaOrRatio": "Enable built-in grid + electronic level inside phone/camera settings!",
+      "shootingTips": "Tilted ocean horizons spill water out of frames visually—straighten cleanly in 2 seconds!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is horizon placement & leveling photos?",
+        "How do I use horizon placement & leveling photos?"
+      ],
+      "searchKeywords": [
+        "horizon placement & leveling photos",
+        "composition"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_fill_the_frame",
+      "canonicalName": "Fill the Frame vs. Breathing Space",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Composition",
+      "definition": "Turns hesitant distant tourist snaps into bold confident portraits!",
+      "simpleExplanation": "Turns hesitant distant tourist snaps into bold confident portraits!",
+      "detailedExplanation": "Turns hesitant distant tourist snaps into bold confident portraits!\n\n**Camera / Production Spec:** Tight intimate crop OR generous minimalist environmental space!\n\n**Formula / Ratio:** Watch awkward crops slicing right across ankles, wrists, or ear tops!\n\n**Practical Tip:** Crop deliberately mid-thigh or crisp head-and-shoulders with calm headroom!",
+      "practicalExample": "Mastering **Fill the Frame vs. Breathing Space** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Tight intimate crop OR generous minimalist environmental space!",
+      "formulaOrRatio": "Watch awkward crops slicing right across ankles, wrists, or ear tops!",
+      "shootingTips": "Crop deliberately mid-thigh or crisp head-and-shoulders with calm headroom!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is fill the frame vs. breathing space?",
+        "How do I use fill the frame vs. breathing space?"
+      ],
+      "searchKeywords": [
+        "fill the frame vs. breathing space",
+        "composition"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_eye_light_catchlight",
+      "canonicalName": "Catchlights (Bringing Portrait Eyes to Life)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Lighting",
+      "definition": "Old portrait magic turning sleepy flat headshots into luminous human connections!",
+      "simpleExplanation": "Old portrait magic turning sleepy flat headshots into luminous human connections!",
+      "detailedExplanation": "Old portrait magic turning sleepy flat headshots into luminous human connections!\n\n**Camera / Production Spec:** Face subject softly toward window/sky reflection!\n\n**Formula / Ratio:** Tiny bright spark inside dark irises instantly radiates warmth & vitality!\n\n**Practical Tip:** Step out from under heavy porch awnings into open soft shade facing sky!",
+      "practicalExample": "Mastering **Catchlights (Bringing Portrait Eyes to Life)** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Face subject softly toward window/sky reflection!",
+      "formulaOrRatio": "Tiny bright spark inside dark irises instantly radiates warmth & vitality!",
+      "shootingTips": "Step out from under heavy porch awnings into open soft shade facing sky!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is catchlights (bringing portrait eyes to life)?",
+        "How do I use catchlights (bringing portrait eyes to life)?"
+      ],
+      "searchKeywords": [
+        "catchlights (bringing portrait eyes to life)",
+        "lighting"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_backlighting_silhouette",
+      "canonicalName": "Shooting Clean Silhouettes",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Lighting",
+      "definition": "Pure dramatic poetry achievable on every pocket phone in seconds!",
+      "simpleExplanation": "Pure dramatic poetry achievable on every pocket phone in seconds!",
+      "detailedExplanation": "Pure dramatic poetry achievable on every pocket phone in seconds!\n\n**Camera / Production Spec:** Tap/expose *for the bright sunset sky* behind dark subject!\n\n**Formula / Ratio:** Pick unmistakable bold crisp profile shapes (trees, cyclists, soaring birds)!\n\n**Practical Tip:** Drop exposure slider down slightly keeping skies lush saturated amber!",
+      "practicalExample": "Mastering **Shooting Clean Silhouettes** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Tap/expose *for the bright sunset sky* behind dark subject!",
+      "formulaOrRatio": "Pick unmistakable bold crisp profile shapes (trees, cyclists, soaring birds)!",
+      "shootingTips": "Drop exposure slider down slightly keeping skies lush saturated amber!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is shooting clean silhouettes?",
+        "How do I use shooting clean silhouettes?"
+      ],
+      "searchKeywords": [
+        "shooting clean silhouettes",
+        "lighting"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_reflector_diffuser",
+      "canonicalName": "Cheap Everyday Light Modifiers (Sheets & Foam)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Lighting",
+      "definition": "Empowers lush studio lighting anywhere with zero pricey gear rental!",
+      "simpleExplanation": "Empowers lush studio lighting anywhere with zero pricey gear rental!",
+      "detailedExplanation": "Empowers lush studio lighting anywhere with zero pricey gear rental!\n\n**Camera / Production Spec:** White foam bounces soft fill • Black board deepens shadow • Thin white cloth softens sun!\n\n**Formula / Ratio:** Silver adds punchy sparkle; Gold warms cool gloomy shade!\n\n**Practical Tip:** Pro cinema shaping costs mere rupees using humble art-store boards!",
+      "practicalExample": "Mastering **Cheap Everyday Light Modifiers (Sheets & Foam)** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "White foam bounces soft fill • Black board deepens shadow • Thin white cloth softens sun!",
+      "formulaOrRatio": "Silver adds punchy sparkle; Gold warms cool gloomy shade!",
+      "shootingTips": "Pro cinema shaping costs mere rupees using humble art-store boards!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is cheap everyday light modifiers (sheets & foam)?",
+        "How do I use cheap everyday light modifiers (sheets & foam)?"
+      ],
+      "searchKeywords": [
+        "cheap everyday light modifiers (sheets & foam)",
+        "lighting"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_metering_modes",
+      "canonicalName": "Exposure Metering Modes (Matrix, Center, Spot)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Camera Terminology",
+      "definition": "Precise light control conquering challenging high-contrast real life!",
+      "simpleExplanation": "Precise light control conquering challenging high-contrast real life!",
+      "detailedExplanation": "Precise light control conquering challenging high-contrast real life!\n\n**Camera / Production Spec:** Evaluative/Matrix (balanced) • Spot (tiny exact subject brightness)\n\n**Formula / Ratio:** Use **Spot/Exposure Lock** on sunlit performers against dark stages!\n\n**Practical Tip:** Prevents washed-out glowing ghost faces during tricky concerts & window scenes!",
+      "practicalExample": "Mastering **Exposure Metering Modes (Matrix, Center, Spot)** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Evaluative/Matrix (balanced) • Spot (tiny exact subject brightness)",
+      "formulaOrRatio": "Use **Spot/Exposure Lock** on sunlit performers against dark stages!",
+      "shootingTips": "Prevents washed-out glowing ghost faces during tricky concerts & window scenes!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is exposure metering modes (matrix, center, spot)?",
+        "How do I use exposure metering modes (matrix, center, spot)?"
+      ],
+      "searchKeywords": [
+        "exposure metering modes (matrix, center, spot)",
+        "camera terminology"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_autofocus_modes",
+      "canonicalName": "AF-S (Single) vs. AF-C (Continuous Tracking)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Camera Terminology",
+      "definition": "Single reliability rule rescuing precious fleeting life milestones!",
+      "simpleExplanation": "Single reliability rule rescuing precious fleeting life milestones!",
+      "detailedExplanation": "Single reliability rule rescuing precious fleeting life milestones!\n\n**Camera / Production Spec:** **AF-S** for still products/landscapes; **AF-C / Eye-AF** for moving kids, pets & sports!\n\n**Formula / Ratio:** Always lock crisp razor focus right onto the **nearest eye** in portraits!\n\n**Practical Tip:** Soft background feels dreamy; fuzzy out-of-focus eyes ruin even stunning light!",
+      "practicalExample": "Mastering **AF-S (Single) vs. AF-C (Continuous Tracking)** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "**AF-S** for still products/landscapes; **AF-C / Eye-AF** for moving kids, pets & sports!",
+      "formulaOrRatio": "Always lock crisp razor focus right onto the **nearest eye** in portraits!",
+      "shootingTips": "Soft background feels dreamy; fuzzy out-of-focus eyes ruin even stunning light!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is af-s (single) vs. af-c (continuous tracking)?",
+        "How do I use af-s (single) vs. af-c (continuous tracking)?"
+      ],
+      "searchKeywords": [
+        "af-s (single) vs. af-c (continuous tracking)",
+        "camera terminology"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_bokeh_background_sep",
+      "canonicalName": "Four Ways to Create Creamy Background Blur",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Photography Fundamentals",
+      "definition": "Instantly isolates subjects cleanly with magazine depth!",
+      "simpleExplanation": "Instantly isolates subjects cleanly with magazine depth!",
+      "detailedExplanation": "Instantly isolates subjects cleanly with magazine depth!\n\n**Camera / Production Spec:** 1. Wide f-stop • 2. Longer focal length • 3. Move closer • 4. Push subject *far* from wall!\n\n**Formula / Ratio:** Distance behind subject multiplies softness dramatically even on kit lenses!\n\n**Practical Tip:** Keep cluttered trash bins and bright stray poles cleanly out of portraits!",
+      "practicalExample": "Mastering **Four Ways to Create Creamy Background Blur** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "1. Wide f-stop • 2. Longer focal length • 3. Move closer • 4. Push subject *far* from wall!",
+      "formulaOrRatio": "Distance behind subject multiplies softness dramatically even on kit lenses!",
+      "shootingTips": "Keep cluttered trash bins and bright stray poles cleanly out of portraits!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is four ways to create creamy background blur?",
+        "How do I use four ways to create creamy background blur?"
+      ],
+      "searchKeywords": [
+        "four ways to create creamy background blur",
+        "photography fundamentals"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_smartphone_photo_tips",
+      "canonicalName": "Five Instant Smartphone Photography Upgrades",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Photography Fundamentals",
+      "definition": "Unlocks astonishing crisp flagship-grade images using the camera already in your pocket!",
+      "simpleExplanation": "Unlocks astonishing crisp flagship-grade images using the camera already in your pocket!",
+      "detailedExplanation": "Unlocks astonishing crisp flagship-grade images using the camera already in your pocket!\n\n**Camera / Production Spec:** Clean lens cloth • Tap-lock exposure • Grid ON • Shoot near windows • Avoid digital pinch zoom!\n\n**Formula / Ratio:** Walk two steps closer instead of zooming pixelated crop!\n\n**Practical Tip:** Microscopic pocket smudges cause hazy blurry flare circles—wipe lens before *every* shoot!",
+      "practicalExample": "Mastering **Five Instant Smartphone Photography Upgrades** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Clean lens cloth • Tap-lock exposure • Grid ON • Shoot near windows • Avoid digital pinch zoom!",
+      "formulaOrRatio": "Walk two steps closer instead of zooming pixelated crop!",
+      "shootingTips": "Microscopic pocket smudges cause hazy blurry flare circles—wipe lens before *every* shoot!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is five instant smartphone photography upgrades?",
+        "How do I use five instant smartphone photography upgrades?"
+      ],
+      "searchKeywords": [
+        "five instant smartphone photography upgrades",
+        "photography fundamentals"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_nd_filter_polarizer",
+      "canonicalName": "CPL (Polarizer) vs. ND Filters",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Camera Terminology",
+      "definition": "Physical glass tools accomplishing effects digital post-editing literally cannot fake!",
+      "simpleExplanation": "Physical glass tools accomplishing effects digital post-editing literally cannot fake!",
+      "detailedExplanation": "Physical glass tools accomplishing effects digital post-editing literally cannot fake!\n\n**Camera / Production Spec:** **CPL** cuts glass/water glare & enriches skies; **ND** acts like camera sunglasses!\n\n**Formula / Ratio:** Essential ND use: bright outdoor video maintaining silky 180° shutter rule!\n\n**Practical Tip:** Remove stack filters indoors at night preventing unwanted ghostly flares!",
+      "practicalExample": "Mastering **CPL (Polarizer) vs. ND Filters** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "**CPL** cuts glass/water glare & enriches skies; **ND** acts like camera sunglasses!",
+      "formulaOrRatio": "Essential ND use: bright outdoor video maintaining silky 180° shutter rule!",
+      "shootingTips": "Remove stack filters indoors at night preventing unwanted ghostly flares!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is cpl (polarizer) vs. nd filters?",
+        "How do I use cpl (polarizer) vs. nd filters?"
+      ],
+      "searchKeywords": [
+        "cpl (polarizer) vs. nd filters",
+        "camera terminology"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_tripod_gimbal_stabilize",
+      "canonicalName": "Tripod vs. Gimbal vs. Handheld Techniques",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Video Production",
+      "definition": "Steadies viewer comfort dramatically with zero costly rig clutter!",
+      "simpleExplanation": "Steadies viewer comfort dramatically with zero costly rig clutter!",
+      "detailedExplanation": "Steadies viewer comfort dramatically with zero costly rig clutter!\n\n**Camera / Production Spec:** 3-point bracing + elbow tuck + smooth ninja heel-to-toe walk!\n\n**Formula / Ratio:** Lock **tripod** for calm interviews; use smooth **gimbals** for dynamic walkthroughs!\n\n**Practical Tip:** Gentle subtle handheld feels intimate; dizzy shaky jello nauseates viewers fast!",
+      "practicalExample": "Mastering **Tripod vs. Gimbal vs. Handheld Techniques** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "3-point bracing + elbow tuck + smooth ninja heel-to-toe walk!",
+      "formulaOrRatio": "Lock **tripod** for calm interviews; use smooth **gimbals** for dynamic walkthroughs!",
+      "shootingTips": "Gentle subtle handheld feels intimate; dizzy shaky jello nauseates viewers fast!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is tripod vs. gimbal vs. handheld techniques?",
+        "How do I use tripod vs. gimbal vs. handheld techniques?"
+      ],
+      "searchKeywords": [
+        "tripod vs. gimbal vs. handheld techniques",
+        "video production"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_camera_movements_terms",
+      "canonicalName": "Essential Camera Movements (Pan, Tilt, Dolly, Truck, Crane)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Cinematography",
+      "definition": "Shared on-set vocabulary preventing chaotic crew miscommunication!",
+      "simpleExplanation": "Shared on-set vocabulary preventing chaotic crew miscommunication!",
+      "detailedExplanation": "Shared on-set vocabulary preventing chaotic crew miscommunication!\n\n**Camera / Production Spec:** Pan (left/right pivot) • Tilt (up/down) • Dolly (push in/out) • Truck (slide sideways)\n\n**Formula / Ratio:** Every camera move needs an *emotional motivation*—never move just to show off!\n\n**Practical Tip:** Hold crisp **3 sec still** at BOTH start and end of every pan so editors can cut cleanly!",
+      "practicalExample": "Mastering **Essential Camera Movements (Pan, Tilt, Dolly, Truck, Crane)** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Pan (left/right pivot) • Tilt (up/down) • Dolly (push in/out) • Truck (slide sideways)",
+      "formulaOrRatio": "Every camera move needs an *emotional motivation*—never move just to show off!",
+      "shootingTips": "Hold crisp **3 sec still** at BOTH start and end of every pan so editors can cut cleanly!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is essential camera movements (pan, tilt, dolly, truck, crane)?",
+        "How do I use essential camera movements (pan, tilt, dolly, truck, crane)?"
+      ],
+      "searchKeywords": [
+        "essential camera movements (pan, tilt, dolly, truck, crane)",
+        "cinematography"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_dutch_angle_tilt",
+      "canonicalName": "Dutch Angle (Tilted Horizon Tension)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Cinematography",
+      "definition": "Expressive punctuation mark shining brightly inside thrillers and bold music videos!",
+      "simpleExplanation": "Expressive punctuation mark shining brightly inside thrillers and bold music videos!",
+      "detailedExplanation": "Expressive punctuation mark shining brightly inside thrillers and bold music videos!\n\n**Camera / Production Spec:** Deliberate 10°–25° roll tilt\n\n**Formula / Ratio:** Signals unease, disorientation, comic mayhem, or psychological tension!\n\n**Practical Tip:** Use sparingly—overuse turns ordinary café chats dizzy and amateurish!",
+      "practicalExample": "Mastering **Dutch Angle (Tilted Horizon Tension)** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Deliberate 10°–25° roll tilt",
+      "formulaOrRatio": "Signals unease, disorientation, comic mayhem, or psychological tension!",
+      "shootingTips": "Use sparingly—overuse turns ordinary café chats dizzy and amateurish!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is dutch angle (tilted horizon tension)?",
+        "How do I use dutch angle (tilted horizon tension)?"
+      ],
+      "searchKeywords": [
+        "dutch angle (tilted horizon tension)",
+        "cinematography"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_high_vs_low_angle",
+      "canonicalName": "High Angle vs. Low Angle Subject Psychology",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Cinematography",
+      "definition": "Easiest zero-cost visual storytelling lever in existence!",
+      "simpleExplanation": "Easiest zero-cost visual storytelling lever in existence!",
+      "detailedExplanation": "Easiest zero-cost visual storytelling lever in existence!\n\n**Camera / Production Spec:** Shoot **low** upward = heroic/powerful • Shoot **high** downward = small/vulnerable!\n\n**Formula / Ratio:** Shoot children & pets cleanly down at *their eye level* for instant intimacy!\n\n**Practical Tip:** Tiny 60 cm height shift transforms emotional power dynamically!",
+      "practicalExample": "Mastering **High Angle vs. Low Angle Subject Psychology** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Shoot **low** upward = heroic/powerful • Shoot **high** downward = small/vulnerable!",
+      "formulaOrRatio": "Shoot children & pets cleanly down at *their eye level* for instant intimacy!",
+      "shootingTips": "Tiny 60 cm height shift transforms emotional power dynamically!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is high angle vs. low angle subject psychology?",
+        "How do I use high angle vs. low angle subject psychology?"
+      ],
+      "searchKeywords": [
+        "high angle vs. low angle subject psychology",
+        "cinematography"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_over_the_shoulder_shot",
+      "canonicalName": "Over-the-Shoulder (OTS) Dialogue Coverage",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Cinematography",
+      "definition": "Backbone of natural TV, documentary, and film conversations!",
+      "simpleExplanation": "Backbone of natural TV, documentary, and film conversations!",
+      "detailedExplanation": "Backbone of natural TV, documentary, and film conversations!\n\n**Camera / Production Spec:** Soft blurred shoulder edge framing opposite speaker’s crisp eyes\n\n**Formula / Ratio:** Match matching focal lengths & eye-line heights across A/B cameras!\n\n**Practical Tip:** Instant spatial togetherness binding two conversationalists across cuts!",
+      "practicalExample": "Mastering **Over-the-Shoulder (OTS) Dialogue Coverage** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Soft blurred shoulder edge framing opposite speaker’s crisp eyes",
+      "formulaOrRatio": "Match matching focal lengths & eye-line heights across A/B cameras!",
+      "shootingTips": "Instant spatial togetherness binding two conversationalists across cuts!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is over-the-shoulder (ots) dialogue coverage?",
+        "How do I use over-the-shoulder (ots) dialogue coverage?"
+      ],
+      "searchKeywords": [
+        "over-the-shoulder (ots) dialogue coverage",
+        "cinematography"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_establishing_shot",
+      "canonicalName": "Establishing Shots & Cutaways",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Cinematography",
+      "definition": "Professional shoot insurance turning frantic edits into calm joy!",
+      "simpleExplanation": "Professional shoot insurance turning frantic edits into calm joy!",
+      "detailedExplanation": "Professional shoot insurance turning frantic edits into calm joy!\n\n**Camera / Production Spec:** Wide exterior/hallway shot grounding *where & when* before zooming close!\n\n**Formula / Ratio:** Record 5 extra quiet **cutaway** shots (clock, hands, coffee, street sign) every location!\n\n**Practical Tip:** Gives editors lifesaving breathing glue rescuing awkward pauses or flubbed lines!",
+      "practicalExample": "Mastering **Establishing Shots & Cutaways** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Wide exterior/hallway shot grounding *where & when* before zooming close!",
+      "formulaOrRatio": "Record 5 extra quiet **cutaway** shots (clock, hands, coffee, street sign) every location!",
+      "shootingTips": "Gives editors lifesaving breathing glue rescuing awkward pauses or flubbed lines!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is establishing shots & cutaways?",
+        "How do I use establishing shots & cutaways?"
+      ],
+      "searchKeywords": [
+        "establishing shots & cutaways",
+        "cinematography"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_kuleshov_effect",
+      "canonicalName": "The Kuleshov Effect (Editing Creates Emotion!)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Video Editing",
+      "definition": "Timeless cinema psychology proving editing is literally the final rewrite!",
+      "simpleExplanation": "Timeless cinema psychology proving editing is literally the final rewrite!",
+      "detailedExplanation": "Timeless cinema psychology proving editing is literally the final rewrite!\n\n**Camera / Production Spec:** Same neutral face + shot of soup = hunger; + empty bed = grief!\n\n**Formula / Ratio:** Audience brains *automatically fuse* adjacent shots into implied meaning!\n\n**Practical Tip:** Trust silent juxtaposition instead of spelling every feeling out in dialogue!",
+      "practicalExample": "Mastering **The Kuleshov Effect (Editing Creates Emotion!)** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Same neutral face + shot of soup = hunger; + empty bed = grief!",
+      "formulaOrRatio": "Audience brains *automatically fuse* adjacent shots into implied meaning!",
+      "shootingTips": "Trust silent juxtaposition instead of spelling every feeling out in dialogue!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is the kuleshov effect (editing creates emotion!)?",
+        "How do I use the kuleshov effect (editing creates emotion!)?"
+      ],
+      "searchKeywords": [
+        "the kuleshov effect (editing creates emotion!)",
+        "video editing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_jump_cut_pacing",
+      "canonicalName": "Purposeful Jump Cuts vs. Sloppy Mistakes",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Video Editing",
+      "definition": "Matches modern brisk viewer attention gracefully without tiring whiplash!",
+      "simpleExplanation": "Matches modern brisk viewer attention gracefully without tiring whiplash!",
+      "detailedExplanation": "Matches modern brisk viewer attention gracefully without tiring whiplash!\n\n**Camera / Production Spec:** Energetic brisk cuts trimming \"ums\" and dead breath inside fast YouTube explainers\n\n**Formula / Ratio:** Keep eye line steady + punch subtle 105–112% scale cut for crisp polish!\n\n**Practical Tip:** Hide harsh unintended tiny micro-jumps smoothly under crisp B-roll!",
+      "practicalExample": "Mastering **Purposeful Jump Cuts vs. Sloppy Mistakes** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Energetic brisk cuts trimming \"ums\" and dead breath inside fast YouTube explainers",
+      "formulaOrRatio": "Keep eye line steady + punch subtle 105–112% scale cut for crisp polish!",
+      "shootingTips": "Hide harsh unintended tiny micro-jumps smoothly under crisp B-roll!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is purposeful jump cuts vs. sloppy mistakes?",
+        "How do I use purposeful jump cuts vs. sloppy mistakes?"
+      ],
+      "searchKeywords": [
+        "purposeful jump cuts vs. sloppy mistakes",
+        "video editing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_frame_rate_log_codecs",
+      "canonicalName": "Video Codecs & Bitrate Basics (H.264, H.265, ProRes)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Video Production",
+      "definition": "Practical media-management bedrock protecting irreplaceable shoot days!",
+      "simpleExplanation": "Practical media-management bedrock protecting irreplaceable shoot days!",
+      "detailedExplanation": "Practical media-management bedrock protecting irreplaceable shoot days!\n\n**Camera / Production Spec:** H.264/HEVC (compact delivery) • ProRes/DNx (smooth fast editing!)\n\n**Formula / Ratio:** Proxy workflows let modest laptops edit crisp 4K timelines smoothly without stutter!\n\n**Practical Tip:** Back up raw camera cards using **two separate drives** immediately after wrapping!",
+      "practicalExample": "Mastering **Video Codecs & Bitrate Basics (H.264, H.265, ProRes)** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "H.264/HEVC (compact delivery) • ProRes/DNx (smooth fast editing!)",
+      "formulaOrRatio": "Proxy workflows let modest laptops edit crisp 4K timelines smoothly without stutter!",
+      "shootingTips": "Back up raw camera cards using **two separate drives** immediately after wrapping!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is video codecs & bitrate basics (h.264, h.265, prores)?",
+        "How do I use video codecs & bitrate basics (h.264, h.265, prores)?"
+      ],
+      "searchKeywords": [
+        "video codecs & bitrate basics (h.264, h.265, prores)",
+        "video production"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_sound_room_tone",
+      "canonicalName": "Recording 30 Seconds of Room Tone",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Audio Editing",
+      "definition": "Classic veteran sound-mixer secret rookie shooters always forget once!",
+      "simpleExplanation": "Classic veteran sound-mixer secret rookie shooters always forget once!",
+      "detailedExplanation": "Classic veteran sound-mixer secret rookie shooters always forget once!\n\n**Camera / Production Spec:** Record silent natural air of every location *before packing up!*\n\n**Formula / Ratio:** Patches jarring dead digital silence gaps smoothly between spliced dialogue cuts!\n\n**Practical Tip:** Costs literally 30 quiet seconds; saves entire noisy documentaries!",
+      "practicalExample": "Mastering **Recording 30 Seconds of Room Tone** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Record silent natural air of every location *before packing up!*",
+      "formulaOrRatio": "Patches jarring dead digital silence gaps smoothly between spliced dialogue cuts!",
+      "shootingTips": "Costs literally 30 quiet seconds; saves entire noisy documentaries!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is recording 30 seconds of room tone?",
+        "How do I use recording 30 seconds of room tone?"
+      ],
+      "searchKeywords": [
+        "recording 30 seconds of room tone",
+        "audio editing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_audio_eq_compression",
+      "canonicalName": "Basic Voice EQ, High-Pass & Compression",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Audio Editing",
+      "definition": "Simple gentle polish chain beating aggressive harsh noise-reduction robots!",
+      "simpleExplanation": "Simple gentle polish chain beating aggressive harsh noise-reduction robots!",
+      "detailedExplanation": "Simple gentle polish chain beating aggressive harsh noise-reduction robots!\n\n**Camera / Production Spec:** High-pass cut ~80–100 Hz (removes AC rumble) • Gentle 3:1 compression evens whispers & peaks!\n\n**Formula / Ratio:** Cut harsh muddy boxiness gently before boosting crisp presence subtly!\n\n**Practical Tip:** Clean natural warmth lets ears stay cozy effortlessly across 40-minute podcasts!",
+      "practicalExample": "Mastering **Basic Voice EQ, High-Pass & Compression** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "High-pass cut ~80–100 Hz (removes AC rumble) • Gentle 3:1 compression evens whispers & peaks!",
+      "formulaOrRatio": "Cut harsh muddy boxiness gently before boosting crisp presence subtly!",
+      "shootingTips": "Clean natural warmth lets ears stay cozy effortlessly across 40-minute podcasts!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is basic voice eq, high-pass & compression?",
+        "How do I use basic voice eq, high-pass & compression?"
+      ],
+      "searchKeywords": [
+        "basic voice eq, high-pass & compression",
+        "audio editing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_foley_sfx_layering",
+      "canonicalName": "Foley & Layered Ambience Sound Design",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Audio Editing",
+      "definition": "Instant secret elevating modest student shorts into rich theatrical cinema!",
+      "simpleExplanation": "Instant secret elevating modest student shorts into rich theatrical cinema!",
+      "detailedExplanation": "Instant secret elevating modest student shorts into rich theatrical cinema!\n\n**Camera / Production Spec:** Layer quiet room bed + footsteps/paper rustles + crisp subtle whoosh accents!\n\n**Formula / Ratio:** Subtle quiet audio immersion works best *just below conscious notice*!\n\n**Practical Tip:** Mute video briefly while editing—does the soundscape alone already tell the story?",
+      "practicalExample": "Mastering **Foley & Layered Ambience Sound Design** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Layer quiet room bed + footsteps/paper rustles + crisp subtle whoosh accents!",
+      "formulaOrRatio": "Subtle quiet audio immersion works best *just below conscious notice*!",
+      "shootingTips": "Mute video briefly while editing—does the soundscape alone already tell the story?",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is foley & layered ambience sound design?",
+        "How do I use foley & layered ambience sound design?"
+      ],
+      "searchKeywords": [
+        "foley & layered ambience sound design",
+        "audio editing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_captions_subtitles_video",
+      "canonicalName": "Burning In vs. Sidecar Captions (SRT/VTT)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Video Editing",
+      "definition": "Win-win combining universal accessibility with sharper viewer retention!",
+      "simpleExplanation": "Win-win combining universal accessibility with sharper viewer retention!",
+      "detailedExplanation": "Win-win combining universal accessibility with sharper viewer retention!\n\n**Camera / Production Spec:** Upload clean `.srt`/`.vtt` for accessible searchable platforms; styled burns for Reels!\n\n**Formula / Ratio:** High-contrast crisp sans-serif • max 2 short lines • generous bottom safe zone!\n\n**Practical Tip:** Huge silent-commute viewers rely on readable captions from second zero!",
+      "practicalExample": "Mastering **Burning In vs. Sidecar Captions (SRT/VTT)** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Upload clean `.srt`/`.vtt` for accessible searchable platforms; styled burns for Reels!",
+      "formulaOrRatio": "High-contrast crisp sans-serif • max 2 short lines • generous bottom safe zone!",
+      "shootingTips": "Huge silent-commute viewers rely on readable captions from second zero!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is burning in vs. sidecar captions (srt/vtt)?",
+        "How do I use burning in vs. sidecar captions (srt/vtt)?"
+      ],
+      "searchKeywords": [
+        "burning in vs. sidecar captions (srt/vtt)",
+        "video editing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_story_hook_first_3sec",
+      "canonicalName": "Editing the Golden First 3 Seconds of Video",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Video Editing",
+      "definition": "Most dramatic retention upgrade achievable in thirty seconds of editing!",
+      "simpleExplanation": "Most dramatic retention upgrade achievable in thirty seconds of editing!",
+      "detailedExplanation": "Most dramatic retention upgrade achievable in thirty seconds of editing!\n\n**Camera / Production Spec:** Open right on movement, intriguing result, OR sharp direct question—skip 10-sec spinning logo intros!\n\n**Formula / Ratio:** Deliver visual promise immediately matching thumbnail/title!\n\n**Practical Tip:** Earns calm committed watching across crowded social feeds!",
+      "practicalExample": "Mastering **Editing the Golden First 3 Seconds of Video** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Open right on movement, intriguing result, OR sharp direct question—skip 10-sec spinning logo intros!",
+      "formulaOrRatio": "Deliver visual promise immediately matching thumbnail/title!",
+      "shootingTips": "Earns calm committed watching across crowded social feeds!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is editing the golden first 3 seconds of video?",
+        "How do I use editing the golden first 3 seconds of video?"
+      ],
+      "searchKeywords": [
+        "editing the golden first 3 seconds of video",
+        "video editing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_animatic_previz",
+      "canonicalName": "Animatics (Timed Storyboards With Scratch Audio)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Animation",
+      "definition": "Saves months of heartbreaking wasted animation labor!",
+      "simpleExplanation": "Saves months of heartbreaking wasted animation labor!",
+      "detailedExplanation": "Saves months of heartbreaking wasted animation labor!\n\n**Camera / Production Spec:** Drop storyboard sketches onto timeline synced to rough voiceover + sound!\n\n**Formula / Ratio:** Locks exact pacing, comedic timing & scene count *before* drawing 1,000 costly frames!\n\n**Practical Tip:** Every beloved animated feature lives through multiple funny rough animatics first!",
+      "practicalExample": "Mastering **Animatics (Timed Storyboards With Scratch Audio)** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Drop storyboard sketches onto timeline synced to rough voiceover + sound!",
+      "formulaOrRatio": "Locks exact pacing, comedic timing & scene count *before* drawing 1,000 costly frames!",
+      "shootingTips": "Every beloved animated feature lives through multiple funny rough animatics first!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is animatics (timed storyboards with scratch audio)?",
+        "How do I use animatics (timed storyboards with scratch audio)?"
+      ],
+      "searchKeywords": [
+        "animatics (timed storyboards with scratch audio)",
+        "animation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_stop_motion_basics",
+      "canonicalName": "Stop-Motion Animation Essentials",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Animation",
+      "definition": "Joyful tactile hands-on bridge uniting sculpture, lighting, and cinema!",
+      "simpleExplanation": "Joyful tactile hands-on bridge uniting sculpture, lighting, and cinema!",
+      "detailedExplanation": "Joyful tactile hands-on bridge uniting sculpture, lighting, and cinema!\n\n**Camera / Production Spec:** 12 fps (classic charming craft) • locked manual exposure + heavy taped tripod!\n\n**Formula / Ratio:** Use tiny incremental steps + avoid flickering daylight (close curtains, use steady LEDs)!\n\n**Practical Tip:** Even a phone + sticky clay + desk lamp sparks pure timeless delight!",
+      "practicalExample": "Mastering **Stop-Motion Animation Essentials** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "12 fps (classic charming craft) • locked manual exposure + heavy taped tripod!",
+      "formulaOrRatio": "Use tiny incremental steps + avoid flickering daylight (close curtains, use steady LEDs)!",
+      "shootingTips": "Even a phone + sticky clay + desk lamp sparks pure timeless delight!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is stop-motion animation essentials?",
+        "How do I use stop-motion animation essentials?"
+      ],
+      "searchKeywords": [
+        "stop-motion animation essentials",
+        "animation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_aspect_ratio_cinema",
+      "canonicalName": "Cinematic vs. Social Aspect Ratios",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Cinematography",
+      "definition": "Respects viewer glass elegantly across cinemas and pocket phones alike!",
+      "simpleExplanation": "Respects viewer glass elegantly across cinemas and pocket phones alike!",
+      "detailedExplanation": "Respects viewer glass elegantly across cinemas and pocket phones alike!\n\n**Camera / Production Spec:** 2.39:1 (epic widescreen) • 16:9 (YouTube/TV) • 4:5 (feed) • 9:16 (vertical)\n\n**Formula / Ratio:** Shoot wider slightly with center safe-guides if cutting vertical trailers later!\n\n**Practical Tip:** Match framing naturally to audience screen—don’t awkwardly crop soaring landscapes vertical!",
+      "practicalExample": "Mastering **Cinematic vs. Social Aspect Ratios** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "2.39:1 (epic widescreen) • 16:9 (YouTube/TV) • 4:5 (feed) • 9:16 (vertical)",
+      "formulaOrRatio": "Shoot wider slightly with center safe-guides if cutting vertical trailers later!",
+      "shootingTips": "Match framing naturally to audience screen—don’t awkwardly crop soaring landscapes vertical!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is cinematic vs. social aspect ratios?",
+        "How do I use cinematic vs. social aspect ratios?"
+      ],
+      "searchKeywords": [
+        "cinematic vs. social aspect ratios",
+        "cinematography"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_lighting_motivation",
+      "canonicalName": "Motivated Lighting in Cinematography",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Lighting",
+      "definition": "Signature mark separating cinema art from flat brightly lit sitcoms!",
+      "simpleExplanation": "Signature mark separating cinema art from flat brightly lit sitcoms!",
+      "detailedExplanation": "Signature mark separating cinema art from flat brightly lit sitcoms!\n\n**Camera / Production Spec:** Hide lamps cleanly extending real visible windows, desk lamps, or street neon!\n\n**Formula / Ratio:** Avoid glowing mysterious studio beams with zero believable story source!\n\n**Practical Tip:** Makes moody night drama feel eerily natural and deeply believable!",
+      "practicalExample": "Mastering **Motivated Lighting in Cinematography** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Hide lamps cleanly extending real visible windows, desk lamps, or street neon!",
+      "formulaOrRatio": "Avoid glowing mysterious studio beams with zero believable story source!",
+      "shootingTips": "Makes moody night drama feel eerily natural and deeply believable!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is motivated lighting in cinematography?",
+        "How do I use motivated lighting in cinematography?"
+      ],
+      "searchKeywords": [
+        "motivated lighting in cinematography",
+        "lighting"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_practical_lights_set",
+      "canonicalName": "Using Practical Lights on Set",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Lighting",
+      "definition": "Low-budget indie magic painting cinematic worlds effortlessly!",
+      "simpleExplanation": "Low-budget indie magic painting cinematic worlds effortlessly!",
+      "detailedExplanation": "Low-budget indie magic painting cinematic worlds effortlessly!\n\n**Camera / Production Spec:** Visible warm bedside lamps, candles, fairy lights & glowing laptop screens!\n\n**Formula / Ratio:** Swap harsh blue bulbs inside practical lamps for warm dimmable flicker-free LEDs!\n\n**Practical Tip:** Adds instant layered cozy depth inside background shadows for mere pennies!",
+      "practicalExample": "Mastering **Using Practical Lights on Set** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Visible warm bedside lamps, candles, fairy lights & glowing laptop screens!",
+      "formulaOrRatio": "Swap harsh blue bulbs inside practical lamps for warm dimmable flicker-free LEDs!",
+      "shootingTips": "Adds instant layered cozy depth inside background shadows for mere pennies!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is using practical lights on set?",
+        "How do I use using practical lights on set?"
+      ],
+      "searchKeywords": [
+        "using practical lights on set",
+        "lighting"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_depth_staging_blocking",
+      "canonicalName": "Blocking Actors in Foreground–Midground–Background",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Cinematography",
+      "definition": "Classic stage-to-screen mastery powering iconic single-take scenes!",
+      "simpleExplanation": "Classic stage-to-screen mastery powering iconic single-take scenes!",
+      "detailedExplanation": "Classic stage-to-screen mastery powering iconic single-take scenes!\n\n**Camera / Production Spec:** Layer movement dynamically toward/away from lens instead of flat horizontal lineup!\n\n**Formula / Ratio:** Rehearse natural movement marks lightly *before* rolling camera!\n\n**Practical Tip:** Unlocks breathless dynamic depth even inside tiny cozy apartment rooms!",
+      "practicalExample": "Mastering **Blocking Actors in Foreground–Midground–Background** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Layer movement dynamically toward/away from lens instead of flat horizontal lineup!",
+      "formulaOrRatio": "Rehearse natural movement marks lightly *before* rolling camera!",
+      "shootingTips": "Unlocks breathless dynamic depth even inside tiny cozy apartment rooms!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is blocking actors in foreground–midground–background?",
+        "How do I use blocking actors in foreground–midground–background?"
+      ],
+      "searchKeywords": [
+        "blocking actors in foreground–midground–background",
+        "cinematography"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_focus_pulling_rack",
+      "canonicalName": "Rack Focus (Shifting Attention Inside One Shot)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Cinematography",
+      "definition": "Poetic storytelling gem achievable cleanly even with modern smartphone focus taps!",
+      "simpleExplanation": "Poetic storytelling gem achievable cleanly even with modern smartphone focus taps!",
+      "detailedExplanation": "Poetic storytelling gem achievable cleanly even with modern smartphone focus taps!\n\n**Camera / Production Spec:** Smoothly roll focus ring from foreground coffee cup straight onto doorway silhouette!\n\n**Formula / Ratio:** Reveals hidden surprises gracefully *without cutting*!\n\n**Practical Tip:** Silent visual pivot directing audience eyes cleanly like magic!",
+      "practicalExample": "Mastering **Rack Focus (Shifting Attention Inside One Shot)** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Smoothly roll focus ring from foreground coffee cup straight onto doorway silhouette!",
+      "formulaOrRatio": "Reveals hidden surprises gracefully *without cutting*!",
+      "shootingTips": "Silent visual pivot directing audience eyes cleanly like magic!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is rack focus (shifting attention inside one shot)?",
+        "How do I use rack focus (shifting attention inside one shot)?"
+      ],
+      "searchKeywords": [
+        "rack focus (shifting attention inside one shot)",
+        "cinematography"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_night_photography_tips",
+      "canonicalName": "Clean Night & Low-Light Photography",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Photography Fundamentals",
+      "definition": "Captures lush moody lantern bokeh and crisp starry skies cleanly!",
+      "simpleExplanation": "Captures lush moody lantern bokeh and crisp starry skies cleanly!",
+      "detailedExplanation": "Captures lush moody lantern bokeh and crisp starry skies cleanly!\n\n**Camera / Production Spec:** Rest elbows on solid wall/tripod • lower shutter • manual focus on bright distant lamp!\n\n**Formula / Ratio:** Protect neon sign colors from blowing flat white—expose slightly darker!\n\n**Practical Tip:** Skip harsh blinding pop-up flash washing faces chalky white against pitch black!",
+      "practicalExample": "Mastering **Clean Night & Low-Light Photography** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Rest elbows on solid wall/tripod • lower shutter • manual focus on bright distant lamp!",
+      "formulaOrRatio": "Protect neon sign colors from blowing flat white—expose slightly darker!",
+      "shootingTips": "Skip harsh blinding pop-up flash washing faces chalky white against pitch black!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is clean night & low-light photography?",
+        "How do I use clean night & low-light photography?"
+      ],
+      "searchKeywords": [
+        "clean night & low-light photography",
+        "photography fundamentals"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_food_photography_light",
+      "canonicalName": "Natural Food Photography Lighting",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Photography Fundamentals",
+      "definition": "Makes humble home-cooked meals glow straight off magazine covers!",
+      "simpleExplanation": "Makes humble home-cooked meals glow straight off magazine covers!",
+      "detailedExplanation": "Makes humble home-cooked meals glow straight off magazine covers!\n\n**Camera / Production Spec:** Side- or back-light dishes right beside a bright window using soft white napkin bounce!\n\n**Formula / Ratio:** Shoot fresh steamy dishes fast; spritz gentle herbs; skip messy cluttered backgrounds!\n\n**Practical Tip:** Overhead **flat-lay** shines for bowls/thalis; **45° angle** shows stacked burgers/drinks!",
+      "practicalExample": "Mastering **Natural Food Photography Lighting** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Side- or back-light dishes right beside a bright window using soft white napkin bounce!",
+      "formulaOrRatio": "Shoot fresh steamy dishes fast; spritz gentle herbs; skip messy cluttered backgrounds!",
+      "shootingTips": "Overhead **flat-lay** shines for bowls/thalis; **45° angle** shows stacked burgers/drinks!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is natural food photography lighting?",
+        "How do I use natural food photography lighting?"
+      ],
+      "searchKeywords": [
+        "natural food photography lighting",
+        "photography fundamentals"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_product_photo_diy",
+      "canonicalName": "DIY Clean Product Photography Setup",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Photography Fundamentals",
+      "definition": "Zero-rental-cost studio brilliance perfect for makers, bakers & small shops!",
+      "simpleExplanation": "Zero-rental-cost studio brilliance perfect for makers, bakers & small shops!",
+      "detailedExplanation": "Zero-rental-cost studio brilliance perfect for makers, bakers & small shops!\n\n**Camera / Production Spec:** Curved white/pastel poster-board sweep + window + foam bounce card!\n\n**Formula / Ratio:** Eliminate harsh distracting tabletop crease line using gentle sweeping curve!\n\n**Practical Tip:** Clean crisp true-color product frames win instant buyer trust!",
+      "practicalExample": "Mastering **DIY Clean Product Photography Setup** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Curved white/pastel poster-board sweep + window + foam bounce card!",
+      "formulaOrRatio": "Eliminate harsh distracting tabletop crease line using gentle sweeping curve!",
+      "shootingTips": "Clean crisp true-color product frames win instant buyer trust!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is diy clean product photography setup?",
+        "How do I use diy clean product photography setup?"
+      ],
+      "searchKeywords": [
+        "diy clean product photography setup",
+        "photography fundamentals"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_timelapse_vs_hyperlapse",
+      "canonicalName": "Time-Lapse vs. Hyperlapse",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Video Production",
+      "definition": "Compresses breathtaking hours of shifting clouds or builds into thrilling 10-second clips!",
+      "simpleExplanation": "Compresses breathtaking hours of shifting clouds or builds into thrilling 10-second clips!",
+      "detailedExplanation": "Compresses breathtaking hours of shifting clouds or builds into thrilling 10-second clips!\n\n**Camera / Production Spec:** Time-lapse = locked tripod; Hyperlapse = camera moves slightly between frames!\n\n**Formula / Ratio:** Set consistent interval (clouds 2–5s; busy crowds 0.5–1s; sunsets 5–10s)!\n\n**Practical Tip:** Lock manual exposure & WB avoiding distracting strobing brightness flicker!",
+      "practicalExample": "Mastering **Time-Lapse vs. Hyperlapse** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Time-lapse = locked tripod; Hyperlapse = camera moves slightly between frames!",
+      "formulaOrRatio": "Set consistent interval (clouds 2–5s; busy crowds 0.5–1s; sunsets 5–10s)!",
+      "shootingTips": "Lock manual exposure & WB avoiding distracting strobing brightness flicker!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is time-lapse vs. hyperlapse?",
+        "How do I use time-lapse vs. hyperlapse?"
+      ],
+      "searchKeywords": [
+        "time-lapse vs. hyperlapse",
+        "video production"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_portrait_pose_flatter",
+      "canonicalName": "Natural Relaxed Portrait Posing",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Photography Fundamentals",
+      "definition": "Turns camera-shy friends instantly into glowing luminous portraits!",
+      "simpleExplanation": "Turns camera-shy friends instantly into glowing luminous portraits!",
+      "detailedExplanation": "Turns camera-shy friends instantly into glowing luminous portraits!\n\n**Camera / Production Spec:** Angle shoulders slightly (avoid flat passport stare!) • shift weight to back foot • gentle chin forward!\n\n**Formula / Ratio:** Ask genuine light prompts (\"Tell me your favorite snack!\") capturing real eye smiles!\n\n**Practical Tip:** Give hands something natural to hold/do (mug, rail, jacket) erasing stiff awkwardness!",
+      "practicalExample": "Mastering **Natural Relaxed Portrait Posing** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Angle shoulders slightly (avoid flat passport stare!) • shift weight to back foot • gentle chin forward!",
+      "formulaOrRatio": "Ask genuine light prompts (\"Tell me your favorite snack!\") capturing real eye smiles!",
+      "shootingTips": "Give hands something natural to hold/do (mug, rail, jacket) erasing stiff awkwardness!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is natural relaxed portrait posing?",
+        "How do I use natural relaxed portrait posing?"
+      ],
+      "searchKeywords": [
+        "natural relaxed portrait posing",
+        "photography fundamentals"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_editing_story_first",
+      "canonicalName": "Editing Order: Story Cut → Rhythm → Sound → Color",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Video Editing",
+      "definition": "Calm dependable pro sequence finishing edits happily on deadline!",
+      "simpleExplanation": "Calm dependable pro sequence finishing edits happily on deadline!",
+      "detailedExplanation": "Calm dependable pro sequence finishing edits happily on deadline!\n\n**Camera / Production Spec:** Lock rough narrative flow FIRST using ugly temp placeholders before polishing transitions!\n\n**Formula / Ratio:** Kill precious pretty shots that stall story momentum (\"kill your darlings\")!\n\n**Practical Tip:** Prevents wasting hours color-grading scenes cut completely out on Tuesday!",
+      "practicalExample": "Mastering **Editing Order: Story Cut → Rhythm → Sound → Color** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Lock rough narrative flow FIRST using ugly temp placeholders before polishing transitions!",
+      "formulaOrRatio": "Kill precious pretty shots that stall story momentum (\"kill your darlings\")!",
+      "shootingTips": "Prevents wasting hours color-grading scenes cut completely out on Tuesday!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is editing order: story cut → rhythm → sound → color?",
+        "How do I use editing order: story cut → rhythm → sound → color?"
+      ],
+      "searchKeywords": [
+        "editing order: story cut → rhythm → sound → color",
+        "video editing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_shot_list_prep",
+      "canonicalName": "Building a Practical Shoot-Day Shot List",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Video Production",
+      "definition": "Single biggest stress-buster turning tense shoots smoothly into joyful team rhythm!",
+      "simpleExplanation": "Single biggest stress-buster turning tense shoots smoothly into joyful team rhythm!",
+      "detailedExplanation": "Single biggest stress-buster turning tense shoots smoothly into joyful team rhythm!\n\n**Camera / Production Spec:** Group shots by **location & lighting setup**—NOT story script order!\n\n**Formula / Ratio:** Pad 20% buffer for battery swaps, traffic & surprise clouds!\n\n**Practical Tip:** Beats scrambling chaotically moving giant lights back and forth all afternoon!",
+      "practicalExample": "Mastering **Building a Practical Shoot-Day Shot List** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Group shots by **location & lighting setup**—NOT story script order!",
+      "formulaOrRatio": "Pad 20% buffer for battery swaps, traffic & surprise clouds!",
+      "shootingTips": "Beats scrambling chaotically moving giant lights back and forth all afternoon!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is building a practical shoot-day shot list?",
+        "How do I use building a practical shoot-day shot list?"
+      ],
+      "searchKeywords": [
+        "building a practical shoot-day shot list",
+        "video production"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_backup_321_media",
+      "canonicalName": "On-Set Media Backup Rule",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Video Production",
+      "definition": "Non-negotiable pro discipline!",
+      "simpleExplanation": "Non-negotiable pro discipline!",
+      "detailedExplanation": "Non-negotiable pro discipline!\n\n**Camera / Production Spec:** Copy card → Primary SSD + Backup Drive (verify file count/size!) *before* formatting cards!\n\n**Formula / Ratio:** Never press \"Format Card\" until two verified independent copies exist!\n\n**Practical Tip:** Saves career-defining wedding, documentary, and client days from heartbreaking accidental loss!",
+      "practicalExample": "Mastering **On-Set Media Backup Rule** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Copy card → Primary SSD + Backup Drive (verify file count/size!) *before* formatting cards!",
+      "formulaOrRatio": "Never press \"Format Card\" until two verified independent copies exist!",
+      "shootingTips": "Saves career-defining wedding, documentary, and client days from heartbreaking accidental loss!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is on-set media backup rule?",
+        "How do I use on-set media backup rule?"
+      ],
+      "searchKeywords": [
+        "on-set media backup rule",
+        "video production"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_photography_ethics_consent",
+      "canonicalName": "Street & Documentary Photography Ethics",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Photography Fundamentals",
+      "definition": "Timeless moral compass guiding every conscientious visual storyteller!",
+      "simpleExplanation": "Timeless moral compass guiding every conscientious visual storyteller!",
+      "detailedExplanation": "Timeless moral compass guiding every conscientious visual storyteller!\n\n**Camera / Production Spec:** Ask warm consent for close identifiable portraits • never exploit distress or sacred rules!\n\n**Formula / Ratio:** Honor \"no\" gracefully with a polite smile immediately!\n\n**Practical Tip:** Respectful dignity honors humanity infinitely above chasing viral likes!",
+      "practicalExample": "Mastering **Street & Documentary Photography Ethics** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Ask warm consent for close identifiable portraits • never exploit distress or sacred rules!",
+      "formulaOrRatio": "Honor \"no\" gracefully with a polite smile immediately!",
+      "shootingTips": "Respectful dignity honors humanity infinitely above chasing viral likes!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is street & documentary photography ethics?",
+        "How do I use street & documentary photography ethics?"
+      ],
+      "searchKeywords": [
+        "street & documentary photography ethics",
+        "photography fundamentals"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_motion_graphics_hierarchy",
+      "canonicalName": "Clean Lower-Thirds & Title Cards",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Animation",
+      "definition": "Elevates educational explainers and documentaries cleanly to broadcast poise!",
+      "simpleExplanation": "Elevates educational explainers and documentaries cleanly to broadcast poise!",
+      "detailedExplanation": "Elevates educational explainers and documentaries cleanly to broadcast poise!\n\n**Camera / Production Spec:** Crisp font, generous margin, 3–5 sec readable dwell time, subtle slide/fade!\n\n**Formula / Ratio:** Never slap distracting spinning fiery wipes over calm interviews!\n\n**Practical Tip:** Echo brand palette & typography seamlessly for unified polish!",
+      "practicalExample": "Mastering **Clean Lower-Thirds & Title Cards** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Crisp font, generous margin, 3–5 sec readable dwell time, subtle slide/fade!",
+      "formulaOrRatio": "Never slap distracting spinning fiery wipes over calm interviews!",
+      "shootingTips": "Echo brand palette & typography seamlessly for unified polish!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is clean lower-thirds & title cards?",
+        "How do I use clean lower-thirds & title cards?"
+      ],
+      "searchKeywords": [
+        "clean lower-thirds & title cards",
+        "animation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_audio_noise_prevention",
+      "canonicalName": "Fix Audio on Set—Not \"In Post\"",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Audio Editing",
+      "definition": "Golden rule veterans learn once and treasure forever!",
+      "simpleExplanation": "Golden rule veterans learn once and treasure forever!",
+      "detailedExplanation": "Golden rule veterans learn once and treasure forever!\n\n**Camera / Production Spec:** Switch off rattling ceiling fans/AC briefly • close windows • hang soft blankets in echoing rooms!\n\n**Formula / Ratio:** Listen closely with closed-back headphones during live takes!\n\n**Practical Tip:** Clean source recording beats desperate mangled AI cleanup filters every single time!",
+      "practicalExample": "Mastering **Fix Audio on Set—Not \"In Post\"** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Switch off rattling ceiling fans/AC briefly • close windows • hang soft blankets in echoing rooms!",
+      "formulaOrRatio": "Listen closely with closed-back headphones during live takes!",
+      "shootingTips": "Clean source recording beats desperate mangled AI cleanup filters every single time!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is fix audio on set—not \"in post\"?",
+        "How do I use fix audio on set—not \"in post\"?"
+      ],
+      "searchKeywords": [
+        "fix audio on set—not \"in post\"",
+        "audio editing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_composition_symmetry_reflect",
+      "canonicalName": "Reflections & Puddle Symmetry Magic",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Composition",
+      "definition": "Instant zero-cost creativity spark after every monsoon shower!",
+      "simpleExplanation": "Instant zero-cost creativity spark after every monsoon shower!",
+      "detailedExplanation": "Instant zero-cost creativity spark after every monsoon shower!\n\n**Camera / Production Spec:** Drop camera lens right near calm puddle/glass surface for mirror magic!\n\n**Formula / Ratio:** Wait 2 quiet breaths for rippling wind to settle glassy!\n\n**Practical Tip:** Flips ordinary rainy bus stops into dreamy gallery-worthy poetry!",
+      "practicalExample": "Mastering **Reflections & Puddle Symmetry Magic** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Drop camera lens right near calm puddle/glass surface for mirror magic!",
+      "formulaOrRatio": "Wait 2 quiet breaths for rippling wind to settle glassy!",
+      "shootingTips": "Flips ordinary rainy bus stops into dreamy gallery-worthy poetry!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is reflections & puddle symmetry magic?",
+        "How do I use reflections & puddle symmetry magic?"
+      ],
+      "searchKeywords": [
+        "reflections & puddle symmetry magic",
+        "composition"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_video_export_settings",
+      "canonicalName": "Clean Web Video Export Checklist",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Video Production",
+      "definition": "Calm final launch gate protecting proud creative craftsmanship!",
+      "simpleExplanation": "Calm final launch gate protecting proud creative craftsmanship!",
+      "detailedExplanation": "Calm final launch gate protecting proud creative craftsmanship!\n\n**Camera / Production Spec:** MP4 (H.264), match source fps, stereo AAC 48kHz audio, crisp target bitrate!\n\n**Formula / Ratio:** Watch final exported MP4 *end-to-end* checking audio sync, black flash frames & typos!\n\n**Practical Tip:** Catches tiny embarrassing glitches *before* publishing to thousands!",
+      "practicalExample": "Mastering **Clean Web Video Export Checklist** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "MP4 (H.264), match source fps, stereo AAC 48kHz audio, crisp target bitrate!",
+      "formulaOrRatio": "Watch final exported MP4 *end-to-end* checking audio sync, black flash frames & typos!",
+      "shootingTips": "Catches tiny embarrassing glitches *before* publishing to thousands!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is clean web video export checklist?",
+        "How do I use clean web video export checklist?"
+      ],
+      "searchKeywords": [
+        "clean web video export checklist",
+        "video production"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_animation_walk_cycle",
+      "canonicalName": "Basic 4-Pose Walk Cycle Concept",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Animation",
+      "definition": "Iconic foundational study cherished by every animator since hand-drawn classics!",
+      "simpleExplanation": "Iconic foundational study cherished by every animator since hand-drawn classics!",
+      "detailedExplanation": "Iconic foundational study cherished by every animator since hand-drawn classics!\n\n**Camera / Production Spec:** Contact → Down → Passing → Up (mirror seamlessly into looping walk!)\n\n**Formula / Ratio:** Tiny hip bob + subtle opposite arm swing sell believable cheerful life!\n\n**Practical Tip:** Master cornerstone opening doors smoothly into full character acting!",
+      "practicalExample": "Mastering **Basic 4-Pose Walk Cycle Concept** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Contact → Down → Passing → Up (mirror seamlessly into looping walk!)",
+      "formulaOrRatio": "Tiny hip bob + subtle opposite arm swing sell believable cheerful life!",
+      "shootingTips": "Master cornerstone opening doors smoothly into full character acting!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is basic 4-pose walk cycle concept?",
+        "How do I use basic 4-pose walk cycle concept?"
+      ],
+      "searchKeywords": [
+        "basic 4-pose walk cycle concept",
+        "animation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_luts_vs_manual_grade",
+      "canonicalName": "Using LUTs Tastefully (Never Crutches)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Video Editing",
+      "definition": "Refined eye turning bright trendy edits into enduring cinema!",
+      "simpleExplanation": "Refined eye turning bright trendy edits into enduring cinema!",
+      "detailedExplanation": "Refined eye turning bright trendy edits into enduring cinema!\n\n**Camera / Production Spec:** Apply subtle LUT *at 30–60% strength* AFTER proper manual exposure/WB balance!\n\n**Formula / Ratio:** Check skin-tone vector line avoiding sickly green/neon-orange faces!\n\n**Practical Tip:** Subtle timeless natural grades age gracefully decades longer than loud gimmicks!",
+      "practicalExample": "Mastering **Using LUTs Tastefully (Never Crutches)** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Apply subtle LUT *at 30–60% strength* AFTER proper manual exposure/WB balance!",
+      "formulaOrRatio": "Check skin-tone vector line avoiding sickly green/neon-orange faces!",
+      "shootingTips": "Subtle timeless natural grades age gracefully decades longer than loud gimmicks!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is using luts tastefully (never crutches)?",
+        "How do I use using luts tastefully (never crutches)?"
+      ],
+      "searchKeywords": [
+        "using luts tastefully (never crutches)",
+        "video editing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_macro_photography_basics",
+      "canonicalName": "Close-Up & Macro Photography Tips",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Photography Fundamentals",
+      "definition": "Unlocks breathtaking hidden jewel universes right inside neighborhood gardens!",
+      "simpleExplanation": "Unlocks breathtaking hidden jewel universes right inside neighborhood gardens!",
+      "detailedExplanation": "Unlocks breathtaking hidden jewel universes right inside neighborhood gardens!\n\n**Camera / Production Spec:** Tiny depth of field—shift gently back/forth breathing softly to nail eye focus!\n\n**Formula / Ratio:** Diffuse harsh direct sun over dewy leaves/insects for velvet crisp color!\n\n**Practical Tip:** Never harass or chill tiny fragile wild insects for staged macro shots!",
+      "practicalExample": "Mastering **Close-Up & Macro Photography Tips** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Tiny depth of field—shift gently back/forth breathing softly to nail eye focus!",
+      "formulaOrRatio": "Diffuse harsh direct sun over dewy leaves/insects for velvet crisp color!",
+      "shootingTips": "Never harass or chill tiny fragile wild insects for staged macro shots!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is close-up & macro photography tips?",
+        "How do I use close-up & macro photography tips?"
+      ],
+      "searchKeywords": [
+        "close-up & macro photography tips",
+        "photography fundamentals"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_panoramic_stitching",
+      "canonicalName": "Shooting Clean Seamless Panoramas",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Photography Fundamentals",
+      "definition": "Crisp clean storytelling frame honoring monumental nature!",
+      "simpleExplanation": "Crisp clean storytelling frame honoring monumental nature!",
+      "detailedExplanation": "Crisp clean storytelling frame honoring monumental nature!\n\n**Camera / Production Spec:** Stand level • overlap each shot ~30–40% • lock exposure/WB across entire sweep!\n\n**Formula / Ratio:** Avoid moving close cars/people slicing half-ghosted across stitch seams!\n\n**Practical Tip:** Captures sweeping mountain valleys effortlessly without extreme curved fisheye distortion!",
+      "practicalExample": "Mastering **Shooting Clean Seamless Panoramas** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Stand level • overlap each shot ~30–40% • lock exposure/WB across entire sweep!",
+      "formulaOrRatio": "Avoid moving close cars/people slicing half-ghosted across stitch seams!",
+      "shootingTips": "Captures sweeping mountain valleys effortlessly without extreme curved fisheye distortion!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is shooting clean seamless panoramas?",
+        "How do I use shooting clean seamless panoramas?"
+      ],
+      "searchKeywords": [
+        "shooting clean seamless panoramas",
+        "photography fundamentals"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_audio_podcast_edit_flow",
+      "canonicalName": "Clean Podcast Editing Checklist",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Audio Editing",
+      "definition": "Effortless repeatable workflow scaling weekly audio shows smoothly!",
+      "simpleExplanation": "Effortless repeatable workflow scaling weekly audio shows smoothly!",
+      "detailedExplanation": "Effortless repeatable workflow scaling weekly audio shows smoothly!\n\n**Camera / Production Spec:** Trim long awkward dead pauses (keep natural breath!) • normalize loudness • add crisp music intro/outro!\n\n**Formula / Ratio:** Listen back at 1.25× hunting stray pops, phone pings & coughs!\n\n**Practical Tip:** Respects listeners’ ears delivering cozy warm companion audio week after week!",
+      "practicalExample": "Mastering **Clean Podcast Editing Checklist** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Trim long awkward dead pauses (keep natural breath!) • normalize loudness • add crisp music intro/outro!",
+      "formulaOrRatio": "Listen back at 1.25× hunting stray pops, phone pings & coughs!",
+      "shootingTips": "Respects listeners’ ears delivering cozy warm companion audio week after week!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is clean podcast editing checklist?",
+        "How do I use clean podcast editing checklist?"
+      ],
+      "searchKeywords": [
+        "clean podcast editing checklist",
+        "audio editing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_visual_story_beat_board",
+      "canonicalName": "Three-Frame Reel/Short Story Template",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Storyboarding",
+      "definition": "Fastest practical storytelling tool for busy modern creators!",
+      "simpleExplanation": "Fastest practical storytelling tool for busy modern creators!",
+      "detailedExplanation": "Fastest practical storytelling tool for busy modern creators!\n\n**Camera / Production Spec:** Frame 1: Intriguing Hook/Problem → Frame 2: Crisp Process/Turn → Frame 3: Satisfying Reveal/CTA!\n\n**Formula / Ratio:** Even a 15-second clip sings brightly with clear setup-payoff arc!\n\n**Practical Tip:** Turns chaotic rambling clips into snappy joyful mini-films!",
+      "practicalExample": "Mastering **Three-Frame Reel/Short Story Template** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Frame 1: Intriguing Hook/Problem → Frame 2: Crisp Process/Turn → Frame 3: Satisfying Reveal/CTA!",
+      "formulaOrRatio": "Even a 15-second clip sings brightly with clear setup-payoff arc!",
+      "shootingTips": "Turns chaotic rambling clips into snappy joyful mini-films!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is three-frame reel/short story template?",
+        "How do I use three-frame reel/short story template?"
+      ],
+      "searchKeywords": [
+        "three-frame reel/short story template",
+        "storyboarding"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_silhouettes_motion_blur",
+      "canonicalName": "Long-Exposure Light Trails & Waterfalls",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Photography Fundamentals",
+      "definition": "Pure playful physics made visible inside one single magical frame!",
+      "simpleExplanation": "Pure playful physics made visible inside one single magical frame!",
+      "detailedExplanation": "Pure playful physics made visible inside one single magical frame!\n\n**Camera / Production Spec:** Tripod + ISO 100 + narrow f/8–f/16 + 1s–15s shutter (timer avoids push shake!)\n\n**Formula / Ratio:** Use 2-sec self-timer or remote trigger keeping frame razor sharp!\n\n**Practical Tip:** Turns rushing city cars into glowing ribbons and rocky cascades into silky mist!",
+      "practicalExample": "Mastering **Long-Exposure Light Trails & Waterfalls** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Tripod + ISO 100 + narrow f/8–f/16 + 1s–15s shutter (timer avoids push shake!)",
+      "formulaOrRatio": "Use 2-sec self-timer or remote trigger keeping frame razor sharp!",
+      "shootingTips": "Turns rushing city cars into glowing ribbons and rocky cascades into silky mist!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is long-exposure light trails & waterfalls?",
+        "How do I use long-exposure light trails & waterfalls?"
+      ],
+      "searchKeywords": [
+        "long-exposure light trails & waterfalls",
+        "photography fundamentals"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_video_proxy_workflow",
+      "canonicalName": "Proxy Editing for Smooth Performance",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Video Editing",
+      "definition": "Smart practical lifesaver rescuing stuttering timelines!",
+      "simpleExplanation": "Smart practical lifesaver rescuing stuttering timelines!",
+      "detailedExplanation": "Smart practical lifesaver rescuing stuttering timelines!\n\n**Camera / Production Spec:** Generate lightweight 720p editing proxies; export automatically from full crisp 4K originals!\n\n**Formula / Ratio:** Keeps older student laptops zipping seamlessly through multi-cam timelines!\n\n**Practical Tip:** Zero quality loss on final export—pure calm editing speed!",
+      "practicalExample": "Mastering **Proxy Editing for Smooth Performance** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Generate lightweight 720p editing proxies; export automatically from full crisp 4K originals!",
+      "formulaOrRatio": "Keeps older student laptops zipping seamlessly through multi-cam timelines!",
+      "shootingTips": "Zero quality loss on final export—pure calm editing speed!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is proxy editing for smooth performance?",
+        "How do I use proxy editing for smooth performance?"
+      ],
+      "searchKeywords": [
+        "proxy editing for smooth performance",
+        "video editing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_camera_care_humidity",
+      "canonicalName": "Protecting Cameras & Lenses From Dust/Fungus",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Camera Terminology",
+      "definition": "Practical field stewardship saving costly sensor cleanings!",
+      "simpleExplanation": "Practical field stewardship saving costly sensor cleanings!",
+      "detailedExplanation": "Practical field stewardship saving costly sensor cleanings!\n\n**Camera / Production Spec:** Store dry with silica-gel packs • cap rear lens swiftly facing downward during swaps!\n\n**Formula / Ratio:** Allow chilly AC cameras brief bag-sealed warmup outdoors avoiding damp lens fog!\n\n**Practical Tip:** Simple gentle care protects cherished lenses crystal-clear for decades!",
+      "practicalExample": "Mastering **Protecting Cameras & Lenses From Dust/Fungus** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Store dry with silica-gel packs • cap rear lens swiftly facing downward during swaps!",
+      "formulaOrRatio": "Allow chilly AC cameras brief bag-sealed warmup outdoors avoiding damp lens fog!",
+      "shootingTips": "Simple gentle care protects cherished lenses crystal-clear for decades!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is protecting cameras & lenses from dust/fungus?",
+        "How do I use protecting cameras & lenses from dust/fungus?"
+      ],
+      "searchKeywords": [
+        "protecting cameras & lenses from dust/fungus",
+        "camera terminology"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_cinematic_silence_use",
+      "canonicalName": "Using Quiet Audio Silence Intentionally",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Audio Editing",
+      "definition": "Pro secret separating tender masterpieces from noisy cluttered reels!",
+      "simpleExplanation": "Pro secret separating tender masterpieces from noisy cluttered reels!",
+      "detailedExplanation": "Pro secret separating tender masterpieces from noisy cluttered reels!\n\n**Camera / Production Spec:** Drop music abruptly right before a heartfelt realization or shocking twist!\n\n**Formula / Ratio:** Even 2 calm seconds of bare room tone hits infinitely harder than nonstop swelling violins!\n\n**Practical Tip:** Ear contrast creates breathtaking goosebumps effortlessly!",
+      "practicalExample": "Mastering **Using Quiet Audio Silence Intentionally** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Drop music abruptly right before a heartfelt realization or shocking twist!",
+      "formulaOrRatio": "Even 2 calm seconds of bare room tone hits infinitely harder than nonstop swelling violins!",
+      "shootingTips": "Ear contrast creates breathtaking goosebumps effortlessly!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is using quiet audio silence intentionally?",
+        "How do I use using quiet audio silence intentionally?"
+      ],
+      "searchKeywords": [
+        "using quiet audio silence intentionally",
+        "audio editing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_framing_headroom_leadroom",
+      "canonicalName": "Headroom & Lead Room (Looking Room)",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Composition",
+      "definition": "Subtle timeless framing elegance mastered in five quiet minutes!",
+      "simpleExplanation": "Subtle timeless framing elegance mastered in five quiet minutes!",
+      "detailedExplanation": "Subtle timeless framing elegance mastered in five quiet minutes!\n\n**Camera / Production Spec:** Leave *more* airy space **in front** of a speaker’s gaze/walking path than behind!\n\n**Formula / Ratio:** Tight clipped crown = awkward; huge empty sky overhead = floating lost!\n\n**Practical Tip:** Instant polished balance inside every news desk, interview, and street snap!",
+      "practicalExample": "Mastering **Headroom & Lead Room (Looking Room)** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Leave *more* airy space **in front** of a speaker’s gaze/walking path than behind!",
+      "formulaOrRatio": "Tight clipped crown = awkward; huge empty sky overhead = floating lost!",
+      "shootingTips": "Instant polished balance inside every news desk, interview, and street snap!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is headroom & lead room (looking room)?",
+        "How do I use headroom & lead room (looking room)?"
+      ],
+      "searchKeywords": [
+        "headroom & lead room (looking room)",
+        "composition"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_silhouette_color_contrast",
+      "canonicalName": "Warm-vs-Cool Complementary Film Lighting",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Lighting",
+      "definition": "Direct bridge uniting design color theory straight into live-action cinema!",
+      "simpleExplanation": "Direct bridge uniting design color theory straight into live-action cinema!",
+      "detailedExplanation": "Direct bridge uniting design color theory straight into live-action cinema!\n\n**Camera / Production Spec:** Pair subtle warm amber key lamp softly against gentle cool blue dusk window fill!\n\n**Formula / Ratio:** Keep soft natural—skip extreme cartoon oversaturation!\n\n**Practical Tip:** Classic cinematic depth making flat apartment walls pop straight into movie frames!",
+      "practicalExample": "Mastering **Warm-vs-Cool Complementary Film Lighting** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Pair subtle warm amber key lamp softly against gentle cool blue dusk window fill!",
+      "formulaOrRatio": "Keep soft natural—skip extreme cartoon oversaturation!",
+      "shootingTips": "Classic cinematic depth making flat apartment walls pop straight into movie frames!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is warm-vs-cool complementary film lighting?",
+        "How do I use warm-vs-cool complementary film lighting?"
+      ],
+      "searchKeywords": [
+        "warm-vs-cool complementary film lighting",
+        "lighting"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_creative_shot_challenge",
+      "canonicalName": "10-Photo Single-Location Creativity Drill",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Photography Fundamentals",
+      "definition": "Playful joyful practice unlocking unmistakable original eye!",
+      "simpleExplanation": "Playful joyful practice unlocking unmistakable original eye!",
+      "detailedExplanation": "Playful joyful practice unlocking unmistakable original eye!\n\n**Camera / Production Spec:** Make 10 totally different compelling photos standing inside *one* quiet room!\n\n**Formula / Ratio:** Shoot high, floor-low, detail texture, silhouette, reflection, symmetry, framing!\n\n**Practical Tip:** Trains sharp visual curiosity far faster than buying expensive gear upgrades!",
+      "practicalExample": "Mastering **10-Photo Single-Location Creativity Drill** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Make 10 totally different compelling photos standing inside *one* quiet room!",
+      "formulaOrRatio": "Shoot high, floor-low, detail texture, silhouette, reflection, symmetry, framing!",
+      "shootingTips": "Trains sharp visual curiosity far faster than buying expensive gear upgrades!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is 10-photo single-location creativity drill?",
+        "How do I use 10-photo single-location creativity drill?"
+      ],
+      "searchKeywords": [
+        "10-photo single-location creativity drill",
+        "photography fundamentals"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_video_licensing_music",
+      "canonicalName": "Respecting Music & Asset Licensing",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Video Production",
+      "definition": "Clean professional habit honoring fellow musicians and protecting your channel!",
+      "simpleExplanation": "Clean professional habit honoring fellow musicians and protecting your channel!",
+      "detailedExplanation": "Clean professional habit honoring fellow musicians and protecting your channel!\n\n**Camera / Production Spec:** Use royalty-free, Creative Commons (credited properly!), or original sound beds only!\n\n**Formula / Ratio:** Never splice copyrighted chart songs blindly onto commercial or monetized projects!\n\n**Practical Tip:** Saves sudden muted audio, copyright strikes, and stressful takedowns!",
+      "practicalExample": "Mastering **Respecting Music & Asset Licensing** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Use royalty-free, Creative Commons (credited properly!), or original sound beds only!",
+      "formulaOrRatio": "Never splice copyrighted chart songs blindly onto commercial or monetized projects!",
+      "shootingTips": "Saves sudden muted audio, copyright strikes, and stressful takedowns!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is respecting music & asset licensing?",
+        "How do I use respecting music & asset licensing?"
+      ],
+      "searchKeywords": [
+        "respecting music & asset licensing",
+        "video production"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_storyboard_arrows_notes",
+      "canonicalName": "Simple Storyboard Movement Arrows",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Storyboarding",
+      "definition": "Crisp universal visual shorthand uniting directors and cinematographers cleanly!",
+      "simpleExplanation": "Crisp universal visual shorthand uniting directors and cinematographers cleanly!",
+      "detailedExplanation": "Crisp universal visual shorthand uniting directors and cinematographers cleanly!\n\n**Camera / Production Spec:** Solid thin arrow inside frame = character move • bold edge arrow = camera pan/zoom!\n\n**Formula / Ratio:** Keep clear concise notes—anyone on crew should understand every panel in 3 seconds!\n\n**Practical Tip:** Saves precious sunny daylight hours on crowded outdoor shoot days!",
+      "practicalExample": "Mastering **Simple Storyboard Movement Arrows** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Solid thin arrow inside frame = character move • bold edge arrow = camera pan/zoom!",
+      "formulaOrRatio": "Keep clear concise notes—anyone on crew should understand every panel in 3 seconds!",
+      "shootingTips": "Saves precious sunny daylight hours on crowded outdoor shoot days!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is simple storyboard movement arrows?",
+        "How do I use simple storyboard movement arrows?"
+      ],
+      "searchKeywords": [
+        "simple storyboard movement arrows",
+        "storyboarding"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_photography_video_summary",
+      "canonicalName": "Golden Principles of Visual Media Craft",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Photography Fundamentals",
+      "definition": "Mastery lives far less inside shiny camera boxes than inside patient observant curiosity!",
+      "simpleExplanation": "Mastery lives far less inside shiny camera boxes than inside patient observant curiosity!",
+      "detailedExplanation": "Mastery lives far less inside shiny camera boxes than inside patient observant curiosity!\n\n**Camera / Production Spec:** Light • Story • Clean Audio • Steady Composition • Respectful Consent\n\n**Formula / Ratio:** Great stories glow brightest on honest everyday cameras paired with caring eyes!\n\n**Practical Tip:** Timeless creative compass powering stills, documentaries, animations, and short films alike.",
+      "practicalExample": "Mastering **Golden Principles of Visual Media Craft** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Light • Story • Clean Audio • Steady Composition • Respectful Consent",
+      "formulaOrRatio": "Great stories glow brightest on honest everyday cameras paired with caring eyes!",
+      "shootingTips": "Timeless creative compass powering stills, documentaries, animations, and short films alike.",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is golden principles of visual media craft?",
+        "How do I use golden principles of visual media craft?"
+      ],
+      "searchKeywords": [
+        "golden principles of visual media craft",
+        "photography fundamentals"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_lens_compression_tele",
+      "canonicalName": "Telephoto Background Compression",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Camera Terminology",
+      "definition": "Dramatic optical gift making city skylines and mountain peaks tower heroically!",
+      "simpleExplanation": "Dramatic optical gift making city skylines and mountain peaks tower heroically!",
+      "detailedExplanation": "Dramatic optical gift making city skylines and mountain peaks tower heroically!\n\n**Camera / Production Spec:** 85–200mm lens standing back\n\n**Formula / Ratio:** Makes distant hills/moons look majestically larger right behind foreground subject!\n\n**Practical Tip:** Walk backward and zoom in gently for flattering editorial portraits!",
+      "practicalExample": "Mastering **Telephoto Background Compression** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "85–200mm lens standing back",
+      "formulaOrRatio": "Makes distant hills/moons look majestically larger right behind foreground subject!",
+      "shootingTips": "Walk backward and zoom in gently for flattering editorial portraits!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is telephoto background compression?",
+        "How do I use telephoto background compression?"
+      ],
+      "searchKeywords": [
+        "telephoto background compression",
+        "camera terminology"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_lens_flare_creative",
+      "canonicalName": "Using Lens Flare Tastefully",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Lighting",
+      "definition": "Turns an optical quirk gracefully into poetic sun-drenched warmth!",
+      "simpleExplanation": "Turns an optical quirk gracefully into poetic sun-drenched warmth!",
+      "detailedExplanation": "Turns an optical quirk gracefully into poetic sun-drenched warmth!\n\n**Camera / Production Spec:** Angling slightly near low sun edge\n\n**Formula / Ratio:** Soft hazy amber glow evokes nostalgia & golden freedom\n\n**Practical Tip:** Use lens hood whenever you crave crisp deep contrast instead of wash!",
+      "practicalExample": "Mastering **Using Lens Flare Tastefully** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Angling slightly near low sun edge",
+      "formulaOrRatio": "Soft hazy amber glow evokes nostalgia & golden freedom",
+      "shootingTips": "Use lens hood whenever you crave crisp deep contrast instead of wash!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is using lens flare tastefully?",
+        "How do I use using lens flare tastefully?"
+      ],
+      "searchKeywords": [
+        "using lens flare tastefully",
+        "lighting"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_rim_light_separation",
+      "canonicalName": "Hair / Rim Light Subject Separation",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Lighting",
+      "definition": "Instant studio polish giving flat webcams cinematic 3D depth!",
+      "simpleExplanation": "Instant studio polish giving flat webcams cinematic 3D depth!",
+      "detailedExplanation": "Instant studio polish giving flat webcams cinematic 3D depth!\n\n**Camera / Production Spec:** Small backlight placed behind subject shoulder\n\n**Formula / Ratio:** Crisp thin bright glowing edge pops dark hair sharply off dark walls!\n\n**Practical Tip:** Even a cheap clipped warm desk lamp transforms dim room calls instantaneously!",
+      "practicalExample": "Mastering **Hair / Rim Light Subject Separation** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Small backlight placed behind subject shoulder",
+      "formulaOrRatio": "Crisp thin bright glowing edge pops dark hair sharply off dark walls!",
+      "shootingTips": "Even a cheap clipped warm desk lamp transforms dim room calls instantaneously!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is hair / rim light subject separation?",
+        "How do I use hair / rim light subject separation?"
+      ],
+      "searchKeywords": [
+        "hair / rim light subject separation",
+        "lighting"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_b_roll_5_shot_sequence",
+      "canonicalName": "Five-Shot Visual Sequence Formula",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Video Production",
+      "definition": "Classic photojournalist sequence eliminating chaotic single-angle boredom!",
+      "simpleExplanation": "Classic photojournalist sequence eliminating chaotic single-angle boredom!",
+      "detailedExplanation": "Classic photojournalist sequence eliminating chaotic single-angle boredom!\n\n**Camera / Production Spec:** Hands • Face • Wide • Over-Shoulder • Creative Angle\n\n**Formula / Ratio:** Hold each steady clip 5 full seconds before shifting!\n\n**Practical Tip:** Instant effortless mini-documentary from literally *any* coffee shop or workshop!",
+      "practicalExample": "Mastering **Five-Shot Visual Sequence Formula** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Hands • Face • Wide • Over-Shoulder • Creative Angle",
+      "formulaOrRatio": "Hold each steady clip 5 full seconds before shifting!",
+      "shootingTips": "Instant effortless mini-documentary from literally *any* coffee shop or workshop!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is five-shot visual sequence formula?",
+        "How do I use five-shot visual sequence formula?"
+      ],
+      "searchKeywords": [
+        "five-shot visual sequence formula",
+        "video production"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_audio_ducking_music",
+      "canonicalName": "Automatic Music Ducking Under Speech",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Audio Editing",
+      "definition": "Quiet invisible craft making DIY explainers feel effortlessly polished!",
+      "simpleExplanation": "Quiet invisible craft making DIY explainers feel effortlessly polished!",
+      "detailedExplanation": "Quiet invisible craft making DIY explainers feel effortlessly polished!\n\n**Camera / Production Spec:** Drop music smoothly −12 to −18 dB whenever voices enter!\n\n**Formula / Ratio:** Fade gently over 0.3–0.5s rather than jarring instant silence drops!\n\n**Practical Tip:** Keeps viewers cozy, energized, and catching every single syllable effortlessly!",
+      "practicalExample": "Mastering **Automatic Music Ducking Under Speech** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Drop music smoothly −12 to −18 dB whenever voices enter!",
+      "formulaOrRatio": "Fade gently over 0.3–0.5s rather than jarring instant silence drops!",
+      "shootingTips": "Keeps viewers cozy, energized, and catching every single syllable effortlessly!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is automatic music ducking under speech?",
+        "How do I use automatic music ducking under speech?"
+      ],
+      "searchKeywords": [
+        "automatic music ducking under speech",
+        "audio editing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_video_stabilization_post",
+      "canonicalName": "Optical (OIS/IBIS) vs. Digital Stabilization",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Video Production",
+      "definition": "Clean calm framing safeguarding crisp razor-sharp visual comfort!",
+      "simpleExplanation": "Clean calm framing safeguarding crisp razor-sharp visual comfort!",
+      "detailedExplanation": "Clean calm framing safeguarding crisp razor-sharp visual comfort!\n\n**Camera / Production Spec:** Hardware floating lenses vs. edge-cropping software\n\n**Formula / Ratio:** Shoot slightly wider if planning subtle post stabilization!\n\n**Practical Tip:** Avoid harsh digital warp jello caused by frantic shaky running!",
+      "practicalExample": "Mastering **Optical (OIS/IBIS) vs. Digital Stabilization** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Hardware floating lenses vs. edge-cropping software",
+      "formulaOrRatio": "Shoot slightly wider if planning subtle post stabilization!",
+      "shootingTips": "Avoid harsh digital warp jello caused by frantic shaky running!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is optical (ois/ibis) vs. digital stabilization?",
+        "How do I use optical (ois/ibis) vs. digital stabilization?"
+      ],
+      "searchKeywords": [
+        "optical (ois/ibis) vs. digital stabilization",
+        "video production"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_color_scopes_waveform",
+      "canonicalName": "Reading Video Waveform & Vectorscope",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Video Editing",
+      "definition": "Pro color-grading honesty keeping multi-camera interviews seamless!",
+      "simpleExplanation": "Pro color-grading honesty keeping multi-camera interviews seamless!",
+      "detailedExplanation": "Pro color-grading honesty keeping multi-camera interviews seamless!\n\n**Camera / Production Spec:** Objective luma (0–100 IRE) & skin-tone line\n\n**Formula / Ratio:** Stops eye fatigue fooling editors in overly bright/dark rooms!\n\n**Practical Tip:** Align skin hues cleanly right along the vectorscope skin line!",
+      "practicalExample": "Mastering **Reading Video Waveform & Vectorscope** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Objective luma (0–100 IRE) & skin-tone line",
+      "formulaOrRatio": "Stops eye fatigue fooling editors in overly bright/dark rooms!",
+      "shootingTips": "Align skin hues cleanly right along the vectorscope skin line!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is reading video waveform & vectorscope?",
+        "How do I use reading video waveform & vectorscope?"
+      ],
+      "searchKeywords": [
+        "reading video waveform & vectorscope",
+        "video editing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_animation_squash_stretch",
+      "canonicalName": "Squash & Stretch Volume Preservation",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Animation",
+      "definition": "Cornerstone secret bringing bouncy living magic into every cartoon and UI spring!",
+      "simpleExplanation": "Cornerstone secret bringing bouncy living magic into every cartoon and UI spring!",
+      "detailedExplanation": "Cornerstone secret bringing bouncy living magic into every cartoon and UI spring!\n\n**Camera / Production Spec:** Preserve exact total area/volume during impact bounces!\n\n**Formula / Ratio:** Soft rubber ball stretches long falling, squashes wide landing—never shrinking magically!\n\n**Practical Tip:** Sells joyful tangible physical weight inside milliseconds!",
+      "practicalExample": "Mastering **Squash & Stretch Volume Preservation** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Preserve exact total area/volume during impact bounces!",
+      "formulaOrRatio": "Soft rubber ball stretches long falling, squashes wide landing—never shrinking magically!",
+      "shootingTips": "Sells joyful tangible physical weight inside milliseconds!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is squash & stretch volume preservation?",
+        "How do I use squash & stretch volume preservation?"
+      ],
+      "searchKeywords": [
+        "squash & stretch volume preservation",
+        "animation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_storyboard_continuity",
+      "canonicalName": "Checking Prop & Costume Continuity",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Storyboarding",
+      "definition": "Calm observant script-supervisor habit elevating amateur shorts sharply!",
+      "simpleExplanation": "Calm observant script-supervisor habit elevating amateur shorts sharply!",
+      "detailedExplanation": "Calm observant script-supervisor habit elevating amateur shorts sharply!\n\n**Camera / Production Spec:** Snap quick phone reference photo between takes!\n\n**Formula / Ratio:** Watch glasses fullness, rolled sleeves & hair parts across reverse angles!\n\n**Practical Tip:** Saves hilarious distracting continuity bloopers noticed instantly by audiences!",
+      "practicalExample": "Mastering **Checking Prop & Costume Continuity** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Snap quick phone reference photo between takes!",
+      "formulaOrRatio": "Watch glasses fullness, rolled sleeves & hair parts across reverse angles!",
+      "shootingTips": "Saves hilarious distracting continuity bloopers noticed instantly by audiences!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is checking prop & costume continuity?",
+        "How do I use checking prop & costume continuity?"
+      ],
+      "searchKeywords": [
+        "checking prop & costume continuity",
+        "storyboarding"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_portrait_window_light",
+      "canonicalName": "Classic 45° Side Window Portrait Light",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Lighting",
+      "definition": "Beloved painting-to-photo technique flattering every human face ever photographed!",
+      "simpleExplanation": "Beloved painting-to-photo technique flattering every human face ever photographed!",
+      "detailedExplanation": "Beloved painting-to-photo technique flattering every human face ever photographed!\n\n**Camera / Production Spec:** Subject beside sunlit window (direct harsh noon curtain-diffused!)\n\n**Formula / Ratio:** Turn face subtly toward light until crisp triangle glow kisses shadowed cheek (**Rembrandt!**)\n\n**Practical Tip:** Zero expensive strobe gear needed—free timeless gallery radiance!",
+      "practicalExample": "Mastering **Classic 45° Side Window Portrait Light** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Subject beside sunlit window (direct harsh noon curtain-diffused!)",
+      "formulaOrRatio": "Turn face subtly toward light until crisp triangle glow kisses shadowed cheek (**Rembrandt!**)",
+      "shootingTips": "Zero expensive strobe gear needed—free timeless gallery radiance!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is classic 45° side window portrait light?",
+        "How do I use classic 45° side window portrait light?"
+      ],
+      "searchKeywords": [
+        "classic 45° side window portrait light",
+        "lighting"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_photo_editing_restraint",
+      "canonicalName": "Light Natural Photo Editing Workflow",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Photography Fundamentals",
+      "definition": "Calm balanced polish letting authentic light breathe beautifully!",
+      "simpleExplanation": "Calm balanced polish letting authentic light breathe beautifully!",
+      "detailedExplanation": "Calm balanced polish letting authentic light breathe beautifully!\n\n**Camera / Production Spec:** Crop/Horizon → Exposure/Contrast → Highlights/Shadows → Subtle Warmth → Gentle Sharpen\n\n**Formula / Ratio:** Toggle before/after honestly—skip radioactive neon oversaturation!\n\n**Practical Tip:** Timeless honest color ages warmly decades past fleeting heavy filter fads!",
+      "practicalExample": "Mastering **Light Natural Photo Editing Workflow** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Crop/Horizon → Exposure/Contrast → Highlights/Shadows → Subtle Warmth → Gentle Sharpen",
+      "formulaOrRatio": "Toggle before/after honestly—skip radioactive neon oversaturation!",
+      "shootingTips": "Timeless honest color ages warmly decades past fleeting heavy filter fads!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is light natural photo editing workflow?",
+        "How do I use light natural photo editing workflow?"
+      ],
+      "searchKeywords": [
+        "light natural photo editing workflow",
+        "photography fundamentals"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_mic_pop_filter",
+      "canonicalName": "Stopping Harsh \"P\" and \"B\" Plosives",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Audio Editing",
+      "definition": "Simple pro habit making home voiceovers sound silky radio-ready!",
+      "simpleExplanation": "Simple pro habit making home voiceovers sound silky radio-ready!",
+      "detailedExplanation": "Simple pro habit making home voiceovers sound silky radio-ready!\n\n**Camera / Production Spec:** Foam windscreen / pop shield ~10 cm off mouth OR angle mic slightly sideways!\n\n**Formula / Ratio:** Speak gently *across* condenser capsule instead of blasting air straight in!\n\n**Practical Tip:** Kills booming muddy headphone thumps effortlessly for pennies!",
+      "practicalExample": "Mastering **Stopping Harsh \"P\" and \"B\" Plosives** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Foam windscreen / pop shield ~10 cm off mouth OR angle mic slightly sideways!",
+      "formulaOrRatio": "Speak gently *across* condenser capsule instead of blasting air straight in!",
+      "shootingTips": "Kills booming muddy headphone thumps effortlessly for pennies!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is stopping harsh \"p\" and \"b\" plosives?",
+        "How do I use stopping harsh \"p\" and \"b\" plosives?"
+      ],
+      "searchKeywords": [
+        "stopping harsh \"p\" and \"b\" plosives",
+        "audio editing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_video_intro_pattern_break",
+      "canonicalName": "Pattern Interrupts Every 15–30 Seconds",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Video Editing",
+      "definition": "Modern respectful editing craft honoring viewer energy!",
+      "simpleExplanation": "Modern respectful editing craft honoring viewer energy!",
+      "detailedExplanation": "Modern respectful editing craft honoring viewer energy!\n\n**Camera / Production Spec:** Subtle graphic highlight, camera punch-in, B-roll swap, or soft sound cue\n\n**Formula / Ratio:** Refresh attention naturally *supporting meaning*—never dizzy random meme explosions!\n\n**Practical Tip:** Sustains joyful calm focus effortlessly across 10-minute educational guides!",
+      "practicalExample": "Mastering **Pattern Interrupts Every 15–30 Seconds** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Subtle graphic highlight, camera punch-in, B-roll swap, or soft sound cue",
+      "formulaOrRatio": "Refresh attention naturally *supporting meaning*—never dizzy random meme explosions!",
+      "shootingTips": "Sustains joyful calm focus effortlessly across 10-minute educational guides!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is pattern interrupts every 15–30 seconds?",
+        "How do I use pattern interrupts every 15–30 seconds?"
+      ],
+      "searchKeywords": [
+        "pattern interrupts every 15–30 seconds",
+        "video editing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_documentary_interview_tips",
+      "canonicalName": "Making Interview Subjects Feel Deeply Safe",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Cinematography",
+      "definition": "Soulful beating heart of great documentary filmmaking!",
+      "simpleExplanation": "Soulful beating heart of great documentary filmmaking!",
+      "detailedExplanation": "Soulful beating heart of great documentary filmmaking!\n\n**Camera / Production Spec:** Chat warmly off-camera first • sit at eye level • ask gentle open \"How did that feel?\"\n\n**Formula / Ratio:** Pause patiently 3 quiet beats after answers—best heartfelt wisdom often comes next!\n\n**Practical Tip:** Empathy unlocks unforgettable truth no fancy lens can ever buy!",
+      "practicalExample": "Mastering **Making Interview Subjects Feel Deeply Safe** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Chat warmly off-camera first • sit at eye level • ask gentle open \"How did that feel?\"",
+      "formulaOrRatio": "Pause patiently 3 quiet beats after answers—best heartfelt wisdom often comes next!",
+      "shootingTips": "Empathy unlocks unforgettable truth no fancy lens can ever buy!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is making interview subjects feel deeply safe?",
+        "How do I use making interview subjects feel deeply safe?"
+      ],
+      "searchKeywords": [
+        "making interview subjects feel deeply safe",
+        "cinematography"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "cr_pv_photography_rule_patience",
+      "canonicalName": "Waiting for the Decisive Moment",
+      "aliases": [],
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "topic": "Photography Fundamentals",
+      "definition": "Timeless street-photography zen turning ordinary corners into pure poetry!",
+      "simpleExplanation": "Timeless street-photography zen turning ordinary corners into pure poetry!",
+      "detailedExplanation": "Timeless street-photography zen turning ordinary corners into pure poetry!\n\n**Camera / Production Spec:** Frame great light & clean background *first*—then wait calmly for the right gesture!\n\n**Formula / Ratio:** Stop chasing frantic subjects blindly; let life walk gracefully inside your frame!\n\n**Practical Tip:** One quiet thoughtful frame outshines 300 rushed spray-and-pray clicks!",
+      "practicalExample": "Mastering **Waiting for the Decisive Moment** instantly elevates smartphone and cinema imagery alike.",
+      "cameraSetting": "Frame great light & clean background *first*—then wait calmly for the right gesture!",
+      "formulaOrRatio": "Stop chasing frantic subjects blindly; let life walk gracefully inside your frame!",
+      "shootingTips": "One quiet thoughtful frame outshines 300 rushed spray-and-pray clicks!",
+      "relatedConcepts": [
+        "cr_pv_exposure_triangle",
+        "cr_dc_rule_of_thirds_design"
+      ],
+      "commonQuestions": [
+        "What is waiting for the decisive moment?",
+        "How do I use waiting for the decisive moment?"
+      ],
+      "searchKeywords": [
+        "waiting for the decisive moment",
+        "photography fundamentals"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Original Photography, Cinematography & Media Production Reference",
+      "lastVerifiedDate": "2026-12-27"
+    }
+  ]
 }

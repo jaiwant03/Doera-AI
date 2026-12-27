@@ -64,6 +64,12 @@ import {
   getEnvironmentTopicById,
   isExplicitEnvironmentTrigger,
 } from './environmentSupportService.js';
+import {
+  answerCreativeQuery,
+  findCreativeRecord,
+  getCreativeTopicById,
+  isExplicitCreativeTrigger,
+} from './creativeSupportService.js';
 
 const KNOWLEDGE_TOPICS = {
   artificial_intelligence: {
@@ -636,6 +642,9 @@ function getTopicById(id) {
   if (String(id).startsWith('env:')) {
     return getEnvironmentTopicById(id);
   }
+  if (String(id).startsWith('cr:')) {
+    return getCreativeTopicById(id);
+  }
   if (KNOWLEDGE_TOPICS[id]) return KNOWLEDGE_TOPICS[id];
   const fileConcept = getConceptById(id);
   return fileConcept ? adaptConceptEntry(fileConcept) : null;
@@ -697,6 +706,13 @@ export function findKnowledgeTopic(query = '') {
     if (envPriorityHit && envPriorityHit.score >= 60) {
       const adapted = getEnvironmentTopicById(`env:${envPriorityHit.record.id}`);
       if (adapted) return { id: `env:${envPriorityHit.record.id}`, entry: adapted };
+    }
+  }
+  if (isExplicitCreativeTrigger(query)) {
+    const crPriorityHit = findCreativeRecord(query);
+    if (crPriorityHit && crPriorityHit.score >= 60) {
+      const adapted = getCreativeTopicById(`cr:${crPriorityHit.record.id}`);
+      if (adapted) return { id: `cr:${crPriorityHit.record.id}`, entry: adapted };
     }
   }
   let best = null;
@@ -766,6 +782,11 @@ export function findKnowledgeTopic(query = '') {
       if (envHit && envHit.score >= 82) {
         const adapted = getEnvironmentTopicById(`env:${envHit.record.id}`);
         if (adapted) return { id: `env:${envHit.record.id}`, entry: adapted };
+      }
+      const crHit = findCreativeRecord(query);
+      if (crHit && crHit.score >= 82) {
+        const adapted = getCreativeTopicById(`cr:${crHit.record.id}`);
+        if (adapted) return { id: `cr:${crHit.record.id}`, entry: adapted };
       }
     }
   }
@@ -860,6 +881,14 @@ export function answerGeneralQuestion(query = '', convState = {}) {
     const envPriority = answerEnvironmentQuery(raw, convState, { allowFallbackMatch: false });
     if (envPriority && envPriority.handled) {
       return envPriority;
+    }
+  }
+
+  // 0a9. Explicit Creative Writing, Design, Content Creation & Documentation triggers (incl. original writing tasks!)
+  if (isExplicitCreativeTrigger(raw)) {
+    const crPriority = answerCreativeQuery(raw, convState, { allowFallbackMatch: false });
+    if (crPriority && crPriority.handled) {
+      return crPriority;
     }
   }
 
@@ -1063,6 +1092,10 @@ export function answerGeneralQuestion(query = '', convState = {}) {
       if (envFallback && envFallback.handled) {
         return envFallback;
       }
+      const crFallback = answerCreativeQuery(raw, convState, { allowFallbackMatch: true });
+      if (crFallback && crFallback.handled) {
+        return crFallback;
+      }
     }
 
     return {
@@ -1133,6 +1166,14 @@ export function answerGeneralQuestion(query = '', convState = {}) {
     const envStyled = answerEnvironmentQuery(raw, convState, { allowFallbackMatch: true });
     if (envStyled && envStyled.handled) {
       return envStyled;
+    }
+  }
+
+  // If the matched topic is a creative record (including multi-turn pronoun follow-ups), render practical craft guide!
+  if (matched.entry?.isCreativeRecord && matched.entry.creativeRecord) {
+    const crStyled = answerCreativeQuery(raw, convState, { allowFallbackMatch: true });
+    if (crStyled && crStyled.handled) {
+      return crStyled;
     }
   }
 
