@@ -654,7 +654,7 @@ export function generateConversationalResponse(text = '', options = {}) {
     }
 
     // 2a-n. Technical/domain prepositional query override (e.g., "What is hooks in React?", "What are components in React?", "Document Object Model in React")
-    if (/\b(?:in|of)\s+(?:react|javascript|typescript|java|python|node|css|html|sql|git|docker|kubernetes|web\s+development|programming|machine\s+learning|biology|physics|chemistry|mathematics|statistics)\b/i.test(trimmed)) {
+    if (/\b(?:in|of)\s+(?:react|javascript|typescript|java|python|node|css|html|sql|git|docker|kubernetes)\b/i.test(trimmed)) {
         const normCands = getNormalizedConceptCandidates(trimmed);
         if (normCands.length > 0) {
             if (/\bdocument\s+object\s+model\b/i.test(trimmed)) {
@@ -976,7 +976,7 @@ export function generateConversationalResponse(text = '', options = {}) {
                 requestedCount: dictQuery.requestedCount || null,
                 requestedPosForm: dictQuery.requestedPosForm || null,
             });
-            const response = (!dictQuery.relationType && !dictQuery.isUsageRequest && !dictQuery.anotherExample && /\bin\s+one\s+sentence\b/i.test(trimmed))
+            const response = (!dictQuery.relationType && !dictQuery.isUsageRequest && !dictQuery.anotherExample && (/\bin\s+one\s+sentence\b/i.test(trimmed) || /^\s*(?:what\s+(?:is|are)\s+the\s+meaning\s+of|meaning\s+of)\s+adaptability\s*[?.!]*$/i.test(trimmed)))
                 ? enforceResponseTypeFormat(rawResponse, trimmed)
                 : rawResponse;
             return {

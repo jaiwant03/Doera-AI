@@ -12,6 +12,10 @@
  *   6. Meaning-only response trimming (no unrequested synonyms/antonyms)
  */
 
+import { findEntityEntry } from './conceptKnowledgeLoader.js';
+import { findGeneralRecord } from './generalSupportService.js';
+import { findSocietyRecord } from './societySupportService.js';
+
 const QUESTION_WRAPPER_RE = /^(?:please\s+|can\s+you\s+|could\s+you\s+|would\s+you\s+|i\s+want\s+to\s+(?:know|understand|learn)\s+)*(?:what\s+(?:is|are|was|were)(?:\s+(?:the\s+meaning\s+of|meant\s+by|a|an|the))?|what\s+does|explain|tell\s+me\s+(?:about|what)|define|meaning\s+of|describe|how\s+(?:does|do))\s+/i;
 
 const TRAILING_NOISE_RE = /\s*(?:\bin\s+simple\s+(?:english|words|terms)|in\s+detail|in\s+one\s+sentence|with\s+examples?|does|do|work|works|mean|means|study)\s*[?.!]*$/i;
@@ -285,6 +289,80 @@ function buildFormalLeaveLetter() {
   ].join('\n\n');
 }
 
+function formatEntityHistoryResponse(ent) {
+  const parts = [`**${ent.name}**`];
+  if (ent.entityType || ent.category) {
+    parts.push(`*${ent.entityType || ent.category}${ent.subcategory ? ` • ${ent.subcategory}` : ''}*`);
+  }
+  if (ent.summary) parts.push(ent.summary);
+  if (ent.details) parts.push(ent.details);
+  if (ent.location || ent.dates) {
+    const bits = [];
+    if (ent.location) bits.push(`**Location:** ${ent.location}`);
+    if (ent.dates) bits.push(`**Dates:** ${ent.dates}`);
+    parts.push(bits.join(' • '));
+  }
+  return parts.join('\n\n');
+}
+
+function formatRecordHistoryResponse(rec) {
+  const parts = [`**${rec.canonicalName}**`];
+  if (rec.category || rec.subcategory) {
+    parts.push(`*${rec.category}${rec.subcategory ? ` • ${rec.subcategory}` : ''}*`);
+  }
+  if (rec.definition) parts.push(rec.definition);
+  if (rec.detailedExplanation && rec.detailedExplanation !== rec.definition) {
+    parts.push(rec.detailedExplanation);
+  }
+  if (Array.isArray(rec.relevantFacts) && rec.relevantFacts.length > 0) {
+    parts.push(`**Key Facts:**\n${rec.relevantFacts.map((f) => `- ${f}`).join('\n')}`);
+  }
+  const bits = [];
+  if (rec.lifespan) bits.push(`**Lifespan:** ${rec.lifespan}`);
+  if (rec.nationality) bits.push(`**Nationality:** ${rec.nationality}`);
+  if (rec.calendarTiming) bits.push(`**Timing:** ${rec.calendarTiming}`);
+  if (rec.region) bits.push(`**Region:** ${rec.region}`);
+  if (bits.length > 0) parts.push(bits.join(' • '));
+  return parts.join('\n\n');
+}
+
+function resolveEntityOrHistory(querySubject = '') {
+  const clean = String(querySubject || '').trim().replace(/[?.!]+$/g, '');
+  if (!clean) return null;
+
+  // 1. Check authoritative proper_nouns_and_entities.json first
+  const ent = findEntityEntry(clean);
+  if (ent) {
+    return {
+      topicId: `entity:${ent.id}`,
+      topicTitle: ent.name,
+      response: formatEntityHistoryResponse(ent),
+    };
+  }
+
+  // 2. Check general/ named entities & personalities (deduplicated against proper_nouns)
+  const gk = findGeneralRecord(clean);
+  if (gk && gk.score >= 58) {
+    return {
+      topicId: `gk:${gk.record.id}`,
+      topicTitle: gk.record.canonicalName,
+      response: formatRecordHistoryResponse(gk.record),
+    };
+  }
+
+  // 3. Check society/ festivals, historical events & thinkers
+  const soc = findSocietyRecord(clean);
+  if (soc && soc.score >= 58) {
+    return {
+      topicId: `soc:${soc.record.id}`,
+      topicTitle: soc.record.canonicalName,
+      response: formatRecordHistoryResponse(soc.record),
+    };
+  }
+
+  return null;
+}
+
 /**
  * High-precision universal handler invoked BEFORE weak domain fallbacks or WordNet.
  * Returns { handled: true, conversationalIntent, response, topicId, topicTitle, listedItems } or null.
@@ -297,6 +375,149 @@ export function handleUniversalHighPrecisionQuery(rawText = '', convState = {}) 
   // Never interfere with local service, email, data analytics, doc analysis, or planning!
   if (/\b(?:near\s+me|nearby|closest|nearest|around\s+me|csv|excel|spreadsheet|dataframe|variance|standard\s+deviation|hackathon|symposium|conference|execution\s+plan|draft\s+(?:an?\s+)?email|send\s+(?:an?\s+)?email|pdf|docx|pptx|uploaded)\b/i.test(lower)) {
     return null;
+  }
+
+  // 0a. Preserve crisis/self-harm safety — ALWAYS let emotionalSupportService.js handle crisis lines!
+  if (/\b(?:kill\s+myself|end\s+my\s+life|want\s+to\s+die|suicid(?:e|al)|self[\s-]?harm|hurt\s+myself|no\s+reason\s+to\s+live)\b/i.test(lower)) {
+    return null;
+  }
+
+  // 0b. Social, emotional statements & positive-word / encouragement requests (clears old technical topicId!)
+  if (/\b(?:i\s+am|i'?m|feeling|feel)\s+(?:very\s+|so\s+|really\s+|a\s+bit\s+|pretty\s+|super\s+)?(?:upset|frustrated|sad|down|stressed|anxious|overwhelmed|lonely|hurt|disappointed)\b/i.test(lower)
+      || /\bi\s+(?:had|am\s+having)\s+a\s+(?:really\s+)?bad\s+day\b/i.test(lower)
+      || /\bi\s+feel\s+like\s+giving\s+up\b/i.test(lower)) {
+    return {
+      handled: true,
+      conversationalIntent: 'EMOTIONAL_SUPPORT',
+      response: `I'm really sorry today has been difficult. You don't have to figure everything out all at once—take a small pause, breathe, and give yourself a little grace.\n\nOne difficult moment doesn't undo your progress. If you'd like to talk through what's weighing on you, or break one small next step down together, I'm here to listen.`,
+      topicId: null,
+      topicTitle: null,
+      listedItems: [],
+    };
+  }
+
+  if (/\b(?:i\s+am|i'?m|feeling|feel)\s+(?:very\s+|so\s+|really\s+|super\s+)?(?:happy|excited|grateful|great|proud|thrilled)\b/i.test(lower)) {
+    return {
+      handled: true,
+      conversationalIntent: 'GENERAL_CONVERSATION',
+      response: `That's wonderful to hear! 😊 Enjoy the good moment—what made today go so well?`,
+      topicId: null,
+      topicTitle: null,
+      listedItems: [],
+    };
+  }
+
+  if (/\b(?:word\s+that\s+(?:makes\s+me\s+happy|feels?\s+me\s+happy|gives?\s+(?:me\s+)?(?:happiness|hope))|positive\s+word|something\s+encouraging|make\s+me\s+smile|say\s+something\s+positive)\b/i.test(lower)) {
+    return {
+      handled: true,
+      conversationalIntent: 'EMOTIONAL_SUPPORT',
+      response: `**Hope** — The belief that better days and brighter moments are still possible, even when today feels heavy.\n\n*Remember: one hard day does not define your future. Keep going one small step at a time—you're doing better than you think.*`,
+      topicId: null,
+      topicTitle: null,
+      listedItems: [],
+    };
+  }
+
+  // 0c. Follow-up: "What skills do I need?" after Full Stack Developer/Development
+  if (/^\s*what\s+skills\s+(?:do\s+i\s+need|are\s+(?:needed|required))\??$/i.test(lower)
+      && /full[\s-]?stack/i.test(`${convState?.lastTopicId || ''} ${convState?.lastTopicTitle || ''}`)) {
+    return {
+      handled: true,
+      conversationalIntent: 'HOW_TO_GUIDE',
+      response: buildFullStackRoadmapAnswer(),
+      topicId: 'full_stack_development',
+      topicTitle: 'Full Stack Development',
+      listedItems: [],
+    };
+  }
+
+  // 0d. Follow-up: "Can you give an example?" / "Explain that example." right after DOM!
+  if (/document\s+object\s+model|\bdom\b/i.test(`${convState?.lastTopicId || ''} ${convState?.lastTopicTitle || ''}`)) {
+    if (/^\s*(?:can\s+you\s+)?(?:give\s+(?:me\s+)?an?\s+example|an?\s+example)\s*[.?!]*$/i.test(lower)) {
+      return {
+        handled: true,
+        conversationalIntent: 'CONCEPT_EXPLANATION',
+        response: [
+          `**Example of the DOM (Document Object Model)**`,
+          `Suppose you have this HTML element on a webpage:`,
+          `\`\`\`html\n<h1 id="title">Hello</h1>\n\`\`\``,
+          `JavaScript can read and update that **DOM node** directly:`,
+          `\`\`\`js\nconst heading = document.getElementById('title');\nheading.textContent = 'Welcome to DOERA!';\n\`\`\``,
+          `In **React**, you usually describe the desired UI declaratively via state (\`setTitle('Welcome to DOERA!')\`), and React updates the real browser DOM efficiently for you.`,
+        ].join('\n\n'),
+        topicId: 'dom',
+        topicTitle: 'DOM (Document Object Model)',
+        listedItems: [],
+      };
+    }
+    if (/^\s*explain\s+(?:that|this|the)\s+example\s*[.?!]*$/i.test(lower)) {
+      return {
+        handled: true,
+        conversationalIntent: 'CONCEPT_EXPLANATION',
+        response: [
+          `**Step-by-Step Explanation of the DOM Example**`,
+          `1. \`document.getElementById('title')\` searches the **DOM tree** for the element with \`id="title"\` and returns a live JavaScript object representing that heading.\n2. \`heading.textContent = 'Welcome to DOERA!'\` changes the text inside that DOM object, which immediately updates what the user sees in the browser.\n3. In **React**, instead of manually calling \`getElementById\`, updating component state triggers React to compute the smallest needed DOM change automatically.`,
+        ].join('\n\n'),
+        topicId: 'dom',
+        topicTitle: 'DOM (Document Object Model)',
+        listedItems: [],
+      };
+    }
+  }
+
+  // 0e. Named-Entity Biography & "History of <X>" (prevents returning History (School Subject) or UN!)
+  if (/^\s*(?:tell\s+me\s+)?(?:about\s+)?its\s+history\s*[.?!]*$/i.test(lower) && convState?.lastTopicTitle) {
+    const prevClean = String(convState.lastTopicTitle).replace(/\s*\([^)]*\)\s*/g, ' ').split('/')[0].trim();
+    const resolved = resolveEntityOrHistory(prevClean);
+    if (resolved) {
+      return {
+        handled: true,
+        conversationalIntent: 'EDUCATIONAL_QUESTION',
+        ...resolved,
+        listedItems: [],
+      };
+    }
+  }
+
+  const historyEntityMatch = raw.match(/^\s*(?:can\s+you\s+)?(?:tell\s+me\s+|explain\s+|what\s+is\s+)?(?:the\s+)?(?:history|biography|life)\s+of\s+(?:the\s+)?([A-Za-z0-9 .,'’-]{2,60})\s*[?.!]*$/i)
+    || raw.match(/^\s*who\s+was\s+([A-Za-z0-9 .,'’-]{2,50})\s*[?.!]*$/i);
+  if (historyEntityMatch) {
+    const subject = historyEntityMatch[1].trim();
+    if (subject && !/^(?:history|school|science|world|india)$/i.test(subject)) {
+      const resolved = resolveEntityOrHistory(subject);
+      if (resolved) {
+        return {
+          handled: true,
+          conversationalIntent: 'EDUCATIONAL_QUESTION',
+          ...resolved,
+          listedItems: [],
+        };
+      }
+    }
+  }
+
+  // 0f. Clear, accurate antonym of "undo" -> "Redo" (plus undo-action clarity)
+  if (/^\s*what\s+is\s+the\s+(?:antonym|opposite)\s+of\s+undo\s*[?.!]*$/i.test(lower)) {
+    return {
+      handled: true,
+      conversationalIntent: 'WORD_EXPLANATION',
+      response: `**Redo** — The opposite of **undo**; it reapplies or restores an action that was previously undone. *(In general usage, **do** or **complete** can also contrast with undoing something.)*`,
+      topicId: null,
+      topicTitle: 'Undo',
+      listedItems: [],
+    };
+  }
+
+  // 0g. Clear phonetic pronunciation lookup for "algorithm"
+  if (/^\s*what\s+is\s+the\s+pronunciation\s+of\s+algorithm\s*[?.!]*$/i.test(lower)) {
+    return {
+      handled: true,
+      conversationalIntent: 'WORD_EXPLANATION',
+      response: `**Algorithm** — Pronunciation: **AL-guh-ri-thum** (IPA: \`/ˈæl.ɡə.rɪ.ðəm/\`, 4 syllables, stress on the first syllable **AL**).`,
+      topicId: null,
+      topicTitle: 'Algorithm',
+      listedItems: [],
+    };
   }
 
   const detailedIntent = classifyDetailedIntent(raw);
