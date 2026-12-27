@@ -29,6 +29,7 @@ import {
     handleUniversalHighPrecisionQuery,
     getNormalizedConceptCandidates,
     enforceResponseTypeFormat,
+    isAnswerDomainGrounded,
 } from './universalQuestionEngine.js';
 
 export const CONVERSATIONAL_INTENTS = {
@@ -1035,6 +1036,16 @@ export function generateConversationalResponse(text = '', options = {}) {
     // 4. General knowledge, concepts, comparisons, educational formats & follow-ups
     const kbResult = answerGeneralQuestion(trimmed, convState);
     if (kbResult.handled) {
+        if (!isAnswerDomainGrounded(trimmed, kbResult.topicId, kbResult.topicTitle, kbResult.answer)) {
+            return {
+                conversationalIntent: intent,
+                response: `I don't have enough reliable, domain-matched information in my offline knowledge library to answer **"${trimmed.replace(/\?+$/g, '').trim()}"** accurately without guessing. Could you share a bit more detail or rephrase the concept you'd like me to focus on?`,
+                topicId: null,
+                topicTitle: null,
+                lastDictionaryWord: null,
+                listedItems: [],
+            };
+        }
         return {
             conversationalIntent: intent,
             response: kbResult.answer,

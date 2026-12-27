@@ -347,7 +347,7 @@ export function findEducationRecord(query = '') {
     if (sc < 90 && queryTokens.length >= 2) {
       const meaningfulMatches = queryTokens.filter((qt) =>
         !GENERIC_CROSS_DOMAIN_WORDS.has(qt) &&
-        (entry.titleTokens.includes(qt) || (entry.rec.searchKeywords || []).some((k) => String(k).toLowerCase().includes(qt)))
+        ((entry.normTitle || entry.rec.canonicalName || '').toLowerCase().includes(qt) || (entry.rec.searchKeywords || []).some((k) => String(k).toLowerCase().includes(qt)))
       );
       if (meaningfulMatches.length === 0) continue;
     }
