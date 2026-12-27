@@ -50,7 +50,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Core Branches",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "The scientific study of the physical production, acoustic properties, and auditory perception of human speech sounds (phones).",
       "simpleExplanation": "The scientific study of the physical production, acoustic properties, and auditory perception of human speech sounds (phones).",
@@ -73,7 +75,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Core Branches",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "The study of how speech sounds function systematically as abstract units (phonemes) inside a specific language.",
       "simpleExplanation": "The study of how speech sounds function systematically as abstract units (phonemes) inside a specific language.",
@@ -96,7 +100,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Core Branches",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "The study of internal word structure and how morphemes (roots, prefixes, suffixes) combine to build words.",
       "simpleExplanation": "The study of internal word structure and how morphemes (roots, prefixes, suffixes) combine to build words.",
@@ -119,7 +125,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Core Branches",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "The study of phrase and sentence structure governing how words combine into grammatical clauses.",
       "simpleExplanation": "The study of phrase and sentence structure governing how words combine into grammatical clauses.",
@@ -142,7 +150,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Core Branches",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "The study of literal, conventional meaning encoded in words, phrases, and sentences.",
       "simpleExplanation": "The study of literal, conventional meaning encoded in words, phrases, and sentences.",
@@ -165,7 +175,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Core Branches",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "The study of how context, speaker intent, shared background, and politeness shape real-world meaning beyond literal words.",
       "simpleExplanation": "The study of how context, speaker intent, shared background, and politeness shape real-world meaning beyond literal words.",
@@ -188,7 +200,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Applied Branches",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "The study of how social factors—region, age, class, gender, identity—shape language variation and attitudes.",
       "simpleExplanation": "The study of how social factors—region, age, class, gender, identity—shape language variation and attitudes.",
@@ -211,7 +225,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Applied Branches",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "The study of how languages evolve over centuries through sound shifts, grammar change, borrowing, and divergence.",
       "simpleExplanation": "The study of how languages evolve over centuries through sound shifts, grammar change, borrowing, and divergence.",
@@ -235,7 +251,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Cognitive Branches",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "The study of how the human brain comprehends, produces, stores, and processes language in real time.",
       "simpleExplanation": "The study of how the human brain comprehends, produces, stores, and processes language in real time.",
@@ -258,7 +276,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Cognitive Branches",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "The study of neural mechanisms in the brain enabling speech, reading, and sign language (e.g., Broca’s and Wernicke’s areas).",
       "simpleExplanation": "The study of neural mechanisms in the brain enabling speech, reading, and sign language (e.g., Broca’s and Wernicke’s areas).",
@@ -281,7 +301,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Applied Branches",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Interdisciplinary field applying algorithms and statistical/neural models to analyze and generate natural human language (NLP).",
       "simpleExplanation": "Interdisciplinary field applying algorithms and statistical/neural models to analyze and generate natural human language (NLP).",
@@ -305,7 +327,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Methodology",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Studying real language patterns quantitatively using massive searchable collections (corpora) of authentic texts and speech.",
       "simpleExplanation": "Studying real language patterns quantitatively using massive searchable collections (corpora) of authentic texts and speech.",
@@ -329,7 +353,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Classification",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Classifying languages by shared structural features (like word order or morphology) regardless of shared ancestry.",
       "simpleExplanation": "Classifying languages by shared structural features (like word order or morphology) regardless of shared ancestry.",
@@ -353,7 +379,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Phonology",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "The smallest abstract sound unit distinguishing meaning between two words (e.g., /p/ vs /b/ in \"pat\" vs \"bat\").",
       "simpleExplanation": "The smallest abstract sound unit distinguishing meaning between two words (e.g., /p/ vs /b/ in \"pat\" vs \"bat\").",
@@ -376,7 +404,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Phonology",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Predictable phonetic variants of the same phoneme that do not change word meaning (aspirated [pʰ] in \"pin\" vs unaspirated [p] in \"spin\").",
       "simpleExplanation": "Predictable phonetic variants of the same phoneme that do not change word meaning (aspirated [pʰ] in \"pin\" vs unaspirated [p] in \"spin\").",
@@ -399,7 +429,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Phonology",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Two words differing by only a single sound in the same position, proving two sounds are separate phonemes (\"ship\" / \"sheep\").",
       "simpleExplanation": "Two words differing by only a single sound in the same position, proving two sounds are separate phonemes (\"ship\" / \"sheep\").",
@@ -423,7 +455,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Morphology",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "The smallest meaningful grammatical unit of a language (\"un-happi-ness\" has 3 morphemes).",
       "simpleExplanation": "The smallest meaningful grammatical unit of a language (\"un-happi-ness\" has 3 morphemes).",
@@ -446,7 +480,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Morphology",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "A morpheme that can stand independently as a complete word (\"book\", \"happy\", \"run\").",
       "simpleExplanation": "A morpheme that can stand independently as a complete word (\"book\", \"happy\", \"run\").",
@@ -470,7 +506,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Morphology",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "A morpheme that must attach to another morpheme to occur (\"un-\", \"-ness\", \"-ed\", \"-s\").",
       "simpleExplanation": "A morpheme that must attach to another morpheme to occur (\"un-\", \"-ness\", \"-ed\", \"-s\").",
@@ -494,7 +532,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Morphology",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Adding grammatical suffixes for tense, number, or case without changing the core word class (\"walk → walked\").",
       "simpleExplanation": "Adding grammatical suffixes for tense, number, or case without changing the core word class (\"walk → walked\").",
@@ -518,7 +558,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Morphology",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Forming new words—often changing part of speech—using affixes (\"teach → teacher\", \"happy → happiness\").",
       "simpleExplanation": "Forming new words—often changing part of speech—using affixes (\"teach → teacher\", \"happy → happiness\").",
@@ -542,7 +584,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Morphological Typology",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Languages stacking clear, distinct suffixes onto roots where each affix carries one grammatical meaning (e.g., Tamil, Turkish, Korean, Japanese).",
       "simpleExplanation": "Languages stacking clear, distinct suffixes onto roots where each affix carries one grammatical meaning (e.g., Tamil, Turkish, Korean, Japanese).",
@@ -566,7 +610,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Morphological Typology",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Languages packing multiple grammatical features (tense, person, number, gender) into a single ending (e.g., Spanish, Russian, Latin).",
       "simpleExplanation": "Languages packing multiple grammatical features (tense, person, number, gender) into a single ending (e.g., Spanish, Russian, Latin).",
@@ -590,7 +636,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Morphological Typology",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Languages using minimal word inflection and relying heavily on strict word order and helper particles (e.g., Mandarin Chinese, Vietnamese).",
       "simpleExplanation": "Languages using minimal word inflection and relying heavily on strict word order and helper particles (e.g., Mandarin Chinese, Vietnamese).",
@@ -615,7 +663,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Morphological Typology",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Languages forming extraordinarily long single words functioning like entire English sentences (e.g., Inuktitut, Mohawk).",
       "simpleExplanation": "Languages forming extraordinarily long single words functioning like entire English sentences (e.g., Inuktitut, Mohawk).",
@@ -639,7 +689,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Syntax",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Subject–Verb–Object basic clause order (\"She reads books\"), typical of English, Mandarin, French, and Spanish.",
       "simpleExplanation": "Subject–Verb–Object basic clause order (\"She reads books\"), typical of English, Mandarin, French, and Spanish.",
@@ -664,7 +716,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Syntax",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Subject–Object–Verb basic clause order (\"She books reads\"), typical of Tamil, Hindi, Telugu, Malayalam, Kannada, Japanese, and Korean.",
       "simpleExplanation": "Subject–Object–Verb basic clause order (\"She books reads\"), typical of Tamil, Hindi, Telugu, Malayalam, Kannada, Japanese, and Korean.",
@@ -689,7 +743,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Syntax",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Verb–Subject–Object basic clause order (\"Reads she books\"), typical of Irish, Welsh, and Classical Arabic.",
       "simpleExplanation": "Verb–Subject–Object basic clause order (\"Reads she books\"), typical of Irish, Welsh, and Classical Arabic.",
@@ -714,7 +770,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Syntax",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Hierarchical grouping of words into nested syntactic units like Noun Phrases (NP) and Verb Phrases (VP).",
       "simpleExplanation": "Hierarchical grouping of words into nested syntactic units like Noun Phrases (NP) and Verb Phrases (VP).",
@@ -739,7 +797,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Syntax",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Representing sentence structure via direct head-dependent links between individual words rather than nested phrase boxes.",
       "simpleExplanation": "Representing sentence structure via direct head-dependent links between individual words rather than nested phrase boxes.",
@@ -763,7 +823,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Syntax",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "The capacity to embed phrases or clauses inside like phrases indefinitely (\"the cat that chased the rat that ate the cheese\").",
       "simpleExplanation": "The capacity to embed phrases or clauses inside like phrases indefinitely (\"the cat that chased the rat that ate the cheese\").",
@@ -787,7 +849,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Semantics",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "When one word carries multiple meanings (\"bank\" = financial institution vs riverbank), resolved by context.",
       "simpleExplanation": "When one word carries multiple meanings (\"bank\" = financial institution vs riverbank), resolved by context.",
@@ -811,7 +875,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Syntax & Semantics",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "When one sentence allows two syntactic parses (\"I saw the man with the telescope\").",
       "simpleExplanation": "When one sentence allows two syntactic parses (\"I saw the man with the telescope\").",
@@ -835,7 +901,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Semantics",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Denotation is a word’s literal dictionary meaning; connotation is its emotional or cultural association (\"slim\" vs \"skinny\").",
       "simpleExplanation": "Denotation is a word’s literal dictionary meaning; connotation is its emotional or cultural association (\"slim\" vs \"skinny\").",
@@ -860,7 +928,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Pragmatics",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Background assumption taken for granted by an utterance (\"Have you stopped smoking?\" presupposes you used to).",
       "simpleExplanation": "Background assumption taken for granted by an utterance (\"Have you stopped smoking?\" presupposes you used to).",
@@ -883,7 +953,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Pragmatics",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Implied meaning listeners infer beyond literal words (\"It’s cold in here\" implicating \"Please close the window\").",
       "simpleExplanation": "Implied meaning listeners infer beyond literal words (\"It’s cold in here\" implicating \"Please close the window\").",
@@ -907,7 +979,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Pragmatics",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Understanding utterances as actions performed with words: promising, requesting, warning, apologizing, declaring.",
       "simpleExplanation": "Understanding utterances as actions performed with words: promising, requesting, warning, apologizing, declaring.",
@@ -932,7 +1006,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Pragmatics",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Words whose reference depends entirely on who speaks, when, and where (\"I\", \"here\", \"now\", \"tomorrow\", \"this\").",
       "simpleExplanation": "Words whose reference depends entirely on who speaks, when, and where (\"I\", \"here\", \"now\", \"tomorrow\", \"this\").",
@@ -955,7 +1031,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Pragmatics",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Conversational expectations of Quantity (informative), Quality (truthful), Relation (relevant), and Manner (clear).",
       "simpleExplanation": "Conversational expectations of Quantity (informative), Quality (truthful), Relation (relevant), and Manner (clear).",
@@ -980,7 +1058,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Sociolinguistics",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Adapting formality, vocabulary, and grammar to the social situation (casual chat vs academic paper vs courtroom).",
       "simpleExplanation": "Adapting formality, vocabulary, and grammar to the social situation (casual chat vs academic paper vs courtroom).",
@@ -1004,7 +1084,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Sociolinguistics",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "An accent differs only in pronunciation; a dialect also differs in vocabulary, idioms, and grammar rules.",
       "simpleExplanation": "An accent differs only in pronunciation; a dialect also differs in vocabulary, idioms, and grammar rules.",
@@ -1029,7 +1111,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Sociolinguistics",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "An individual person’s unique personal speech habits, favorite phrases, and pronunciation pattern.",
       "simpleExplanation": "An individual person’s unique personal speech habits, favorite phrases, and pronunciation pattern.",
@@ -1052,7 +1136,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Sociolinguistics",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "A language variety associated with a particular social group, profession, or age cohort.",
       "simpleExplanation": "A language variety associated with a particular social group, profession, or age cohort.",
@@ -1075,7 +1161,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Sociolinguistics",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Fluidly alternating between two languages or dialects inside one conversation or sentence (common among bilinguals).",
       "simpleExplanation": "Fluidly alternating between two languages or dialects inside one conversation or sentence (common among bilinguals).",
@@ -1099,7 +1187,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Sociolinguistics",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "A dialect elevated socially through education and media—linguistically equal in rule complexity to regional dialects.",
       "simpleExplanation": "A dialect elevated socially through education and media—linguistically equal in rule complexity to regional dialects.",
@@ -1124,7 +1214,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Sociolinguistics",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Whether speakers of two varieties understand one another without prior study—a fuzzy criterion for dialect vs language.",
       "simpleExplanation": "Whether speakers of two varieties understand one another without prior study—a fuzzy criterion for dialect vs language.",
@@ -1148,7 +1240,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Historical Linguistics",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Systematic predictable shifts in pronunciation across a language’s vocabulary over generations (e.g., Grimm’s Law).",
       "simpleExplanation": "Systematic predictable shifts in pronunciation across a language’s vocabulary over generations (e.g., Grimm’s Law).",
@@ -1173,7 +1267,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Historical Linguistics",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Systematic consonant shift differentiating Germanic languages (p→f, t→θ, k→h: Latin \"pater\" vs English \"father\").",
       "simpleExplanation": "Systematic consonant shift differentiating Germanic languages (p→f, t→θ, k→h: Latin \"pater\" vs English \"father\").",
@@ -1197,7 +1293,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Historical Linguistics",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "How words broaden, narrow, improve, or worsen over time (e.g., \"meat\" once meant all food; \"silly\" once meant blessed).",
       "simpleExplanation": "How words broaden, narrow, improve, or worsen over time (e.g., \"meat\" once meant all food; \"silly\" once meant blessed).",
@@ -1223,7 +1321,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Historical Linguistics",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "A word adopted directly from another language (\"tsunami\" from Japanese, \"catamaran\" from Tamil கட்டுமரம், \"algorithm\" from Arabic/Persian).",
       "simpleExplanation": "A word adopted directly from another language (\"tsunami\" from Japanese, \"catamaran\" from Tamil கட்டுமரம், \"algorithm\" from Arabic/Persian).",
@@ -1247,7 +1347,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Historical Linguistics",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Translating a foreign phrase piece-by-piece rather than borrowing its sound (\"skyscraper\" → French \"gratte-ciel\").",
       "simpleExplanation": "Translating a foreign phrase piece-by-piece rather than borrowing its sound (\"skyscraper\" → French \"gratte-ciel\").",
@@ -1272,7 +1374,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Historical Linguistics",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Words in different languages descended from the same ancient ancestor word (English \"mother\", Latin \"mater\", Sanskrit \"mātṛ\").",
       "simpleExplanation": "Words in different languages descended from the same ancient ancestor word (English \"mother\", Latin \"mater\", Sanskrit \"mātṛ\").",
@@ -1295,7 +1399,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Language Learning",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Two words in different languages that look/sound alike yet mean completely different things (Spanish \"embarazada\" = pregnant, not embarrassed).",
       "simpleExplanation": "Two words in different languages that look/sound alike yet mean completely different things (Spanish \"embarazada\" = pregnant, not embarrassed).",
@@ -1321,7 +1427,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Historical Linguistics",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Tracing the historical origin, form changes, and meaning shifts of a word across centuries.",
       "simpleExplanation": "Tracing the historical origin, form changes, and meaning shifts of a word across centuries.",
@@ -1344,7 +1452,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Historical Linguistics",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "An inferred ancient ancestral language reconstructed via the comparative method (e.g., Proto-Indo-European, Proto-Dravidian).",
       "simpleExplanation": "An inferred ancient ancestral language reconstructed via the comparative method (e.g., Proto-Indo-European, Proto-Dravidian).",
@@ -1368,7 +1478,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Historical Linguistics",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Systematically comparing cognates across related languages to reconstruct ancestral sound systems.",
       "simpleExplanation": "Systematically comparing cognates across related languages to reconstruct ancestral sound systems.",
@@ -1392,7 +1504,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Language Acquisition",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Natural effortless mastery of a child’s native language through immersive social interaction during early childhood.",
       "simpleExplanation": "Natural effortless mastery of a child’s native language through immersive social interaction during early childhood.",
@@ -1418,7 +1532,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Language Acquisition",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Learning an additional language later in life via schooling, immersion, practice, and conscious study.",
       "simpleExplanation": "Learning an additional language later in life via schooling, immersion, practice, and conscious study.",
@@ -1444,7 +1560,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Language Acquisition",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Observation that achieving native-like pronunciation is markedly easier when exposure begins in early childhood.",
       "simpleExplanation": "Observation that achieving native-like pronunciation is markedly easier when exposure begins in early childhood.",
@@ -1470,7 +1588,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Language Acquisition",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Effective learning material positioned slightly above a learner’s current level so context unlocks new forms naturally.",
       "simpleExplanation": "Effective learning material positioned slightly above a learner’s current level so context unlocks new forms naturally.",
@@ -1494,7 +1614,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Language Acquisition",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "The evolving intermediate rule system learners build naturally on their way toward fluency in a new language.",
       "simpleExplanation": "The evolving intermediate rule system learners build naturally on their way toward fluency in a new language.",
@@ -1517,7 +1639,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Language Acquisition",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Applying native-language habits (word order, sounds, prepositions) when speaking or writing a second language.",
       "simpleExplanation": "Applying native-language habits (word order, sounds, prepositions) when speaking or writing a second language.",
@@ -1542,7 +1666,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Language Acquisition",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Using two or more languages regularly—associated with cognitive flexibility and cross-cultural awareness.",
       "simpleExplanation": "Using two or more languages regularly—associated with cognitive flexibility and cross-cultural awareness.",
@@ -1566,7 +1692,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Bilingualism",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Embedding individual words or short phrases from one language inside another language’s sentence grammar.",
       "simpleExplanation": "Embedding individual words or short phrases from one language inside another language’s sentence grammar.",
@@ -1590,7 +1718,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Writing Systems",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "A language’s conventional rules for spelling, capitalization, diacritics, hyphenation, and punctuation.",
       "simpleExplanation": "A language’s conventional rules for spelling, capitalization, diacritics, hyphenation, and punctuation.",
@@ -1613,7 +1743,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Writing Systems",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "The smallest functional written unit representing a sound or unit in a script (letter \"a\" or digraph \"sh\").",
       "simpleExplanation": "The smallest functional written unit representing a sound or unit in a script (letter \"a\" or digraph \"sh\").",
@@ -1636,7 +1768,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Writing Systems",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Shallow spelling maps closely to sound (Spanish, Tamil, Finnish); deep spelling preserves historical forms (English, French).",
       "simpleExplanation": "Shallow spelling maps closely to sound (Spanish, Tamil, Finnish); deep spelling preserves historical forms (English, French).",
@@ -1662,7 +1796,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Writing Systems",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "A small sign added above, below, or beside a letter indicating pronunciation, stress, or tone (é, ñ, ü, ்).",
       "simpleExplanation": "A small sign added above, below, or beside a letter indicating pronunciation, stress, or tone (é, ñ, ü, ்).",
@@ -1686,7 +1822,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Writing Systems",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Two or more written glyphs joined smoothly into a single connected character shape (common in Indic scripts and Arabic).",
       "simpleExplanation": "Two or more written glyphs joined smoothly into a single connected character shape (common in Indic scripts and Arabic).",
@@ -1709,7 +1847,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Writing Systems",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Handling right-to-left scripts (Arabic, Hebrew) mixed alongside left-to-right numbers or English smoothly inside one line.",
       "simpleExplanation": "Handling right-to-left scripts (Arabic, Hebrew) mixed alongside left-to-right numbers or English smoothly inside one line.",
@@ -1734,7 +1874,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Quantitative Linguistics",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Tokens\" count every running word occurrence; \"types\" count unique distinct words inside a text.",
       "simpleExplanation": "\"Tokens\" count every running word occurrence; \"types\" count unique distinct words inside a text.",
@@ -1759,7 +1901,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Quantitative Linguistics",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Empirical law showing the most frequent word occurs roughly twice as often as the second, three times the third, etc.",
       "simpleExplanation": "Empirical law showing the most frequent word occurs roughly twice as often as the second, three times the third, etc.",
@@ -1783,7 +1927,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Grammar & Linguistics",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Content words carry core meaning (nouns, verbs, adjectives); function words glue grammar together (the, of, and, to).",
       "simpleExplanation": "Content words carry core meaning (nouns, verbs, adjectives); function words glue grammar together (the, of, and, to).",
@@ -1810,7 +1956,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Linguistic Theory",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Proposal associated with Noam Chomsky that humans share innate structural constraints supporting language acquisition.",
       "simpleExplanation": "Proposal associated with Noam Chomsky that humans share innate structural constraints supporting language acquisition.",
@@ -1835,7 +1983,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Linguistic Theory",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Idea that a language’s habitual categories can gently influence attention or memory (strong determinism is rejected scientifically).",
       "simpleExplanation": "Idea that a language’s habitual categories can gently influence attention or memory (strong determinism is rejected scientifically).",
@@ -1861,7 +2011,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Semiotics",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Ferdinand de Saussure’s insight that word sounds usually bear no physical resemblance to what they name (\"tree\" ≠ a literal tree).",
       "simpleExplanation": "Ferdinand de Saussure’s insight that word sounds usually bear no physical resemblance to what they name (\"tree\" ≠ a literal tree).",
@@ -1888,7 +2040,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Phonology & Style",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Words acoustically imitating real-world sounds (\"buzz\", \"splash\", \"tick-tock\").",
       "simpleExplanation": "Words acoustically imitating real-world sounds (\"buzz\", \"splash\", \"tick-tock\").",
@@ -1911,7 +2065,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Semantics",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Polysemy links related senses of one word (\"head\" of body/team); homonymy groups unrelated words sharing form (\"bat\" animal/sport).",
       "simpleExplanation": "Polysemy links related senses of one word (\"head\" of body/team); homonymy groups unrelated words sharing form (\"bat\" animal/sport).",
@@ -1936,7 +2092,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Semantics",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "A cluster of words tied to the same real-world topic (color words, kinship terms, cooking verbs).",
       "simpleExplanation": "A cluster of words tied to the same real-world topic (color words, kinship terms, cooking verbs).",
@@ -1960,7 +2118,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Historical Linguistics",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Process where an independent content word gradually becomes a helper grammar marker (\"going to\" → \"gonna\" future).",
       "simpleExplanation": "Process where an independent content word gradually becomes a helper grammar marker (\"going to\" → \"gonna\" future).",
@@ -1983,7 +2143,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Linguistics Philosophy",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Descriptivism observes how people actually use language; prescriptivism sets formal rules deemed \"correct\" for exams or publishing.",
       "simpleExplanation": "Descriptivism observes how people actually use language; prescriptivism sets formal rules deemed \"correct\" for exams or publishing.",
@@ -2008,7 +2170,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Pragmatics",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Studying how sentences link across whole conversations, interviews, speeches, or articles.",
       "simpleExplanation": "Studying how sentences link across whole conversations, interviews, speeches, or articles.",
@@ -2032,7 +2196,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Pragmatics",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Social cues (pauses, eye contact, rising intonation) coordinating who speaks next with minimal awkward overlap.",
       "simpleExplanation": "Social cues (pauses, eye contact, rising intonation) coordinating who speaks next with minimal awkward overlap.",
@@ -2057,7 +2223,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Pragmatics",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "How speakers soften requests or disagreements to protect social dignity (\"positive\" and \"negative face\").",
       "simpleExplanation": "How speakers soften requests or disagreements to protect social dignity (\"positive\" and \"negative face\").",
@@ -2082,7 +2250,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Pragmatics & Academic",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Cautious qualifying phrases signaling uncertainty or modesty (\"suggests that\", \"tends to\", \"arguably\").",
       "simpleExplanation": "Cautious qualifying phrases signaling uncertainty or modesty (\"suggests that\", \"tends to\", \"arguably\").",
@@ -2105,7 +2275,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Typology",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Grammatical markers in some languages (e.g., Turkish, Quechua) requiring speakers to state whether info was witnessed or heard secondhand.",
       "simpleExplanation": "Grammatical markers in some languages (e.g., Turkish, Quechua) requiring speakers to state whether info was witnessed or heard secondhand.",
@@ -2128,7 +2300,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Sociolinguistics",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Grammaticalized respect levels encoded in pronouns and verb endings (prominent in Tamil, Japanese, Korean, Hindi).",
       "simpleExplanation": "Grammaticalized respect levels encoded in pronouns and verb endings (prominent in Tamil, Japanese, Korean, Hindi).",
@@ -2151,7 +2325,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Typology",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Required counter words placed between numbers and nouns based on shape/category (common in Mandarin, Japanese, Korean, Thai).",
       "simpleExplanation": "Required counter words placed between numbers and nouns based on shape/category (common in Mandarin, Japanese, Korean, Thai).",
@@ -2175,7 +2351,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Phonology",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Language where pitch contour changes word meaning completely (Mandarin, Cantonese, Vietnamese, Thai, Yoruba, Punjabi).",
       "simpleExplanation": "Language where pitch contour changes word meaning completely (Mandarin, Cantonese, Vietnamese, Thai, Yoruba, Punjabi).",
@@ -2199,7 +2377,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Phonology",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Language marking syllable prominence via pitch drop on specific morae rather than heavy loudness stress (Japanese, Swedish).",
       "simpleExplanation": "Language marking syllable prominence via pitch drop on specific morae rather than heavy loudness stress (Japanese, Swedish).",
@@ -2224,7 +2404,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Prosody",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "English keeps roughly even intervals between stressed beats; Spanish, Tamil, and French give syllables steadier equal timing.",
       "simpleExplanation": "English keeps roughly even intervals between stressed beats; Spanish, Tamil, and French give syllables steadier equal timing.",
@@ -2251,7 +2433,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Translation Studies",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Literal translation tracks word forms closely; dynamic/idiomatic translation conveys the same natural meaning and tone.",
       "simpleExplanation": "Literal translation tracks word forms closely; dynamic/idiomatic translation conveys the same natural meaning and tone.",
@@ -2277,7 +2461,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Translation Studies",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Translation converts text meaning; localization also adapts dates, currencies, idioms, icons, and cultural references for a region.",
       "simpleExplanation": "Translation converts text meaning; localization also adapts dates, currencies, idioms, icons, and cultural references for a region.",
@@ -2303,7 +2489,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Translation Quality",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Translating a target text back to the source language independently to spot meaning drift or omitted nuance.",
       "simpleExplanation": "Translating a target text back to the source language independently to spot meaning drift or omitted nuance.",
@@ -2328,7 +2516,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Semantics",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "An idiom’s meaning cannot be computed word-by-word (\"spill the beans\" = reveal a secret).",
       "simpleExplanation": "An idiom’s meaning cannot be computed word-by-word (\"spill the beans\" = reveal a secret).",
@@ -2354,7 +2544,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Syntax",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Whether a verb takes a direct object (transitive: \"write a letter\") or stands alone (intransitive: \"sleep\").",
       "simpleExplanation": "Whether a verb takes a direct object (transitive: \"write a letter\") or stands alone (intransitive: \"sleep\").",
@@ -2377,7 +2569,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Grammar & Linguistics",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Tense locates an event in time (past/present/future); aspect describes how it unfolds (ongoing, completed, habitual).",
       "simpleExplanation": "Tense locates an event in time (past/present/future); aspect describes how it unfolds (ongoing, completed, habitual).",
@@ -2402,7 +2596,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Typology",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Marking the subject of an intransitive verb the same way as the object of a transitive verb (seen partly in Hindi past tense and Basque).",
       "simpleExplanation": "Marking the subject of an intransitive verb the same way as the object of a transitive verb (seen partly in Hindi past tense and Basque).",
@@ -2427,7 +2623,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Phonology",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Language-specific rules on permitted sound combinations (English allows \"str-\" but forbids \"ŋ-\" at word starts).",
       "simpleExplanation": "Language-specific rules on permitted sound combinations (English allows \"str-\" but forbids \"ŋ-\" at word starts).",
@@ -2450,7 +2648,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Academic Linguistics",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Proportion of content words in a text—typically higher in formal academic writing than casual conversation.",
       "simpleExplanation": "Proportion of content words in a text—typically higher in formal academic writing than casual conversation.",
@@ -2474,7 +2674,9 @@
       "domain": "languages",
       "category": "Linguistics",
       "subcategory": "Communication Science",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Combining spoken/written words with gestures, visuals, diagrams, tone, and layout to convey unified meaning.",
       "simpleExplanation": "Combining spoken/written words with gestures, visuals, diagrams, tone, and layout to convey unified meaning.",

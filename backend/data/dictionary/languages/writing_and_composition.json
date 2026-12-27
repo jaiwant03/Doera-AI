@@ -50,7 +50,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Paragraph Structure",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Opens a paragraph by stating its single central idea clearly so readers know what follows.",
       "simpleExplanation": "Opens a paragraph by stating its single central idea clearly so readers know what follows.",
@@ -74,7 +76,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Paragraph Structure",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Concrete facts, numbers, examples, or reasoning proving the topic sentence.",
       "simpleExplanation": "Concrete facts, numbers, examples, or reasoning proving the topic sentence.",
@@ -98,7 +102,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Paragraph Structure",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Wraps up the paragraph insight and bridges smoothly into the next paragraph.",
       "simpleExplanation": "Wraps up the paragraph insight and bridges smoothly into the next paragraph.",
@@ -123,7 +129,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Academic Writing",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Point → Evidence → Explanation → Link back to thesis/question.",
       "simpleExplanation": "Point → Evidence → Explanation → Link back to thesis/question.",
@@ -148,7 +156,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Composition",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Every sentence inside one paragraph serves the same single core point—cut off-topic tangents.",
       "simpleExplanation": "Every sentence inside one paragraph serves the same single core point—cut off-topic tangents.",
@@ -172,7 +182,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Composition",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Arranging ideas chronologically, spatially, or logically so readers glide effortlessly.",
       "simpleExplanation": "Arranging ideas chronologically, spatially, or logically so readers glide effortlessly.",
@@ -197,7 +209,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Composition",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Pronouns, repeated key terms, and transition words linking adjacent sentences together.",
       "simpleExplanation": "Pronouns, repeated key terms, and transition words linking adjacent sentences together.",
@@ -221,7 +235,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Essay Writing",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "One clear, arguable central sentence near the end of an introduction anchoring an entire essay.",
       "simpleExplanation": "One clear, arguable central sentence near the end of an introduction anchoring an entire essay.",
@@ -245,7 +261,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Essay Writing",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Engaging first sentence—a crisp question, vivid scene, or surprising verifiable fact.",
       "simpleExplanation": "Engaging first sentence—a crisp question, vivid scene, or surprising verifiable fact.",
@@ -270,7 +288,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "News Writing",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Put the crucial 5Ws (Who, What, When, Where, Why) in paragraph 1; supporting details follow in descending priority.",
       "simpleExplanation": "Put the crucial 5Ws (Who, What, When, Where, Why) in paragraph 1; supporting details follow in descending priority.",
@@ -295,7 +315,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Prewriting",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Generating unfiltered ideas freely before organizing them into an outline.",
       "simpleExplanation": "Generating unfiltered ideas freely before organizing them into an outline.",
@@ -320,7 +342,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Prewriting",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Arranging main headings and sub-bullets before drafting to expose logic gaps early.",
       "simpleExplanation": "Arranging main headings and sub-bullets before drafting to expose logic gaps early.",
@@ -344,7 +368,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Drafting",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Writing continuously for 5–10 minutes without editing to bypass writer’s block.",
       "simpleExplanation": "Writing continuously for 5–10 minutes without editing to bypass writer’s block.",
@@ -367,7 +393,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Editing Process",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Revision fixes big ideas, structure, and logic; proofreading fixes spelling, commas, and typos last.",
       "simpleExplanation": "Revision fixes big ideas, structure, and logic; proofreading fixes spelling, commas, and typos last.",
@@ -392,7 +420,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Conciseness",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Trim fluff: \"in order to\" → \"to\", \"at this point in time\" → \"now\", \"due to the fact that\" → \"because.\"",
       "simpleExplanation": "Trim fluff: \"in order to\" → \"to\", \"at this point in time\" → \"now\", \"due to the fact that\" → \"because.\"",
@@ -417,7 +447,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Style",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Replace weak verb+noun pairs (\"make a decision\") with crisp verbs (\"decide\").",
       "simpleExplanation": "Replace weak verb+noun pairs (\"make a decision\") with crisp verbs (\"decide\").",
@@ -443,7 +475,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Creative Writing",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Convey emotions via concrete actions/details (\"her hands shook\") rather than bare labels (\"she was nervous\").",
       "simpleExplanation": "Convey emotions via concrete actions/details (\"her hands shook\") rather than bare labels (\"she was nervous\").",
@@ -468,7 +502,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Style",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Active clarifies who acts (\"The team fixed the leak\"); passive fits when the object or result matters most (\"The vaccine was approved\").",
       "simpleExplanation": "Active clarifies who acts (\"The team fixed the leak\"); passive fits when the object or result matters most (\"The vaccine was approved\").",
@@ -494,7 +530,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Style",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Keep list items in matching grammatical form (\"reading, writing, and speaking\").",
       "simpleExplanation": "Keep list items in matching grammatical form (\"reading, writing, and speaking\").",
@@ -518,7 +556,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Rhythm",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Alternate punchy short sentences with balanced medium ones to create pleasant reading cadence.",
       "simpleExplanation": "Alternate punchy short sentences with balanced medium ones to create pleasant reading cadence.",
@@ -543,7 +583,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Rhetoric",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Match vocabulary, depth, and examples to whether readers are beginners, peers, or executives.",
       "simpleExplanation": "Match vocabulary, depth, and examples to whether readers are beginners, peers, or executives.",
@@ -569,7 +611,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Rhetoric",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Keep formality steady—avoid mixing slang (\"totally awesome\") inside a formal report.",
       "simpleExplanation": "Keep formality steady—avoid mixing slang (\"totally awesome\") inside a formal report.",
@@ -594,7 +638,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Rhetoric",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Earning reader trust through fairness, accurate citations, and honest acknowledgment of limits.",
       "simpleExplanation": "Earning reader trust through fairness, accurate citations, and honest acknowledgment of limits.",
@@ -618,7 +664,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Rhetoric",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Persuading via verified data, coherent reasoning, and structured comparisons.",
       "simpleExplanation": "Persuading via verified data, coherent reasoning, and structured comparisons.",
@@ -643,7 +691,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Rhetoric",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Connecting ethically to human stakes through relatable, truthful stories.",
       "simpleExplanation": "Connecting ethically to human stakes through relatable, truthful stories.",
@@ -668,7 +718,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Argumentative Writing",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Fairly stating and thoughtfully answering the strongest objection makes essays far stronger.",
       "simpleExplanation": "Fairly stating and thoughtfully answering the strongest objection makes essays far stronger.",
@@ -692,7 +744,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Essay Modes",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Block covers all of A then all of B; point-by-point compares A & B criterion by criterion.",
       "simpleExplanation": "Block covers all of A then all of B; point-by-point compares A & B criterion by criterion.",
@@ -720,7 +774,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Essay Modes",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Distinguish root causes from short-term triggers and verify correlation isn’t mislabeled as causation.",
       "simpleExplanation": "Distinguish root causes from short-term triggers and verify correlation isn’t mislabeled as causation.",
@@ -746,7 +802,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Genres",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Explains concepts neutrally and clearly using definitions, analogies, and examples without bias.",
       "simpleExplanation": "Explains concepts neutrally and clearly using definitions, analogies, and examples without bias.",
@@ -771,7 +829,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Genres",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Tells a sequenced story with setting, conflict, turning point, and meaningful reflection.",
       "simpleExplanation": "Tells a sequenced story with setting, conflict, turning point, and meaningful reflection.",
@@ -795,7 +855,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Genres",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Paints vivid impressions using sensory details (sight, sound, texture, smell, taste).",
       "simpleExplanation": "Paints vivid impressions using sensory details (sight, sound, texture, smell, taste).",
@@ -819,7 +881,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Academic",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Connects personal experience to concrete lessons learned and future adjustments.",
       "simpleExplanation": "Connects personal experience to concrete lessons learned and future adjustments.",
@@ -843,7 +907,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Academic",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Compact 150–250 word summary covering Background, Method, Key Finding, and Implication.",
       "simpleExplanation": "Compact 150–250 word summary covering Background, Method, Key Finding, and Implication.",
@@ -868,7 +934,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Business",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Standalone 1-page distillation letting leaders understand context, insight, and recommendation without reading all pages.",
       "simpleExplanation": "Standalone 1-page distillation letting leaders understand context, insight, and recommendation without reading all pages.",
@@ -892,7 +960,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Academic",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Group prior studies by *themes and debates*—don’t merely summarize papers one by one.",
       "simpleExplanation": "Group prior studies by *themes and debates*—don’t merely summarize papers one by one.",
@@ -917,7 +987,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Academic Integrity",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Rewrite ideas genuinely in your own sentence structure AND still cite the original source.",
       "simpleExplanation": "Rewrite ideas genuinely in your own sentence structure AND still cite the original source.",
@@ -941,7 +1013,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Academic Integrity",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Quote verbatim phrases in quotation marks and always credit borrowed facts, data, or ideas.",
       "simpleExplanation": "Quote verbatim phrases in quotation marks and always credit borrowed facts, data, or ideas.",
@@ -965,7 +1039,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Academic Integrity",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Point readers transparently to the exact reference supporting each specific claim.",
       "simpleExplanation": "Point readers transparently to the exact reference supporting each specific claim.",
@@ -990,7 +1066,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Structure",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Use clear headings, numbered steps, and brief intro previews (\"This section compares three options\").",
       "simpleExplanation": "Use clear headings, numbered steps, and brief intro previews (\"This section compares three options\").",
@@ -1014,7 +1092,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Transitions",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Moreover, furthermore, additionally, besides, also.",
       "simpleExplanation": "Moreover, furthermore, additionally, besides, also.",
@@ -1038,7 +1118,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Transitions",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "However, nevertheless, yet, conversely, on the other hand, whereas.",
       "simpleExplanation": "However, nevertheless, yet, conversely, on the other hand, whereas.",
@@ -1062,7 +1144,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Transitions",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Therefore, consequently, thus, accordingly, as a result.",
       "simpleExplanation": "Therefore, consequently, thus, accordingly, as a result.",
@@ -1087,7 +1171,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Transitions",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "For example, for instance, specifically, in particular, such as.",
       "simpleExplanation": "For example, for instance, specifically, in particular, such as.",
@@ -1111,7 +1197,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Transitions",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "First, next, subsequently, meanwhile, finally.",
       "simpleExplanation": "First, next, subsequently, meanwhile, finally.",
@@ -1135,7 +1223,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Transitions",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Overall, in summary, in short, ultimately, taken together.",
       "simpleExplanation": "Overall, in summary, in short, ultimately, taken together.",
@@ -1159,7 +1249,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Punctuation",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Comma before final \"and/or\" in lists prevents ambiguity (\"my parents, A, and B\").",
       "simpleExplanation": "Comma before final \"and/or\" in lists prevents ambiguity (\"my parents, A, and B\").",
@@ -1184,7 +1276,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Punctuation",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Joins two closely linked complete independent sentences without a coordinating conjunction.",
       "simpleExplanation": "Joins two closely linked complete independent sentences without a coordinating conjunction.",
@@ -1207,7 +1301,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Punctuation",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Introduces a list, explanation, quote, or crisp reveal after a complete clause.",
       "simpleExplanation": "Introduces a list, explanation, quote, or crisp reveal after a complete clause.",
@@ -1230,7 +1326,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Punctuation",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Sets off an emphatic aside, interruption, or crisp clarifying phrase.",
       "simpleExplanation": "Sets off an emphatic aside, interruption, or crisp clarifying phrase.",
@@ -1254,7 +1352,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Punctuation",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Hyphenate combined adjectives before nouns (\"well-known author\", \"24-hour event\").",
       "simpleExplanation": "Hyphenate combined adjectives before nouns (\"well-known author\", \"24-hour event\").",
@@ -1280,7 +1380,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Punctuation",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Marks omission (\"don’t\") or possession (\"Maya’s book\")—never ordinary plurals (\"apple’s\" ❌).",
       "simpleExplanation": "Marks omission (\"don’t\") or possession (\"Maya’s book\")—never ordinary plurals (\"apple’s\" ❌).",
@@ -1306,7 +1408,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Sentence Craft",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Don’t glue two full sentences with only a comma—use a period, semicolon, or conjunction.",
       "simpleExplanation": "Don’t glue two full sentences with only a comma—use a period, semicolon, or conjunction.",
@@ -1331,7 +1435,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Sentence Craft",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Ensure every formal sentence contains a subject, finite verb, and complete thought.",
       "simpleExplanation": "Ensure every formal sentence contains a subject, finite verb, and complete thought.",
@@ -1356,7 +1462,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Sentence Craft",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Split overly long fused clauses into crisp readable sentences.",
       "simpleExplanation": "Split overly long fused clauses into crisp readable sentences.",
@@ -1382,7 +1490,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Editing",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Reading a draft aloud immediately exposes clunky rhythm, missing words, and breathless sentences.",
       "simpleExplanation": "Reading a draft aloud immediately exposes clunky rhythm, missing words, and breathless sentences.",
@@ -1408,7 +1518,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Professional Writing",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Sender Address → Date → Recipient → Subject → Salutation → Body → Sign-off → Signature.",
       "simpleExplanation": "Sender Address → Date → Recipient → Subject → Salutation → Body → Sign-off → Signature.",
@@ -1433,7 +1545,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Career Writing",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Opening Hook → Why This Role → 2 Concrete Proof Points → Warm Closing Call to Action.",
       "simpleExplanation": "Opening Hook → Why This Role → 2 Concrete Proof Points → Warm Closing Call to Action.",
@@ -1458,7 +1572,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Academic Writing",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Connects academic background, research curiosity, specific program fit, and career direction.",
       "simpleExplanation": "Connects academic background, research curiosity, specific program fit, and career direction.",
@@ -1484,7 +1600,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Digital Writing",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Descriptive title, short hook, scannable H2 sections, concrete examples, takeaway summary.",
       "simpleExplanation": "Descriptive title, short hook, scannable H2 sections, concrete examples, takeaway summary.",
@@ -1510,7 +1628,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Digital Writing",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Promise accurately what the reader will learn—avoid misleading clickbait.",
       "simpleExplanation": "Promise accurately what the reader will learn—avoid misleading clickbait.",
@@ -1535,7 +1655,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "UX Writing",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Short, friendly, action-oriented labels (\"Save changes\" beats vague \"Submit\").",
       "simpleExplanation": "Short, friendly, action-oriented labels (\"Save changes\" beats vague \"Submit\").",
@@ -1560,7 +1682,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "UX Writing",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Explain plainly what happened, why, and the exact next step—never cryptic codes alone.",
       "simpleExplanation": "Explain plainly what happened, why, and the exact next step—never cryptic codes alone.",
@@ -1585,7 +1709,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Workplace Writing",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Summarize decisions and owners—skip word-for-word transcripts.",
       "simpleExplanation": "Summarize decisions and owners—skip word-for-word transcripts.",
@@ -1610,7 +1736,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Persuasion",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Make the reader feel you understand the exact problem before pitching your solution.",
       "simpleExplanation": "Make the reader feel you understand the exact problem before pitching your solution.",
@@ -1635,7 +1763,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Public Speaking",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Tell them what you’ll share (intro), share it clearly with stories (body), reinforce the takeaway (close).",
       "simpleExplanation": "Tell them what you’ll share (intro), share it clearly with stories (body), reinforce the takeaway (close).",
@@ -1661,7 +1791,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Rhetoric",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Group key ideas in threes (\"clear, concise, and credible\")—the brain remembers trios effortlessly.",
       "simpleExplanation": "Group key ideas in threes (\"clear, concise, and credible\")—the brain remembers trios effortlessly.",
@@ -1686,7 +1818,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Rhetoric",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Repeating an opening phrase deliberately creates rhythm and emotional weight in speeches.",
       "simpleExplanation": "Repeating an opening phrase deliberately creates rhythm and emotional weight in speeches.",
@@ -1712,7 +1846,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Rhetoric",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Posing a thoughtful question invites the audience to think actively without demanding shouted answers.",
       "simpleExplanation": "Posing a thoughtful question invites the audience to think actively without demanding shouted answers.",
@@ -1736,7 +1872,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Debate",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "State your Claim, present verifiable Evidence, and explain the Warrant linking evidence to claim.",
       "simpleExplanation": "State your Claim, present verifiable Evidence, and explain the Warrant linking evidence to claim.",
@@ -1761,7 +1899,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Debate",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "They say… → But I argue… → Because (evidence/logic)… → Therefore (why it matters).",
       "simpleExplanation": "They say… → But I argue… → Because (evidence/logic)… → Therefore (why it matters).",
@@ -1786,7 +1926,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Debate",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Allocate time consciously across opening claim, core proofs, rebuttal, and closing summary.",
       "simpleExplanation": "Allocate time consciously across opening claim, core proofs, rebuttal, and closing summary.",
@@ -1811,7 +1953,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Public Speaking",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Plant feet shoulder-width, gesture naturally near chest height, and breathe deeply before speaking.",
       "simpleExplanation": "Plant feet shoulder-width, gesture naturally near chest height, and breathe deeply before speaking.",
@@ -1836,7 +1980,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Public Speaking",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Speak from the diaphragm rather than straining the throat so back rows hear clearly.",
       "simpleExplanation": "Speak from the diaphragm rather than straining the throat so back rows hear clearly.",
@@ -1861,7 +2007,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Public Speaking",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Pause 1–2 seconds right after a big number or question to let it sink in.",
       "simpleExplanation": "Pause 1–2 seconds right after a big number or question to let it sink in.",
@@ -1887,7 +2035,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Presentations",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Keep slides visually spacious with large readable fonts (≥24 pt) and high contrast.",
       "simpleExplanation": "Keep slides visually spacious with large readable fonts (≥24 pt) and high contrast.",
@@ -1913,7 +2063,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Non-Verbal",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Open-palm descriptive gestures reinforce ideas; keep fidgeting minimal.",
       "simpleExplanation": "Open-palm descriptive gestures reinforce ideas; keep fidgeting minimal.",
@@ -1938,7 +2090,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Non-Verbal",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Match facial warmth to your message—smile for welcomes, calm seriousness for grave topics.",
       "simpleExplanation": "Match facial warmth to your message—smile for welcomes, calm seriousness for grave topics.",
@@ -1963,7 +2117,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Listening Skills",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Pause planning your clever comeback while the other person is still finishing their sentence.",
       "simpleExplanation": "Pause planning your clever comeback while the other person is still finishing their sentence.",
@@ -1990,7 +2146,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Listening Skills",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Mirror both content and feeling (\"It sounds like that deadline shift felt stressful\").",
       "simpleExplanation": "Mirror both content and feeling (\"It sounds like that deadline shift felt stressful\").",
@@ -2014,7 +2172,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Cross-Cultural",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Use clear international terms, concrete examples, and check understanding kindly.",
       "simpleExplanation": "Use clear international terms, concrete examples, and check understanding kindly.",
@@ -2039,7 +2199,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Digital Comm",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Written chat strips vocal tone—sarcasm often reads as hostility or confusion.",
       "simpleExplanation": "Written chat strips vocal tone—sarcasm often reads as hostility or confusion.",
@@ -2065,7 +2227,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Digital Comm",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Warm emojis fit friendly chats; keep formal legal, medical, and executive notices clean.",
       "simpleExplanation": "Warm emojis fit friendly chats; keep formal legal, medical, and executive notices clean.",
@@ -2090,7 +2254,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Editing",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Readers remember openings and closings best—polish both sentences twice.",
       "simpleExplanation": "Readers remember openings and closings best—polish both sentences twice.",
@@ -2116,7 +2282,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Accuracy",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Never publish quotes, numbers, or attributions without verifying primary sources.",
       "simpleExplanation": "Never publish quotes, numbers, or attributions without verifying primary sources.",
@@ -2142,7 +2310,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Conciseness",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Past history\" → \"history\", \"advance planning\" → \"planning\", \"final outcome\" → \"outcome.\"",
       "simpleExplanation": "\"Past history\" → \"history\", \"advance planning\" → \"planning\", \"final outcome\" → \"outcome.\"",
@@ -2167,7 +2337,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Clarity",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Perform an analysis of\" → \"analyze\"; \"conduct an investigation into\" → \"investigate.\"",
       "simpleExplanation": "\"Perform an analysis of\" → \"analyze\"; \"conduct an investigation into\" → \"investigate.\"",
@@ -2192,7 +2364,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Clarity",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Saved 3 hours weekly\" communicates far more clearly than \"improved operational efficiency.\"",
       "simpleExplanation": "\"Saved 3 hours weekly\" communicates far more clearly than \"improved operational efficiency.\"",
@@ -2217,7 +2391,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Readability",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Generous margins and paragraph breaks cut reader fatigue dramatically.",
       "simpleExplanation": "Generous margins and paragraph breaks cut reader fatigue dramatically.",
@@ -2242,7 +2418,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Technical Writing",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Don’t cycle through \"client / buyer / end-user\" randomly in a spec—stick to one clear label.",
       "simpleExplanation": "Don’t cycle through \"client / buyer / end-user\" randomly in a spec—stick to one clear label.",
@@ -2269,7 +2447,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Technical Writing",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Write \"Application Programming Interface (API)\" once before using \"API\" alone.",
       "simpleExplanation": "Write \"Application Programming Interface (API)\" once before using \"API\" alone.",
@@ -2296,7 +2476,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Support Writing",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Phrase FAQ headings exactly like questions real users ask, then answer directly in line one.",
       "simpleExplanation": "Phrase FAQ headings exactly like questions real users ask, then answer directly in line one.",
@@ -2322,7 +2504,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Technical Writing",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Highlight breaking changes prominently before minor cosmetics.",
       "simpleExplanation": "Highlight breaking changes prominently before minor cosmetics.",
@@ -2347,7 +2531,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Formatting",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Use numbers when sequence or priority matters; bullets when order is flexible.",
       "simpleExplanation": "Use numbers when sequence or priority matters; bullets when order is flexible.",
@@ -2373,7 +2559,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Formatting",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Compare 3+ items across shared attributes in a compact table instead of dense prose.",
       "simpleExplanation": "Compare 3+ items across shared attributes in a compact table instead of dense prose.",
@@ -2399,7 +2587,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Collaboration",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Note what worked clearly first, then suggest 2–3 highest-impact structural improvements.",
       "simpleExplanation": "Note what worked clearly first, then suggest 2–3 highest-impact structural improvements.",
@@ -2425,7 +2615,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Workflow",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Save dated snapshots before heavy structural edits so good cut paragraphs stay recoverable.",
       "simpleExplanation": "Save dated snapshots before heavy structural edits so good cut paragraphs stay recoverable.",
@@ -2451,7 +2643,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Skill Growth",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Writing 150 crisp words daily builds clarity faster than rare marathon sessions.",
       "simpleExplanation": "Writing 150 crisp words daily builds clarity faster than rare marathon sessions.",
@@ -2477,7 +2671,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Skill Growth",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Notice *why* a clear paragraph felt effortless—structure, verb choice, or transition.",
       "simpleExplanation": "Notice *why* a clear paragraph felt effortless—structure, verb choice, or transition.",
@@ -2502,7 +2698,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Accuracy",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Use precise disclaimers when data is partial or outdated—never smooth over gaps with confident fluff.",
       "simpleExplanation": "Use precise disclaimers when data is partial or outdated—never smooth over gaps with confident fluff.",
@@ -2527,7 +2725,9 @@
       "domain": "languages",
       "category": "Writing & Composition",
       "subcategory": "Communication",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Address diverse audiences respectfully with clear person-first or community-preferred phrasing.",
       "simpleExplanation": "Address diverse audiences respectfully with clear person-first or community-preferred phrasing.",

@@ -50,7 +50,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Basic Patterns",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Intransitive core sentence: \"The birds sang.\" / \"She arrived.\"",
       "simpleExplanation": "Intransitive core sentence: \"The birds sang.\" / \"She arrived.\"",
@@ -74,7 +76,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Basic Patterns",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Transitive action sentence: \"Engineers build bridges.\"",
       "simpleExplanation": "Transitive action sentence: \"Engineers build bridges.\"",
@@ -99,7 +103,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Basic Patterns",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Describing states/identities: \"The solution is simple.\" / \"He became a doctor.\"",
       "simpleExplanation": "Describing states/identities: \"The solution is simple.\" / \"He became a doctor.\"",
@@ -125,7 +131,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Basic Patterns",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Giving/transfer verbs: \"She handed the student a book.\"",
       "simpleExplanation": "Giving/transfer verbs: \"She handed the student a book.\"",
@@ -151,7 +159,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Basic Patterns",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Result/state on object: \"They elected Maya captain.\"",
       "simpleExplanation": "Result/state on object: \"They elected Maya captain.\"",
@@ -176,7 +186,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Basic Patterns",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Location/time/manner adverbial: \"The train leaves at six.\"",
       "simpleExplanation": "Location/time/manner adverbial: \"The train leaves at six.\"",
@@ -201,7 +213,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Existential",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Introduces existence: \"There are three key steps.\" (Match verb to the noun that follows.)",
       "simpleExplanation": "Introduces existence: \"There are three key steps.\" (Match verb to the noun that follows.)",
@@ -228,7 +242,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Impersonal",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"It is essential to back up your files regularly.\"",
       "simpleExplanation": "\"It is essential to back up your files regularly.\"",
@@ -255,7 +271,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Everyday Time",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"It takes me 20 minutes to walk to campus.\"",
       "simpleExplanation": "\"It takes me 20 minutes to walk to campus.\"",
@@ -283,7 +301,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Suggestions",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"How about reviewing the slides after lunch?\"",
       "simpleExplanation": "\"How about reviewing the slides after lunch?\"",
@@ -311,7 +331,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Suggestions",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Why don’t we test this on a smaller dataset first?\"",
       "simpleExplanation": "\"Why don’t we test this on a smaller dataset first?\"",
@@ -338,7 +360,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Polite Requests",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Would you mind closing the door?\" (Remember: reply \"Not at all\" to agree!)",
       "simpleExplanation": "\"Would you mind closing the door?\" (Remember: reply \"Not at all\" to agree!)",
@@ -365,7 +389,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Polite Requests",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Could you possibly share the updated PDF today?\"",
       "simpleExplanation": "\"Could you possibly share the updated PDF today?\"",
@@ -392,7 +418,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Preferences",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"I’d rather read a concise summary than skim ten pages.\"",
       "simpleExplanation": "\"I’d rather read a concise summary than skim ten pages.\"",
@@ -419,7 +447,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Preferences",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"I prefer cycling to driving in city traffic.\"",
       "simpleExplanation": "\"I prefer cycling to driving in city traffic.\"",
@@ -447,7 +477,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Past Habits",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Past state/habit no longer true: \"I used to live in Madurai.\"",
       "simpleExplanation": "Past state/habit no longer true: \"I used to live in Madurai.\"",
@@ -473,7 +505,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Familiarity",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Accustomed to something: \"She is used to waking up early.\"",
       "simpleExplanation": "Accustomed to something: \"She is used to waking up early.\"",
@@ -500,7 +534,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Adaptation",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Becoming accustomed: \"You’ll soon get used to the keyboard layout.\"",
       "simpleExplanation": "Becoming accustomed: \"You’ll soon get used to the keyboard layout.\"",
@@ -527,7 +563,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Cause & Effect",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"The manual was so clear that everyone finished early.\"",
       "simpleExplanation": "\"The manual was so clear that everyone finished early.\"",
@@ -553,7 +591,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Cause & Effect",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"It was such a helpful workshop that seats filled fast.\"",
       "simpleExplanation": "\"It was such a helpful workshop that seats filled fast.\"",
@@ -580,7 +620,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Limitation",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"The file is too large to attach in email.\"",
       "simpleExplanation": "\"The file is too large to attach in email.\"",
@@ -606,7 +648,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Sufficiency",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"The bridge is wide enough to carry two lanes.\"",
       "simpleExplanation": "\"The bridge is wide enough to carry two lanes.\"",
@@ -632,7 +676,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Emphasis",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"The app is not only fast but also offline-friendly.\"",
       "simpleExplanation": "\"The app is not only fast but also offline-friendly.\"",
@@ -658,7 +704,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Alternatives",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"We can either ship Tuesday or refine the design until Friday.\"",
       "simpleExplanation": "\"We can either ship Tuesday or refine the design until Friday.\"",
@@ -682,7 +730,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Double Negative Choice",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Neither the server nor the database showed errors.\"",
       "simpleExplanation": "\"Neither the server nor the database showed errors.\"",
@@ -706,7 +756,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Addition",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Both accuracy and speed improved after indexing.\"",
       "simpleExplanation": "\"Both accuracy and speed improved after indexing.\"",
@@ -730,7 +782,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Contrast",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Although it rained heavily, the event started on time.\" (Never pair with \"but\" in the same sentence!)",
       "simpleExplanation": "\"Although it rained heavily, the event started on time.\" (Never pair with \"but\" in the same sentence!)",
@@ -756,7 +810,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Contrast",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Despite the short notice, the team delivered cleanly.\"",
       "simpleExplanation": "\"Despite the short notice, the team delivered cleanly.\"",
@@ -784,7 +840,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Comparison",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"RAM is volatile, whereas SSD storage persists without power.\"",
       "simpleExplanation": "\"RAM is volatile, whereas SSD storage persists without power.\"",
@@ -810,7 +868,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Comparison",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"This method is as reliable as the traditional benchmark.\"",
       "simpleExplanation": "\"This method is as reliable as the traditional benchmark.\"",
@@ -836,7 +896,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Correlative",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"The earlier you test, the easier bugs are to fix.\"",
       "simpleExplanation": "\"The earlier you test, the easier bugs are to fix.\"",
@@ -862,7 +924,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Conditionals",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "General scientific truths: \"If water reaches 100 °C at 1 atm, it boils.\"",
       "simpleExplanation": "General scientific truths: \"If water reaches 100 °C at 1 atm, it boils.\"",
@@ -889,7 +953,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Conditionals",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Real future possibility: \"If it rains tomorrow, we’ll move indoors.\"",
       "simpleExplanation": "Real future possibility: \"If it rains tomorrow, we’ll move indoors.\"",
@@ -917,7 +983,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Conditionals",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Hypothetical/imaginary: \"If I had more time, I’d learn Tamil calligraphy.\"",
       "simpleExplanation": "Hypothetical/imaginary: \"If I had more time, I’d learn Tamil calligraphy.\"",
@@ -945,7 +1013,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Conditionals",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Unreal past reflection: \"If we had checked the plug, the demo would have worked.\"",
       "simpleExplanation": "Unreal past reflection: \"If we had checked the plug, the demo would have worked.\"",
@@ -973,7 +1043,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Wishes",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Present wish: \"I wish I spoke Japanese fluently.\"",
       "simpleExplanation": "Present wish: \"I wish I spoke Japanese fluently.\"",
@@ -998,7 +1070,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Regrets",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Past regret: \"I wish I had backed up those notes.\"",
       "simpleExplanation": "Past regret: \"I wish I had backed up those notes.\"",
@@ -1023,7 +1097,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Exceptions",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Means \"if not\": \"Don’t deploy unless tests pass.\"",
       "simpleExplanation": "Means \"if not\": \"Don’t deploy unless tests pass.\"",
@@ -1048,7 +1124,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Conditions",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"You can borrow the kit as long as you return it Friday.\"",
       "simpleExplanation": "\"You can borrow the kit as long as you return it Friday.\"",
@@ -1075,7 +1153,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Precaution",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Carry an umbrella in case it showers.\"",
       "simpleExplanation": "\"Carry an umbrella in case it showers.\"",
@@ -1101,7 +1181,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Purpose",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"I took notes so that I could revise quickly later.\"",
       "simpleExplanation": "\"I took notes so that I could revise quickly later.\"",
@@ -1128,7 +1210,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Purpose (Formal)",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"In order to reduce latency, we cached frequent queries.\"",
       "simpleExplanation": "\"In order to reduce latency, we cached frequent queries.\"",
@@ -1155,7 +1239,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Passive Voice",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"The samples were analyzed in the lab.\" (Use when action matters more than actor.)",
       "simpleExplanation": "\"The samples were analyzed in the lab.\" (Use when action matters more than actor.)",
@@ -1182,7 +1268,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Causative",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"I had my bicycle serviced yesterday.\"",
       "simpleExplanation": "\"I had my bicycle serviced yesterday.\"",
@@ -1209,7 +1297,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Causative",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"We had the technician check the wiring.\"",
       "simpleExplanation": "\"We had the technician check the wiring.\"",
@@ -1235,7 +1325,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Permission",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Let me explain that step by step.\"",
       "simpleExplanation": "\"Let me explain that step by step.\"",
@@ -1261,7 +1353,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Compulsion/Effect",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Good examples make complex rules feel obvious.\"",
       "simpleExplanation": "\"Good examples make complex rules feel obvious.\"",
@@ -1287,7 +1381,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Polite Questions",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Use statement word order: \"Could you tell me where the library is?\" (NOT \"is the library\").",
       "simpleExplanation": "Use statement word order: \"Could you tell me where the library is?\" (NOT \"is the library\").",
@@ -1314,7 +1410,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Polite Yes/No",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Do you know whether the train runs on Sundays?\"",
       "simpleExplanation": "\"Do you know whether the train runs on Sundays?\"",
@@ -1341,7 +1439,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Emphasis (Cleft)",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"What matters most is clarity, not big words.\"",
       "simpleExplanation": "\"What matters most is clarity, not big words.\"",
@@ -1366,7 +1466,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Emphasis (Cleft)",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"It was Ada Lovelace who wrote the first published algorithm note.\"",
       "simpleExplanation": "\"It was Ada Lovelace who wrote the first published algorithm note.\"",
@@ -1394,7 +1496,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Academic Flow",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Analyzing the trend, we noticed a seasonal dip.\"",
       "simpleExplanation": "\"Analyzing the trend, we noticed a seasonal dip.\"",
@@ -1420,7 +1524,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Relative Clauses",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"The book that helped me most is concise.\" (No commas for essential info.)",
       "simpleExplanation": "\"The book that helped me most is concise.\" (No commas for essential info.)",
@@ -1447,7 +1553,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Relative Clauses",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Chennai, which sits on the Bay of Bengal, hosts major ports.\" (Commas around extra info.)",
       "simpleExplanation": "\"Chennai, which sits on the Bay of Bengal, hosts major ports.\" (Commas around extra info.)",
@@ -1473,7 +1581,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Academic Syntax",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Reading daily builds vocabulary steadily.\"",
       "simpleExplanation": "\"Reading daily builds vocabulary steadily.\"",
@@ -1499,7 +1609,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Reported Speech",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"She said she would arrive by ten.\"",
       "simpleExplanation": "\"She said she would arrive by ten.\"",
@@ -1526,7 +1638,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Reported Speech",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"He asked where the seminar hall was.\"",
       "simpleExplanation": "\"He asked where the seminar hall was.\"",
@@ -1552,7 +1666,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Formal Inversion",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"No sooner had the bell rung than students gathered outside.\"",
       "simpleExplanation": "\"No sooner had the bell rung than students gathered outside.\"",
@@ -1579,7 +1695,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Formal Inversion",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Hardly had we opened the chart when the trend stood out.\"",
       "simpleExplanation": "\"Hardly had we opened the chart when the trend stood out.\"",
@@ -1605,7 +1723,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Formal Inversion",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Not until 1953 was the DNA double helix modeled.\"",
       "simpleExplanation": "\"Not until 1953 was the DNA double helix modeled.\"",
@@ -1631,7 +1751,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Formal Inversion",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Only after testing did the root cause appear.\"",
       "simpleExplanation": "\"Only after testing did the root cause appear.\"",
@@ -1656,7 +1778,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Academic Frames",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Attributing evidence neutrally: \"According to the 2024 census report, literacy rose.\"",
       "simpleExplanation": "Attributing evidence neutrally: \"According to the 2024 census report, literacy rose.\"",
@@ -1681,7 +1805,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Academic Hedging",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Avoids overclaiming beyond available evidence.",
       "simpleExplanation": "Avoids overclaiming beyond available evidence.",
@@ -1707,7 +1833,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Academic Comparison",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Crisp sentence opener for contrasting two methods or datasets.",
       "simpleExplanation": "Crisp sentence opener for contrasting two methods or datasets.",
@@ -1733,7 +1861,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Academic Synthesis",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Pulls multiple findings smoothly into one conclusion.",
       "simpleExplanation": "Pulls multiple findings smoothly into one conclusion.",
@@ -1760,7 +1890,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Academic Definition",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Formal textbook frame for introducing technical concepts cleanly.",
       "simpleExplanation": "Formal textbook frame for introducing technical concepts cleanly.",
@@ -1786,7 +1918,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Academic Support",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Grounds an abstract claim in one verifiable concrete case.",
       "simpleExplanation": "Grounds an abstract claim in one verifiable concrete case.",
@@ -1812,7 +1946,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Academic Opening",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Direct opener stating objective clearly in line one.",
       "simpleExplanation": "Direct opener stating objective clearly in line one.",
@@ -1841,7 +1977,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Academic Rigor",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Honest disclosure of scope boundaries strengthens credibility.",
       "simpleExplanation": "Honest disclosure of scope boundaries strengthens credibility.",
@@ -1869,7 +2007,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Academic Closing",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Signals sensible next questions without speculating facts.",
       "simpleExplanation": "Signals sensible next questions without speculating facts.",
@@ -1895,7 +2035,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Teaching Frame",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Anchors unfamiliar concepts immediately in everyday intuition.",
       "simpleExplanation": "Anchors unfamiliar concepts immediately in everyday intuition.",
@@ -1920,7 +2062,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Process Sequence",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Crystal-clear sequential framing for tutorials and instructions.",
       "simpleExplanation": "Crystal-clear sequential framing for tutorials and instructions.",
@@ -1946,7 +2090,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Explanation Frame",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Direct causal link without circular wording.",
       "simpleExplanation": "Direct causal link without circular wording.",
@@ -1970,7 +2116,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Contrast Frame",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Clean side-by-side distinction in one sentence.",
       "simpleExplanation": "Clean side-by-side distinction in one sentence.",
@@ -1995,7 +2143,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Illustration Frame",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Bridges abstract rule straight into a concrete case.",
       "simpleExplanation": "Bridges abstract rule straight into a concrete case.",
@@ -2020,7 +2170,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Discussion Frame",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Backs agreement with a specific reason rather than bare \"yes.\"",
       "simpleExplanation": "Backs agreement with a specific reason rather than bare \"yes.\"",
@@ -2045,7 +2197,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Nuanced Debate",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Shows context-dependent reasoning rather than rigid absolutes.",
       "simpleExplanation": "Shows context-dependent reasoning rather than rigid absolutes.",
@@ -2074,7 +2228,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Decision Frame",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Clear choice + trade-off justification in one sentence.",
       "simpleExplanation": "Clear choice + trade-off justification in one sentence.",
@@ -2101,7 +2257,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Synthesis Frame",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Signals a crisp one-line takeaway for busy listeners.",
       "simpleExplanation": "Signals a crisp one-line takeaway for busy listeners.",
@@ -2125,7 +2283,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Paraphrase Frame",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Re-explains a complex idea in simpler everyday language.",
       "simpleExplanation": "Re-explains a complex idea in simpler everyday language.",
@@ -2150,7 +2310,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Cohesion",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Signals an extra supporting point cleanly.",
       "simpleExplanation": "Signals an extra supporting point cleanly.",
@@ -2175,7 +2337,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Cohesion",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Signals logical consequence directly from prior evidence.",
       "simpleExplanation": "Signals logical consequence directly from prior evidence.",
@@ -2199,7 +2363,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Cohesion",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Signals an opposing factor smoothly.",
       "simpleExplanation": "Signals an opposing factor smoothly.",
@@ -2226,7 +2392,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Cohesion",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Zooms in from broad overview to precise detail.",
       "simpleExplanation": "Zooms in from broad overview to precise detail.",
@@ -2251,7 +2419,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Persuasion",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Acknowledges a valid caveat before completing your argument.",
       "simpleExplanation": "Acknowledges a valid caveat before completing your argument.",
@@ -2275,7 +2445,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Spoken Grammar",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"You didn’t miss the bus, did you?\"",
       "simpleExplanation": "\"You didn’t miss the bus, did you?\"",
@@ -2301,7 +2473,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Spoken Grammar",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"She speaks Tamil fluently, doesn’t she?\"",
       "simpleExplanation": "\"She speaks Tamil fluently, doesn’t she?\"",
@@ -2327,7 +2501,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Modals",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Strong logical certainty: \"The ground is wet; it must have rained.\"",
       "simpleExplanation": "Strong logical certainty: \"The ground is wet; it must have rained.\"",
@@ -2353,7 +2529,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Modals",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"That can’t be right—the total exceeds 100%.\"",
       "simpleExplanation": "\"That can’t be right—the total exceeds 100%.\"",
@@ -2379,7 +2557,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Modals",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Expresses genuine uncertainty honestly without fabricating.",
       "simpleExplanation": "Expresses genuine uncertainty honestly without fabricating.",
@@ -2405,7 +2585,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Modals",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Looking back on a better option: \"We should have tested earlier.\"",
       "simpleExplanation": "Looking back on a better option: \"We should have tested earlier.\"",
@@ -2431,7 +2613,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Expectations",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"The package is supposed to arrive by Friday.\"",
       "simpleExplanation": "\"The package is supposed to arrive by Friday.\"",
@@ -2458,7 +2642,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Closing Frame",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"I look forward to hearing from you.\" (Note: \"-ing\", NOT base verb!)",
       "simpleExplanation": "\"I look forward to hearing from you.\" (Note: \"-ing\", NOT base verb!)",
@@ -2486,7 +2672,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Context Frame",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"It depends on whether you prioritize speed or battery life.\"",
       "simpleExplanation": "\"It depends on whether you prioritize speed or battery life.\"",
@@ -2514,7 +2702,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Outcome Frame",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"The bug turned out to be a single missing semicolon.\"",
       "simpleExplanation": "\"The bug turned out to be a single missing semicolon.\"",
@@ -2542,7 +2732,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Outcome Frame",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"We ended up choosing the simpler layout.\"",
       "simpleExplanation": "\"We ended up choosing the simpler layout.\"",
@@ -2568,7 +2760,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Expression Frame",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"I can’t help smiling when I hear that song.\"",
       "simpleExplanation": "\"I can’t help smiling when I hear that song.\"",
@@ -2594,7 +2788,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Value Frame",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"That museum is well worth visiting.\"",
       "simpleExplanation": "\"That museum is well worth visiting.\"",
@@ -2620,7 +2816,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Time Clauses",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"I’ll message you as soon as I land.\"",
       "simpleExplanation": "\"I’ll message you as soon as I land.\"",
@@ -2648,7 +2846,9 @@
       "domain": "languages",
       "category": "Sentence Patterns",
       "subcategory": "Time Clauses",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"By the time we arrived, the lecture had started.\"",
       "simpleExplanation": "\"By the time we arrived, the lecture had started.\"",

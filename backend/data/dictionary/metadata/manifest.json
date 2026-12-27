@@ -9,7 +9,7 @@
     "populatedDatasets": 131,
     "scaffoldDatasets": 0,
     "localJsonRecords": 24066,
-    "localJsonBytes": 38394496,
+    "localJsonBytes": 38410750,
     "localJsonByCategory": {
       "abbreviations": 1098,
       "vocabulary": 2402,
@@ -4570,7 +4570,7 @@
       "breakdown": {
         "records": 102
       },
-      "byteSize": 113105,
+      "byteSize": 114941,
       "schemaVersion": "1.0.0",
       "datasetVersion": "1.0.0",
       "lastUpdated": "2026-12-27",
@@ -4607,7 +4607,7 @@
       "breakdown": {
         "records": 100
       },
-      "byteSize": 101405,
+      "byteSize": 103205,
       "schemaVersion": "1.0.0",
       "datasetVersion": "1.0.0",
       "lastUpdated": "2026-12-27",
@@ -4644,7 +4644,7 @@
       "breakdown": {
         "records": 101
       },
-      "byteSize": 111011,
+      "byteSize": 112829,
       "schemaVersion": "1.0.0",
       "datasetVersion": "1.0.0",
       "lastUpdated": "2026-12-27",
@@ -4681,7 +4681,7 @@
       "breakdown": {
         "records": 100
       },
-      "byteSize": 98057,
+      "byteSize": 99857,
       "schemaVersion": "1.0.0",
       "datasetVersion": "1.0.0",
       "lastUpdated": "2026-12-27",
@@ -4718,7 +4718,7 @@
       "breakdown": {
         "records": 100
       },
-      "byteSize": 102450,
+      "byteSize": 104250,
       "schemaVersion": "1.0.0",
       "datasetVersion": "1.0.0",
       "lastUpdated": "2026-12-27",
@@ -4755,7 +4755,7 @@
       "breakdown": {
         "records": 100
       },
-      "byteSize": 105642,
+      "byteSize": 107442,
       "schemaVersion": "1.0.0",
       "datasetVersion": "1.0.0",
       "lastUpdated": "2026-12-27",
@@ -4792,7 +4792,7 @@
       "breakdown": {
         "records": 100
       },
-      "byteSize": 105205,
+      "byteSize": 107005,
       "schemaVersion": "1.0.0",
       "datasetVersion": "1.0.0",
       "lastUpdated": "2026-12-27",
@@ -4871,7 +4871,7 @@
       "breakdown": {
         "records": 100
       },
-      "byteSize": 102006,
+      "byteSize": 103806,
       "schemaVersion": "1.0.0",
       "datasetVersion": "1.0.0",
       "lastUpdated": "2026-12-27",
@@ -4908,7 +4908,7 @@
       "breakdown": {
         "records": 100
       },
-      "byteSize": 103510,
+      "byteSize": 105310,
       "schemaVersion": "1.0.0",
       "datasetVersion": "1.0.0",
       "lastUpdated": "2026-12-27",

@@ -50,7 +50,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Redundancy",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Incorrect: \"Please revert back soon.\" Corrected: \"Please reply soon.\" (\"Revert\" already implies back.)",
       "simpleExplanation": "Incorrect: \"Please revert back soon.\" Corrected: \"Please reply soon.\" (\"Revert\" already implies back.)",
@@ -76,7 +78,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Redundancy",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Incorrect: \"Return back the book.\" Corrected: \"Return the book.\"",
       "simpleExplanation": "Incorrect: \"Return back the book.\" Corrected: \"Return the book.\"",
@@ -101,7 +105,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Redundancy",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Incorrect: \"Please repeat again.\" Corrected: \"Please repeat that.\"",
       "simpleExplanation": "Incorrect: \"Please repeat again.\" Corrected: \"Please repeat that.\"",
@@ -126,7 +132,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Prepositions",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Incorrect: \"We discussed about the plan.\" Corrected: \"We discussed the plan.\" (Transitive verb—no preposition!)",
       "simpleExplanation": "Incorrect: \"We discussed about the plan.\" Corrected: \"We discussed the plan.\" (Transitive verb—no preposition!)",
@@ -151,7 +159,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Prepositions",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Incorrect: \"We ordered for dinner.\" Corrected: \"We ordered dinner.\"",
       "simpleExplanation": "Incorrect: \"We ordered for dinner.\" Corrected: \"We ordered dinner.\"",
@@ -176,7 +186,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Prepositions",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Incorrect: \"She is married with a doctor.\" Corrected: \"She is married to a doctor.\"",
       "simpleExplanation": "Incorrect: \"She is married with a doctor.\" Corrected: \"She is married to a doctor.\"",
@@ -202,7 +214,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Prepositions",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Incorrect: \"He is good in math.\" Corrected: \"He is good at math.\"",
       "simpleExplanation": "Incorrect: \"He is good in math.\" Corrected: \"He is good at math.\"",
@@ -228,7 +242,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Prepositions",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Incorrect: \"I’m interested on robotics.\" Corrected: \"I’m interested in robotics.\"",
       "simpleExplanation": "Incorrect: \"I’m interested on robotics.\" Corrected: \"I’m interested in robotics.\"",
@@ -254,7 +270,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Prepositions",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Incorrect: \"Listen me carefully.\" Corrected: \"Listen to me carefully.\"",
       "simpleExplanation": "Incorrect: \"Listen me carefully.\" Corrected: \"Listen to me carefully.\"",
@@ -281,7 +299,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Prepositions",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Incorrect: \"It depends of the weather.\" Corrected: \"It depends on the weather.\"",
       "simpleExplanation": "Incorrect: \"It depends of the weather.\" Corrected: \"It depends on the weather.\"",
@@ -307,7 +327,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Prepositions",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Prefer \"different from\" in formal international English (\"A is different from B\").",
       "simpleExplanation": "Prefer \"different from\" in formal international English (\"A is different from B\").",
@@ -333,7 +355,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Prepositions",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Incorrect: \"She’s afraid from dogs.\" Corrected: \"She’s afraid of dogs.\"",
       "simpleExplanation": "Incorrect: \"She’s afraid from dogs.\" Corrected: \"She’s afraid of dogs.\"",
@@ -359,7 +383,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Prepositions",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Use \"arrive in\" for cities/countries; \"arrive at\" for buildings/stations (never \"arrive to\").",
       "simpleExplanation": "Use \"arrive in\" for cities/countries; \"arrive at\" for buildings/stations (never \"arrive to\").",
@@ -386,7 +412,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Prepositions",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Incorrect: \"Explain me this formula.\" Corrected: \"Explain this formula to me.\"",
       "simpleExplanation": "Incorrect: \"Explain me this formula.\" Corrected: \"Explain this formula to me.\"",
@@ -413,7 +441,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Prepositions",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Incorrect: \"Tell to me the truth.\" Corrected: \"Tell me the truth.\"",
       "simpleExplanation": "Incorrect: \"Tell to me the truth.\" Corrected: \"Tell me the truth.\"",
@@ -440,7 +470,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Verb Choice",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Use \"say\" for quoted words (\"Say hello\") and \"tell\" with a person object (\"Tell me\").",
       "simpleExplanation": "Use \"say\" for quoted words (\"Say hello\") and \"tell\" with a person object (\"Tell me\").",
@@ -466,7 +498,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Collocations",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Natural collocation: \"make a mistake / decision / effort\"; \"do homework / work / favor.\"",
       "simpleExplanation": "Natural collocation: \"make a mistake / decision / effort\"; \"do homework / work / favor.\"",
@@ -492,7 +526,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Collocations",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Natural English: \"take medicine\", \"drink/have water.\"",
       "simpleExplanation": "Natural English: \"take medicine\", \"drink/have water.\"",
@@ -518,7 +554,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Collocations",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Students *take* (or *sit*) an exam; teachers *give* (or *administer*) an exam.",
       "simpleExplanation": "Students *take* (or *sit*) an exam; teachers *give* (or *administer*) an exam.",
@@ -546,7 +584,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Collocations",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Say \"take a photo\", not \"make/do a photo.\"",
       "simpleExplanation": "Say \"take a photo\", not \"make/do a photo.\"",
@@ -572,7 +612,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Collocations",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Natural collocation: \"heavy rain / traffic\"; \"strong wind / coffee.\"",
       "simpleExplanation": "Natural collocation: \"heavy rain / traffic\"; \"strong wind / coffee.\"",
@@ -598,7 +640,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Uncountable Nouns",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Information\" is uncountable—use \"pieces of information\", never \"informations.\"",
       "simpleExplanation": "\"Information\" is uncountable—use \"pieces of information\", never \"informations.\"",
@@ -622,7 +666,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Uncountable Nouns",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Advice\" is uncountable—use \"a piece of advice.\"",
       "simpleExplanation": "\"Advice\" is uncountable—use \"a piece of advice.\"",
@@ -646,7 +692,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Uncountable Nouns",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Use \"equipment\" or \"pieces of equipment.\"",
       "simpleExplanation": "Use \"equipment\" or \"pieces of equipment.\"",
@@ -670,7 +718,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Uncountable Nouns",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Say \"furniture\" or \"items of furniture.\"",
       "simpleExplanation": "Say \"furniture\" or \"items of furniture.\"",
@@ -694,7 +744,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Uncountable Nouns",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Say \"luggage / baggage\" or \"two bags/suitcases.\"",
       "simpleExplanation": "Say \"luggage / baggage\" or \"two bags/suitcases.\"",
@@ -718,7 +770,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Uncountable Nouns",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Collective \"staff\" takes singular/plural verb; say \"staff members\" for count.",
       "simpleExplanation": "Collective \"staff\" takes singular/plural verb; say \"staff members\" for count.",
@@ -743,7 +797,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Uncountable Nouns",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Say \"scenery\" or \"views.\"",
       "simpleExplanation": "Say \"scenery\" or \"views.\"",
@@ -767,7 +823,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Uncountable Nouns",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Prefer \"feedback\" or \"comments\" in standard English.",
       "simpleExplanation": "Prefer \"feedback\" or \"comments\" in standard English.",
@@ -791,7 +849,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Uncountable Nouns",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Software\" is uncountable—use \"software tools/apps\" for plural count.",
       "simpleExplanation": "\"Software\" is uncountable—use \"software tools/apps\" for plural count.",
@@ -816,7 +876,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Uncountable Nouns",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Prefer \"research\" or \"studies.\"",
       "simpleExplanation": "Prefer \"research\" or \"studies.\"",
@@ -841,7 +903,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Verb Form",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "After \"did / didn’t\", ALWAYS use the base verb form: \"I didn’t go.\"",
       "simpleExplanation": "After \"did / didn’t\", ALWAYS use the base verb form: \"I didn’t go.\"",
@@ -867,7 +931,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Verb Form",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "After \"does / doesn’t\", drop the -s on the main verb.",
       "simpleExplanation": "After \"does / doesn’t\", drop the -s on the main verb.",
@@ -895,7 +961,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Number Agreement",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Always use a *plural* noun after \"one of\": \"one of my friends *is* coming.\"",
       "simpleExplanation": "Always use a *plural* noun after \"one of\": \"one of my friends *is* coming.\"",
@@ -925,7 +993,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Number Agreement",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Every\" and \"each\" take singular nouns and singular verbs.",
       "simpleExplanation": "\"Every\" and \"each\" take singular nouns and singular verbs.",
@@ -951,7 +1021,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Subject-Verb",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Everyone / somebody / nobody\" are grammatically singular: \"Everyone *is* ready.\"",
       "simpleExplanation": "\"Everyone / somebody / nobody\" are grammatically singular: \"Everyone *is* ready.\"",
@@ -977,7 +1049,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Subject-Verb",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"News\" looks plural yet is always singular: \"The news *is* good.\"",
       "simpleExplanation": "\"News\" looks plural yet is always singular: \"The news *is* good.\"",
@@ -1005,7 +1079,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Subject-Verb",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Academic subjects ending in -s (physics, economics, mathematics) take singular verbs.",
       "simpleExplanation": "Academic subjects ending in -s (physics, economics, mathematics) take singular verbs.",
@@ -1031,7 +1107,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Articles",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Choose \"a/an\" by *sound*, not spelling: \"an hour\" (silent h), \"a university\" (/j/ consonant sound).",
       "simpleExplanation": "Choose \"a/an\" by *sound*, not spelling: \"an hour\" (silent h), \"a university\" (/j/ consonant sound).",
@@ -1056,7 +1134,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Articles",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Incorrect: \"The dogs are loyal.\" Corrected: \"Dogs are loyal.\"",
       "simpleExplanation": "Incorrect: \"The dogs are loyal.\" Corrected: \"Dogs are loyal.\"",
@@ -1083,7 +1163,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Comparatives",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Never stack double comparatives (\"more better\", \"most fastest\").",
       "simpleExplanation": "Never stack double comparatives (\"more better\", \"most fastest\").",
@@ -1108,7 +1190,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Quantifiers",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Use *fewer* for countable items (\"fewer emails\") and *less* for uncountable amounts (\"less time\").",
       "simpleExplanation": "Use *fewer* for countable items (\"fewer emails\") and *less* for uncountable amounts (\"less time\").",
@@ -1133,7 +1217,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Quantifiers",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Use *number of* for countable plurals; *amount of* for uncountable masses.",
       "simpleExplanation": "Use *number of* for countable plurals; *amount of* for uncountable masses.",
@@ -1158,7 +1244,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Homophones",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "*Their* = possessive; *there* = place; *they’re* = \"they are.\"",
       "simpleExplanation": "*Their* = possessive; *there* = place; *they’re* = \"they are.\"",
@@ -1184,7 +1272,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Homophones",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "*Your* = belongs to you; *you’re* = \"you are.\"",
       "simpleExplanation": "*Your* = belongs to you; *you’re* = \"you are.\"",
@@ -1210,7 +1300,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Apostrophes",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "*Its* = possessive (\"its tail\"); *it’s* = \"it is / it has.\"",
       "simpleExplanation": "*Its* = possessive (\"its tail\"); *it’s* = \"it is / it has.\"",
@@ -1235,7 +1327,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Confusables",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "*Then* = time/sequence; *than* = comparison (\"faster *than*\").",
       "simpleExplanation": "*Then* = time/sequence; *than* = comparison (\"faster *than*\").",
@@ -1260,7 +1354,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Confusables",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Usually *affect* is a verb (influence) and *effect* is a noun (result).",
       "simpleExplanation": "Usually *affect* is a verb (influence) and *effect* is a noun (result).",
@@ -1285,7 +1381,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Spelling",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "*Loose* = not tight (rhymes with goose); *lose* = misplace/fail to win.",
       "simpleExplanation": "*Loose* = not tight (rhymes with goose); *lose* = misplace/fail to win.",
@@ -1310,7 +1408,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Homophones",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "*Weather* = climate/rain; *whether* = \"if\" choice.",
       "simpleExplanation": "*Weather* = climate/rain; *whether* = \"if\" choice.",
@@ -1335,7 +1435,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Homophones",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "*Principal* = school head / main; *principle* = core rule/value.",
       "simpleExplanation": "*Principal* = school head / main; *principle* = core rule/value.",
@@ -1360,7 +1462,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Homophones",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "*Stationary* = not moving (a=at rest); *stationery* = paper/pens (e=envelope).",
       "simpleExplanation": "*Stationary* = not moving (a=at rest); *stationery* = paper/pens (e=envelope).",
@@ -1385,7 +1489,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Confusables",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "*Compliment* = praise; *complement* = completes/pairs nicely.",
       "simpleExplanation": "*Compliment* = praise; *complement* = completes/pairs nicely.",
@@ -1410,7 +1516,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Confusables",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "*Accept* = receive/agree; *except* = exclude.",
       "simpleExplanation": "*Accept* = receive/agree; *except* = exclude.",
@@ -1435,7 +1543,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Word Class",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "*Advice* (noun, /s/ sound); *advise* (verb, /z/ sound).",
       "simpleExplanation": "*Advice* (noun, /s/ sound); *advise* (verb, /z/ sound).",
@@ -1460,7 +1570,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Spelling",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "US uses \"practice\" for both; UK uses *practice* (noun) and *practise* (verb).",
       "simpleExplanation": "US uses \"practice\" for both; UK uses *practice* (noun) and *practise* (verb).",
@@ -1486,7 +1598,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Confused Verbs",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "*Lay* needs an object (\"Lay the book down\"); *lie* means recline (\"Lie down to rest\").",
       "simpleExplanation": "*Lay* needs an object (\"Lay the book down\"); *lie* means recline (\"Lie down to rest\").",
@@ -1511,7 +1625,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Direction",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "*Bring* toward the speaker; *take* away from the speaker.",
       "simpleExplanation": "*Bring* toward the speaker; *take* away from the speaker.",
@@ -1536,7 +1652,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Direction",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "*Borrow* = take temporarily from someone; *lend* = give temporarily to someone.",
       "simpleExplanation": "*Borrow* = take temporarily from someone; *lend* = give temporarily to someone.",
@@ -1561,7 +1679,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Confused Verbs",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "You *remember* yourself; someone *reminds* you.",
       "simpleExplanation": "You *remember* yourself; someone *reminds* you.",
@@ -1586,7 +1706,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Confused Verbs",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "*Hear* is passive sound perception; *listen* is active focused attention.",
       "simpleExplanation": "*Hear* is passive sound perception; *listen* is active focused attention.",
@@ -1611,7 +1733,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Confused Verbs",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "*See* = notice passively; *look* = aim your eyes; *watch* = observe motion over time.",
       "simpleExplanation": "*See* = notice passively; *look* = aim your eyes; *watch* = observe motion over time.",
@@ -1638,7 +1762,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Time Expressions",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Use *since* + starting point (\"since 2022\"); *for* + duration (\"for 4 years\").",
       "simpleExplanation": "Use *since* + starting point (\"since 2022\"); *for* + duration (\"for 4 years\").",
@@ -1664,7 +1790,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Syntax",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Never use BOTH \"although\" and \"but\" in the same sentence—keep only one!",
       "simpleExplanation": "Never use BOTH \"although\" and \"but\" in the same sentence—keep only one!",
@@ -1690,7 +1818,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Syntax",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Drop either \"because\" or \"so\": \"Because it rained, we stayed in.\"",
       "simpleExplanation": "Drop either \"because\" or \"so\": \"Because it rained, we stayed in.\"",
@@ -1716,7 +1846,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Pronouns",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Avoid reflexive \"myself\" as a subject—say \"My name is…\" or \"I am…\"",
       "simpleExplanation": "Avoid reflexive \"myself\" as a subject—say \"My name is…\" or \"I am…\"",
@@ -1741,7 +1873,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Pronouns",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Use subject pronouns before the verb, and politely put yourself second.",
       "simpleExplanation": "Use subject pronouns before the verb, and politely put yourself second.",
@@ -1770,7 +1904,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Pronouns",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Prepositions take object pronouns: \"between you and *me*.\"",
       "simpleExplanation": "Prepositions take object pronouns: \"between you and *me*.\"",
@@ -1799,7 +1935,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Pronouns",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Test with he/him: *he* → who; *him* → whom (\"To *whom* should I write?\").",
       "simpleExplanation": "Test with he/him: *he* → who; *him* → whom (\"To *whom* should I write?\").",
@@ -1824,7 +1962,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Syntax",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Incorrect: \"Walking home, the rain soaked me.\" Corrected: \"Walking home, I got soaked by the rain.\"",
       "simpleExplanation": "Incorrect: \"Walking home, the rain soaked me.\" Corrected: \"Walking home, I got soaked by the rain.\"",
@@ -1848,7 +1988,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Grammar",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Avoid \"I don’t know nothing\" in standard English—use \"I don’t know anything.\"",
       "simpleExplanation": "Avoid \"I don’t know nothing\" in standard English—use \"I don’t know anything.\"",
@@ -1872,7 +2014,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Stative Verbs",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Possession/states normally avoid continuous tense: \"I *have* two brothers.\"",
       "simpleExplanation": "Possession/states normally avoid continuous tense: \"I *have* two brothers.\"",
@@ -1899,7 +2043,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Stative Verbs",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Mental verbs (\"know\", \"understand\", \"believe\", \"like\") use simple tense.",
       "simpleExplanation": "Mental verbs (\"know\", \"understand\", \"believe\", \"like\") use simple tense.",
@@ -1924,7 +2070,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Stative Verbs",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Say \"I like it\" or \"I’m enjoying it.\"",
       "simpleExplanation": "Say \"I like it\" or \"I’m enjoying it.\"",
@@ -1951,7 +2099,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Indian/Global English",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Passed out\" in international English means *fainted*—use \"graduated from.\"",
       "simpleExplanation": "\"Passed out\" in international English means *fainted*—use \"graduated from.\"",
@@ -1979,7 +2129,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Global English",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Prepone\" is understood in India; internationally prefer \"move forward / reschedule earlier.\"",
       "simpleExplanation": "\"Prepone\" is understood in India; internationally prefer \"move forward / reschedule earlier.\"",
@@ -2006,7 +2158,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Global English",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Use \"out of town\" or \"away on travel\" for clear global communication.",
       "simpleExplanation": "Use \"out of town\" or \"away on travel\" for clear global communication.",
@@ -2035,7 +2189,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Global English",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Replace vague \"Please do the needful\" with the exact action needed.",
       "simpleExplanation": "Replace vague \"Please do the needful\" with the exact action needed.",
@@ -2062,7 +2218,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Clarity",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Specify the noun clearly instead of vague legalese \"the same.\"",
       "simpleExplanation": "Specify the noun clearly instead of vague legalese \"the same.\"",
@@ -2088,7 +2246,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Hyphenation",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Inside a pre-noun modifier, drop the plural -s on \"year.\"",
       "simpleExplanation": "Inside a pre-noun modifier, drop the plural -s on \"year.\"",
@@ -2118,7 +2278,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Gerund Trap",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Here \"to\" is a preposition—follow it with *-ing*: \"looking forward to *meeting* you.\"",
       "simpleExplanation": "Here \"to\" is a preposition—follow it with *-ing*: \"looking forward to *meeting* you.\"",
@@ -2145,7 +2307,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Gerund Trap",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Used to + verb\" = past habit; \"be used to + verb-ing\" = accustomed now.",
       "simpleExplanation": "\"Used to + verb\" = past habit; \"be used to + verb-ing\" = accustomed now.",
@@ -2174,7 +2338,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Verb Pattern",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Never \"suggest someone to do\"—say \"suggest going\" or \"suggest that we go.\"",
       "simpleExplanation": "Never \"suggest someone to do\"—say \"suggest going\" or \"suggest that we go.\"",
@@ -2202,7 +2368,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Verb Pattern",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Say \"I recommend trying X\" or \"I recommend that you try X.\"",
       "simpleExplanation": "Say \"I recommend trying X\" or \"I recommend that you try X.\"",
@@ -2230,7 +2398,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Prepositions",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Say \"capable of solving complex problems.\"",
       "simpleExplanation": "Say \"capable of solving complex problems.\"",
@@ -2257,7 +2427,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Phrasal Verbs",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "There is no \"up\"—just \"cope with stress.\"",
       "simpleExplanation": "There is no \"up\"—just \"cope with stress.\"",
@@ -2284,7 +2456,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Prepositions",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Either \"comprises five parts\" OR \"consists *of* five parts.\"",
       "simpleExplanation": "Either \"comprises five parts\" OR \"consists *of* five parts.\"",
@@ -2311,7 +2485,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Word Form",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Always use standard \"regardless\" or \"irrespective.\"",
       "simpleExplanation": "Always use standard \"regardless\" or \"irrespective.\"",
@@ -2335,7 +2511,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Spelling",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Spoken \"could’ve\" sounds like \"of\", but ALWAYS write *could have*.",
       "simpleExplanation": "Spoken \"could’ve\" sounds like \"of\", but ALWAYS write *could have*.",
@@ -2361,7 +2539,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Spelling",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Always two separate words: *a lot*.",
       "simpleExplanation": "Always two separate words: *a lot*.",
@@ -2385,7 +2565,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Spelling",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Derived from *finite*—remember the **i** (\"de-finite-ly\").",
       "simpleExplanation": "Derived from *finite*—remember the **i** (\"de-finite-ly\").",
@@ -2409,7 +2591,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Spelling",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Remember \"a rat\" in the middle: sep**arat**e.",
       "simpleExplanation": "Remember \"a rat\" in the middle: sep**arat**e.",
@@ -2433,7 +2617,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Spelling",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "After **c**, **e** before **i**: re**cei**ve.",
       "simpleExplanation": "After **c**, **e** before **i**: re**cei**ve.",
@@ -2457,7 +2643,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Spelling",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Double the **r** in *occurred* and *occurring*.",
       "simpleExplanation": "Double the **r** in *occurred* and *occurring*.",
@@ -2481,7 +2669,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Spelling",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Double **c** AND double **m**: a**cc**o**mm**odate.",
       "simpleExplanation": "Double **c** AND double **m**: a**cc**o**mm**odate.",
@@ -2505,7 +2695,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Spelling",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Double **r** AND double **s**: emba**rr**a**ss**.",
       "simpleExplanation": "Double **r** AND double **s**: emba**rr**a**ss**.",
@@ -2529,7 +2721,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Spelling",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Only one **l** at the end: *until* (vs *till*).",
       "simpleExplanation": "Only one **l** at the end: *until* (vs *till*).",
@@ -2553,7 +2747,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Spelling",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Classic exception to i-before-e: **w-e-i-r-d**.",
       "simpleExplanation": "Classic exception to i-before-e: **w-e-i-r-d**.",
@@ -2577,7 +2773,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Spelling",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "One **m**, two **r**s: to**m**o**rr**ow.",
       "simpleExplanation": "One **m**, two **r**s: to**m**o**rr**ow.",
@@ -2601,7 +2799,9 @@
       "domain": "languages",
       "category": "Common Language Errors",
       "subcategory": "Spelling",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Mnemonic: \"one **c**ollar and two **s**leeves\" → ne**c**e**ss**ary.",
       "simpleExplanation": "Mnemonic: \"one **c**ollar and two **s**leeves\" → ne**c**e**ss**ary.",

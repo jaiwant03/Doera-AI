@@ -50,7 +50,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Taxonomic Relations",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "A hypernym is a broader category (\"vehicle\", \"fruit\"); hyponyms are narrower members (\"bicycle\", \"mango\").",
       "simpleExplanation": "A hypernym is a broader category (\"vehicle\", \"fruit\"); hyponyms are narrower members (\"bicycle\", \"mango\").",
@@ -75,7 +77,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Part–Whole Relations",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "A meronym is a part (\"wheel\", \"keyboard\"); the holonym is the whole (\"car\", \"laptop\").",
       "simpleExplanation": "A meronym is a part (\"wheel\", \"keyboard\"); the holonym is the whole (\"car\", \"laptop\").",
@@ -100,7 +104,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Similarity",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "True 100% synonyms are rare: \"big / large / vast / huge\" shift in tone and collocation.",
       "simpleExplanation": "True 100% synonyms are rare: \"big / large / vast / huge\" shift in tone and collocation.",
@@ -125,7 +131,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Opposites",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Opposites on a sliding scale where middle ground exists (\"hot / warm / cool / cold\").",
       "simpleExplanation": "Opposites on a sliding scale where middle ground exists (\"hot / warm / cool / cold\").",
@@ -149,7 +157,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Opposites",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Either/or opposites with no middle (\"alive / dead\", \"pass / fail\").",
       "simpleExplanation": "Either/or opposites with no middle (\"alive / dead\", \"pass / fail\").",
@@ -174,7 +184,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Opposites",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Paired viewpoints of one relation (\"buy / sell\", \"teacher / student\", \"parent / child\").",
       "simpleExplanation": "Paired viewpoints of one relation (\"buy / sell\", \"teacher / student\", \"parent / child\").",
@@ -199,7 +211,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Taxonomic Relations",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Words sharing the same immediate parent (\"violin, flute, drum\" under \"musical instrument\").",
       "simpleExplanation": "Words sharing the same immediate parent (\"violin, flute, drum\" under \"musical instrument\").",
@@ -224,7 +238,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Word Partnerships",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Words that naturally pair together (\"make a decision\", \"fast food\", \"commit a mistake\") rather than awkward swaps.",
       "simpleExplanation": "Words that naturally pair together (\"make a decision\", \"fast food\", \"commit a mistake\") rather than awkward swaps.",
@@ -247,7 +263,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Morphology",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "All forms built from one shared root: *create* (v), *creation* (n), *creative* (adj), *creatively* (adv).",
       "simpleExplanation": "All forms built from one shared root: *create* (v), *creation* (n), *creative* (adj), *creatively* (adv).",
@@ -271,7 +289,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Register",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Casual: *ask* → Neutral: *request* → Formal: *inquire*.",
       "simpleExplanation": "Casual: *ask* → Neutral: *request* → Formal: *inquire*.",
@@ -298,7 +318,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Register",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Everyday: *help* → Workplace: *assist* → Formal: *aid / facilitate*.",
       "simpleExplanation": "Everyday: *help* → Workplace: *assist* → Formal: *aid / facilitate*.",
@@ -325,7 +347,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Register",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Everyday: *buy* → Business: *purchase* → Corporate/Legal: *acquire*.",
       "simpleExplanation": "Everyday: *buy* → Business: *purchase* → Corporate/Legal: *acquire*.",
@@ -352,7 +376,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Register",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Everyday: *start* → Neutral: *begin* → Ceremonial: *commence*.",
       "simpleExplanation": "Everyday: *start* → Neutral: *begin* → Ceremonial: *commence*.",
@@ -379,7 +405,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Register",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Everyday: *end* → Neutral: *finish* → Formal: *conclude*.",
       "simpleExplanation": "Everyday: *end* → Neutral: *finish* → Formal: *conclude*.",
@@ -406,7 +434,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Register",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Everyday: *fix* → Technical: *repair* → Formal: *rectify / resolve*.",
       "simpleExplanation": "Everyday: *fix* → Technical: *repair* → Formal: *rectify / resolve*.",
@@ -433,7 +463,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Register",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Everyday: *show* → UI/Retail: *display* → Academic: *demonstrate*.",
       "simpleExplanation": "Everyday: *show* → UI/Retail: *display* → Academic: *demonstrate*.",
@@ -460,7 +492,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Register",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Everyday: *check* → Accurate: *verify* → Formal: *audit*.",
       "simpleExplanation": "Everyday: *check* → Accurate: *verify* → Formal: *audit*.",
@@ -487,7 +521,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Register",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Everyday: *get* → Formal: *obtain* → Supply-chain: *procure*.",
       "simpleExplanation": "Everyday: *get* → Formal: *obtain* → Supply-chain: *procure*.",
@@ -514,7 +550,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Register",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Everyday: *use* → Practical: *apply* → Formal: *utilize*.",
       "simpleExplanation": "Everyday: *use* → Practical: *apply* → Formal: *utilize*.",
@@ -541,7 +579,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Semantic Fields",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Cheerful, glad, delighted, relieved, serene, content, thrilled, grateful.",
       "simpleExplanation": "Cheerful, glad, delighted, relieved, serene, content, thrilled, grateful.",
@@ -567,7 +607,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Semantic Fields",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Downcast, gloomy, anxious, uneasy, tense, discouraged, overwhelmed, weary.",
       "simpleExplanation": "Downcast, gloomy, anxious, uneasy, tense, discouraged, overwhelmed, weary.",
@@ -593,7 +635,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Semantic Fields",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Stroll (relaxed), stride (confident), march (rhythmic), tiptoe (quiet), hike (trail), wander (aimless).",
       "simpleExplanation": "Stroll (relaxed), stride (confident), march (rhythmic), tiptoe (quiet), hike (trail), wander (aimless).",
@@ -619,7 +663,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Semantic Fields",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Whisper, murmur, state, announce, declare, argue, explain, suggest, admit, insist.",
       "simpleExplanation": "Whisper, murmur, state, announce, declare, argue, explain, suggest, admit, insist.",
@@ -645,7 +691,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Semantic Fields",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Glance (quick), peek (secret), stare (long), gaze (admiring), scan (searching), inspect (careful).",
       "simpleExplanation": "Glance (quick), peek (secret), stare (long), gaze (admiring), scan (searching), inspect (careful).",
@@ -671,7 +719,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Semantic Fields",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Microscopic → tiny → small → compact → medium → large → huge → colossal.",
       "simpleExplanation": "Microscopic → tiny → small → compact → medium → large → huge → colossal.",
@@ -697,7 +747,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Semantic Fields",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Sluggish → slow → steady → brisk → quick → rapid → swift → instantaneous.",
       "simpleExplanation": "Sluggish → slow → steady → brisk → quick → rapid → swift → instantaneous.",
@@ -723,7 +775,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Semantic Fields",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Lucid, crisp, clear, transparent, plain, unambiguous vs vague, murky, obscure, ambiguous.",
       "simpleExplanation": "Lucid, crisp, clear, transparent, plain, unambiguous vs vague, murky, obscure, ambiguous.",
@@ -748,7 +802,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Semantic Fields",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Candid, frank, truthful, sincere, upright, transparent vs deceitful, evasive, misleading.",
       "simpleExplanation": "Candid, frank, truthful, sincere, upright, transparent vs deceitful, evasive, misleading.",
@@ -773,7 +829,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Semantic Fields",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Simmer, boil, steam, roast, bake, grill, sauté, stir-fry, poach, braise.",
       "simpleExplanation": "Simmer, boil, steam, roast, bake, grill, sauté, stir-fry, poach, braise.",
@@ -799,7 +857,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Semantic Fields",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Mist → drizzle → shower → steady rain → downpour → torrential storm.",
       "simpleExplanation": "Mist → drizzle → shower → steady rain → downpour → torrential storm.",
@@ -825,7 +885,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Connotation",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "*Frugal* = smart/positive; *economical* = neutral; *cheap/stingy* = negative.",
       "simpleExplanation": "*Frugal* = smart/positive; *economical* = neutral; *cheap/stingy* = negative.",
@@ -852,7 +914,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Connotation",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "*Confident* = healthy self-assurance; *arrogant* = dismissive pride.",
       "simpleExplanation": "*Confident* = healthy self-assurance; *arrogant* = dismissive pride.",
@@ -877,7 +941,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Connotation",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "*Curious* = eager to learn (positive); *nosy* = intruding on privacy (negative).",
       "simpleExplanation": "*Curious* = eager to learn (positive); *nosy* = intruding on privacy (negative).",
@@ -902,7 +968,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Connotation",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "*Assertive* = respectful clarity; *aggressive* = hostile forcefulness.",
       "simpleExplanation": "*Assertive* = respectful clarity; *aggressive* = hostile forcefulness.",
@@ -927,7 +995,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Connotation",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "*Determined* = resilient toward goals; *stubborn* = refusing valid evidence.",
       "simpleExplanation": "*Determined* = resilient toward goals; *stubborn* = refusing valid evidence.",
@@ -952,7 +1022,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Connotation",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "*Youthful* = energetic/fresh (positive); *childish* = immature (negative).",
       "simpleExplanation": "*Youthful* = energetic/fresh (positive); *childish* = immature (negative).",
@@ -977,7 +1049,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Connotation",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "*Unique* = distinctive/valued; *eccentric* = quirky; *weird* = mildly negative/odd.",
       "simpleExplanation": "*Unique* = distinctive/valued; *eccentric* = quirky; *weird* = mildly negative/odd.",
@@ -1004,7 +1078,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Connotation",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "*Classic/vintage* = timelessly prized; *outdated/obsolete* = no longer useful.",
       "simpleExplanation": "*Classic/vintage* = timelessly prized; *outdated/obsolete* = no longer useful.",
@@ -1030,7 +1106,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Connotation",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "*Slim/slender* = healthy/complimentary; *skinny/gaunt* = overly thin.",
       "simpleExplanation": "*Slim/slender* = healthy/complimentary; *skinny/gaunt* = overly thin.",
@@ -1057,7 +1135,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Connotation",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "*House* = physical building; *home* = emotional place of belonging and comfort.",
       "simpleExplanation": "*House* = physical building; *home* = emotional place of belonging and comfort.",
@@ -1082,7 +1162,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Collocations",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Heavy rain, heavy traffic, heavy workload, heavy sleeper, heavy accent.",
       "simpleExplanation": "Heavy rain, heavy traffic, heavy workload, heavy sleeper, heavy accent.",
@@ -1107,7 +1189,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Collocations",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Strong coffee, strong wind, strong argument, strong bond, strong evidence.",
       "simpleExplanation": "Strong coffee, strong wind, strong argument, strong bond, strong evidence.",
@@ -1132,7 +1216,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Collocations",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Make progress, make a choice, make sense, make room, make an impact.",
       "simpleExplanation": "Make progress, make a choice, make sense, make room, make an impact.",
@@ -1157,7 +1243,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Collocations",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Take notes, take a break, take responsibility, take effect, take place.",
       "simpleExplanation": "Take notes, take a break, take responsibility, take effect, take place.",
@@ -1182,7 +1270,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Collocations",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Pay attention, pay respect, pay a visit, pay off (succeed), pay the price.",
       "simpleExplanation": "Pay attention, pay respect, pay a visit, pay off (succeed), pay the price.",
@@ -1207,7 +1297,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Collocations",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Keep a promise, keep calm, keep track, keep in touch, keep in mind.",
       "simpleExplanation": "Keep a promise, keep calm, keep track, keep in touch, keep in mind.",
@@ -1232,7 +1324,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Collocations",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Break the ice, break a habit, break the news, break a record, break a promise.",
       "simpleExplanation": "Break the ice, break a habit, break the news, break a record, break a promise.",
@@ -1257,7 +1351,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Collocations",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Catch a bus, catch a cold, catch attention, catch up, catch someone’s eye.",
       "simpleExplanation": "Catch a bus, catch a cold, catch attention, catch up, catch someone’s eye.",
@@ -1282,7 +1378,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Collocations",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Save time, save energy, save money, save a seat, save lives.",
       "simpleExplanation": "Save time, save energy, save money, save a seat, save lives.",
@@ -1307,7 +1405,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Collocations",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Miss a deadline, miss an opportunity, miss a flight, miss the point.",
       "simpleExplanation": "Miss a deadline, miss an opportunity, miss a flight, miss the point.",
@@ -1332,7 +1432,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Word Formation",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Flip meaning: *unfair*, *inactive*, *disagree*, *impossible*, *irregular*, *illegal*.",
       "simpleExplanation": "Flip meaning: *unfair*, *inactive*, *disagree*, *impossible*, *irregular*, *illegal*.",
@@ -1359,7 +1461,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Word Formation",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "*Rewrite*, *rebuild*, *review*, *reconnect*, *return*.",
       "simpleExplanation": "*Rewrite*, *rebuild*, *review*, *reconnect*, *return*.",
@@ -1385,7 +1489,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Word Formation",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "*Misunderstand*, *misspell*, *misplace*, *misread*.",
       "simpleExplanation": "*Misunderstand*, *misspell*, *misplace*, *misread*.",
@@ -1410,7 +1516,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Word Formation",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "*Overestimate* vs *underestimate*; *overwork* vs *understaffed*.",
       "simpleExplanation": "*Overestimate* vs *underestimate*; *overwork* vs *understaffed*.",
@@ -1436,7 +1544,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Word Formation",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "*Pre-launch* (before) vs *post-launch* (after); *preview* vs *postpone*.",
       "simpleExplanation": "*Pre-launch* (before) vs *post-launch* (after); *preview* vs *postpone*.",
@@ -1462,7 +1572,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Word Formation",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "*Subway / subtitle* (under) vs *supersonic / supervise* (above).",
       "simpleExplanation": "*Subway / subtitle* (under) vs *supersonic / supervise* (above).",
@@ -1488,7 +1600,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Word Formation",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "*International* (between nations) vs *intranet* (inside one network).",
       "simpleExplanation": "*International* (between nations) vs *intranet* (inside one network).",
@@ -1514,7 +1628,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Roots",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "*Auto* = self (autonomy, autopilot); *bio* = life (biology, biography).",
       "simpleExplanation": "*Auto* = self (autonomy, autopilot); *bio* = life (biology, biography).",
@@ -1539,7 +1655,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Roots",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "*Tele* = far (telephone, telescope); *scope* = view (microscope, periscope).",
       "simpleExplanation": "*Tele* = far (telephone, telescope); *scope* = view (microscope, periscope).",
@@ -1564,7 +1682,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Roots",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "*Graph* = write (autograph, photograph); *phon* = sound (phonetics, symphony).",
       "simpleExplanation": "*Graph* = write (autograph, photograph); *phon* = sound (phonetics, symphony).",
@@ -1589,7 +1709,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Roots",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "*Chrono* = time (chronology, sync); *geo* = earth (geography, geology).",
       "simpleExplanation": "*Chrono* = time (chronology, sync); *geo* = earth (geography, geology).",
@@ -1614,7 +1736,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Roots",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "*Micro* = tiny scale (microchip, microbiology); *macro* = large scale (macroeconomics).",
       "simpleExplanation": "*Micro* = tiny scale (microchip, microbiology); *macro* = large scale (macroeconomics).",
@@ -1640,7 +1764,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Roots",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "*Mono* = one (monologue, monotone); *multi* = many (multilingual, multimodal).",
       "simpleExplanation": "*Mono* = one (monologue, monotone); *multi* = many (multilingual, multimodal).",
@@ -1666,7 +1792,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Roots",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "*Trans* = across; *port* = carry → *transport*, *translate*, *export*, *import*.",
       "simpleExplanation": "*Trans* = across; *port* = carry → *transport*, *translate*, *export*, *import*.",
@@ -1691,7 +1819,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Roots",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "*Vis* = see (vision, visual); *aud* = hear (audio, audience, auditorium).",
       "simpleExplanation": "*Vis* = see (vision, visual); *aud* = hear (audio, audience, auditorium).",
@@ -1716,7 +1846,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Roots",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "*Struct* = build (structure, construct); *form* = shape (format, transform).",
       "simpleExplanation": "*Struct* = build (structure, construct); *form* = shape (format, transform).",
@@ -1741,7 +1873,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Roots",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "*Spec* = look (inspect, spectator); *dict* = speak (dictionary, predict).",
       "simpleExplanation": "*Spec* = look (inspect, spectator); *dict* = speak (dictionary, predict).",
@@ -1766,7 +1900,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Roots",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "*Scrib* = write (describe, script); *cred* = trust/believe (credible, credit).",
       "simpleExplanation": "*Scrib* = write (describe, script); *cred* = trust/believe (credible, credit).",
@@ -1791,7 +1927,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Word Formation",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Turn roots into abstract nouns: *kindness*, *clarity*, *education*, *agreement*.",
       "simpleExplanation": "Turn roots into abstract nouns: *kindness*, *clarity*, *education*, *agreement*.",
@@ -1819,7 +1957,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Word Formation",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "*Hopeful* (full of hope) vs *hopeless* (without hope); *useful* vs *useless*.",
       "simpleExplanation": "*Hopeful* (full of hope) vs *hopeless* (without hope); *useful* vs *useless*.",
@@ -1846,7 +1986,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Word Formation",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Means \"capable of being\": *readable*, *reliable*, *visible*, *accessible*.",
       "simpleExplanation": "Means \"capable of being\": *readable*, *reliable*, *visible*, *accessible*.",
@@ -1871,7 +2013,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Word Formation",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Form action verbs: *simplify*, *activate*, *standardize / standardise*.",
       "simpleExplanation": "Form action verbs: *simplify*, *activate*, *standardize / standardise*.",
@@ -1898,7 +2042,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Word Formation",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Modifies verbs/adjectives: *clearly*, *carefully*, *quickly* (note exceptions like *fast*, *hard*).",
       "simpleExplanation": "Modifies verbs/adjectives: *clearly*, *carefully*, *quickly* (note exceptions like *fast*, *hard*).",
@@ -1923,7 +2069,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Word Families",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "decide (v) → decision (n) → decisive (adj) → decisively (adv).",
       "simpleExplanation": "decide (v) → decision (n) → decisive (adj) → decisively (adv).",
@@ -1948,7 +2096,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Word Families",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "create (v) → creation / creativity (n) → creative (adj) → creatively (adv).",
       "simpleExplanation": "create (v) → creation / creativity (n) → creative (adj) → creatively (adv).",
@@ -1973,7 +2123,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Word Families",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "succeed (v) → success (n) → successful (adj) → successfully (adv).",
       "simpleExplanation": "succeed (v) → success (n) → successful (adj) → successfully (adv).",
@@ -1998,7 +2150,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Word Families",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "explain (v) → explanation (n) → explanatory (adj).",
       "simpleExplanation": "explain (v) → explanation (n) → explanatory (adj).",
@@ -2023,7 +2177,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Word Families",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "analyze (v) → analysis / analyst (n) → analytical (adj) → analytically (adv).",
       "simpleExplanation": "analyze (v) → analysis / analyst (n) → analytical (adj) → analytically (adv).",
@@ -2048,7 +2204,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Word Families",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "communicate (v) → communication (n) → communicative (adj).",
       "simpleExplanation": "communicate (v) → communication (n) → communicative (adj).",
@@ -2073,7 +2231,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Word Families",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "innovate (v) → innovation / innovator (n) → innovative (adj).",
       "simpleExplanation": "innovate (v) → innovation / innovator (n) → innovative (adj).",
@@ -2098,7 +2258,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Word Families",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "predict (v) → prediction (n) → predictable (adj) → predictably (adv).",
       "simpleExplanation": "predict (v) → prediction (n) → predictable (adj) → predictably (adv).",
@@ -2123,7 +2285,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Word Families",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "educate (v) → education / educator (n) → educational (adj).",
       "simpleExplanation": "educate (v) → education / educator (n) → educational (adj).",
@@ -2148,7 +2312,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Word Families",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "apply (v) → application / applicant (n) → applicable (adj).",
       "simpleExplanation": "apply (v) → application / applicant (n) → applicable (adj).",
@@ -2173,7 +2339,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Word Families",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "vary (v) → variety / variation (n) → various / variable (adj).",
       "simpleExplanation": "vary (v) → variety / variation (n) → various / variable (adj).",
@@ -2198,7 +2366,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Word Families",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "respond (v) → response (n) → responsive / responsible (adj).",
       "simpleExplanation": "respond (v) → response (n) → responsive / responsible (adj).",
@@ -2223,7 +2393,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Word Families",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "economy / economics (n) → economic (money system) vs economical (cost-saving).",
       "simpleExplanation": "economy / economics (n) → economic (money system) vs economical (cost-saving).",
@@ -2248,7 +2420,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Context-Sensitive Meaning",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Financial institution (\"deposit at the bank\") vs river edge (\"walk along the bank\") vs tilt (\"plane banked left\").",
       "simpleExplanation": "Financial institution (\"deposit at the bank\") vs river edge (\"walk along the bank\") vs tilt (\"plane banked left\").",
@@ -2273,7 +2447,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Context-Sensitive Meaning",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Illumination (n), not heavy (adj), pale color (adj), ignite (v).",
       "simpleExplanation": "Illumination (n), not heavy (adj), pale color (adj), ignite (v).",
@@ -2297,7 +2473,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Context-Sensitive Meaning",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Sprint on foot, operate software (\"run tests\"), manage (\"run a team\"), flow (\"river runs\").",
       "simpleExplanation": "Sprint on foot, operate software (\"run tests\"), manage (\"run a team\"), flow (\"river runs\").",
@@ -2321,7 +2499,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Context-Sensitive Meaning",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Bound pages (n) vs reserve a ticket/seat (v).",
       "simpleExplanation": "Bound pages (n) vs reserve a ticket/seat (v).",
@@ -2345,7 +2525,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Context-Sensitive Meaning",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Season, coiled metal, natural water source, leap forward (v).",
       "simpleExplanation": "Season, coiled metal, natural water source, leap forward (v).",
@@ -2369,7 +2551,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Context-Sensitive Meaning",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Fee/cost, battery energy, legal accusation, rush forward.",
       "simpleExplanation": "Fee/cost, battery energy, legal accusation, rush forward.",
@@ -2393,7 +2577,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Context-Sensitive Meaning",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Weighing tool, music notes, fish armor, size ratio, climb up.",
       "simpleExplanation": "Weighing tool, music notes, fish armor, size ratio, climb up.",
@@ -2417,7 +2603,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Context-Sensitive Meaning",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Sound frequency, sports field, business presentation, throw a ball.",
       "simpleExplanation": "Sound frequency, sports field, business presentation, throw a ball.",
@@ -2441,7 +2629,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Context-Sensitive Meaning",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Just/unbiased, pale, moderately good, outdoor festival/exhibition.",
       "simpleExplanation": "Just/unbiased, pale, moderately good, outdoor festival/exhibition.",
@@ -2465,7 +2655,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Context-Sensitive Meaning",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Large mammal (n) vs carry/endure weight or responsibility (v).",
       "simpleExplanation": "Large mammal (n) vs carry/endure weight or responsibility (v).",
@@ -2489,7 +2681,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Regional Pairs",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Elevator/lift, apartment/flat, truck/lorry, sidewalk/pavement, soccer/football, trash/rubbish.",
       "simpleExplanation": "Elevator/lift, apartment/flat, truck/lorry, sidewalk/pavement, soccer/football, trash/rubbish.",
@@ -2516,7 +2710,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Regional Pairs",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "color/colour, center/centre, organize/organise, analyze/analyse, traveled/travelled.",
       "simpleExplanation": "color/colour, center/centre, organize/organise, analyze/analyse, traveled/travelled.",
@@ -2543,7 +2739,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "Rhetorical Pairs",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Deliberately paired opposites for nuance: \"bittersweet\", \"open secret\", \"deafening silence.\"",
       "simpleExplanation": "Deliberately paired opposites for nuance: \"bittersweet\", \"open secret\", \"deafening silence.\"",
@@ -2566,7 +2764,9 @@
       "domain": "languages",
       "category": "Vocabulary Relationships",
       "subcategory": "History of English",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "English mixes Germanic (*ask*, *house*), French (*question*, *mansion*), and Latin (*interrogate*, *residence*).",
       "simpleExplanation": "English mixes Germanic (*ask*, *house*), French (*question*, *mansion*), and Latin (*interrogate*, *residence*).",

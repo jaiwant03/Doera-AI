@@ -50,7 +50,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Emails",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Dear Dr. Rao,\" / \"Dear Hiring Team,\" — polite standard opener for external or formal correspondence.",
       "simpleExplanation": "\"Dear Dr. Rao,\" / \"Dear Hiring Team,\" — polite standard opener for external or formal correspondence.",
@@ -75,7 +77,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Emails",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Hi Priya, I hope your week is going well.\" — natural opener with familiar colleagues.",
       "simpleExplanation": "\"Hi Priya, I hope your week is going well.\" — natural opener with familiar colleagues.",
@@ -100,7 +104,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Emails",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"I’m writing to confirm our agenda for Thursday’s review.\" — states why right in line one.",
       "simpleExplanation": "\"I’m writing to confirm our agenda for Thursday’s review.\" — states why right in line one.",
@@ -125,7 +131,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Emails",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Please find the revised budget attached for your review.\"",
       "simpleExplanation": "\"Please find the revised budget attached for your review.\"",
@@ -149,7 +157,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Emails",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Just circling back on my previous note whenever you have a moment—happy to clarify anything.\"",
       "simpleExplanation": "\"Just circling back on my previous note whenever you have a moment—happy to clarify anything.\"",
@@ -175,7 +185,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Emails",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"To stay on schedule for Friday’s launch, could you please share your feedback by Wednesday at 3 PM?\"",
       "simpleExplanation": "\"To stay on schedule for Friday’s launch, could you please share your feedback by Wednesday at 3 PM?\"",
@@ -201,7 +213,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Emails",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Thank you for your patience—I apologize for the delayed response.\"",
       "simpleExplanation": "\"Thank you for your patience—I apologize for the delayed response.\"",
@@ -227,7 +241,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Emails",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Sincerely,\" / \"Kind regards,\" / \"Best regards,\" followed by your name and role.",
       "simpleExplanation": "\"Sincerely,\" / \"Kind regards,\" / \"Best regards,\" followed by your name and role.",
@@ -252,7 +268,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Emails",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Include topic + action + date: \"Action Needed: Q3 Slides Review by Thu 14 May.\"",
       "simpleExplanation": "Include topic + action + date: \"Action Needed: Q3 Slides Review by Thu 14 May.\"",
@@ -277,7 +295,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Emails",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Use CC for transparency with stakeholders; BCC to protect privacy on large recipient lists.",
       "simpleExplanation": "Use CC for transparency with stakeholders; BCC to protect privacy on large recipient lists.",
@@ -303,7 +323,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Meetings",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Thanks everyone for joining on time. Our goal today is to align on…\"",
       "simpleExplanation": "\"Thanks everyone for joining on time. Our goal today is to align on…\"",
@@ -327,7 +349,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Meetings",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"We have three items on the agenda and aim to wrap up in 30 minutes.\"",
       "simpleExplanation": "\"We have three items on the agenda and aim to wrap up in 30 minutes.\"",
@@ -352,7 +376,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Meetings",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Let me share my screen—can everyone see the dashboard?\"",
       "simpleExplanation": "\"Let me share my screen—can everyone see the dashboard?\"",
@@ -378,7 +404,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Meetings",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Arjun, we haven’t heard your thoughts yet—anything you’d like to add?\"",
       "simpleExplanation": "\"Arjun, we haven’t heard your thoughts yet—anything you’d like to add?\"",
@@ -403,7 +431,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Meetings",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Great point—let’s park that for a dedicated follow-up so we finish today’s decision on time.\"",
       "simpleExplanation": "\"Great point—let’s park that for a dedicated follow-up so we finish today’s decision on time.\"",
@@ -428,7 +458,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Meetings",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Before we wrap: Maya owns the API draft by Tuesday; I’ll circulate meeting notes shortly.\"",
       "simpleExplanation": "\"Before we wrap: Maya owns the API draft by Tuesday; I’ll circulate meeting notes shortly.\"",
@@ -454,7 +486,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Meetings",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"I have a prior conflict during that slot—please share the notes, or let me know if Thursday works.\"",
       "simpleExplanation": "\"I have a prior conflict during that slot—please share the notes, or let me know if Thursday works.\"",
@@ -479,7 +513,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Meetings",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Running 5 minutes behind—please start without me and I’ll catch up quietly.\"",
       "simpleExplanation": "\"Running 5 minutes behind—please start without me and I’ll catch up quietly.\"",
@@ -506,7 +542,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Negotiations",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"We’re both aiming for a sustainable long-term partnership—let’s explore options that work for both sides.\"",
       "simpleExplanation": "\"We’re both aiming for a sustainable long-term partnership—let’s explore options that work for both sides.\"",
@@ -531,7 +569,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Negotiations",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"We could accelerate the delivery date if we narrow the initial scope to core features.\"",
       "simpleExplanation": "\"We could accelerate the delivery date if we narrow the initial scope to core features.\"",
@@ -556,7 +596,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Negotiations",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"That’s slightly above our allocated range; could we look at a phased option?\"",
       "simpleExplanation": "\"That’s slightly above our allocated range; could we look at a phased option?\"",
@@ -581,7 +623,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Negotiations",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Which constraint matters most on your end right now—timeline, budget, or customization?\"",
       "simpleExplanation": "\"Which constraint matters most on your end right now—timeline, budget, or customization?\"",
@@ -605,7 +649,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Negotiations",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Thank you for the proposal. I’d like to review this with our team and respond by Monday.\"",
       "simpleExplanation": "\"Thank you for the proposal. I’d like to review this with our team and respond by Monday.\"",
@@ -631,7 +677,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Negotiations",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Let’s confirm the agreed terms in writing so both teams stay perfectly aligned.\"",
       "simpleExplanation": "\"Let’s confirm the agreed terms in writing so both teams stay perfectly aligned.\"",
@@ -655,7 +703,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Executive Writing",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Lead immediately with the decision, recommendation, or takeaway—then provide supporting detail.",
       "simpleExplanation": "Lead immediately with the decision, recommendation, or takeaway—then provide supporting detail.",
@@ -682,7 +732,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Reporting",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Concise project health phrasing: On Track (Green), At Risk (Amber + mitigation), Blocked (Red + help needed).",
       "simpleExplanation": "Concise project health phrasing: On Track (Green), At Risk (Amber + mitigation), Blocked (Red + help needed).",
@@ -707,7 +759,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Problem Solving",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"We’ve hit a blocker affecting Friday’s release and need decision support on Option A vs B.\"",
       "simpleExplanation": "\"We’ve hit a blocker affecting Friday’s release and need decision support on Option A vs B.\"",
@@ -732,7 +786,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Diplomacy",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"I can’t take this on by Friday without delaying Project X. Would Monday work, or should we reprioritize?\"",
       "simpleExplanation": "\"I can’t take this on by Friday without delaying Project X. Would Monday work, or should we reprioritize?\"",
@@ -757,7 +813,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Diplomacy",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "State the clear fact kindly, explain the cause neutrally, and immediately propose next steps/mitigations.",
       "simpleExplanation": "State the clear fact kindly, explain the cause neutrally, and immediately propose next steps/mitigations.",
@@ -782,7 +840,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Management",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Describe the Situation, observable Behavior, and concrete Impact—avoids vague personal criticism.",
       "simpleExplanation": "Describe the Situation, observable Behavior, and concrete Impact—avoids vague personal criticism.",
@@ -807,7 +867,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Growth",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Thank you for flagging that—let me make sure I understand what to adjust next time.\"",
       "simpleExplanation": "\"Thank you for flagging that—let me make sure I understand what to adjust next time.\"",
@@ -832,7 +894,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Collaboration",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"To make sure I deliver exactly what you need, what does success look like for this task?\"",
       "simpleExplanation": "\"To make sure I deliver exactly what you need, what does success look like for this task?\"",
@@ -857,7 +921,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Collaboration",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Just confirming—I’m owning the backend endpoints, and you’re handling the UI flow?\"",
       "simpleExplanation": "\"Just confirming—I’m owning the backend endpoints, and you’re handling the UI flow?\"",
@@ -881,7 +947,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Leadership",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Specify outcome, context, deadline, authority level, and check-in milestone.",
       "simpleExplanation": "Specify outcome, context, deadline, authority level, and check-in milestone.",
@@ -905,7 +973,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Teamwork",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Huge credit to Elena for debugging the outage swiftly and keeping customers updated.\"",
       "simpleExplanation": "\"Huge credit to Elena for debugging the outage swiftly and keeping customers updated.\"",
@@ -929,7 +999,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Teamwork",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Thanks—it really was a team effort across engineering and support.\"",
       "simpleExplanation": "\"Thanks—it really was a team effort across engineering and support.\"",
@@ -954,7 +1026,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Time Management",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Ask early before the deadline passes, explain briefly, and propose a realistic new date.",
       "simpleExplanation": "Ask early before the deadline passes, explain briefly, and propose a realistic new date.",
@@ -979,7 +1053,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Presentations",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"We help [audience] solve [problem] by [solution], delivering [measurable benefit].\"",
       "simpleExplanation": "\"We help [audience] solve [problem] by [solution], delivering [measurable benefit].\"",
@@ -1004,7 +1080,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Presentations",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Open leadership decks with 3 crisp bullets: Context, Recommendation, Required Decision.",
       "simpleExplanation": "Open leadership decks with 3 crisp bullets: Context, Recommendation, Required Decision.",
@@ -1029,7 +1107,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Presentations",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "State the headline insight of a chart before reading individual numbers or axes.",
       "simpleExplanation": "State the headline insight of a chart before reading individual numbers or axes.",
@@ -1054,7 +1134,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Presentations",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Now that we’ve looked at the problem, let’s examine two practical options.\"",
       "simpleExplanation": "\"Now that we’ve looked at the problem, let’s examine two practical options.\"",
@@ -1079,7 +1161,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Career",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Share current role/study, relevant past proof, and why this next opportunity fits.",
       "simpleExplanation": "Share current role/study, relevant past proof, and why this next opportunity fits.",
@@ -1105,7 +1189,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Career",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Structure behavioral answers cleanly: Situation, Task, Action (your part), Result (outcome).",
       "simpleExplanation": "Structure behavioral answers cleanly: Situation, Task, Action (your part), Result (outcome).",
@@ -1130,7 +1216,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Career",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Pick a genuine non-fatal skill you are actively improving with concrete habits.",
       "simpleExplanation": "Pick a genuine non-fatal skill you are actively improving with concrete habits.",
@@ -1155,7 +1243,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Career",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Send a brief tailored note within 24 hours referencing one specific conversation point.",
       "simpleExplanation": "Send a brief tailored note within 24 hours referencing one specific conversation point.",
@@ -1181,7 +1271,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Workplace",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"How does the team prefer updates—async docs or quick stand-ups?\"",
       "simpleExplanation": "\"How does the team prefer updates—async docs or quick stand-ups?\"",
@@ -1207,7 +1299,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Diplomatic Phrasing",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Replace demanding \"Send ASAP\" with \"Could you share this by Thursday noon?\"",
       "simpleExplanation": "Replace demanding \"Send ASAP\" with \"Could you share this by Thursday noon?\"",
@@ -1233,7 +1327,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Diplomatic Phrasing",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Replace harsh correction with \"I noticed a different figure in the Q2 sheet—could we reconcile both?\"",
       "simpleExplanation": "Replace harsh correction with \"I noticed a different figure in the Q2 sheet—could we reconcile both?\"",
@@ -1260,7 +1356,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Diplomatic Phrasing",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Replace blame with \"Could we double-check the assumption behind step two?\"",
       "simpleExplanation": "Replace blame with \"Could we double-check the assumption behind step two?\"",
@@ -1287,7 +1385,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Diplomatic Phrasing",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Replace brush-off with \"I’m currently prioritizing A and B—should I pause one to pick this up?\"",
       "simpleExplanation": "Replace brush-off with \"I’m currently prioritizing A and B—should I pause one to pick this up?\"",
@@ -1313,7 +1413,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Clarity",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Prefer \"use\" over \"utilize,\" \"start\" over \"commence,\" \"help\" over \"facilitate,\" \"because\" over \"due to the fact that.\"",
       "simpleExplanation": "Prefer \"use\" over \"utilize,\" \"start\" over \"commence,\" \"help\" over \"facilitate,\" \"because\" over \"due to the fact that.\"",
@@ -1338,7 +1440,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Clarity",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Our team will fix the bug Friday\" is crisper than vague \"The bug will be addressed.\"",
       "simpleExplanation": "\"Our team will fix the bug Friday\" is crisper than vague \"The bug will be addressed.\"",
@@ -1364,7 +1468,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Clarity",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Spell out terms on first use when writing to clients or cross-functional teams.",
       "simpleExplanation": "Spell out terms on first use when writing to clients or cross-functional teams.",
@@ -1390,7 +1496,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Writing",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Context → Key Findings → Options & Trade-Offs → Recommendation → Next Steps.",
       "simpleExplanation": "Context → Key Findings → Options & Trade-Offs → Recommendation → Next Steps.",
@@ -1416,7 +1524,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Writing",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Understanding Client Goal → Proposed Approach → Deliverables → Timeline → Investment → Terms.",
       "simpleExplanation": "Understanding Client Goal → Proposed Approach → Deliverables → Timeline → Investment → Terms.",
@@ -1441,7 +1551,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Technical Writing",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Organize into New Features, Improvements, Fixes, and Action Needed for users.",
       "simpleExplanation": "Organize into New Features, Improvements, Fixes, and Action Needed for users.",
@@ -1466,7 +1578,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Engineering Comm",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Focus on system gaps and preventive fixes rather than naming or blaming individuals.",
       "simpleExplanation": "Focus on system gaps and preventive fixes rather than naming or blaming individuals.",
@@ -1492,7 +1606,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Technical Writing",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Present direct imperative steps, exact prerequisites, minimal reproducible examples, and expected output.",
       "simpleExplanation": "Present direct imperative steps, exact prerequisites, minimal reproducible examples, and expected output.",
@@ -1517,7 +1633,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Management",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Keep decision-makers informed of trade-offs early—no last-minute surprises.",
       "simpleExplanation": "Keep decision-makers informed of trade-offs early—no last-minute surprises.",
@@ -1542,7 +1660,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Global Teams",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Always include UTC/IST/ET explicitly (e.g., \"10:00 AM IST / 04:30 UTC\") for remote invites.",
       "simpleExplanation": "Always include UTC/IST/ET explicitly (e.g., \"10:00 AM IST / 04:30 UTC\") for remote invites.",
@@ -1567,7 +1687,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Global Teams",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Write \"14 Nov 2026\" or \"2026-11-14\" instead of ambiguous \"11/14\" vs \"14/11.\"",
       "simpleExplanation": "Write \"14 Nov 2026\" or \"2026-11-14\" instead of ambiguous \"11/14\" vs \"14/11.\"",
@@ -1592,7 +1714,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Global Teams",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Balance directness and warmth depending on regional workplace communication norms.",
       "simpleExplanation": "Balance directness and warmth depending on regional workplace communication norms.",
@@ -1617,7 +1741,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Remote Work",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Include full context, links, and desired decision in one message so teammates in other time zones don’t block.",
       "simpleExplanation": "Include full context, links, and desired decision in one message so teammates in other time zones don’t block.",
@@ -1642,7 +1768,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Remote Work",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Combine greeting and question together: \"Hi Sam! Quick question about the staging deploy…\"",
       "simpleExplanation": "Combine greeting and question together: \"Hi Sam! Quick question about the staging deploy…\"",
@@ -1668,7 +1796,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Remote Work",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Include meeting purpose, agenda bullets, prep links, and decision needed inside the invite body.",
       "simpleExplanation": "Include meeting purpose, agenda bullets, prep links, and decision needed inside the invite body.",
@@ -1693,7 +1823,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Client Comm",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"I understand how frustrating that outage was—here’s what we’re doing right now to fix it.\"",
       "simpleExplanation": "\"I understand how frustrating that outage was—here’s what we’re doing right now to fix it.\"",
@@ -1718,7 +1850,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Client Comm",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Glad that resolved it! Feel free to reopen or reply anytime if anything else comes up.\"",
       "simpleExplanation": "\"Glad that resolved it! Feel free to reopen or reply anytime if anything else comes up.\"",
@@ -1743,7 +1877,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Networking",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Great meeting you at the summit! Here’s the article on robotics I mentioned.\"",
       "simpleExplanation": "\"Great meeting you at the summit! Here’s the article on robotics I mentioned.\"",
@@ -1769,7 +1905,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Networking",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "State shared context, why you’re reaching out, and one low-pressure question—under 4 lines.",
       "simpleExplanation": "State shared context, why you’re reaching out, and one low-pressure question—under 4 lines.",
@@ -1794,7 +1932,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Career",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Respect their time: propose one focused 20-minute chat with two specific questions ready.",
       "simpleExplanation": "Respect their time: propose one focused 20-minute chat with two specific questions ready.",
@@ -1820,7 +1960,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Career",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Based on the scope of the role and market benchmarks, I was hoping to explore a range of…\"",
       "simpleExplanation": "\"Based on the scope of the role and market benchmarks, I was hoping to explore a range of…\"",
@@ -1845,7 +1987,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Career",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Express sincere gratitude, state your final working date clearly, and commit to smooth handover documentation.",
       "simpleExplanation": "Express sincere gratitude, state your final working date clearly, and commit to smooth handover documentation.",
@@ -1870,7 +2014,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Operations",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Active projects, key contacts, recurring tasks, passwords via secure vault, and open risks.",
       "simpleExplanation": "Active projects, key contacts, recurring tasks, passwords via secure vault, and open risks.",
@@ -1895,7 +2041,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Meetings",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Date, attendees, decisions made, action owners + due dates, and open questions.",
       "simpleExplanation": "Date, attendees, decisions made, action owners + due dates, and open questions.",
@@ -1920,7 +2068,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Management",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Specify Responsible, Accountable, Consulted, and Informed in cross-team updates.",
       "simpleExplanation": "Specify Responsible, Accountable, Consulted, and Informed in cross-team updates.",
@@ -1945,7 +2095,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Management",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "State likelihood, impact, early warning trigger, and fallback mitigation clearly.",
       "simpleExplanation": "State likelihood, impact, early warning trigger, and fallback mitigation clearly.",
@@ -1970,7 +2122,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Client Comm",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"We’d be happy to add that! Let’s check the timeline and cost impact before finalizing.\"",
       "simpleExplanation": "\"We’d be happy to add that! Let’s check the timeline and cost impact before finalizing.\"",
@@ -1995,7 +2149,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Finance Comm",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Friendly reminder that Invoice #104 is due on Friday. Let me know if you need another copy.\"",
       "simpleExplanation": "\"Friendly reminder that Invoice #104 is due on Friday. Let me know if you need another copy.\"",
@@ -2020,7 +2176,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "PR Comm",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Lead with who/what/when/where/why in plain verifiable facts before quoting leaders.",
       "simpleExplanation": "Lead with who/what/when/where/why in plain verifiable facts before quoting leaders.",
@@ -2045,7 +2203,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Leadership",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Highlight wins, honest misses, root causes, and revised action plans equally.",
       "simpleExplanation": "Highlight wins, honest misses, root causes, and revised action plans equally.",
@@ -2070,7 +2230,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "PR Comm",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Share verified facts promptly, state what is unknown honestly, and commit to the next update time.",
       "simpleExplanation": "Share verified facts promptly, state what is unknown honestly, and commit to the next update time.",
@@ -2095,7 +2257,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Communication",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Use descriptive link text (\"Read the safety guide\") instead of bare \"click here,\" plus clear headings.",
       "simpleExplanation": "Use descriptive link text (\"Read the safety guide\") instead of bare \"click here,\" plus clear headings.",
@@ -2120,7 +2284,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Inclusive Language",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Use \"everyone / team\" instead of \"guys,\" \"chairperson,\" \"firefighter,\" and \"server.\"",
       "simpleExplanation": "Use \"everyone / team\" instead of \"guys,\" \"chairperson,\" \"firefighter,\" and \"server.\"",
@@ -2146,7 +2312,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Writing",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Start every bullet in a list with the same grammatical form (all action verbs or all noun phrases).",
       "simpleExplanation": "Start every bullet in a list with the same grammatical form (all action verbs or all noun phrases).",
@@ -2171,7 +2339,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Clarity",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Mix short sentences (10–18 words) to keep complex business updates scannable.",
       "simpleExplanation": "Mix short sentences (10–18 words) to keep complex business updates scannable.",
@@ -2196,7 +2366,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Writing",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Open each paragraph with its main point so busy readers can skim effortlessly.",
       "simpleExplanation": "Open each paragraph with its main point so busy readers can skim effortlessly.",
@@ -2221,7 +2393,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Writing",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Use bold lead-ins, short paragraphs (3–4 lines), clear H2/H3 headers, and compact tables.",
       "simpleExplanation": "Use bold lead-ins, short paragraphs (3–4 lines), clear H2/H3 headers, and compact tables.",
@@ -2246,7 +2420,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Editing",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Always double-check recipient name spelling, dates, currencies, and attachment presence before hitting Send.",
       "simpleExplanation": "Always double-check recipient name spelling, dates, currencies, and attachment presence before hitting Send.",
@@ -2272,7 +2448,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Diplomacy",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Draft tough responses offline, wait 15 minutes, then trim defensive phrasing before sending.",
       "simpleExplanation": "Draft tough responses offline, wait 15 minutes, then trim defensive phrasing before sending.",
@@ -2298,7 +2476,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Executive Writing",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Add a 2-sentence summary atop long documents so executives grasp the conclusion in 10 seconds.",
       "simpleExplanation": "Add a 2-sentence summary atop long documents so executives grasp the conclusion in 10 seconds.",
@@ -2323,7 +2503,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Procurement",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "List exact specs, quantities, delivery location, deadline for quote, and payment terms.",
       "simpleExplanation": "List exact specs, quantities, delivery location, deadline for quote, and payment terms.",
@@ -2349,7 +2531,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Career",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Ask politely if they feel comfortable giving a *strong* reference and supply your updated résumé.",
       "simpleExplanation": "Ask politely if they feel comfortable giving a *strong* reference and supply your updated résumé.",
@@ -2374,7 +2558,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Career",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Pair each accomplishment with measurable outcomes, scope, and concrete team impact.",
       "simpleExplanation": "Pair each accomplishment with measurable outcomes, scope, and concrete team impact.",
@@ -2400,7 +2586,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Leadership",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Let each side state their goal undisturbed, then highlight shared interests first.",
       "simpleExplanation": "Let each side state their goal undisturbed, then highlight shared interests first.",
@@ -2425,7 +2613,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Presentations",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Acknowledge co-presenters and invite the next question cleanly.",
       "simpleExplanation": "Acknowledge co-presenters and invite the next question cleanly.",
@@ -2450,7 +2640,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Events",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Group duplicate audience questions into themes and keep speaker time balanced.",
       "simpleExplanation": "Group duplicate audience questions into themes and keep speaker time balanced.",
@@ -2474,7 +2666,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Reporting",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Explain *why* a metric moved and what action follows—not just \"Revenue grew 8%.\"",
       "simpleExplanation": "Explain *why* a metric moved and what action follows—not just \"Revenue grew 8%.\"",
@@ -2500,7 +2694,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Networking",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "One sentence who you help, one sentence how, one simple example, one inviting question.",
       "simpleExplanation": "One sentence who you help, one sentence how, one simple example, one inviting question.",
@@ -2526,7 +2722,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Emails",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Include return date, whether email is checked, and an alternate contact for urgent needs.",
       "simpleExplanation": "Include return date, whether email is checked, and an alternate contact for urgent needs.",
@@ -2553,7 +2751,9 @@
       "domain": "languages",
       "category": "Business English",
       "subcategory": "Emails",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Received, thank you! I’ll review and reply by Thursday.\" prevents unnecessary follow-ups.",
       "simpleExplanation": "\"Received, thank you! I’ll review and reply by Thursday.\" prevents unnecessary follow-ups.",

@@ -50,7 +50,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Indo-European (Germanic)",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "A West Germanic language written in the Latin alphabet; global lingua franca across science, aviation, software, diplomacy, and commerce.",
       "simpleExplanation": "A West Germanic language written in the Latin alphabet; global lingua franca across science, aviation, software, diplomacy, and commerce.",
@@ -76,7 +78,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Dravidian",
-      "language": "ta",
+      "language": [
+        "ta"
+      ],
       "aliases": [],
       "definition": "A classical Dravidian language with an unbroken literary tradition spanning over 2,000 years, official in Tamil Nadu, Puducherry, Sri Lanka, and Singapore.",
       "simpleExplanation": "A classical Dravidian language with an unbroken literary tradition spanning over 2,000 years, official in Tamil Nadu, Puducherry, Sri Lanka, and Singapore.",
@@ -102,7 +106,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Dravidian",
-      "language": "te",
+      "language": [
+        "te"
+      ],
       "aliases": [],
       "definition": "A South-Central Dravidian language widely spoken in Andhra Pradesh and Telangana, noted for melodious vowel-ending words.",
       "simpleExplanation": "A South-Central Dravidian language widely spoken in Andhra Pradesh and Telangana, noted for melodious vowel-ending words.",
@@ -128,7 +134,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Dravidian",
-      "language": "ml",
+      "language": [
+        "ml"
+      ],
       "aliases": [],
       "definition": "A Southern Dravidian language spoken predominantly in Kerala and Lakshadweep, closely related historically to Old Tamil.",
       "simpleExplanation": "A Southern Dravidian language spoken predominantly in Kerala and Lakshadweep, closely related historically to Old Tamil.",
@@ -154,7 +162,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Dravidian",
-      "language": "kn",
+      "language": [
+        "kn"
+      ],
       "aliases": [],
       "definition": "A classical Southern Dravidian language spoken predominantly in Karnataka with rich literary heritage.",
       "simpleExplanation": "A classical Southern Dravidian language spoken predominantly in Karnataka with rich literary heritage.",
@@ -180,7 +190,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Indo-European (Indo-Aryan)",
-      "language": "hi",
+      "language": [
+        "hi"
+      ],
       "aliases": [],
       "definition": "An Indo-Aryan language widely spoken across northern and central India, closely mutually intelligible in spoken form with Urdu.",
       "simpleExplanation": "An Indo-Aryan language widely spoken across northern and central India, closely mutually intelligible in spoken form with Urdu.",
@@ -206,7 +218,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Indo-European (Indo-Aryan)",
-      "language": "sa",
+      "language": [
+        "sa"
+      ],
       "aliases": [],
       "definition": "An ancient classical Indo-Aryan language of South Asia foundational to Vedic texts, philosophy, classical grammar (Pāṇini), and modern Indian vocabulary.",
       "simpleExplanation": "An ancient classical Indo-Aryan language of South Asia foundational to Vedic texts, philosophy, classical grammar (Pāṇini), and modern Indian vocabulary.",
@@ -231,7 +245,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Indo-European (Romance)",
-      "language": "fr",
+      "language": [
+        "fr"
+      ],
       "aliases": [],
       "definition": "A Romance language descended from Vulgar Latin, spoken across France, Canada, Belgium, Switzerland, and West/Central Africa.",
       "simpleExplanation": "A Romance language descended from Vulgar Latin, spoken across France, Canada, Belgium, Switzerland, and West/Central Africa.",
@@ -258,7 +274,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Indo-European (Germanic)",
-      "language": "de",
+      "language": [
+        "de"
+      ],
       "aliases": [],
       "definition": "A West Germanic language known for capitalized nouns, grammatical gender (3), four cases, and productive compound nouns.",
       "simpleExplanation": "A West Germanic language known for capitalized nouns, grammatical gender (3), four cases, and productive compound nouns.",
@@ -284,7 +302,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Indo-European (Romance)",
-      "language": "es",
+      "language": [
+        "es"
+      ],
       "aliases": [],
       "definition": "A widely spoken Romance language with largely phonetic spelling across Spain and most of Latin America.",
       "simpleExplanation": "A widely spoken Romance language with largely phonetic spelling across Spain and most of Latin America.",
@@ -311,7 +331,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Indo-European (Romance)",
-      "language": "pt",
+      "language": [
+        "pt"
+      ],
       "aliases": [],
       "definition": "A Romance language spoken in Portugal, Brazil, Angola, Mozambique, and other Lusophone countries.",
       "simpleExplanation": "A Romance language spoken in Portugal, Brazil, Angola, Mozambique, and other Lusophone countries.",
@@ -337,7 +359,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Indo-European (Romance)",
-      "language": "it",
+      "language": [
+        "it"
+      ],
       "aliases": [],
       "definition": "A Romance language closely reflecting Latin phonology, influential worldwide in music, architecture, and culinary terminology.",
       "simpleExplanation": "A Romance language closely reflecting Latin phonology, influential worldwide in music, architecture, and culinary terminology.",
@@ -363,7 +387,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Afroasiatic (Semitic)",
-      "language": "ar",
+      "language": [
+        "ar"
+      ],
       "aliases": [],
       "definition": "A Central Semitic macrolanguage with Modern Standard Arabic (MSA) and diverse spoken dialects across North Africa and the Middle East.",
       "simpleExplanation": "A Central Semitic macrolanguage with Modern Standard Arabic (MSA) and diverse spoken dialects across North Africa and the Middle East.",
@@ -388,7 +414,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Sino-Tibetan",
-      "language": "zh",
+      "language": [
+        "zh"
+      ],
       "aliases": [],
       "definition": "The most widely spoken tonal Sinitic language, using four primary pitch tones plus a neutral tone to distinguish word meanings.",
       "simpleExplanation": "The most widely spoken tonal Sinitic language, using four primary pitch tones plus a neutral tone to distinguish word meanings.",
@@ -414,7 +442,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Sino-Tibetan",
-      "language": "yue",
+      "language": [
+        "yue"
+      ],
       "aliases": [],
       "definition": "A major Yue Sinitic language spoken in Hong Kong, Macau, and Guangdong preserving six to nine tonal contours.",
       "simpleExplanation": "A major Yue Sinitic language spoken in Hong Kong, Macau, and Guangdong preserving six to nine tonal contours.",
@@ -437,7 +467,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Japonic",
-      "language": "ja",
+      "language": [
+        "ja"
+      ],
       "aliases": [],
       "definition": "An agglutinative pitch-accent language spoken in Japan using three integrated writing systems.",
       "simpleExplanation": "An agglutinative pitch-accent language spoken in Japan using three integrated writing systems.",
@@ -462,7 +494,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Koreanic",
-      "language": "ko",
+      "language": [
+        "ko"
+      ],
       "aliases": [],
       "definition": "An agglutinative language spoken across the Korean Peninsula featuring rich speech-level honorifics.",
       "simpleExplanation": "An agglutinative language spoken across the Korean Peninsula featuring rich speech-level honorifics.",
@@ -487,7 +521,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Indo-European (Slavic)",
-      "language": "ru",
+      "language": [
+        "ru"
+      ],
       "aliases": [],
       "definition": "An East Slavic language featuring six grammatical cases and palatalized (\"soft\") vs hard consonant pairs.",
       "simpleExplanation": "An East Slavic language featuring six grammatical cases and palatalized (\"soft\") vs hard consonant pairs.",
@@ -512,7 +548,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Indo-European (Indo-Aryan)",
-      "language": "bn",
+      "language": [
+        "bn"
+      ],
       "aliases": [],
       "definition": "An Eastern Indo-Aryan language spoken widely in Bangladesh and West Bengal, India.",
       "simpleExplanation": "An Eastern Indo-Aryan language spoken widely in Bangladesh and West Bengal, India.",
@@ -535,7 +573,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Indo-European (Indo-Aryan)",
-      "language": "mr",
+      "language": [
+        "mr"
+      ],
       "aliases": [],
       "definition": "A Southern Indo-Aryan language spoken predominantly in Maharashtra, India.",
       "simpleExplanation": "A Southern Indo-Aryan language spoken predominantly in Maharashtra, India.",
@@ -558,7 +598,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Indo-European (Indo-Aryan)",
-      "language": "gu",
+      "language": [
+        "gu"
+      ],
       "aliases": [],
       "definition": "An Indo-Aryan language spoken in Gujarat, India, written in a distinct top-bar-less Indic script.",
       "simpleExplanation": "An Indo-Aryan language spoken in Gujarat, India, written in a distinct top-bar-less Indic script.",
@@ -581,7 +623,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Indo-European (Indo-Aryan)",
-      "language": "pa",
+      "language": [
+        "pa"
+      ],
       "aliases": [],
       "definition": "An Indo-Aryan tonal language spoken across Punjab in India and Pakistan.",
       "simpleExplanation": "An Indo-Aryan tonal language spoken across Punjab in India and Pakistan.",
@@ -604,7 +648,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Indo-European (Indo-Aryan)",
-      "language": "or",
+      "language": [
+        "or"
+      ],
       "aliases": [],
       "definition": "A classical Eastern Indo-Aryan language of Odisha, India, written with distinctively rounded glyphs.",
       "simpleExplanation": "A classical Eastern Indo-Aryan language of Odisha, India, written with distinctively rounded glyphs.",
@@ -627,7 +673,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Indo-European (Indo-Aryan)",
-      "language": "as",
+      "language": [
+        "as"
+      ],
       "aliases": [],
       "definition": "The easternmost Indo-Aryan language spoken primarily in Assam, India.",
       "simpleExplanation": "The easternmost Indo-Aryan language spoken primarily in Assam, India.",
@@ -650,7 +698,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Indo-European (Indo-Aryan)",
-      "language": "ur",
+      "language": [
+        "ur"
+      ],
       "aliases": [],
       "definition": "An Indo-Aryan language sharing core grammar with Hindi while drawing elevated vocabulary from Persian and Arabic.",
       "simpleExplanation": "An Indo-Aryan language sharing core grammar with Hindi while drawing elevated vocabulary from Persian and Arabic.",
@@ -673,7 +723,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Indo-European (Indo-Aryan)",
-      "language": "ne",
+      "language": [
+        "ne"
+      ],
       "aliases": [],
       "definition": "The official national language of Nepal and also spoken in parts of Sikkim and West Bengal.",
       "simpleExplanation": "The official national language of Nepal and also spoken in parts of Sikkim and West Bengal.",
@@ -696,7 +748,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Indo-European (Indo-Aryan)",
-      "language": "si",
+      "language": [
+        "si"
+      ],
       "aliases": [],
       "definition": "An Indo-Aryan language spoken predominantly in Sri Lanka.",
       "simpleExplanation": "An Indo-Aryan language spoken predominantly in Sri Lanka.",
@@ -719,7 +773,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Indo-European (Hellenic)",
-      "language": "el",
+      "language": [
+        "el"
+      ],
       "aliases": [],
       "definition": "An independent branch of Indo-European with the longest documented history of any living European language.",
       "simpleExplanation": "An independent branch of Indo-European with the longest documented history of any living European language.",
@@ -742,7 +798,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Indo-European (Italic)",
-      "language": "la",
+      "language": [
+        "la"
+      ],
       "aliases": [],
       "definition": "Classical language of ancient Rome, ancestor of the Romance languages and root of much scientific terminology.",
       "simpleExplanation": "Classical language of ancient Rome, ancestor of the Romance languages and root of much scientific terminology.",
@@ -767,7 +825,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Afroasiatic (Semitic)",
-      "language": "he",
+      "language": [
+        "he"
+      ],
       "aliases": [],
       "definition": "A Northwest Semitic language historically preserved as a liturgical language and revived as a spoken national language.",
       "simpleExplanation": "A Northwest Semitic language historically preserved as a liturgical language and revived as a spoken national language.",
@@ -790,7 +850,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Indo-European (Iranian)",
-      "language": "fa",
+      "language": [
+        "fa"
+      ],
       "aliases": [],
       "definition": "An Iranian language spoken in Iran, Afghanistan (Dari), and Tajikistan (Tajik)—NOT an Arabic dialect.",
       "simpleExplanation": "An Iranian language spoken in Iran, Afghanistan (Dari), and Tajikistan (Tajik)—NOT an Arabic dialect.",
@@ -814,7 +876,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Turkic",
-      "language": "tr",
+      "language": [
+        "tr"
+      ],
       "aliases": [],
       "definition": "An agglutinative language featuring strict vowel harmony and suffix chains, spoken in Türkiye.",
       "simpleExplanation": "An agglutinative language featuring strict vowel harmony and suffix chains, spoken in Türkiye.",
@@ -838,7 +902,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Niger-Congo (Bantu)",
-      "language": "sw",
+      "language": [
+        "sw"
+      ],
       "aliases": [],
       "definition": "A major Bantu lingua franca across East Africa with noun classes and historical Arabic/English loanwords.",
       "simpleExplanation": "A major Bantu lingua franca across East Africa with noun classes and historical Arabic/English loanwords.",
@@ -862,7 +928,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Afroasiatic (Chadic)",
-      "language": "ha",
+      "language": [
+        "ha"
+      ],
       "aliases": [],
       "definition": "One of the most widely spoken languages of West Africa, especially in Nigeria and Niger.",
       "simpleExplanation": "One of the most widely spoken languages of West Africa, especially in Nigeria and Niger.",
@@ -885,7 +953,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Niger-Congo",
-      "language": "yo",
+      "language": [
+        "yo"
+      ],
       "aliases": [],
       "definition": "A tonal West African language spoken primarily in Nigeria, Benin, and Togo.",
       "simpleExplanation": "A tonal West African language spoken primarily in Nigeria, Benin, and Togo.",
@@ -909,7 +979,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Afroasiatic (Semitic)",
-      "language": "am",
+      "language": [
+        "am"
+      ],
       "aliases": [],
       "definition": "The federal working language of Ethiopia, written in the Geʽez abugida.",
       "simpleExplanation": "The federal working language of Ethiopia, written in the Geʽez abugida.",
@@ -932,7 +1004,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Austroasiatic",
-      "language": "vi",
+      "language": [
+        "vi"
+      ],
       "aliases": [],
       "definition": "A tonal Austroasiatic language written today in the Latin-based Quốc ngữ alphabet with tone marks.",
       "simpleExplanation": "A tonal Austroasiatic language written today in the Latin-based Quốc ngữ alphabet with tone marks.",
@@ -958,7 +1032,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Kra-Dai",
-      "language": "th",
+      "language": [
+        "th"
+      ],
       "aliases": [],
       "definition": "A tonal language of Thailand written without spaces between words using a Brahmic-derived abugida.",
       "simpleExplanation": "A tonal language of Thailand written without spaces between words using a Brahmic-derived abugida.",
@@ -981,7 +1057,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Austronesian",
-      "language": "id",
+      "language": [
+        "id"
+      ],
       "aliases": [],
       "definition": "Standardized Malay serving as the national lingua franca of Indonesia with straightforward non-tonal phonology.",
       "simpleExplanation": "Standardized Malay serving as the national lingua franca of Indonesia with straightforward non-tonal phonology.",
@@ -1006,7 +1084,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Austronesian",
-      "language": "ms",
+      "language": [
+        "ms"
+      ],
       "aliases": [],
       "definition": "An Austronesian language spoken in Malaysia, Brunei, Singapore, and Indonesia.",
       "simpleExplanation": "An Austronesian language spoken in Malaysia, Brunei, Singapore, and Indonesia.",
@@ -1031,7 +1111,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Austronesian",
-      "language": "tl",
+      "language": [
+        "tl"
+      ],
       "aliases": [],
       "definition": "Austronesian language serving as the national language of the Philippines.",
       "simpleExplanation": "Austronesian language serving as the national language of the Philippines.",
@@ -1055,7 +1137,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Sino-Tibetan",
-      "language": "my",
+      "language": [
+        "my"
+      ],
       "aliases": [],
       "definition": "The official language of Myanmar, using a circular Brahmic-derived script.",
       "simpleExplanation": "The official language of Myanmar, using a circular Brahmic-derived script.",
@@ -1078,7 +1162,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Austroasiatic",
-      "language": "km",
+      "language": [
+        "km"
+      ],
       "aliases": [],
       "definition": "The official non-tonal language of Cambodia using one of the world’s largest alphabet inventories.",
       "simpleExplanation": "The official non-tonal language of Cambodia using one of the world’s largest alphabet inventories.",
@@ -1101,7 +1187,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Sino-Tibetan",
-      "language": "bo",
+      "language": [
+        "bo"
+      ],
       "aliases": [],
       "definition": "A Tibeto-Burman language group spoken across the Tibetan Plateau.",
       "simpleExplanation": "A Tibeto-Burman language group spoken across the Tibetan Plateau.",
@@ -1124,7 +1212,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Indo-European (Germanic)",
-      "language": "nl",
+      "language": [
+        "nl"
+      ],
       "aliases": [],
       "definition": "A West Germanic language spoken in the Netherlands, Belgium (Flemish), and Suriname.",
       "simpleExplanation": "A West Germanic language spoken in the Netherlands, Belgium (Flemish), and Suriname.",
@@ -1148,7 +1238,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Indo-European (Germanic)",
-      "language": "sv",
+      "language": [
+        "sv"
+      ],
       "aliases": [],
       "definition": "A North Germanic language spoken in Sweden and parts of Finland with pitch-accent contrasts.",
       "simpleExplanation": "A North Germanic language spoken in Sweden and parts of Finland with pitch-accent contrasts.",
@@ -1172,7 +1264,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Indo-European (Germanic)",
-      "language": "no",
+      "language": [
+        "no"
+      ],
       "aliases": [],
       "definition": "A North Germanic language with two official written standards: Bokmål and Nynorsk.",
       "simpleExplanation": "A North Germanic language with two official written standards: Bokmål and Nynorsk.",
@@ -1196,7 +1290,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Indo-European (Germanic)",
-      "language": "da",
+      "language": [
+        "da"
+      ],
       "aliases": [],
       "definition": "A North Germanic language spoken in Denmark featuring the glottal stød sound.",
       "simpleExplanation": "A North Germanic language spoken in Denmark featuring the glottal stød sound.",
@@ -1220,7 +1316,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Uralic",
-      "language": "fi",
+      "language": [
+        "fi"
+      ],
       "aliases": [],
       "definition": "A Finno-Ugric language (NOT Indo-European) known for vowel harmony and ~15 grammatical cases.",
       "simpleExplanation": "A Finno-Ugric language (NOT Indo-European) known for vowel harmony and ~15 grammatical cases.",
@@ -1244,7 +1342,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Uralic",
-      "language": "hu",
+      "language": [
+        "hu"
+      ],
       "aliases": [],
       "definition": "An agglutinative Uralic language spoken in Hungary with rich suffixation and vowel harmony.",
       "simpleExplanation": "An agglutinative Uralic language spoken in Hungary with rich suffixation and vowel harmony.",
@@ -1268,7 +1368,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Indo-European (Slavic)",
-      "language": "pl",
+      "language": [
+        "pl"
+      ],
       "aliases": [],
       "definition": "A West Slavic language with seven grammatical cases and rich consonant clusters.",
       "simpleExplanation": "A West Slavic language with seven grammatical cases and rich consonant clusters.",
@@ -1292,7 +1394,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Indo-European (Slavic)",
-      "language": "cs",
+      "language": [
+        "cs"
+      ],
       "aliases": [],
       "definition": "A West Slavic language spoken in Czechia featuring the ř fricative trill.",
       "simpleExplanation": "A West Slavic language spoken in Czechia featuring the ř fricative trill.",
@@ -1316,7 +1420,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Indo-European (Slavic)",
-      "language": "uk",
+      "language": [
+        "uk"
+      ],
       "aliases": [],
       "definition": "An East Slavic language distinct from Russian written in its own Cyrillic variant.",
       "simpleExplanation": "An East Slavic language distinct from Russian written in its own Cyrillic variant.",
@@ -1339,7 +1445,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Indo-European (Romance)",
-      "language": "ro",
+      "language": [
+        "ro"
+      ],
       "aliases": [],
       "definition": "An Eastern Romance language retaining Latin grammatical cases and postposed definite articles.",
       "simpleExplanation": "An Eastern Romance language retaining Latin grammatical cases and postposed definite articles.",
@@ -1363,7 +1471,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Indo-European (Romance)",
-      "language": "ca",
+      "language": [
+        "ca"
+      ],
       "aliases": [],
       "definition": "A Romance language spoken in Catalonia, Valencia, Andorra, and the Balearic Islands.",
       "simpleExplanation": "A Romance language spoken in Catalonia, Valencia, Andorra, and the Balearic Islands.",
@@ -1387,7 +1497,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Indo-European (Celtic)",
-      "language": "ga",
+      "language": [
+        "ga"
+      ],
       "aliases": [],
       "definition": "A Goidelic Celtic language with VSO word order and initial consonant mutations.",
       "simpleExplanation": "A Goidelic Celtic language with VSO word order and initial consonant mutations.",
@@ -1411,7 +1523,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Indo-European (Celtic)",
-      "language": "cy",
+      "language": [
+        "cy"
+      ],
       "aliases": [],
       "definition": "A Brittonic Celtic language spoken in Wales known for consonant mutations and digraphs like ll.",
       "simpleExplanation": "A Brittonic Celtic language spoken in Wales known for consonant mutations and digraphs like ll.",
@@ -1435,7 +1549,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Language Isolate",
-      "language": "eu",
+      "language": [
+        "eu"
+      ],
       "aliases": [],
       "definition": "A famous European language isolate with no proven genetic link to Indo-European or any other family.",
       "simpleExplanation": "A famous European language isolate with no proven genetic link to Indo-European or any other family.",
@@ -1459,7 +1575,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Kartvelian",
-      "language": "ka",
+      "language": [
+        "ka"
+      ],
       "aliases": [],
       "definition": "Official language of Georgia using its own unique unicameral Mkhedruli alphabet.",
       "simpleExplanation": "Official language of Georgia using its own unique unicameral Mkhedruli alphabet.",
@@ -1482,7 +1600,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Indo-European",
-      "language": "hy",
+      "language": [
+        "hy"
+      ],
       "aliases": [],
       "definition": "An independent branch of Indo-European written in the unique alphabet created by Mesrop Mashtots (405 CE).",
       "simpleExplanation": "An independent branch of Indo-European written in the unique alphabet created by Mesrop Mashtots (405 CE).",
@@ -1505,7 +1625,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Mongolic",
-      "language": "mn",
+      "language": [
+        "mn"
+      ],
       "aliases": [],
       "definition": "Official language of Mongolia using Cyrillic officially and preserving traditional vertical script.",
       "simpleExplanation": "Official language of Mongolia using Cyrillic officially and preserving traditional vertical script.",
@@ -1528,7 +1650,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Turkic",
-      "language": "kk",
+      "language": [
+        "kk"
+      ],
       "aliases": [],
       "definition": "A Kipchak Turkic language spoken across Kazakhstan and neighboring regions.",
       "simpleExplanation": "A Kipchak Turkic language spoken across Kazakhstan and neighboring regions.",
@@ -1551,7 +1675,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Turkic",
-      "language": "uz",
+      "language": [
+        "uz"
+      ],
       "aliases": [],
       "definition": "A Karluk Turkic language spoken in Uzbekistan.",
       "simpleExplanation": "A Karluk Turkic language spoken in Uzbekistan.",
@@ -1575,7 +1701,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Indo-European (Dardic)",
-      "language": "ks",
+      "language": [
+        "ks"
+      ],
       "aliases": [],
       "definition": "A Dardic Indo-Aryan language with rare V2 word order in South Asia.",
       "simpleExplanation": "A Dardic Indo-Aryan language with rare V2 word order in South Asia.",
@@ -1598,7 +1726,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Indo-European (Indo-Aryan)",
-      "language": "kok",
+      "language": [
+        "kok"
+      ],
       "aliases": [],
       "definition": "An Indo-Aryan language spoken along India’s western Konkan coast.",
       "simpleExplanation": "An Indo-Aryan language spoken along India’s western Konkan coast.",
@@ -1621,7 +1751,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Dravidian",
-      "language": "tcy",
+      "language": [
+        "tcy"
+      ],
       "aliases": [],
       "definition": "A Dravidian language spoken in coastal Karnataka and northern Kerala.",
       "simpleExplanation": "A Dravidian language spoken in coastal Karnataka and northern Kerala.",
@@ -1644,7 +1776,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Austroasiatic (Munda)",
-      "language": "sat",
+      "language": [
+        "sat"
+      ],
       "aliases": [],
       "definition": "A major Munda language of eastern India written in the Ol Chiki alphabet created in 1925.",
       "simpleExplanation": "A major Munda language of eastern India written in the Ol Chiki alphabet created in 1925.",
@@ -1667,7 +1801,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Indo-European (Indo-Aryan)",
-      "language": "mai",
+      "language": [
+        "mai"
+      ],
       "aliases": [],
       "definition": "An Indo-Aryan language spoken in Bihar, India, and eastern Nepal.",
       "simpleExplanation": "An Indo-Aryan language spoken in Bihar, India, and eastern Nepal.",
@@ -1690,7 +1826,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Constructed Language",
-      "language": "eo",
+      "language": [
+        "eo"
+      ],
       "aliases": [],
       "definition": "The most widely spoken constructed international auxiliary language, created by L. L. Zamenhof in 1887.",
       "simpleExplanation": "The most widely spoken constructed international auxiliary language, created by L. L. Zamenhof in 1887.",
@@ -1713,7 +1851,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Visual-Spatial Sign Language",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "The natural visual-spatial language used by Deaf communities across India, with its own grammar distinct from spoken languages.",
       "simpleExplanation": "The natural visual-spatial language used by Deaf communities across India, with its own grammar distinct from spoken languages.",
@@ -1739,7 +1879,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Visual-Spatial Sign Language",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "A complete natural sign language used in the US and much of Canada, historically related to French Sign Language.",
       "simpleExplanation": "A complete natural sign language used in the US and much of Canada, historically related to French Sign Language.",
@@ -1765,7 +1907,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Visual-Spatial Sign Language",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "The distinct sign language of Deaf communities in the UK—mutually unintelligible with ASL despite shared spoken English.",
       "simpleExplanation": "The distinct sign language of Deaf communities in the UK—mutually unintelligible with ASL despite shared spoken English.",
@@ -1791,7 +1935,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Language Families",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "The world’s largest language family by speakers, spanning English, Spanish, French, German, Russian, Hindi, Sanskrit, Bengali, and Persian.",
       "simpleExplanation": "The world’s largest language family by speakers, spanning English, Spanish, French, German, Russian, Hindi, Sanskrit, Bengali, and Persian.",
@@ -1817,7 +1963,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Language Families",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "An ancient South Asian family encompassing Tamil, Telugu, Kannada, Malayalam, Tulu, and Gondi—distinct from Indo-Aryan.",
       "simpleExplanation": "An ancient South Asian family encompassing Tamil, Telugu, Kannada, Malayalam, Tulu, and Gondi—distinct from Indo-Aryan.",
@@ -1842,7 +1990,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Language Families",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Second-largest family by speakers including Mandarin, Cantonese, Tibetan, and Burmese.",
       "simpleExplanation": "Second-largest family by speakers including Mandarin, Cantonese, Tibetan, and Burmese.",
@@ -1868,7 +2018,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Language Families",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "A major family spanning Arabic, Hebrew, Amharic, Hausa, and Somali across North Africa and the Middle East.",
       "simpleExplanation": "A major family spanning Arabic, Hebrew, Amharic, Hausa, and Somali across North Africa and the Middle East.",
@@ -1893,7 +2045,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Language Families",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "A maritime family spreading from Madagascar across Malay/Indonesian and Tagalog to Polynesia (Hawaiian, Māori).",
       "simpleExplanation": "A maritime family spreading from Madagascar across Malay/Indonesian and Tagalog to Polynesia (Hawaiian, Māori).",
@@ -1918,7 +2072,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Language Families",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "The largest family by number of individual languages, including Swahili, Yoruba, Igbo, and Zulu.",
       "simpleExplanation": "The largest family by number of individual languages, including Swahili, Yoruba, Igbo, and Zulu.",
@@ -1944,7 +2100,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Language Families",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "A family across Southeast Asia and eastern India including Vietnamese, Khmer, and Santali.",
       "simpleExplanation": "A family across Southeast Asia and eastern India including Vietnamese, Khmer, and Santali.",
@@ -1969,7 +2127,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Language Families",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Agglutinative vowel-harmony languages including Turkish, Azerbaijani, Kazakh, and Uzbek.",
       "simpleExplanation": "Agglutinative vowel-harmony languages including Turkish, Azerbaijani, Kazakh, and Uzbek.",
@@ -1994,7 +2154,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Language Families",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Includes Finnish, Estonian, and Hungarian—historically distinct from surrounding Indo-European neighbors.",
       "simpleExplanation": "Includes Finnish, Estonian, and Hungarian—historically distinct from surrounding Indo-European neighbors.",
@@ -2019,7 +2181,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Writing Systems",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [
         "devanagari script"
       ],
@@ -2046,7 +2210,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Writing Systems",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "The world’s most widely adopted alphabetic script—used for English, Spanish, French, German, Vietnamese, Swahili, and Turkish.",
       "simpleExplanation": "The world’s most widely adopted alphabetic script—used for English, Spanish, French, German, Vietnamese, Swahili, and Turkish.",
@@ -2071,7 +2237,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Writing Systems",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "An alphabetic writing system derived from Greek used for Russian, Ukrainian, Bulgarian, Serbian, and Mongolian.",
       "simpleExplanation": "An alphabetic writing system derived from Greek used for Russian, Ukrainian, Bulgarian, Serbian, and Mongolian.",
@@ -2095,7 +2263,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Writing Systems",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "A right-to-left cursive abjad used for Arabic, Persian, Urdu, and Pashto—remember scripts are shared across unrelated languages.",
       "simpleExplanation": "A right-to-left cursive abjad used for Arabic, Persian, Urdu, and Pashto—remember scripts are shared across unrelated languages.",
@@ -2120,7 +2290,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Script Types",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "A writing system where consonant symbols carry an inherent vowel changed by diacritic marks (e.g., Tamil, Devanagari, Telugu, Thai, Ethiopic).",
       "simpleExplanation": "A writing system where consonant symbols carry an inherent vowel changed by diacritic marks (e.g., Tamil, Devanagari, Telugu, Thai, Ethiopic).",
@@ -2144,7 +2316,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Script Types",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "A consonantal writing system where short vowels are often omitted in everyday text (e.g., Arabic, Hebrew).",
       "simpleExplanation": "A consonantal writing system where short vowels are often omitted in everyday text (e.g., Arabic, Hebrew).",
@@ -2167,7 +2341,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Script Types",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "A writing system where each character represents a whole syllable (e.g., Japanese Hiragana & Katakana, Cherokee).",
       "simpleExplanation": "A writing system where each character represents a whole syllable (e.g., Japanese Hiragana & Katakana, Cherokee).",
@@ -2190,7 +2366,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Script Types",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "A writing system where characters represent whole morphemes or words rather than single sounds (e.g., Chinese Hanzi, Japanese Kanji).",
       "simpleExplanation": "A writing system where characters represent whole morphemes or words rather than single sounds (e.g., Chinese Hanzi, Japanese Kanji).",
@@ -2214,7 +2392,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Script Types",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "A writing system whose letter shapes visually mimic the mouth/tongue positions used to articulate sounds—exemplified by Korean Hangul.",
       "simpleExplanation": "A writing system whose letter shapes visually mimic the mouth/tongue positions used to articulate sounds—exemplified by Korean Hangul.",
@@ -2239,7 +2419,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Historical Scripts",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Ancient South Asian ancestor script from which modern Indic scripts (Tamil, Devanagari, Telugu, Malayalam, Kannada, Thai) evolved.",
       "simpleExplanation": "Ancient South Asian ancestor script from which modern Indic scripts (Tamil, Devanagari, Telugu, Malayalam, Kannada, Thai) evolved.",
@@ -2263,7 +2445,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Historical Scripts",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Historic South Indian script used primarily in Tamil Nadu to write Sanskrit texts alongside Tamil.",
       "simpleExplanation": "Historic South Indian script used primarily in Tamil Nadu to write Sanskrit texts alongside Tamil.",
@@ -2287,7 +2471,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Core Distinctions",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [
         "difference between transliteration and translation"
       ],
@@ -2314,7 +2500,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Writing Systems",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Transliterating non-Latin scripts into the Latin alphabet (e.g., Pinyin for Mandarin, Romaji for Japanese, IAST for Sanskrit).",
       "simpleExplanation": "Transliterating non-Latin scripts into the Latin alphabet (e.g., Pinyin for Mandarin, Romaji for Japanese, IAST for Sanskrit).",
@@ -2337,7 +2525,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Romanization Systems",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Standard official Romanization system for Mandarin Chinese using tone marks (mā, má, mǎ, mà).",
       "simpleExplanation": "Standard official Romanization system for Mandarin Chinese using tone marks (mā, má, mǎ, mà).",
@@ -2361,7 +2551,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Romanization Systems",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Representation of Japanese speech using the Latin alphabet (most commonly Hepburn Romanization).",
       "simpleExplanation": "Representation of Japanese speech using the Latin alphabet (most commonly Hepburn Romanization).",
@@ -2384,7 +2576,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Sociolinguistics",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "An official language is used by governments, courts, and administration; a national language holds cultural/symbolic identity—countries like India have official languages without a single national language.",
       "simpleExplanation": "An official language is used by governments, courts, and administration; a national language holds cultural/symbolic identity—countries like India have official languages without a single national language.",
@@ -2411,7 +2605,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Language Diversity",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "A language at risk of falling out of daily use as fewer children learn it natively.",
       "simpleExplanation": "A language at risk of falling out of daily use as fewer children learn it natively.",
@@ -2435,7 +2631,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Language Classification",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "A natural language with no proven genealogical relatives inside any larger family (e.g., Basque, Korean/Koreanic as tiny family).",
       "simpleExplanation": "A natural language with no proven genealogical relatives inside any larger family (e.g., Basque, Korean/Koreanic as tiny family).",
@@ -2459,7 +2657,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Sociolinguistics",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "A situation where one community uses a formal \"High\" variety (writing, news) alongside a distinct everyday \"Low\" spoken variety (seen in Tamil, Arabic, and Swiss German).",
       "simpleExplanation": "A situation where one community uses a formal \"High\" variety (writing, news) alongside a distinct everyday \"Low\" spoken variety (seen in Tamil, Arabic, and Swiss German).",
@@ -2482,7 +2682,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Sociolinguistics",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "A shared bridge language used by speakers with different native tongues to communicate (e.g., English, Swahili, historically Latin).",
       "simpleExplanation": "A shared bridge language used by speakers with different native tongues to communicate (e.g., English, Swahili, historically Latin).",
@@ -2506,7 +2708,9 @@
       "domain": "languages",
       "category": "World Languages",
       "subcategory": "Contact Languages",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "A pidgin is a simplified contact language with no native speakers; a creole develops when children grow up learning that contact variety as a full native language.",
       "simpleExplanation": "A pidgin is a simplified contact language with no native speakers; a creole develops when children grow up learning that contact variety as a full native language.",

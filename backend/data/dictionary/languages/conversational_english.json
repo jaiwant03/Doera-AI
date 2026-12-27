@@ -50,7 +50,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Greetings",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Good morning! How is your day starting off?\" — natural friendly opener for colleagues or neighbors.",
       "simpleExplanation": "\"Good morning! How is your day starting off?\" — natural friendly opener for colleagues or neighbors.",
@@ -75,7 +77,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Greetings",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Hey, good to see you! How have you been?\" — relaxed opener with friends.",
       "simpleExplanation": "\"Hey, good to see you! How have you been?\" — relaxed opener with friends.",
@@ -99,7 +103,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Introductions",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Hi, I’m [Name]. Lovely to meet you!\" — polite neutral first introduction.",
       "simpleExplanation": "\"Hi, I’m [Name]. Lovely to meet you!\" — polite neutral first introduction.",
@@ -124,7 +130,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Introductions",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Nice to meet you too! What brings you here today?\" — opens conversation smoothly.",
       "simpleExplanation": "\"Nice to meet you too! What brings you here today?\" — opens conversation smoothly.",
@@ -150,7 +158,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Small Talk",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"It’s unusually cool today, isn’t it?\" — universally safe icebreaker with acquaintances.",
       "simpleExplanation": "\"It’s unusually cool today, isn’t it?\" — universally safe icebreaker with acquaintances.",
@@ -175,7 +185,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Small Talk",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"How was your weekend? Did you get a chance to rest?\" — warm Monday starter.",
       "simpleExplanation": "\"How was your weekend? Did you get a chance to rest?\" — warm Monday starter.",
@@ -200,7 +212,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Small Talk",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Any fun plans for the evening?\" — casual friendly close to a short chat.",
       "simpleExplanation": "\"Any fun plans for the evening?\" — casual friendly close to a short chat.",
@@ -225,7 +239,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Everyday Replies",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Doing well, thanks! How about you?\" — brief, polite, reciprocal answer.",
       "simpleExplanation": "\"Doing well, thanks! How about you?\" — brief, polite, reciprocal answer.",
@@ -253,7 +269,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Listening Skills",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Short prompts like \"Mm-hmm,\" \"That makes sense,\" and \"I see what you mean\" show you are genuinely following.",
       "simpleExplanation": "Short prompts like \"Mm-hmm,\" \"That makes sense,\" and \"I see what you mean\" show you are genuinely following.",
@@ -279,7 +297,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Listening Skills",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"So if I understand you right, you’re saying…\" — prevents misunderstandings cleanly.",
       "simpleExplanation": "\"So if I understand you right, you’re saying…\" — prevents misunderstandings cleanly.",
@@ -304,7 +324,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Clarification",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Sorry, I didn’t quite catch that—could you say it one more time?\" — polite everyday phrasing.",
       "simpleExplanation": "\"Sorry, I didn’t quite catch that—could you say it one more time?\" — polite everyday phrasing.",
@@ -330,7 +352,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Clarification",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Could you slow down just a little? I want to make sure I follow everything.\"",
       "simpleExplanation": "\"Could you slow down just a little? I want to make sure I follow everything.\"",
@@ -356,7 +380,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Clarification",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"How do you spell that, please?\" — useful for names, addresses, and technical terms.",
       "simpleExplanation": "\"How do you spell that, please?\" — useful for names, addresses, and technical terms.",
@@ -381,7 +407,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Fluency",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"That’s a great question—let me think for a second.\" — beats awkward filler sounds.",
       "simpleExplanation": "\"That’s a great question—let me think for a second.\" — beats awkward filler sounds.",
@@ -406,7 +434,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Opinions",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Exactly! I couldn’t agree more.\" — clear warm agreement.",
       "simpleExplanation": "\"Exactly! I couldn’t agree more.\" — clear warm agreement.",
@@ -430,7 +460,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Opinions",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"I see your point, though I also wonder about…\" — balanced diplomatic pivot.",
       "simpleExplanation": "\"I see your point, though I also wonder about…\" — balanced diplomatic pivot.",
@@ -454,7 +486,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Opinions",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"I hear you, and I look at it a bit differently…\" — respects the speaker while sharing your view.",
       "simpleExplanation": "\"I hear you, and I look at it a bit differently…\" — respects the speaker while sharing your view.",
@@ -478,7 +512,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Opinions",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"From my perspective…\" or \"The way I see it…\" — invites dialogue instead of sounding rigid.",
       "simpleExplanation": "\"From my perspective…\" or \"The way I see it…\" — invites dialogue instead of sounding rigid.",
@@ -504,7 +540,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Opinions",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"What do you think?\" or \"How does that sound to you?\" — keeps conversation two-way.",
       "simpleExplanation": "\"What do you think?\" or \"How does that sound to you?\" — keeps conversation two-way.",
@@ -529,7 +567,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Social Warmth",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"You explained that so clearly!\" — specific praise lands better than generic \"nice.\"",
       "simpleExplanation": "\"You explained that so clearly!\" — specific praise lands better than generic \"nice.\"",
@@ -554,7 +594,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Social Warmth",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Thank you—that’s really kind of you to say!\" — gracious without deflecting awkwardly.",
       "simpleExplanation": "\"Thank you—that’s really kind of you to say!\" — gracious without deflecting awkwardly.",
@@ -578,7 +620,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Politeness",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Thanks for taking the time to walk me through that.\" — names the exact help.",
       "simpleExplanation": "\"Thanks for taking the time to walk me through that.\" — names the exact help.",
@@ -603,7 +647,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Politeness",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Happy to help!\", \"My pleasure!\", \"Anytime!\", or \"No problem at all.\"",
       "simpleExplanation": "\"Happy to help!\", \"My pleasure!\", \"Anytime!\", or \"No problem at all.\"",
@@ -630,7 +676,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Politeness",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Sorry about the delay—thanks for your patience!\" — owns the issue without over-explaining.",
       "simpleExplanation": "\"Sorry about the delay—thanks for your patience!\" — owns the issue without over-explaining.",
@@ -655,7 +703,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Politeness",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"No worries at all—these things happen.\" — restores comfort quickly.",
       "simpleExplanation": "\"No worries at all—these things happen.\" — restores comfort quickly.",
@@ -681,7 +731,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Turn-Taking",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Excuse me—could I jump in for a quick second?\" — polite interruption.",
       "simpleExplanation": "\"Excuse me—could I jump in for a quick second?\" — polite interruption.",
@@ -706,7 +758,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Turn-Taking",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Just to finish that quick thought…\" — calm way to avoid being talked over.",
       "simpleExplanation": "\"Just to finish that quick thought…\" — calm way to avoid being talked over.",
@@ -732,7 +786,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Turn-Taking",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Anyway, enough about me—what’s new with you?\" — natural conversational balance.",
       "simpleExplanation": "\"Anyway, enough about me—what’s new with you?\" — natural conversational balance.",
@@ -757,7 +813,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Flow",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Speaking of which, that reminds me…\" — bridges naturally to a related subject.",
       "simpleExplanation": "\"Speaking of which, that reminds me…\" — bridges naturally to a related subject.",
@@ -782,7 +840,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Flow",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Going back to what you mentioned earlier…\" — keeps multi-topic chats organized.",
       "simpleExplanation": "\"Going back to what you mentioned earlier…\" — keeps multi-topic chats organized.",
@@ -809,7 +869,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Everyday Tasks",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Excuse me, could you point me toward the nearest metro station?\"",
       "simpleExplanation": "\"Excuse me, could you point me toward the nearest metro station?\"",
@@ -834,7 +896,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Everyday Tasks",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Could I please have a masala dosa and a glass of water?\" — softer than \"Give me…\"",
       "simpleExplanation": "\"Could I please have a masala dosa and a glass of water?\" — softer than \"Give me…\"",
@@ -859,7 +923,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Shopping",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Excuse me, how much is this?\" or \"Could you tell me the total?\"",
       "simpleExplanation": "\"Excuse me, how much is this?\" or \"Could you tell me the total?\"",
@@ -884,7 +950,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Shopping",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Hi, I’m looking for chargers—could you show me which aisle?\"",
       "simpleExplanation": "\"Hi, I’m looking for chargers—could you show me which aisle?\"",
@@ -910,7 +978,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Social",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Thank you so much for inviting me! I can’t make it this time, but let’s catch up soon.\"",
       "simpleExplanation": "\"Thank you so much for inviting me! I can’t make it this time, but let’s catch up soon.\"",
@@ -936,7 +1006,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Social",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"I’d love to! Just let me know the time.\"",
       "simpleExplanation": "\"I’d love to! Just let me know the time.\"",
@@ -961,7 +1033,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Social",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Could we push our coffee to Thursday instead? Something came up today.\"",
       "simpleExplanation": "\"Could we push our coffee to Thursday instead? Something came up today.\"",
@@ -985,7 +1059,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Phone Skills",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Hello, this is [Name] speaking—how can I help you?\"",
       "simpleExplanation": "\"Hello, this is [Name] speaking—how can I help you?\"",
@@ -1010,7 +1086,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Phone Skills",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Hi, may I speak with Priya, please?\"",
       "simpleExplanation": "\"Hi, may I speak with Priya, please?\"",
@@ -1037,7 +1115,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Phone Skills",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Could you hold for just a moment while I check?\"",
       "simpleExplanation": "\"Could you hold for just a moment while I check?\"",
@@ -1063,7 +1143,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Phone Skills",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Thanks for calling! Have a great rest of your day.\"",
       "simpleExplanation": "\"Thanks for calling! Have a great rest of your day.\"",
@@ -1088,7 +1170,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Empathy",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"That’s wonderful news—congratulations! You must be thrilled.\"",
       "simpleExplanation": "\"That’s wonderful news—congratulations! You must be thrilled.\"",
@@ -1113,7 +1197,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Empathy",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"I’m really sorry to hear that. I’m here if you want to talk.\"",
       "simpleExplanation": "\"I’m really sorry to hear that. I’m here if you want to talk.\"",
@@ -1139,7 +1225,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Relationships",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Hey, just thinking of you—how are you holding up this week?\"",
       "simpleExplanation": "\"Hey, just thinking of you—how are you holding up this week?\"",
@@ -1165,7 +1253,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Support",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Let me know if you need an extra hand with that.\"",
       "simpleExplanation": "\"Let me know if you need an extra hand with that.\"",
@@ -1190,7 +1280,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Support",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"That would be awesome, thank you!\"",
       "simpleExplanation": "\"That would be awesome, thank you!\"",
@@ -1215,7 +1307,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Support",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Thanks so much for offering—I’ve got it covered for now.\"",
       "simpleExplanation": "\"Thanks so much for offering—I’ve got it covered for now.\"",
@@ -1240,7 +1334,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Requests",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Would you mind holding the door for a second?\"",
       "simpleExplanation": "\"Would you mind holding the door for a second?\"",
@@ -1265,7 +1361,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Requests",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Hey, could I borrow your pen for a minute?\"",
       "simpleExplanation": "\"Hey, could I borrow your pen for a minute?\"",
@@ -1291,7 +1389,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Requests",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Is it alright if I open the window?\"",
       "simpleExplanation": "\"Is it alright if I open the window?\"",
@@ -1315,7 +1415,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Requests",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Of course—go right ahead!\"",
       "simpleExplanation": "\"Of course—go right ahead!\"",
@@ -1339,7 +1441,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Clarification",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"I’m a bit lost on that last step—could we walk through it again?\"",
       "simpleExplanation": "\"I’m a bit lost on that last step—could we walk through it again?\"",
@@ -1365,7 +1469,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Clarification",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Ah, got it now! That makes total sense.\"",
       "simpleExplanation": "\"Ah, got it now! That makes total sense.\"",
@@ -1389,7 +1495,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Reactions",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"No way—really?\" or \"Oh wow, I didn’t expect that!\"",
       "simpleExplanation": "\"No way—really?\" or \"Oh wow, I didn’t expect that!\"",
@@ -1413,7 +1521,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Reactions",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Oh, tell me more about how that went!\"",
       "simpleExplanation": "\"Oh, tell me more about how that went!\"",
@@ -1438,7 +1548,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Honesty",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"I’m not completely sure off the top of my head, let me double-check.\"",
       "simpleExplanation": "\"I’m not completely sure off the top of my head, let me double-check.\"",
@@ -1462,7 +1574,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Fluency",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Sorry, I meant Tuesday, not Thursday.\"",
       "simpleExplanation": "\"Sorry, I meant Tuesday, not Thursday.\"",
@@ -1487,7 +1601,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Storytelling",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"You won’t believe what happened on the train this morning…\"",
       "simpleExplanation": "\"You won’t believe what happened on the train this morning…\"",
@@ -1512,7 +1628,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Storytelling",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Anyway, long story short, we made it just in time!\"",
       "simpleExplanation": "\"Anyway, long story short, we made it just in time!\"",
@@ -1537,7 +1655,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Advice",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Have you thought about trying…?\" — respects autonomy better than \"You must…\"",
       "simpleExplanation": "\"Have you thought about trying…?\" — respects autonomy better than \"You must…\"",
@@ -1562,7 +1682,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Advice",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"What would you do in my situation?\"",
       "simpleExplanation": "\"What would you do in my situation?\"",
@@ -1587,7 +1709,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Choices",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"I’d rather take the bus if you don’t mind.\"",
       "simpleExplanation": "\"I’d rather take the bus if you don’t mind.\"",
@@ -1611,7 +1735,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Plans",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"How about we grab lunch after class?\"",
       "simpleExplanation": "\"How about we grab lunch after class?\"",
@@ -1636,7 +1762,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Boundaries",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"I’d love to help, but my plate is full today—could we look at it tomorrow?\"",
       "simpleExplanation": "\"I’d love to help, but my plate is full today—could we look at it tomorrow?\"",
@@ -1661,7 +1789,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Listening Skills",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Oh, my mistake—I misheard you earlier.\"",
       "simpleExplanation": "\"Oh, my mistake—I misheard you earlier.\"",
@@ -1685,7 +1815,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Farewells",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Catch you later! Take care.\"",
       "simpleExplanation": "\"Catch you later! Take care.\"",
@@ -1709,7 +1841,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Farewells",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"It was lovely talking to you—have a wonderful evening!\"",
       "simpleExplanation": "\"It was lovely talking to you—have a wonderful evening!\"",
@@ -1733,7 +1867,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Farewells",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Have a safe trip, and text me when you arrive!\"",
       "simpleExplanation": "\"Have a safe trip, and text me when you arrive!\"",
@@ -1758,7 +1894,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Support",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"All the best for your exam—you’ve got this!\"",
       "simpleExplanation": "\"All the best for your exam—you’ve got this!\"",
@@ -1783,7 +1921,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Social Warmth",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Huge congratulations on finishing your project!\"",
       "simpleExplanation": "\"Huge congratulations on finishing your project!\"",
@@ -1807,7 +1947,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Politeness",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Pair requests with \"Could you…\" / \"Would you mind…\" plus \"please\" for effortless warmth.",
       "simpleExplanation": "Pair requests with \"Could you…\" / \"Would you mind…\" plus \"please\" for effortless warmth.",
@@ -1832,7 +1974,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Spoken Fluency",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Native conversation favors \"I’m\", \"don’t\", \"can’t\", \"it’s\", \"we’ve\" over stiff uncontracted forms.",
       "simpleExplanation": "Native conversation favors \"I’m\", \"don’t\", \"can’t\", \"it’s\", \"we’ve\" over stiff uncontracted forms.",
@@ -1857,7 +2001,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Spoken Grammar",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Lovely breeze today, isn’t it?\" invites friendly agreement rather than literal interrogation.",
       "simpleExplanation": "\"Lovely breeze today, isn’t it?\" invites friendly agreement rather than literal interrogation.",
@@ -1884,7 +2030,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Politeness",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Words like \"just\", \"a bit\", \"maybe\", and \"kind of\" make everyday suggestions feel relaxed.",
       "simpleExplanation": "Words like \"just\", \"a bit\", \"maybe\", and \"kind of\" make everyday suggestions feel relaxed.",
@@ -1908,7 +2056,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Conversation Skills",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Start with \"How\" or \"What\" instead of yes/no questions to spark richer replies.",
       "simpleExplanation": "Start with \"How\" or \"What\" instead of yes/no questions to spark richer replies.",
@@ -1933,7 +2083,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Rapport",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Repeating a new person’s name warmly once or twice helps both memory and connection.",
       "simpleExplanation": "Repeating a new person’s name warmly once or twice helps both memory and connection.",
@@ -1958,7 +2110,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Rapport",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Adjust volume, pace, and cheerfulness gently to suit the person and setting.",
       "simpleExplanation": "Adjust volume, pace, and cheerfulness gently to suit the person and setting.",
@@ -1983,7 +2137,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Listening Skills",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "A natural 2-second pause lets the speaker add their deepest thought—no need to rush in.",
       "simpleExplanation": "A natural 2-second pause lets the speaker add their deepest thought—no need to rush in.",
@@ -2009,7 +2165,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Listening Skills",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Briefly echoing a key phrase (\"Next Monday?\") double-checks critical details fast.",
       "simpleExplanation": "Briefly echoing a key phrase (\"Next Monday?\") double-checks critical details fast.",
@@ -2035,7 +2193,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Non-Verbal",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Open shoulders and occasional calm nods communicate receptiveness across most cultures.",
       "simpleExplanation": "Open shoulders and occasional calm nods communicate receptiveness across most cultures.",
@@ -2060,7 +2220,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Non-Verbal",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Steady warm glances signal attention; remember cultural norms around direct eye contact vary worldwide.",
       "simpleExplanation": "Steady warm glances signal attention; remember cultural norms around direct eye contact vary worldwide.",
@@ -2085,7 +2247,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Non-Verbal",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Watch subtle step-backs and respect comfortable distance zones across individuals and cultures.",
       "simpleExplanation": "Watch subtle step-backs and respect comfortable distance zones across individuals and cultures.",
@@ -2110,7 +2274,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Non-Verbal",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "A relaxed smile subtly lifts vocal warmth—even audible over phone calls.",
       "simpleExplanation": "A relaxed smile subtly lifts vocal warmth—even audible over phone calls.",
@@ -2135,7 +2301,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Non-Verbal",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Never jump to conclusions from one gesture—crossed arms can simply mean someone feels chilly or comfortable.",
       "simpleExplanation": "Never jump to conclusions from one gesture—crossed arms can simply mean someone feels chilly or comfortable.",
@@ -2161,7 +2329,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Cross-Cultural",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Respect local customs (Namaste, Vanakkam, handshake, bow) rather than assuming one global greeting.",
       "simpleExplanation": "Respect local customs (Namaste, Vanakkam, handshake, bow) rather than assuming one global greeting.",
@@ -2186,7 +2356,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Cross-Cultural",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "High-context cultures often decline politely via hints; low-context cultures prefer explicit statements.",
       "simpleExplanation": "High-context cultures often decline politely via hints; low-context cultures prefer explicit statements.",
@@ -2212,7 +2384,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Cross-Cultural",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "In global teams, swap obscure slang (\"hit it out of the park\") with clear international phrasing (\"do a great job\").",
       "simpleExplanation": "In global teams, swap obscure slang (\"hit it out of the park\") with clear international phrasing (\"do a great job\").",
@@ -2237,7 +2411,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Cross-Cultural",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Focus on the speaker’s core message rather than interrupting to fix harmless accent differences.",
       "simpleExplanation": "Focus on the speaker’s core message rather than interrupting to fix harmless accent differences.",
@@ -2262,7 +2438,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Networking",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"It was great chatting with you—I’m going to grab some water / say hello to a colleague.\"",
       "simpleExplanation": "\"It was great chatting with you—I’m going to grab some water / say hello to a colleague.\"",
@@ -2288,7 +2466,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Networking",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Maya, this is Arjun—Arjun leads design. Maya works on robotics—you two share a love for hardware!\"",
       "simpleExplanation": "\"Maya, this is Arjun—Arjun leads design. Maya works on robotics—you two share a love for hardware!\"",
@@ -2313,7 +2493,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Debate",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Summarize the opposing point fairly before presenting your counter-argument (\"steel-manning\").",
       "simpleExplanation": "Summarize the opposing point fairly before presenting your counter-argument (\"steel-manning\").",
@@ -2338,7 +2520,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Debate",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"While I appreciate that evidence, it leaves out one crucial factor…\"",
       "simpleExplanation": "\"While I appreciate that evidence, it leaves out one crucial factor…\"",
@@ -2363,7 +2547,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Public Speaking",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Start a talk with a short relatable story, surprising fact, or direct question rather than reading your title slide.",
       "simpleExplanation": "Start a talk with a short relatable story, surprising fact, or direct question rather than reading your title slide.",
@@ -2388,7 +2574,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Public Speaking",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Guide listeners aloud: \"First… Second… Finally…\" so they always know where you are.",
       "simpleExplanation": "Guide listeners aloud: \"First… Second… Finally…\" so they always know where you are.",
@@ -2412,7 +2600,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Public Speaking",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "End with one crisp takeaway or call to action instead of trailing off with \"so yeah, that’s it.\"",
       "simpleExplanation": "End with one crisp takeaway or call to action instead of trailing off with \"so yeah, that’s it.\"",
@@ -2437,7 +2627,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Presentations",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Show concise visuals/keywords on slides and speak naturally to explain the story behind them.",
       "simpleExplanation": "Show concise visuals/keywords on slides and speak naturally to explain the story behind them.",
@@ -2463,7 +2655,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Presentations",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Thank the questioner, answer calmly what you know, and offer to follow up on anything needing verification.",
       "simpleExplanation": "Thank the questioner, answer calmly what you know, and offer to follow up on anything needing verification.",
@@ -2487,7 +2681,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Communication",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Do you mean the cost for year one or across all three years?\" ensures your reply nails the real need.",
       "simpleExplanation": "\"Do you mean the cost for year one or across all three years?\" ensures your reply nails the real need.",
@@ -2512,7 +2708,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Communication",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "End important chats with a quick 2-line recap of who does what by when.",
       "simpleExplanation": "End important chats with a quick 2-line recap of who does what by when.",
@@ -2536,7 +2734,9 @@
       "domain": "languages",
       "category": "Conversational English",
       "subcategory": "Communication",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Focus feedback on observable behavior and practical next steps—never personal labels.",
       "simpleExplanation": "Focus feedback on observable behavior and practical next steps—never personal labels.",

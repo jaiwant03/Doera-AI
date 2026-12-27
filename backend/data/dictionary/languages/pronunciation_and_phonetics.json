@@ -50,7 +50,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Notation",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Standardized one-symbol-per-sound notation enabling exact pronunciation across any spoken language.",
       "simpleExplanation": "Standardized one-symbol-per-sound notation enabling exact pronunciation across any spoken language.",
@@ -76,7 +78,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Vowels",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "The most frequent vowel in English: a relaxed neutral sound in unstressed syllables like the \"a\" in \"about\" or \"sofa.\"",
       "simpleExplanation": "The most frequent vowel in English: a relaxed neutral sound in unstressed syllables like the \"a\" in \"about\" or \"sofa.\"",
@@ -100,7 +104,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Prosody",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Pronouncing one syllable louder, longer, and clearer (\"PHO-to-graph\" vs \"pho-TO-gra-phy\").",
       "simpleExplanation": "Pronouncing one syllable louder, longer, and clearer (\"PHO-to-graph\" vs \"pho-TO-gra-phy\").",
@@ -125,7 +131,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Prosody",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Highlighting content words (nouns, main verbs) while reducing function words (\"to\", \"a\", \"of\") in natural speech.",
       "simpleExplanation": "Highlighting content words (nouns, main verbs) while reducing function words (\"to\", \"a\", \"of\") in natural speech.",
@@ -149,7 +157,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Intonation",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Pitch climbing near the end of a phrase—standard in English yes/no questions (\"Are you ready?↗\").",
       "simpleExplanation": "Pitch climbing near the end of a phrase—standard in English yes/no questions (\"Are you ready?↗\").",
@@ -173,7 +183,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Intonation",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Pitch dropping at the end—used in confident statements, commands, and wh-questions (\"Where do you live?↘\").",
       "simpleExplanation": "Pitch dropping at the end—used in confident statements, commands, and wh-questions (\"Where do you live?↘\").",
@@ -197,7 +209,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Articulation",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Voiced sounds vibrate the vocal cords (/b, d, g, z, v/); voiceless sounds do not (/p, t, k, s, f/).",
       "simpleExplanation": "Voiced sounds vibrate the vocal cords (/b, d, g, z, v/); voiceless sounds do not (/p, t, k, s, f/).",
@@ -223,7 +237,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Place of Articulation",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Sounds formed by bringing both lips together: /p/, /b/, /m/, /w/.",
       "simpleExplanation": "Sounds formed by bringing both lips together: /p/, /b/, /m/, /w/.",
@@ -247,7 +263,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Place of Articulation",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Upper teeth resting gently against lower lip: /f/ (\"fan\") and /v/ (\"van\").",
       "simpleExplanation": "Upper teeth resting gently against lower lip: /f/ (\"fan\") and /v/ (\"van\").",
@@ -271,7 +289,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Place of Articulation",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Tongue tip gently between/behind upper teeth: voiceless /θ/ (\"think\") and voiced /ð/ (\"this\").",
       "simpleExplanation": "Tongue tip gently between/behind upper teeth: voiceless /θ/ (\"think\") and voiced /ð/ (\"this\").",
@@ -296,7 +316,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Place of Articulation",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Tongue tip contacting the ridge right behind upper front teeth: /t, d, n, s, z, l/.",
       "simpleExplanation": "Tongue tip contacting the ridge right behind upper front teeth: /t, d, n, s, z, l/.",
@@ -320,7 +342,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Place of Articulation",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Back of tongue meeting the soft palate (velum): /k, g, ŋ/ (\"sing\").",
       "simpleExplanation": "Back of tongue meeting the soft palate (velum): /k, g, ŋ/ (\"sing\").",
@@ -344,7 +368,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Place of Articulation",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Produced directly at the vocal folds (glottis), e.g., /h/ in \"hat\" or glottal stop in \"uh-oh.\"",
       "simpleExplanation": "Produced directly at the vocal folds (glottis), e.g., /h/ in \"hat\" or glottal stop in \"uh-oh.\"",
@@ -368,7 +394,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Place of Articulation",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Tongue tip curled back slightly toward the hard palate—characteristic of Tamil, Hindi, Telugu, Malayalam, and Kannada (ट, ட).",
       "simpleExplanation": "Tongue tip curled back slightly toward the hard palate—characteristic of Tamil, Hindi, Telugu, Malayalam, and Kannada (ट, ட).",
@@ -392,7 +420,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Manner of Articulation",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Airflow briefly blocked completely then released: /p, b, t, d, k, g/.",
       "simpleExplanation": "Airflow briefly blocked completely then released: /p, b, t, d, k, g/.",
@@ -416,7 +446,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Manner of Articulation",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Air forced through a narrow constriction producing steady friction: /f, v, θ, ð, s, z, ʃ, ʒ, h/.",
       "simpleExplanation": "Air forced through a narrow constriction producing steady friction: /f, v, θ, ð, s, z, ʃ, ʒ, h/.",
@@ -439,7 +471,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Manner of Articulation",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Stop immediately released into a fricative: \"ch\" in \"church\" and \"j\" in \"judge.\"",
       "simpleExplanation": "Stop immediately released into a fricative: \"ch\" in \"church\" and \"j\" in \"judge.\"",
@@ -462,7 +496,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Manner of Articulation",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Air escapes smoothly through the nose while mouth passage is closed: /m, n, ŋ/.",
       "simpleExplanation": "Air escapes smoothly through the nose while mouth passage is closed: /m, n, ŋ/.",
@@ -486,7 +522,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Manner of Articulation",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Near-vowel smooth glides without friction: /w, j, r, l/.",
       "simpleExplanation": "Near-vowel smooth glides without friction: /w, j, r, l/.",
@@ -509,7 +547,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Allophony",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Strong puff of breath after voiceless stops starting stressed syllables in English ([pʰ]in, [tʰ]op, [kʰ]ey).",
       "simpleExplanation": "Strong puff of breath after voiceless stops starting stressed syllables in English ([pʰ]in, [tʰ]op, [kʰ]ey).",
@@ -535,7 +575,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Vowels",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Two vowel positions blended smoothly inside one syllable (\"time\" /aɪ/, \"boy\" /ɔɪ/, \"go\" /oʊ/).",
       "simpleExplanation": "Two vowel positions blended smoothly inside one syllable (\"time\" /aɪ/, \"boy\" /ɔɪ/, \"go\" /oʊ/).",
@@ -560,7 +602,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Vowels",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "A single steady vowel quality held without gliding (\"cat\" /æ/, \"sit\" /ɪ/, \"food\" /uː/).",
       "simpleExplanation": "A single steady vowel quality held without gliding (\"cat\" /æ/, \"sit\" /ɪ/, \"food\" /uː/).",
@@ -585,7 +629,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Minimal Pairs",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Keep \"ship\" /ʃɪp/ (short relaxed) distinct from \"sheep\" /ʃiːp/ (long tense).",
       "simpleExplanation": "Keep \"ship\" /ʃɪp/ (short relaxed) distinct from \"sheep\" /ʃiːp/ (long tense).",
@@ -610,7 +656,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Minimal Pairs",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Distinguish \"pull\" /pʊl/ from \"pool\" /puːl/ and \"full\" /fʊl/ from \"fool\" /fuːl/.",
       "simpleExplanation": "Distinguish \"pull\" /pʊl/ from \"pool\" /puːl/ and \"full\" /fʊl/ from \"fool\" /fuːl/.",
@@ -635,7 +683,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Minimal Pairs",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "/v/ touches teeth to lower lip (\"vest\"); /w/ rounds both lips without teeth contact (\"west\").",
       "simpleExplanation": "/v/ touches teeth to lower lip (\"vest\"); /w/ rounds both lips without teeth contact (\"west\").",
@@ -659,7 +709,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Minimal Pairs",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Sip\" keeps tongue narrow behind teeth; \"ship\" pulls blade slightly back with rounded lips.",
       "simpleExplanation": "\"Sip\" keeps tongue narrow behind teeth; \"ship\" pulls blade slightly back with rounded lips.",
@@ -683,7 +735,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Minimal Pairs",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "/l/ taps ridge while air flows around sides (\"light\"); /r/ keeps tongue tip off the ridge (\"right\").",
       "simpleExplanation": "/l/ taps ridge while air flows around sides (\"light\"); /r/ keeps tongue tip off the ridge (\"right\").",
@@ -707,7 +761,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Silent Letters",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "In English words beginning \"kn-\", k is silent: \"know\", \"knee\", \"knife\", \"knight.\"",
       "simpleExplanation": "In English words beginning \"kn-\", k is silent: \"know\", \"knee\", \"knife\", \"knight.\"",
@@ -731,7 +787,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Silent Letters",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Before r, initial w is silent: \"write\", \"wrong\", \"wrap\", \"wrist.\"",
       "simpleExplanation": "Before r, initial w is silent: \"write\", \"wrong\", \"wrap\", \"wrist.\"",
@@ -755,7 +813,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Silent Letters",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Final b after m and b before t are silent: \"climb\", \"thumb\", \"bomb\", \"debt\", \"doubt.\"",
       "simpleExplanation": "Final b after m and b before t are silent: \"climb\", \"thumb\", \"bomb\", \"debt\", \"doubt.\"",
@@ -780,7 +840,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Silent Letters",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Gnat\", \"gnome\", \"sign\", \"design\", \"align\" silence the g.",
       "simpleExplanation": "\"Gnat\", \"gnome\", \"sign\", \"design\", \"align\" silence the g.",
@@ -804,7 +866,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Silent Letters",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Hour\", \"honest\", \"honor\", \"heir\" start with vowel sounds—hence \"an hour.\"",
       "simpleExplanation": "\"Hour\", \"honest\", \"honor\", \"heir\" start with vowel sounds—hence \"an hour.\"",
@@ -828,7 +892,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Silent Letters",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Walk\", \"talk\", \"half\", \"calm\", \"salmon\", \"would\", \"could\", \"should\" silence l.",
       "simpleExplanation": "\"Walk\", \"talk\", \"half\", \"calm\", \"salmon\", \"would\", \"could\", \"should\" silence l.",
@@ -852,7 +918,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Silent Letters",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Listen\", \"castle\", \"whistle\", \"often\" (commonly), \"ballet\", \"rapport.\"",
       "simpleExplanation": "\"Listen\", \"castle\", \"whistle\", \"often\" (commonly), \"ballet\", \"rapport.\"",
@@ -876,7 +944,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Silent Letters",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Psychology\", \"pneumonia\", \"receipt\", \"cupboard.\"",
       "simpleExplanation": "\"Psychology\", \"pneumonia\", \"receipt\", \"cupboard.\"",
@@ -902,7 +972,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Silent Letters",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Night\", \"light\", \"thought\", \"through\", \"daughter\" omit gh sound.",
       "simpleExplanation": "\"Night\", \"light\", \"thought\", \"through\", \"daughter\" omit gh sound.",
@@ -926,7 +998,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Suffix Rules",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "After voiceless consonants (except t): \"worked\" /wɜːrkt/, \"laughed\", \"watched\", \"stopped.\"",
       "simpleExplanation": "After voiceless consonants (except t): \"worked\" /wɜːrkt/, \"laughed\", \"watched\", \"stopped.\"",
@@ -950,7 +1024,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Suffix Rules",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "After voiced sounds (except d): \"played\" /pleɪd/, \"cleaned\", \"loved\", \"called.\"",
       "simpleExplanation": "After voiced sounds (except d): \"played\" /pleɪd/, \"cleaned\", \"loved\", \"called.\"",
@@ -974,7 +1050,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Suffix Rules",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "After t or d adds an extra syllable: \"wanted\" /ˈwɒntɪd/, \"needed\", \"decided.\"",
       "simpleExplanation": "After t or d adds an extra syllable: \"wanted\" /ˈwɒntɪd/, \"needed\", \"decided.\"",
@@ -998,7 +1076,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Suffix Rules",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Sounds /s/ after voiceless (\"cats\"), /z/ after voiced (\"dogs\"), /ɪz/ after sibilants (\"buses\", \"watches\").",
       "simpleExplanation": "Sounds /s/ after voiceless (\"cats\"), /z/ after voiced (\"dogs\"), /ɪz/ after sibilants (\"buses\", \"watches\").",
@@ -1024,7 +1104,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Word Stress",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Nouns stress syllable 1; verbs stress syllable 2: PRE-sent (gift) vs pre-SENT (give); RE-cord vs re-CORD.",
       "simpleExplanation": "Nouns stress syllable 1; verbs stress syllable 2: PRE-sent (gift) vs pre-SENT (give); RE-cord vs re-CORD.",
@@ -1051,7 +1133,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Connected Speech",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Final consonant flows smoothly into next vowel: \"turn off\" sounds like \"tur-noff.\"",
       "simpleExplanation": "Final consonant flows smoothly into next vowel: \"turn off\" sounds like \"tur-noff.\"",
@@ -1077,7 +1161,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Connected Speech",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Function words compress to schwa: \"cup of tea\" → /kʌp əv tiː/, \"for you\" → /fə juː/.",
       "simpleExplanation": "Function words compress to schwa: \"cup of tea\" → /kʌp əv tiː/, \"for you\" → /fə juː/.",
@@ -1104,7 +1190,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Connected Speech",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Dropping unstressed sounds in natural rapid speech: \"next day\" → /neks deɪ/, \"camera\" → /ˈkæmrə/.",
       "simpleExplanation": "Dropping unstressed sounds in natural rapid speech: \"next day\" → /neks deɪ/, \"camera\" → /ˈkæmrə/.",
@@ -1129,7 +1217,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Connected Speech",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Neighboring sounds blend closer together: \"good boy\" → [gʊb bɔɪ] in fast speech.",
       "simpleExplanation": "Neighboring sounds blend closer together: \"good boy\" → [gʊb bɔɪ] in fast speech.",
@@ -1152,7 +1242,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Accent Variation",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Rhotic speakers pronounce /r/ after vowels (\"car\", \"park\": General American, Irish, Scottish); non-rhotic drop it before consonants (RP British, Australian).",
       "simpleExplanation": "Rhotic speakers pronounce /r/ after vowels (\"car\", \"park\": General American, Irish, Scottish); non-rhotic drop it before consonants (RP British, Australian).",
@@ -1179,7 +1271,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Pronunciation & Spelling",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Words sounding identical with different spellings/meanings: \"two / too / to\", \"there / their / they’re\", \"peace / piece.\"",
       "simpleExplanation": "Words sounding identical with different spellings/meanings: \"two / too / to\", \"there / their / they’re\", \"peace / piece.\"",
@@ -1202,7 +1296,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Pronunciation",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "\"Read\" (present /riːd/ vs past /rɛd/), \"lead\" (guide /liːd/ vs metal /lɛd/), \"tear\" (eye /tɪər/ vs rip /tɛər/).",
       "simpleExplanation": "\"Read\" (present /riːd/ vs past /rɛd/), \"lead\" (guide /liːd/ vs metal /lɛd/), \"tear\" (eye /tɪər/ vs rip /tɛər/).",
@@ -1229,7 +1325,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Phonics",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Final e lengthens the preceding vowel: \"cap → cape\", \"pin → pine\", \"hop → hope\", \"cub → cube.\"",
       "simpleExplanation": "Final e lengthens the preceding vowel: \"cap → cape\", \"pin → pine\", \"hop → hope\", \"cub → cube.\"",
@@ -1254,7 +1352,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Phonics",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "C sounds /s/ before e, i, y (\"city\", \"cycle\", \"cent\"); /k/ before a, o, u (\"cat\", \"cold\", \"cup\").",
       "simpleExplanation": "C sounds /s/ before e, i, y (\"city\", \"cycle\", \"cent\"); /k/ before a, o, u (\"cat\", \"cold\", \"cup\").",
@@ -1279,7 +1379,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Phonics",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "G typically sounds /dʒ/ before e, i, y (\"gym\", \"giant\", \"gentle\"); /g/ before a, o, u (\"go\", \"game\").",
       "simpleExplanation": "G typically sounds /dʒ/ before e, i, y (\"gym\", \"giant\", \"gentle\"); /g/ before a, o, u (\"go\", \"game\").",
@@ -1304,7 +1406,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Learner Guide",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Practice tip: lightly touch upper teeth edge with tongue tip for \"thanks\" and buzz gently for \"mother.\"",
       "simpleExplanation": "Practice tip: lightly touch upper teeth edge with tongue tip for \"thanks\" and buzz gently for \"mother.\"",
@@ -1329,7 +1433,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Phonology",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "One vowel sound beat per syllable: \"beau-ti-ful\" (3), \"com-pu-ter\" (3), \"in-for-ma-tion\" (4).",
       "simpleExplanation": "One vowel sound beat per syllable: \"beau-ti-ful\" (3), \"com-pu-ter\" (3), \"in-for-ma-tion\" (4).",
@@ -1353,7 +1459,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Common Tricky Words",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Only 2 syllables in standard speech—silent \"d\": /ˈwɛnz.deɪ/.",
       "simpleExplanation": "Only 2 syllables in standard speech—silent \"d\": /ˈwɛnz.deɪ/.",
@@ -1376,7 +1484,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Common Tricky Words",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Careful pronunciation retains the first r (/ˈfɛb.ru.ɛr.i/) though casual speech often uses /ˈfɛb.ju.ɛr.i/.",
       "simpleExplanation": "Careful pronunciation retains the first r (/ˈfɛb.ru.ɛr.i/) though casual speech often uses /ˈfɛb.ju.ɛr.i/.",
@@ -1399,7 +1509,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Common Tricky Words",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Standard English compresses to 3 syllables: VEJ-tə-bəl (not 4).",
       "simpleExplanation": "Standard English compresses to 3 syllables: VEJ-tə-bəl (not 4).",
@@ -1422,7 +1534,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Common Tricky Words",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Commonly 3 syllables in fluent speech: KUMF-tə-bəl.",
       "simpleExplanation": "Commonly 3 syllables in fluent speech: KUMF-tə-bəl.",
@@ -1445,7 +1559,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Common Tricky Words",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "The p is completely silent: ri-SEET.",
       "simpleExplanation": "The p is completely silent: ri-SEET.",
@@ -1468,7 +1584,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Common Tricky Words",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "The l is completely silent: SAM-ən.",
       "simpleExplanation": "The l is completely silent: SAM-ən.",
@@ -1491,7 +1609,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Common Tricky Words",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "French loanword—silent final s: də-BREE.",
       "simpleExplanation": "French loanword—silent final s: də-BREE.",
@@ -1514,7 +1634,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Common Tricky Words",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Stress the final syllable: ahn-trə-prə-NUR.",
       "simpleExplanation": "Stress the final syllable: ahn-trə-prə-NUR.",
@@ -1537,7 +1659,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Common Tricky Words",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "US: /ˈskɛdʒ.uːl/; UK: /ˈʃɛd.juːl/ — both are standard.",
       "simpleExplanation": "US: /ˈskɛdʒ.uːl/; UK: /ˈʃɛd.juːl/ — both are standard.",
@@ -1563,7 +1687,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Common Tricky Words",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Verb is \"proNOUNce\", noun drops the o: \"proNUNciation.\"",
       "simpleExplanation": "Verb is \"proNOUNce\", noun drops the o: \"proNUNciation.\"",
@@ -1588,7 +1714,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Common Tricky Words",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Four syllables with final \"-mee\": ih-PIT-ə-mee.",
       "simpleExplanation": "Four syllables with final \"-mee\": ih-PIT-ə-mee.",
@@ -1611,7 +1739,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Common Tricky Words",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Four syllables: hy-PER-bə-lee (not \"hyper-bowl\").",
       "simpleExplanation": "Four syllables: hy-PER-bə-lee (not \"hyper-bowl\").",
@@ -1634,7 +1764,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Common Tricky Words",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Greek \"ch\" sounds /k/: KAY-oss.",
       "simpleExplanation": "Greek \"ch\" sounds /k/: KAY-oss.",
@@ -1657,7 +1789,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Common Tricky Words",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Simply pronounced exactly like the letter \"Q\": /kjuː/.",
       "simpleExplanation": "Simply pronounced exactly like the letter \"Q\": /kjuː/.",
@@ -1680,7 +1814,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Common Tricky Words",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Sounds identical to \"kernel\": /ˈkɜːr.nəl/.",
       "simpleExplanation": "Sounds identical to \"kernel\": /ˈkɜːr.nəl/.",
@@ -1703,7 +1839,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Common Tricky Words",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "French loanword with /ʒ/ sound: ZHAHN-rə.",
       "simpleExplanation": "French loanword with /ʒ/ sound: ZHAHN-rə.",
@@ -1726,7 +1864,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Common Tricky Words",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Both /niːʃ/ (UK/common) and /nɪtʃ/ (US) are accepted.",
       "simpleExplanation": "Both /niːʃ/ (UK/common) and /nɪtʃ/ (US) are accepted.",
@@ -1749,7 +1889,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Tech Pronunciation",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Pronounced exactly like \"cash\" (/kæʃ/), NOT \"cash-ay\" (which is cachet).",
       "simpleExplanation": "Pronounced exactly like \"cash\" (/kæʃ/), NOT \"cash-ay\" (which is cachet).",
@@ -1772,7 +1914,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Tech Pronunciation",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Commonly pronounced \"GOO-ee\" (/ˈguː.i/) or spelled out G-U-I.",
       "simpleExplanation": "Commonly pronounced \"GOO-ee\" (/ˈguː.i/) or spelled out G-U-I.",
@@ -1798,7 +1942,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Tech Pronunciation",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Pronounced \"Engine-X\" (/ˌɛndʒ.ɪnˈɛks/).",
       "simpleExplanation": "Pronounced \"Engine-X\" (/ˌɛndʒ.ɪnˈɛks/).",
@@ -1821,7 +1967,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Tech Pronunciation",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Commonly /ˈlɪn.əks/ (LIN-uks).",
       "simpleExplanation": "Commonly /ˈlɪn.əks/ (LIN-uks).",
@@ -1844,7 +1992,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Tech Pronunciation",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Both \"S-Q-L\" and \"sequel\" (/ˈsiː.kwəl/) are widely accepted in engineering.",
       "simpleExplanation": "Both \"S-Q-L\" and \"sequel\" (/ˈsiː.kwəl/) are widely accepted in engineering.",
@@ -1867,7 +2017,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Tech Pronunciation",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Widely pronounced with hard g (/gɪf/) and historically soft g (/dʒɪf/) by its creator.",
       "simpleExplanation": "Widely pronounced with hard g (/gɪf/) and historically soft g (/dʒɪf/) by its creator.",
@@ -1890,7 +2042,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Tech Pronunciation",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Initialism—always pronounce letters individually: A-P-I.",
       "simpleExplanation": "Initialism—always pronounce letters individually: A-P-I.",
@@ -1913,7 +2067,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Tech Pronunciation",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Pronounced like the name \"Jason\": /ˈdʒeɪ.sən/.",
       "simpleExplanation": "Pronounced like the name \"Jason\": /ˈdʒeɪ.sən/.",
@@ -1936,7 +2092,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Tech Pronunciation",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Both /ˈtuː.pəl/ and /ˈtʌp.əl/ are accepted.",
       "simpleExplanation": "Both /ˈtuː.pəl/ and /ˈtʌp.əl/ are accepted.",
@@ -1959,7 +2117,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Tech Pronunciation",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Pronounced like \"demon\": /ˈdiː.mən/.",
       "simpleExplanation": "Pronounced like \"demon\": /ˈdiː.mən/.",
@@ -1982,7 +2142,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Common Tricky Words",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Sounds exactly like \"sweet\" (/swiːt/), NOT \"suit.\"",
       "simpleExplanation": "Sounds exactly like \"sweet\" (/swiːt/), NOT \"suit.\"",
@@ -2005,7 +2167,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Common Tricky Words",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Pronounced uh-RYE (/əˈraɪ/).",
       "simpleExplanation": "Pronounced uh-RYE (/əˈraɪ/).",
@@ -2028,7 +2192,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Common Tricky Words",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Sounds exactly like \"key\" (/kiː/).",
       "simpleExplanation": "Sounds exactly like \"key\" (/kiː/).",
@@ -2051,7 +2217,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Common Tricky Words",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "UK spelling \"draught\" sounds identical to \"draft\" (/drɑːft/ or /dræft/).",
       "simpleExplanation": "UK spelling \"draught\" sounds identical to \"draft\" (/drɑːft/ or /dræft/).",
@@ -2075,7 +2243,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Common Tricky Words",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Rhymes with \"page\": /geɪdʒ/.",
       "simpleExplanation": "Rhymes with \"page\": /geɪdʒ/.",
@@ -2098,7 +2268,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Common Tricky Words",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Sounds like \"kwire\": /ˈkwaɪ.ər/.",
       "simpleExplanation": "Sounds like \"kwire\": /ˈkwaɪ.ər/.",
@@ -2121,7 +2293,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Common Tricky Words",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Silent ch: /jɒt/ (rhymes with \"hot\").",
       "simpleExplanation": "Silent ch: /jɒt/ (rhymes with \"hot\").",
@@ -2144,7 +2318,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Silent Letters",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Both \"reign\" (/reɪn/) and \"foreign\" (/ˈfɒr.ən/) silence the g.",
       "simpleExplanation": "Both \"reign\" (/reɪn/) and \"foreign\" (/ˈfɒr.ən/) silence the g.",
@@ -2170,7 +2346,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Common Tricky Words",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Silent b: SUT-əl (/ˈsʌt.əl/).",
       "simpleExplanation": "Silent b: SUT-əl (/ˈsʌt.əl/).",
@@ -2193,7 +2371,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Common Tricky Words",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Silent c: in-DITE (/ɪnˈdaɪt/).",
       "simpleExplanation": "Silent c: in-DITE (/ɪnˈdaɪt/).",
@@ -2216,7 +2396,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Common Tricky Words",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Silent initial m: nih-MON-ik (/nɪˈmɒn.ɪk/).",
       "simpleExplanation": "Silent initial m: nih-MON-ik (/nɪˈmɒn.ɪk/).",
@@ -2239,7 +2421,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Common Tricky Words",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Silent initial p: SOO-də-nim.",
       "simpleExplanation": "Silent initial p: SOO-də-nim.",
@@ -2262,7 +2446,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Common Tricky Words",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Pronounced et-SET-er-ah (not \"ek-set-er-ah\").",
       "simpleExplanation": "Pronounced et-SET-er-ah (not \"ek-set-er-ah\").",
@@ -2286,7 +2472,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Speaking Clarity",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Brief 0.5-second pauses after key points boost comprehension far more than speaking faster.",
       "simpleExplanation": "Brief 0.5-second pauses after key points boost comprehension far more than speaking faster.",
@@ -2310,7 +2498,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Speaking Clarity",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Varying pitch up slightly for energy and down for authority keeps listeners engaged.",
       "simpleExplanation": "Varying pitch up slightly for energy and down for authority keeps listeners engaged.",
@@ -2336,7 +2526,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Speaking Clarity",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Pronouncing final /t/, /d/, /k/, and /s/ gently prevents words like \"back/bat/bad\" from blurring.",
       "simpleExplanation": "Pronouncing final /t/, /d/, /k/, and /s/ gently prevents words like \"back/bat/bad\" from blurring.",
@@ -2361,7 +2553,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Speaking Clarity",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Gentle humming, lip trills, and deep diaphragmatic breathing loosen vocal strain before presentations.",
       "simpleExplanation": "Gentle humming, lip trills, and deep diaphragmatic breathing loosen vocal strain before presentations.",
@@ -2386,7 +2580,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Speaking Clarity",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Swap \"um/uh/like\" with calm silent pauses—listeners perceive silence as thoughtful confidence.",
       "simpleExplanation": "Swap \"um/uh/like\" with calm silent pauses—listeners perceive silence as thoughtful confidence.",
@@ -2411,7 +2607,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Pronunciation Training",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Repeating a clear speaker immediately (0.5 s delay) to train natural rhythm, stress, and intonation.",
       "simpleExplanation": "Repeating a clear speaker immediately (0.5 s delay) to train natural rhythm, stress, and intonation.",
@@ -2435,7 +2633,9 @@
       "domain": "languages",
       "category": "Pronunciation & Phonetics",
       "subcategory": "Pronunciation Training",
-      "language": "en",
+      "language": [
+        "en"
+      ],
       "aliases": [],
       "definition": "Reading a 30-second paragraph aloud and playing it back highlights stress and pacing habits objectively.",
       "simpleExplanation": "Reading a 30-second paragraph aloud and playing it back highlights stress and pacing habits objectively.",
