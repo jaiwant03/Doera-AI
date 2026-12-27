@@ -434,11 +434,14 @@ function scorePreindexed(entry, normCandidate, queryTokens) {
 export function findReasoningRecord(query = '') {
   const rawQuery = String(query || '').trim();
   if (!rawQuery || isProtectedNonReasoningQuery(rawQuery)) return null;
+  if (/^\s*(?:give\s+(?:me\s+)?an?\s+example|show\s+(?:me\s+)?an?\s+example|an?\s+example|examples?|tell\s+me\s+more|more\s+details?|explain\s+more|what\s+about\s+it|why)\s*[.?!]*\s*$/i.test(rawQuery)) {
+    return null;
+  }
   const idx = getReasoningIndex();
   const cleaned = cleanReasoningCandidate(extractCandidateConceptPhrase(rawQuery) || rawQuery);
   const normCandidate = normalizePhraseKey(stripApostrophes(cleaned));
   const normFull = normalizePhraseKey(stripApostrophes(rawQuery));
-  const stopWords = new Set(['what', 'is', 'are', 'the', 'a', 'an', 'of', 'for', 'on', 'in', 'to', 'and', 'with', 'how', 'do', 'does', 'you', 'i', 'can', 'my', 'give', 'me', 'tell', 'about', 'explain', 'solve', 'please', 'this']);
+  const stopWords = new Set(['what', 'is', 'are', 'the', 'a', 'an', 'of', 'for', 'on', 'in', 'to', 'and', 'with', 'how', 'do', 'does', 'you', 'i', 'can', 'my', 'give', 'me', 'tell', 'about', 'explain', 'solve', 'please', 'this', 'example', 'examples', 'guide', 'essentials', 'checklist', 'template', 'part', 'more', 'details', 'show']);
   const queryTokens = normFull.split(' ').filter((t) => t.length >= 2 && !stopWords.has(t));
 
   if (!normCandidate && queryTokens.length === 0) return null;
