@@ -1,15 +1,15 @@
 {
   "schemaVersion": "2.0.0",
-  "manifestVersion": "2.7.0",
-  "lastUpdated": "2026-12-26",
+  "manifestVersion": "2.8.0",
+  "lastUpdated": "2026-12-27",
   "storageBackend": "file-based-only (zero MongoDB dictionary/concept storage)",
   "dictionaryRoot": "backend/data/dictionary",
   "totals": {
     "localJsonDatasets": 131,
-    "populatedDatasets": 71,
-    "scaffoldDatasets": 60,
-    "localJsonRecords": 17957,
-    "localJsonBytes": 27837660,
+    "populatedDatasets": 70,
+    "scaffoldDatasets": 61,
+    "localJsonRecords": 19005,
+    "localJsonBytes": 30225336,
     "localJsonByCategory": {
       "abbreviations": 1098,
       "vocabulary": 2402,
@@ -23,7 +23,7 @@
       "health": 1034,
       "entertainment": 1037,
       "society": 1038,
-      "practical": 0,
+      "practical": 1048,
       "environment": 0,
       "creative": 0,
       "reasoning": 0,
@@ -2714,20 +2714,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 105,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 105
       },
-      "byteSize": 1381,
+      "byteSize": 234128,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
-      "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "datasetVersion": "1.0.0",
+      "lastUpdated": "2026-12-27",
+      "provenance": "DOERA AI Verified Travel & Tourism Reference (general evergreen travel concepts & safety practices; always verify live visa rules, advisories & prices officially)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 66,
+      "contentStatus": "populated",
+      "searchPriority": 37,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -2751,20 +2751,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 110,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 110
       },
-      "byteSize": 1391,
+      "byteSize": 313875,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
-      "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "datasetVersion": "1.0.0",
+      "lastUpdated": "2026-12-27",
+      "provenance": "DOERA AI Verified Cooking & Recipes Reference (coherent evergreen ingredients, steps & food-safety guidance)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 66,
+      "contentStatus": "populated",
+      "searchPriority": 37,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -2788,20 +2788,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 105,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 105
       },
-      "byteSize": 1379,
+      "byteSize": 246363,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
-      "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "datasetVersion": "1.0.0",
+      "lastUpdated": "2026-12-27",
+      "provenance": "DOERA AI Verified Personal Finance Literacy Reference (educational only, NOT financial or tax advice; no live interest rates or tax slabs)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 66,
+      "contentStatus": "populated",
+      "searchPriority": 37,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -2825,20 +2825,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 113,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 113
       },
-      "byteSize": 1372,
+      "byteSize": 279944,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
-      "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "datasetVersion": "1.0.0",
+      "lastUpdated": "2026-12-27",
+      "provenance": "DOERA AI Verified Everyday How-To & Practical Troubleshooting Reference (general safe evergreen guidance; call licensed professionals for electrical, gas, or structural hazards)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 66,
+      "contentStatus": "populated",
+      "searchPriority": 37,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -2862,20 +2862,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 105,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 105
       },
-      "byteSize": 1374,
+      "byteSize": 220582,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
-      "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "datasetVersion": "1.0.0",
+      "lastUpdated": "2026-12-27",
+      "provenance": "DOERA AI Verified Digital Literacy & Online Safety Reference (evergreen concepts & safe security hygiene; verify current platform privacy UI menus directly)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 66,
+      "contentStatus": "populated",
+      "searchPriority": 37,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -2899,20 +2899,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 102,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 102
       },
-      "byteSize": 1390,
+      "byteSize": 238530,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
-      "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "datasetVersion": "1.0.0",
+      "lastUpdated": "2026-12-27",
+      "provenance": "DOERA AI Verified Smart Shopping & Product Literacy Reference (evergreen evaluation criteria only; never includes live prices, discounts, or real-time stock availability)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 66,
+      "contentStatus": "populated",
+      "searchPriority": 37,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -2936,20 +2936,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 102,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 102
       },
-      "byteSize": 1357,
+      "byteSize": 194217,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
-      "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "datasetVersion": "1.0.0",
+      "lastUpdated": "2026-12-27",
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (evergreen modes, etiquette & ticketing terms; verify live timetables & fares officially)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 66,
+      "contentStatus": "populated",
+      "searchPriority": 37,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -2973,20 +2973,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 102,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 102
       },
-      "byteSize": 1377,
+      "byteSize": 212745,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
-      "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "datasetVersion": "1.0.0",
+      "lastUpdated": "2026-12-27",
+      "provenance": "DOERA AI Verified Household Management & Home Care Reference (evergreen safe practical routines; follow appliance manuals & product safety labels)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 66,
+      "contentStatus": "populated",
+      "searchPriority": 37,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -3010,20 +3010,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 102,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 102
       },
-      "byteSize": 1388,
+      "byteSize": 205025,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
-      "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "datasetVersion": "1.0.0",
+      "lastUpdated": "2026-12-27",
+      "provenance": "DOERA AI Verified Banking & Digital Payments Reference (educational concepts & security practices; verify current bank fees & policies officially)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 66,
+      "contentStatus": "populated",
+      "searchPriority": 37,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -3047,20 +3047,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 102,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 102
       },
-      "byteSize": 1380,
+      "byteSize": 256056,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
-      "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "datasetVersion": "1.0.0",
+      "lastUpdated": "2026-12-27",
+      "provenance": "DOERA AI Verified Consumer Awareness & Protection Reference (general educational consumer-literacy guidance; verify active statutory rules & ombudsman portals officially)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 66,
+      "contentStatus": "populated",
+      "searchPriority": 37,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",

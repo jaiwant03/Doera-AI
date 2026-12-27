@@ -8,14 +8,14 @@
     "domainLabel": "Practical Everyday Knowledge",
     "description": "Transit systems, commuting, ticketing, navigation terms, traffic signs, and travel modes.",
     "schemaVersion": "1.0.0",
-    "datasetVersion": "0.1.0",
+    "datasetVersion": "1.0.0",
     "language": [
       "en"
     ],
-    "recordCount": 0,
-    "contentStatus": "scaffold_empty",
-    "lastUpdated": "2026-12-26",
-    "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+    "recordCount": 102,
+    "contentStatus": "populated",
+    "lastUpdated": "2026-12-27",
+    "provenance": "DOERA AI Verified Transportation & Transit Reference (evergreen modes, etiquette & ticketing terms; verify live timetables & fares officially)",
     "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
     "specializedFieldsNote": "Optional specialized fields: transportMode, rulesOrEtiquette, ticketingTerms.",
     "recordSchema": {
@@ -42,5 +42,3566 @@
       ]
     }
   },
-  "records": []
+  "records": [
+    {
+      "id": "prac_trans_rail_booking",
+      "canonicalName": "Long-Distance Train Travel Basics",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Railways",
+      "definition": "Affordable scenic backbone for intercity travel offering generous legroom, luggage space, and city-center station arrivals.",
+      "simpleExplanation": "Affordable scenic backbone for intercity travel offering generous legroom, luggage space, and city-center station arrivals.",
+      "detailedExplanation": "Affordable scenic backbone for intercity travel offering generous legroom, luggage space, and city-center station arrivals.\n\n**Mode:** Railways\n**Rules / Etiquette:** Arrive early, verify platform & coach position, secure luggage\n**Ticketing / Key Terms:** PNR, CNF (Confirmed), RAC, WL (Waitlist)",
+      "practicalExample": "Knowing **Long-Distance Train Travel Basics** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Railways",
+      "rulesOrEtiquette": "Arrive early, verify platform & coach position, secure luggage",
+      "ticketingTerms": "PNR, CNF (Confirmed), RAC, WL (Waitlist)",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is long-distance train travel basics?",
+        "How does long-distance train travel basics work?"
+      ],
+      "searchKeywords": [
+        "long-distance train travel basics",
+        "railways"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_rail_pnr_status",
+      "canonicalName": "Reading Train Ticket Status (CNF, RAC, WL)",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Railways",
+      "definition": "Standard Indian Railways status codes clarifying whether you hold a full berth, shared seat, or pending cancellation slot (*verify rules officially before travel!*).",
+      "simpleExplanation": "Standard Indian Railways status codes clarifying whether you hold a full berth, shared seat, or pending cancellation slot (*verify rules officially before travel!*).",
+      "detailedExplanation": "Standard Indian Railways status codes clarifying whether you hold a full berth, shared seat, or pending cancellation slot (*verify rules officially before travel!*).\n\n**Mode:** Railways\n**Rules / Etiquette:** Check final chart status shortly before boarding; never board unauthorized reserved seats\n**Ticketing / Key Terms:** CNF = confirmed berth | RAC = seated half-berth | WL = waitlisted",
+      "practicalExample": "Knowing **Reading Train Ticket Status (CNF, RAC, WL)** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Railways",
+      "rulesOrEtiquette": "Check final chart status shortly before boarding; never board unauthorized reserved seats",
+      "ticketingTerms": "CNF = confirmed berth | RAC = seated half-berth | WL = waitlisted",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is reading train ticket status (cnf, rac, wl)?",
+        "How does reading train ticket status (cnf, rac, wl) work?"
+      ],
+      "searchKeywords": [
+        "reading train ticket status (cnf, rac, wl)",
+        "railways"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_rail_classes",
+      "canonicalName": "Indian Railway Travel Classes (Overview)",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Railways",
+      "definition": "Tiers balancing open-window budget travel (**SL/2S**) through air-conditioned berths (**3A/2A/1A**) and fast daytime seated coaches (**CC/EC**).",
+      "simpleExplanation": "Tiers balancing open-window budget travel (**SL/2S**) through air-conditioned berths (**3A/2A/1A**) and fast daytime seated coaches (**CC/EC**).",
+      "detailedExplanation": "Tiers balancing open-window budget travel (**SL/2S**) through air-conditioned berths (**3A/2A/1A**) and fast daytime seated coaches (**CC/EC**).\n\n**Mode:** Railways\n**Rules / Etiquette:** Match overnight comfort, AC need & luggage security to class\n**Ticketing / Key Terms:** 2S, SL (Sleeper), 3E/3A, 2A, 1A, CC (Chair Car), EC",
+      "practicalExample": "Knowing **Indian Railway Travel Classes (Overview)** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Railways",
+      "rulesOrEtiquette": "Match overnight comfort, AC need & luggage security to class",
+      "ticketingTerms": "2S, SL (Sleeper), 3E/3A, 2A, 1A, CC (Chair Car), EC",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is indian railway travel classes (overview)?",
+        "How does indian railway travel classes (overview) work?"
+      ],
+      "searchKeywords": [
+        "indian railway travel classes (overview)",
+        "railways"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_rail_tatkal",
+      "canonicalName": "Emergency Short-Notice Rail Quotas (Concept)",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Railways",
+      "definition": "Last-minute quota reserved for urgent journeys opening briefly before departure—subject to distinct cancellation rules verified on official portals.",
+      "simpleExplanation": "Last-minute quota reserved for urgent journeys opening briefly before departure—subject to distinct cancellation rules verified on official portals.",
+      "detailedExplanation": "Last-minute quota reserved for urgent journeys opening briefly before departure—subject to distinct cancellation rules verified on official portals.\n\n**Mode:** Railways\n**Rules / Etiquette:** Verify official booking window & refund terms before paying\n**Ticketing / Key Terms:** Tatkal / Premium Tatkal (India context)",
+      "practicalExample": "Knowing **Emergency Short-Notice Rail Quotas (Concept)** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Railways",
+      "rulesOrEtiquette": "Verify official booking window & refund terms before paying",
+      "ticketingTerms": "Tatkal / Premium Tatkal (India context)",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is emergency short-notice rail quotas (concept)?",
+        "How does emergency short-notice rail quotas (concept) work?"
+      ],
+      "searchKeywords": [
+        "emergency short-notice rail quotas (concept)",
+        "railways"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_rail_safety",
+      "canonicalName": "Railway Platform & Overnight Coach Safety",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Railways",
+      "definition": "Keep valuables tucked securely near inner pillow side at night and verify official station uniforms before accepting help.",
+      "simpleExplanation": "Keep valuables tucked securely near inner pillow side at night and verify official station uniforms before accepting help.",
+      "detailedExplanation": "Keep valuables tucked securely near inner pillow side at night and verify official station uniforms before accepting help.\n\n**Mode:** Railways\n**Rules / Etiquette:** Stay well behind yellow safety line; never cross tracks or board moving trains!\n**Ticketing / Key Terms:** Emergency chain (strictly real emergencies), RPF helpline",
+      "practicalExample": "Knowing **Railway Platform & Overnight Coach Safety** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Railways",
+      "rulesOrEtiquette": "Stay well behind yellow safety line; never cross tracks or board moving trains!",
+      "ticketingTerms": "Emergency chain (strictly real emergencies), RPF helpline",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is railway platform & overnight coach safety?",
+        "How does railway platform & overnight coach safety work?"
+      ],
+      "searchKeywords": [
+        "railway platform & overnight coach safety",
+        "railways"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_rail_etiquette",
+      "canonicalName": "Train & Sleeper-Coach Etiquette",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Railways",
+      "definition": "Simple mutual warmth turning long overnight shared journeys calm and pleasant for families and seniors alike.",
+      "simpleExplanation": "Simple mutual warmth turning long overnight shared journeys calm and pleasant for families and seniors alike.",
+      "detailedExplanation": "Simple mutual warmth turning long overnight shared journeys calm and pleasant for families and seniors alike.\n\n**Mode:** Railways\n**Rules / Etiquette:** Use headphones, keep aisle clear, respect lower-berth daytime sharing & lights-out\n**Ticketing / Key Terms:** Quiet hours typically ~10 PM–6 AM",
+      "practicalExample": "Knowing **Train & Sleeper-Coach Etiquette** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Railways",
+      "rulesOrEtiquette": "Use headphones, keep aisle clear, respect lower-berth daytime sharing & lights-out",
+      "ticketingTerms": "Quiet hours typically ~10 PM–6 AM",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is train & sleeper-coach etiquette?",
+        "How does train & sleeper-coach etiquette work?"
+      ],
+      "searchKeywords": [
+        "train & sleeper-coach etiquette",
+        "railways"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_rail_luggage_lock",
+      "canonicalName": "Securing Luggage on Overnight Trains",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Railways",
+      "definition": "Prevents accidental theft or shifting bags during sudden braking without cluttering walking aisles.",
+      "simpleExplanation": "Prevents accidental theft or shifting bags during sudden braking without cluttering walking aisles.",
+      "detailedExplanation": "Prevents accidental theft or shifting bags during sudden braking without cluttering walking aisles.\n\n**Mode:** Railways\n**Rules / Etiquette:** Compact cable lock under berth; keep phone/wallet in zippered pouch\n**Ticketing / Key Terms:** Keep heavy bags tucked neatly beneath lower seats",
+      "practicalExample": "Knowing **Securing Luggage on Overnight Trains** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Railways",
+      "rulesOrEtiquette": "Compact cable lock under berth; keep phone/wallet in zippered pouch",
+      "ticketingTerms": "Keep heavy bags tucked neatly beneath lower seats",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is securing luggage on overnight trains?",
+        "How does securing luggage on overnight trains work?"
+      ],
+      "searchKeywords": [
+        "securing luggage on overnight trains",
+        "railways"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_rail_level_cross",
+      "canonicalName": "Railway Level-Crossing Safety",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Railways",
+      "definition": "Critical zero-exception safety rule: trains cannot swerve or brake fast like cars.",
+      "simpleExplanation": "Critical zero-exception safety rule: trains cannot swerve or brake fast like cars.",
+      "detailedExplanation": "Critical zero-exception safety rule: trains cannot swerve or brake fast like cars.\n\n**Mode:** Road/Rail Safety\n**Rules / Etiquette:** Stop fully behind closed gates—NEVER duck under barriers!\n**Ticketing / Key Terms:** Trains need huge stopping distances (>1 km!)",
+      "practicalExample": "Knowing **Railway Level-Crossing Safety** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Road/Rail Safety",
+      "rulesOrEtiquette": "Stop fully behind closed gates—NEVER duck under barriers!",
+      "ticketingTerms": "Trains need huge stopping distances (>1 km!)",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is railway level-crossing safety?",
+        "How does railway level-crossing safety work?"
+      ],
+      "searchKeywords": [
+        "railway level-crossing safety",
+        "railways",
+        "road/rail safety"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_metro_basics",
+      "canonicalName": "Urban Metro & Subway Etiquette",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Metro / Transit",
+      "definition": "Fast electric grade-separated urban spines slashing traffic delays predictably across major cities.",
+      "simpleExplanation": "Fast electric grade-separated urban spines slashing traffic delays predictably across major cities.",
+      "detailedExplanation": "Fast electric grade-separated urban spines slashing traffic delays predictably across major cities.\n\n**Mode:** Metro Rail\n**Rules / Etiquette:** Let passengers exit *first* before boarding; stand right/walk left on escalators\n**Ticketing / Key Terms:** Tap-in/tap-out smart card, QR token, interchange line",
+      "practicalExample": "Knowing **Urban Metro & Subway Etiquette** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Metro Rail",
+      "rulesOrEtiquette": "Let passengers exit *first* before boarding; stand right/walk left on escalators",
+      "ticketingTerms": "Tap-in/tap-out smart card, QR token, interchange line",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is urban metro & subway etiquette?",
+        "How does urban metro & subway etiquette work?"
+      ],
+      "searchKeywords": [
+        "urban metro & subway etiquette",
+        "metro / transit",
+        "metro rail"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_metro_safety",
+      "canonicalName": "Metro Platform & Gap Safety",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Metro / Transit",
+      "definition": "Platform-edge screen doors and crisp tactile strips protect commuters—always wait calmly for the next train arriving shortly.",
+      "simpleExplanation": "Platform-edge screen doors and crisp tactile strips protect commuters—always wait calmly for the next train arriving shortly.",
+      "detailedExplanation": "Platform-edge screen doors and crisp tactile strips protect commuters—always wait calmly for the next train arriving shortly.\n\n**Mode:** Metro Rail\n**Rules / Etiquette:** Mind the platform gap, hold handrails, never force closing doors!\n**Ticketing / Key Terms:** Emergency intercom button inside coaches",
+      "practicalExample": "Knowing **Metro Platform & Gap Safety** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Metro Rail",
+      "rulesOrEtiquette": "Mind the platform gap, hold handrails, never force closing doors!",
+      "ticketingTerms": "Emergency intercom button inside coaches",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is metro platform & gap safety?",
+        "How does metro platform & gap safety work?"
+      ],
+      "searchKeywords": [
+        "metro platform & gap safety",
+        "metro / transit",
+        "metro rail"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_road_trip_plan",
+      "canonicalName": "Planning a Safe Road Trip",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Road Travel",
+      "definition": "Thorough pre-trip inspection plus planned 2-hour rest stops keeping long highway drives calm and fatigue-free.",
+      "simpleExplanation": "Thorough pre-trip inspection plus planned 2-hour rest stops keeping long highway drives calm and fatigue-free.",
+      "detailedExplanation": "Thorough pre-trip inspection plus planned 2-hour rest stops keeping long highway drives calm and fatigue-free.\n\n**Mode:** Road / Car\n**Rules / Etiquette:** Check tires, brakes, lights, coolant, spare jack, warning triangle & docs\n**Ticketing / Key Terms:** Fast-tag/toll card, insurance, RC, PUC, driving license",
+      "practicalExample": "Knowing **Planning a Safe Road Trip** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Road / Car",
+      "rulesOrEtiquette": "Check tires, brakes, lights, coolant, spare jack, warning triangle & docs",
+      "ticketingTerms": "Fast-tag/toll card, insurance, RC, PUC, driving license",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is planning a safe road trip?",
+        "How does planning a safe road trip work?"
+      ],
+      "searchKeywords": [
+        "planning a safe road trip",
+        "road travel",
+        "road / car"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_defensive_driving",
+      "canonicalName": "Defensive Driving Principles",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Road Travel",
+      "definition": "Proactive mindset assuming other drivers may misjudge turns—creating generous calm reaction buffers automatically.",
+      "simpleExplanation": "Proactive mindset assuming other drivers may misjudge turns—creating generous calm reaction buffers automatically.",
+      "detailedExplanation": "Proactive mindset assuming other drivers may misjudge turns—creating generous calm reaction buffers automatically.\n\n**Mode:** Driving Safety\n**Rules / Etiquette:** Keep safe following distance, scan mirrors, anticipate sudden lane shifts\n**Ticketing / Key Terms:** 3-second gap rule (longer in rain/fog!)",
+      "practicalExample": "Knowing **Defensive Driving Principles** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Driving Safety",
+      "rulesOrEtiquette": "Keep safe following distance, scan mirrors, anticipate sudden lane shifts",
+      "ticketingTerms": "3-second gap rule (longer in rain/fog!)",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is defensive driving principles?",
+        "How does defensive driving principles work?"
+      ],
+      "searchKeywords": [
+        "defensive driving principles",
+        "road travel",
+        "driving safety"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_seatbelt_helmet",
+      "canonicalName": "Seatbelts, Child Seats & Helmets",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Road Travel",
+      "definition": "Proven single highest-impact lifesavers slashing severe head and chest crash trauma dramatically on short and long trips alike.",
+      "simpleExplanation": "Proven single highest-impact lifesavers slashing severe head and chest crash trauma dramatically on short and long trips alike.",
+      "detailedExplanation": "Proven single highest-impact lifesavers slashing severe head and chest crash trauma dramatically on short and long trips alike.\n\n**Mode:** Safety\n**Rules / Etiquette:** Buckle front AND rear seats; fasten certified chin-strap helmets firmly\n**Ticketing / Key Terms:** Mandatory safety law in most jurisdictions",
+      "practicalExample": "Knowing **Seatbelts, Child Seats & Helmets** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Safety",
+      "rulesOrEtiquette": "Buckle front AND rear seats; fasten certified chin-strap helmets firmly",
+      "ticketingTerms": "Mandatory safety law in most jurisdictions",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is seatbelts, child seats & helmets?",
+        "How does seatbelts, child seats & helmets work?"
+      ],
+      "searchKeywords": [
+        "seatbelts, child seats & helmets",
+        "road travel",
+        "safety"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_drowsy_driving",
+      "canonicalName": "Preventing Driver Fatigue & Microsleeps",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Road Travel",
+      "definition": "Pull completely off highways into safe lit rest stops for a quick nap whenever eyelids grow heavy.",
+      "simpleExplanation": "Pull completely off highways into safe lit rest stops for a quick nap whenever eyelids grow heavy.",
+      "detailedExplanation": "Pull completely off highways into safe lit rest stops for a quick nap whenever eyelids grow heavy.\n\n**Mode:** Driving Safety\n**Rules / Etiquette:** Rotate drivers, hydrate, step out to stretch every ~2 hrs; NEVER fight nodding off!\n**Ticketing / Key Terms:** Coffee helps briefly—only real sleep restores reflexes",
+      "practicalExample": "Knowing **Preventing Driver Fatigue & Microsleeps** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Driving Safety",
+      "rulesOrEtiquette": "Rotate drivers, hydrate, step out to stretch every ~2 hrs; NEVER fight nodding off!",
+      "ticketingTerms": "Coffee helps briefly—only real sleep restores reflexes",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is preventing driver fatigue & microsleeps?",
+        "How does preventing driver fatigue & microsleeps work?"
+      ],
+      "searchKeywords": [
+        "preventing driver fatigue & microsleeps",
+        "road travel",
+        "driving safety"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_distracted_drive",
+      "canonicalName": "Zero Phone-Use While Driving",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Road Travel",
+      "definition": "Eliminates avoidable rear-end and pedestrian tragedies completely across city streets and expressways.",
+      "simpleExplanation": "Eliminates avoidable rear-end and pedestrian tragedies completely across city streets and expressways.",
+      "detailedExplanation": "Eliminates avoidable rear-end and pedestrian tragedies completely across city streets and expressways.\n\n**Mode:** Driving Safety\n**Rules / Etiquette:** Mount navigation hands-free *before* rolling; pull over safely to text\n**Ticketing / Key Terms:** Even brief 2-second glances blind drivers for dozens of meters!",
+      "practicalExample": "Knowing **Zero Phone-Use While Driving** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Driving Safety",
+      "rulesOrEtiquette": "Mount navigation hands-free *before* rolling; pull over safely to text",
+      "ticketingTerms": "Even brief 2-second glances blind drivers for dozens of meters!",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is zero phone-use while driving?",
+        "How does zero phone-use while driving work?"
+      ],
+      "searchKeywords": [
+        "zero phone-use while driving",
+        "road travel",
+        "driving safety"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_roundabout_rules",
+      "canonicalName": "Roundabout & Yielding Basics",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Road Travel",
+      "definition": "Smooth continuous intersections reducing severe head-on crashes when drivers slow calmly and signal early.",
+      "simpleExplanation": "Smooth continuous intersections reducing severe head-on crashes when drivers slow calmly and signal early.",
+      "detailedExplanation": "Smooth continuous intersections reducing severe head-on crashes when drivers slow calmly and signal early.\n\n**Mode:** Traffic Rules\n**Rules / Etiquette:** Yield politely to vehicles already circulating; signal clearly before exiting\n**Ticketing / Key Terms:** Direction flows counter-clockwise (right-hand) or clockwise (left-hand nations)",
+      "practicalExample": "Knowing **Roundabout & Yielding Basics** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Traffic Rules",
+      "rulesOrEtiquette": "Yield politely to vehicles already circulating; signal clearly before exiting",
+      "ticketingTerms": "Direction flows counter-clockwise (right-hand) or clockwise (left-hand nations)",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is roundabout & yielding basics?",
+        "How does roundabout & yielding basics work?"
+      ],
+      "searchKeywords": [
+        "roundabout & yielding basics",
+        "road travel",
+        "traffic rules"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_blind_spots",
+      "canonicalName": "Truck & Bus Blind Spots (\"No-Zones\")",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Road Travel",
+      "definition": "Vital survival awareness for cyclists, scooters, and car drivers sharing highways with tall freight vehicles.",
+      "simpleExplanation": "Vital survival awareness for cyclists, scooters, and car drivers sharing highways with tall freight vehicles.",
+      "detailedExplanation": "Vital survival awareness for cyclists, scooters, and car drivers sharing highways with tall freight vehicles.\n\n**Mode:** Road Safety\n**Rules / Etiquette:** If you can’t see the truck’s mirrors, the driver can’t see you!\n**Ticketing / Key Terms:** Wide turn caution—never squeeze alongside turning heavy buses",
+      "practicalExample": "Knowing **Truck & Bus Blind Spots (\"No-Zones\")** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Road Safety",
+      "rulesOrEtiquette": "If you can’t see the truck’s mirrors, the driver can’t see you!",
+      "ticketingTerms": "Wide turn caution—never squeeze alongside turning heavy buses",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is truck & bus blind spots (\"no-zones\")?",
+        "How does truck & bus blind spots (\"no-zones\") work?"
+      ],
+      "searchKeywords": [
+        "truck & bus blind spots (\"no-zones\")",
+        "road travel",
+        "road safety"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_pedestrian_safety",
+      "canonicalName": "Pedestrian Crossing & Night Visibility",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Road Travel",
+      "definition": "Wear reflective or light tones at dusk—cars see bright silhouettes dramatically sooner than dark clothing.",
+      "simpleExplanation": "Wear reflective or light tones at dusk—cars see bright silhouettes dramatically sooner than dark clothing.",
+      "detailedExplanation": "Wear reflective or light tones at dusk—cars see bright silhouettes dramatically sooner than dark clothing.\n\n**Mode:** Walking Safety\n**Rules / Etiquette:** Use marked crosswalks, make eye contact with drivers, avoid headphones crossing\n**Ticketing / Key Terms:** Walk facing oncoming traffic where sidewalks are missing",
+      "practicalExample": "Knowing **Pedestrian Crossing & Night Visibility** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Walking Safety",
+      "rulesOrEtiquette": "Use marked crosswalks, make eye contact with drivers, avoid headphones crossing",
+      "ticketingTerms": "Walk facing oncoming traffic where sidewalks are missing",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is pedestrian crossing & night visibility?",
+        "How does pedestrian crossing & night visibility work?"
+      ],
+      "searchKeywords": [
+        "pedestrian crossing & night visibility",
+        "road travel",
+        "walking safety"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_rain_fog_driving",
+      "canonicalName": "Driving in Heavy Rain & Dense Fog",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Road Travel",
+      "definition": "Prevents hydroplaning and multi-car pileups calmly when visibility collapses.",
+      "simpleExplanation": "Prevents hydroplaning and multi-car pileups calmly when visibility collapses.",
+      "detailedExplanation": "Prevents hydroplaning and multi-car pileups calmly when visibility collapses.\n\n**Mode:** Weather Safety\n**Rules / Etiquette:** Slow sharply, switch low-beam/fog lights (never blinding high beams in fog!), double gaps\n**Ticketing / Key Terms:** Avoid deep flooded underpasses—stalled water hides open manholes!",
+      "practicalExample": "Knowing **Driving in Heavy Rain & Dense Fog** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Weather Safety",
+      "rulesOrEtiquette": "Slow sharply, switch low-beam/fog lights (never blinding high beams in fog!), double gaps",
+      "ticketingTerms": "Avoid deep flooded underpasses—stalled water hides open manholes!",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is driving in heavy rain & dense fog?",
+        "How does driving in heavy rain & dense fog work?"
+      ],
+      "searchKeywords": [
+        "driving in heavy rain & dense fog",
+        "road travel",
+        "weather safety"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_tyre_blowout",
+      "canonicalName": "Handling a Sudden Tire Puncture / Blowout",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Road Travel",
+      "definition": "Calm measured steering keeps vehicle balanced safely until slowing cleanly off active lanes.",
+      "simpleExplanation": "Calm measured steering keeps vehicle balanced safely until slowing cleanly off active lanes.",
+      "detailedExplanation": "Calm measured steering keeps vehicle balanced safely until slowing cleanly off active lanes.\n\n**Mode:** Emergency\n**Rules / Etiquette:** Hold steering firmly straight, ease off gas gently—DO NOT slam brakes!\n**Ticketing / Key Terms:** Hazard lights + pull smoothly onto flat shoulder",
+      "practicalExample": "Knowing **Handling a Sudden Tire Puncture / Blowout** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Emergency",
+      "rulesOrEtiquette": "Hold steering firmly straight, ease off gas gently—DO NOT slam brakes!",
+      "ticketingTerms": "Hazard lights + pull smoothly onto flat shoulder",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is handling a sudden tire puncture / blowout?",
+        "How does handling a sudden tire puncture / blowout work?"
+      ],
+      "searchKeywords": [
+        "handling a sudden tire puncture / blowout",
+        "road travel",
+        "emergency"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_breakdown_highway",
+      "canonicalName": "Highway Breakdown Safety Protocol",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Road Travel",
+      "definition": "Staying inside stalled vehicles on high-speed shoulders invites rear-end danger—step safely behind barriers!",
+      "simpleExplanation": "Staying inside stalled vehicles on high-speed shoulders invites rear-end danger—step safely behind barriers!",
+      "detailedExplanation": "Staying inside stalled vehicles on high-speed shoulders invites rear-end danger—step safely behind barriers!\n\n**Mode:** Emergency\n**Rules / Etiquette:** Move car off lane, hazards ON, place warning triangle well back, stand *behind* guardrail\n**Ticketing / Key Terms:** Call official highway rescue/towing helpline",
+      "practicalExample": "Knowing **Highway Breakdown Safety Protocol** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Emergency",
+      "rulesOrEtiquette": "Move car off lane, hazards ON, place warning triangle well back, stand *behind* guardrail",
+      "ticketingTerms": "Call official highway rescue/towing helpline",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is highway breakdown safety protocol?",
+        "How does highway breakdown safety protocol work?"
+      ],
+      "searchKeywords": [
+        "highway breakdown safety protocol",
+        "road travel",
+        "emergency"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_bus_intercity",
+      "canonicalName": "Intercity & Overnight Bus Travel Tips",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Road Travel",
+      "definition": "Flexible affordable connector serving towns without rail stations—check operator safety ratings and rest-stop schedules.",
+      "simpleExplanation": "Flexible affordable connector serving towns without rail stations—check operator safety ratings and rest-stop schedules.",
+      "detailedExplanation": "Flexible affordable connector serving towns without rail stations—check operator safety ratings and rest-stop schedules.\n\n**Mode:** Bus Transit\n**Rules / Etiquette:** Verify boarding landmark, keep essentials in lap bag, buckle available seatbelts\n**Ticketing / Key Terms:** AC sleeper vs semi-sleeper vs Volvo/express",
+      "practicalExample": "Knowing **Intercity & Overnight Bus Travel Tips** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Bus Transit",
+      "rulesOrEtiquette": "Verify boarding landmark, keep essentials in lap bag, buckle available seatbelts",
+      "ticketingTerms": "AC sleeper vs semi-sleeper vs Volvo/express",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is intercity & overnight bus travel tips?",
+        "How does intercity & overnight bus travel tips work?"
+      ],
+      "searchKeywords": [
+        "intercity & overnight bus travel tips",
+        "road travel",
+        "bus transit"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_rideshare_safety",
+      "canonicalName": "Ride-Share & Taxi Safety Checks",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Road Travel",
+      "definition": "Quick five-second doorway habit ensuring you always step into the exact booked vehicle safely.",
+      "simpleExplanation": "Quick five-second doorway habit ensuring you always step into the exact booked vehicle safely.",
+      "detailedExplanation": "Quick five-second doorway habit ensuring you always step into the exact booked vehicle safely.\n\n**Mode:** Urban Mobility\n**Rules / Etiquette:** Match license plate, driver name & photo in app *before* entering; share live trip\n**Ticketing / Key Terms:** Confirm route map calmly; sit in back seat when solo",
+      "practicalExample": "Knowing **Ride-Share & Taxi Safety Checks** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Urban Mobility",
+      "rulesOrEtiquette": "Match license plate, driver name & photo in app *before* entering; share live trip",
+      "ticketingTerms": "Confirm route map calmly; sit in back seat when solo",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is ride-share & taxi safety checks?",
+        "How does ride-share & taxi safety checks work?"
+      ],
+      "searchKeywords": [
+        "ride-share & taxi safety checks",
+        "road travel",
+        "urban mobility"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_cycling_commute",
+      "canonicalName": "Safe Urban Cycling Practices",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Road Travel",
+      "definition": "Healthy zero-emission commuting blending alert lane positioning with calm respect for pedestrians.",
+      "simpleExplanation": "Healthy zero-emission commuting blending alert lane positioning with calm respect for pedestrians.",
+      "detailedExplanation": "Healthy zero-emission commuting blending alert lane positioning with calm respect for pedestrians.\n\n**Mode:** Active Transit\n**Rules / Etiquette:** Certified helmet, front white + rear red lights, bell, predictable hand signals\n**Ticketing / Key Terms:** Ride visibly clear of parked-car \"door zones\"!",
+      "practicalExample": "Knowing **Safe Urban Cycling Practices** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Active Transit",
+      "rulesOrEtiquette": "Certified helmet, front white + rear red lights, bell, predictable hand signals",
+      "ticketingTerms": "Ride visibly clear of parked-car \"door zones\"!",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is safe urban cycling practices?",
+        "How does safe urban cycling practices work?"
+      ],
+      "searchKeywords": [
+        "safe urban cycling practices",
+        "road travel",
+        "active transit"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_two_wheeler_safe",
+      "canonicalName": "Motorcycle & Scooter Defensive Tips",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Road Travel",
+      "definition": "Extra visibility and generous stopping room offset two-wheelers’ smaller profile on busy mixed roads.",
+      "simpleExplanation": "Extra visibility and generous stopping room offset two-wheelers’ smaller profile on busy mixed roads.",
+      "detailedExplanation": "Extra visibility and generous stopping room offset two-wheelers’ smaller profile on busy mixed roads.\n\n**Mode:** Two-Wheelers\n**Rules / Etiquette:** Full-face helmet, closed shoes, high-beam restraint, watch wet oil/paint stripes\n**Ticketing / Key Terms:** Rear + front balanced braking prevents skids",
+      "practicalExample": "Knowing **Motorcycle & Scooter Defensive Tips** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Two-Wheelers",
+      "rulesOrEtiquette": "Full-face helmet, closed shoes, high-beam restraint, watch wet oil/paint stripes",
+      "ticketingTerms": "Rear + front balanced braking prevents skids",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is motorcycle & scooter defensive tips?",
+        "How does motorcycle & scooter defensive tips work?"
+      ],
+      "searchKeywords": [
+        "motorcycle & scooter defensive tips",
+        "road travel",
+        "two-wheelers"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_ev_charging_basic",
+      "canonicalName": "Electric Vehicle (EV) Charging Basics",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Road Travel",
+      "definition": "Smooth regenerative braking stretches city range nicely—plan highway legs with spare charge margin rather than dropping near 0%.",
+      "simpleExplanation": "Smooth regenerative braking stretches city range nicely—plan highway legs with spare charge margin rather than dropping near 0%.",
+      "detailedExplanation": "Smooth regenerative braking stretches city range nicely—plan highway legs with spare charge margin rather than dropping near 0%.\n\n**Mode:** EV Mobility\n**Rules / Etiquette:** Understand Level 1 (home), Level 2 (AC wallbox) & DC Fast Charging\n**Ticketing / Key Terms:** kWh battery capacity vs kW charger speed; connector standards",
+      "practicalExample": "Knowing **Electric Vehicle (EV) Charging Basics** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "EV Mobility",
+      "rulesOrEtiquette": "Understand Level 1 (home), Level 2 (AC wallbox) & DC Fast Charging",
+      "ticketingTerms": "kWh battery capacity vs kW charger speed; connector standards",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is electric vehicle (ev) charging basics?",
+        "How does electric vehicle (ev) charging basics work?"
+      ],
+      "searchKeywords": [
+        "electric vehicle (ev) charging basics",
+        "road travel",
+        "ev mobility"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_dash_warning_lgt",
+      "canonicalName": "Common Car Dashboard Warning Lights",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Road Travel",
+      "definition": "Color-coded urgency prevents turning tiny low-oil alerts into seized costly engines on the road.",
+      "simpleExplanation": "Color-coded urgency prevents turning tiny low-oil alerts into seized costly engines on the road.",
+      "detailedExplanation": "Color-coded urgency prevents turning tiny low-oil alerts into seized costly engines on the road.\n\n**Mode:** Vehicle Literacy\n**Rules / Etiquette:** **Red** = stop safely immediately (oil/temp/brake)! **Amber** = check soon (engine/tire)\n**Ticketing / Key Terms:** Consult owner’s manual for exact symbol meanings",
+      "practicalExample": "Knowing **Common Car Dashboard Warning Lights** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Vehicle Literacy",
+      "rulesOrEtiquette": "**Red** = stop safely immediately (oil/temp/brake)! **Amber** = check soon (engine/tire)",
+      "ticketingTerms": "Consult owner’s manual for exact symbol meanings",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is common car dashboard warning lights?",
+        "How does common car dashboard warning lights work?"
+      ],
+      "searchKeywords": [
+        "common car dashboard warning lights",
+        "road travel",
+        "vehicle literacy"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_car_rental_check",
+      "canonicalName": "Inspecting a Rental Car Before Driving Off",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Road Travel",
+      "definition": "Two-minute video record at pickup and drop-off prevents unfair surprise damage deductions later.",
+      "simpleExplanation": "Two-minute video record at pickup and drop-off prevents unfair surprise damage deductions later.",
+      "detailedExplanation": "Two-minute video record at pickup and drop-off prevents unfair surprise damage deductions later.\n\n**Mode:** Rentals\n**Rules / Etiquette:** Walk-around video/photos of scratches, tires, fuel level & windshield chips\n**Ticketing / Key Terms:** Full-to-full fuel policy, excess/deductible, mileage caps",
+      "practicalExample": "Knowing **Inspecting a Rental Car Before Driving Off** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Rentals",
+      "rulesOrEtiquette": "Walk-around video/photos of scratches, tires, fuel level & windshield chips",
+      "ticketingTerms": "Full-to-full fuel policy, excess/deductible, mileage caps",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is inspecting a rental car before driving off?",
+        "How does inspecting a rental car before driving off work?"
+      ],
+      "searchKeywords": [
+        "inspecting a rental car before driving off",
+        "road travel",
+        "rentals"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_toll_lanes_etc",
+      "canonicalName": "Electronic Tolls (FASTag / ETC) Basics",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Road Travel",
+      "definition": "Eliminates cash-booth highway bottlenecks when windshield tags sit clean and properly funded.",
+      "simpleExplanation": "Eliminates cash-booth highway bottlenecks when windshield tags sit clean and properly funded.",
+      "detailedExplanation": "Eliminates cash-booth highway bottlenecks when windshield tags sit clean and properly funded.\n\n**Mode:** Highways\n**Rules / Etiquette:** Maintain steady low speed in sensor lanes; verify active balance pre-trip\n**Ticketing / Key Terms:** Auto-debit RFID windshield tag",
+      "practicalExample": "Knowing **Electronic Tolls (FASTag / ETC) Basics** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Highways",
+      "rulesOrEtiquette": "Maintain steady low speed in sensor lanes; verify active balance pre-trip",
+      "ticketingTerms": "Auto-debit RFID windshield tag",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is electronic tolls (fastag / etc) basics?",
+        "How does electronic tolls (fastag / etc) basics work?"
+      ],
+      "searchKeywords": [
+        "electronic tolls (fastag / etc) basics",
+        "road travel",
+        "highways"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_ferry_maritime",
+      "canonicalName": "Ferry & Passenger Boat Safety",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Maritime",
+      "definition": "Scenic coastal/island crossing governed by weather waves and strict life-jacket capacity limits.",
+      "simpleExplanation": "Scenic coastal/island crossing governed by weather waves and strict life-jacket capacity limits.",
+      "detailedExplanation": "Scenic coastal/island crossing governed by weather waves and strict life-jacket capacity limits.\n\n**Mode:** Water Transit\n**Rules / Etiquette:** Spot life jackets & muster exits upon boarding; follow crew deck rules\n**Ticketing / Key Terms:** Keep vehicles parked in gear with handbrake ON inside car decks",
+      "practicalExample": "Knowing **Ferry & Passenger Boat Safety** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Water Transit",
+      "rulesOrEtiquette": "Spot life jackets & muster exits upon boarding; follow crew deck rules",
+      "ticketingTerms": "Keep vehicles parked in gear with handbrake ON inside car decks",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is ferry & passenger boat safety?",
+        "How does ferry & passenger boat safety work?"
+      ],
+      "searchKeywords": [
+        "ferry & passenger boat safety",
+        "maritime",
+        "water transit"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_cruise_basics",
+      "canonicalName": "Cruise Travel Basics",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Maritime",
+      "definition": "Floating resort experience—always track *ship time* strictly so you never watch the vessel sail away from shore!",
+      "simpleExplanation": "Floating resort experience—always track *ship time* strictly so you never watch the vessel sail away from shore!",
+      "detailedExplanation": "Floating resort experience—always track *ship time* strictly so you never watch the vessel sail away from shore!\n\n**Mode:** Cruise Ships\n**Rules / Etiquette:** Complete mandatory safety drill day 1; note port all-aboard ship time!\n**Ticketing / Key Terms:** Cabin card, gratuities, excursions, sea-days",
+      "practicalExample": "Knowing **Cruise Travel Basics** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Cruise Ships",
+      "rulesOrEtiquette": "Complete mandatory safety drill day 1; note port all-aboard ship time!",
+      "ticketingTerms": "Cabin card, gratuities, excursions, sea-days",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is cruise travel basics?",
+        "How does cruise travel basics work?"
+      ],
+      "searchKeywords": [
+        "cruise travel basics",
+        "maritime",
+        "cruise ships"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_aviation_hub_spk",
+      "canonicalName": "Hub-and-Spoke vs. Point-to-Point Flights",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Aviation",
+      "definition": "Explains why airlines route smaller towns through major **hubs**—while low-cost carriers often run direct **point-to-point** legs.",
+      "simpleExplanation": "Explains why airlines route smaller towns through major **hubs**—while low-cost carriers often run direct **point-to-point** legs.",
+      "detailedExplanation": "Explains why airlines route smaller towns through major **hubs**—while low-cost carriers often run direct **point-to-point** legs.\n\n**Mode:** Air Transit\n**Rules / Etiquette:** Compare total door-to-door time including security & transfers\n**Ticketing / Key Terms:** Non-stop vs connecting vs codeshare flight",
+      "practicalExample": "Knowing **Hub-and-Spoke vs. Point-to-Point Flights** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Air Transit",
+      "rulesOrEtiquette": "Compare total door-to-door time including security & transfers",
+      "ticketingTerms": "Non-stop vs connecting vs codeshare flight",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is hub-and-spoke vs. point-to-point flights?",
+        "How does hub-and-spoke vs. point-to-point flights work?"
+      ],
+      "searchKeywords": [
+        "hub-and-spoke vs. point-to-point flights",
+        "aviation",
+        "air transit"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_codeshare_flight",
+      "canonicalName": "Codeshare Flights Explained",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Aviation",
+      "definition": "Partner-airline ticket sharing avoiding surprise queues when one airline sells seats flown by another carrier’s plane.",
+      "simpleExplanation": "Partner-airline ticket sharing avoiding surprise queues when one airline sells seats flown by another carrier’s plane.",
+      "detailedExplanation": "Partner-airline ticket sharing avoiding surprise queues when one airline sells seats flown by another carrier’s plane.\n\n**Mode:** Air Transit\n**Rules / Etiquette:** Check **Operating Carrier**—that sets baggage rules & check-in desk!\n**Ticketing / Key Terms:** Marketed-by vs Operated-by flight number",
+      "practicalExample": "Knowing **Codeshare Flights Explained** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Air Transit",
+      "rulesOrEtiquette": "Check **Operating Carrier**—that sets baggage rules & check-in desk!",
+      "ticketingTerms": "Marketed-by vs Operated-by flight number",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is codeshare flights explained?",
+        "How does codeshare flights explained work?"
+      ],
+      "searchKeywords": [
+        "codeshare flights explained",
+        "aviation",
+        "air transit"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_aviation_turb",
+      "canonicalName": "Understanding Mild Flight Turbulence",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Aviation",
+      "definition": "Uncomfortable like bumpy road potholes yet rarely dangerous to aircraft structure—seatbelts prevent unexpected head bumps!",
+      "simpleExplanation": "Uncomfortable like bumpy road potholes yet rarely dangerous to aircraft structure—seatbelts prevent unexpected head bumps!",
+      "detailedExplanation": "Uncomfortable like bumpy road potholes yet rarely dangerous to aircraft structure—seatbelts prevent unexpected head bumps!\n\n**Mode:** Air Safety\n**Rules / Etiquette:** Keep seatbelt buckled loosely whenever seated—modern aircraft handle bumps easily!\n**Ticketing / Key Terms:** Clear-air vs weather-front air pockets",
+      "practicalExample": "Knowing **Understanding Mild Flight Turbulence** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Air Safety",
+      "rulesOrEtiquette": "Keep seatbelt buckled loosely whenever seated—modern aircraft handle bumps easily!",
+      "ticketingTerms": "Clear-air vs weather-front air pockets",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is understanding mild flight turbulence?",
+        "How does understanding mild flight turbulence work?"
+      ],
+      "searchKeywords": [
+        "understanding mild flight turbulence",
+        "aviation",
+        "air safety"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_aviation_standby",
+      "canonicalName": "Standby, Waitlist & Gate Upgrade Terms",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Aviation",
+      "definition": "Common airline booking terms clarifying flexible travel structures and non-guaranteed empty-seat options.",
+      "simpleExplanation": "Common airline booking terms clarifying flexible travel structures and non-guaranteed empty-seat options.",
+      "detailedExplanation": "Common airline booking terms clarifying flexible travel structures and non-guaranteed empty-seat options.\n\n**Mode:** Ticketing\n**Rules / Etiquette:** Verify confirmed seat assignments early; never assume upgrades are free\n**Ticketing / Key Terms:** Open jaw, one-way, round-trip, multi-city, standby",
+      "practicalExample": "Knowing **Standby, Waitlist & Gate Upgrade Terms** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Ticketing",
+      "rulesOrEtiquette": "Verify confirmed seat assignments early; never assume upgrades are free",
+      "ticketingTerms": "Open jaw, one-way, round-trip, multi-city, standby",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is standby, waitlist & gate upgrade terms?",
+        "How does standby, waitlist & gate upgrade terms work?"
+      ],
+      "searchKeywords": [
+        "standby, waitlist & gate upgrade terms",
+        "aviation",
+        "ticketing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_rail_high_speed",
+      "canonicalName": "High-Speed Rail (Bullet Trains)",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Railways",
+      "definition": "Sleek city-center electric transit frequently beating short-haul flights on total door-to-door speed and comfort.",
+      "simpleExplanation": "Sleek city-center electric transit frequently beating short-haul flights on total door-to-door speed and comfort.",
+      "detailedExplanation": "Sleek city-center electric transit frequently beating short-haul flights on total door-to-door speed and comfort.\n\n**Mode:** Railways\n**Rules / Etiquette:** Dedicated fenced tracks, quiet cabins, compact luggage racks, exact departure clocks\n**Ticketing / Key Terms:** Shinkansen, TGV, ICE, Eurostar, semi-high-speed corridors",
+      "practicalExample": "Knowing **High-Speed Rail (Bullet Trains)** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Railways",
+      "rulesOrEtiquette": "Dedicated fenced tracks, quiet cabins, compact luggage racks, exact departure clocks",
+      "ticketingTerms": "Shinkansen, TGV, ICE, Eurostar, semi-high-speed corridors",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is high-speed rail (bullet trains)?",
+        "How does high-speed rail (bullet trains) work?"
+      ],
+      "searchKeywords": [
+        "high-speed rail (bullet trains)",
+        "railways"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_rail_night_sleep",
+      "canonicalName": "Overnight Sleeper Trains (Packing & Etiquette)",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Railways",
+      "definition": "Turns travel time effortlessly into rest while waking straight inside your next morning’s city center.",
+      "simpleExplanation": "Turns travel time effortlessly into rest while waking straight inside your next morning’s city center.",
+      "detailedExplanation": "Turns travel time effortlessly into rest while waking straight inside your next morning’s city center.\n\n**Mode:** Railways\n**Rules / Etiquette:** Layers (AC gets cool!), slip-on shoes, eye mask, water & small lock\n**Ticketing / Key Terms:** Upper/Middle/Lower/Side berth etiquette",
+      "practicalExample": "Knowing **Overnight Sleeper Trains (Packing & Etiquette)** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Railways",
+      "rulesOrEtiquette": "Layers (AC gets cool!), slip-on shoes, eye mask, water & small lock",
+      "ticketingTerms": "Upper/Middle/Lower/Side berth etiquette",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is overnight sleeper trains (packing & etiquette)?",
+        "How does overnight sleeper trains (packing & etiquette) work?"
+      ],
+      "searchKeywords": [
+        "overnight sleeper trains (packing & etiquette)",
+        "railways"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_rail_luggage_rack",
+      "canonicalName": "Luggage Limits on Trains vs. Planes",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Railways",
+      "definition": "Practical self-sufficiency reminder keeping station stairs and tight carriage doors calm and unobstructed.",
+      "simpleExplanation": "Practical self-sufficiency reminder keeping station stairs and tight carriage doors calm and unobstructed.",
+      "detailedExplanation": "Practical self-sufficiency reminder keeping station stairs and tight carriage doors calm and unobstructed.\n\n**Mode:** Transit\n**Rules / Etiquette:** Carry only what *you* can lift safely overhead or onto steps independently!\n**Ticketing / Key Terms:** Far more generous than airline cargo caps—still check bulky parcel rules",
+      "practicalExample": "Knowing **Luggage Limits on Trains vs. Planes** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Transit",
+      "rulesOrEtiquette": "Carry only what *you* can lift safely overhead or onto steps independently!",
+      "ticketingTerms": "Far more generous than airline cargo caps—still check bulky parcel rules",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is luggage limits on trains vs. planes?",
+        "How does luggage limits on trains vs. planes work?"
+      ],
+      "searchKeywords": [
+        "luggage limits on trains vs. planes",
+        "railways",
+        "transit"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_parking_etiquette",
+      "canonicalName": "Safe & Considerate Parking Rules",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Road Travel",
+      "definition": "Small civic habit keeping ambulances, wheelchair ramps, and pedestrians moving freely.",
+      "simpleExplanation": "Small civic habit keeping ambulances, wheelchair ramps, and pedestrians moving freely.",
+      "detailedExplanation": "Small civic habit keeping ambulances, wheelchair ramps, and pedestrians moving freely.\n\n**Mode:** Driving\n**Rules / Etiquette:** Never block driveways, fire hydrants, ramps, or emergency hospital bays\n**Ticketing / Key Terms:** Turn wheels subtly toward curb on steep slopes + set handbrake",
+      "practicalExample": "Knowing **Safe & Considerate Parking Rules** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Driving",
+      "rulesOrEtiquette": "Never block driveways, fire hydrants, ramps, or emergency hospital bays",
+      "ticketingTerms": "Turn wheels subtly toward curb on steep slopes + set handbrake",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is safe & considerate parking rules?",
+        "How does safe & considerate parking rules work?"
+      ],
+      "searchKeywords": [
+        "safe & considerate parking rules",
+        "road travel",
+        "driving"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_fuel_economy",
+      "canonicalName": "Smooth Eco-Driving (Saving Fuel/Battery)",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Road Travel",
+      "definition": "Safe calm driving simultaneously trims fuel bills, brake wear, emissions, and passenger carsickness!",
+      "simpleExplanation": "Safe calm driving simultaneously trims fuel bills, brake wear, emissions, and passenger carsickness!",
+      "detailedExplanation": "Safe calm driving simultaneously trims fuel bills, brake wear, emissions, and passenger carsickness!\n\n**Mode:** Driving\n**Rules / Etiquette:** Gentle acceleration, steady speeds, proper tire pressure, light roof cargo\n**Ticketing / Key Terms:** Anticipate red lights easing off throttle early",
+      "practicalExample": "Knowing **Smooth Eco-Driving (Saving Fuel/Battery)** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Driving",
+      "rulesOrEtiquette": "Gentle acceleration, steady speeds, proper tire pressure, light roof cargo",
+      "ticketingTerms": "Anticipate red lights easing off throttle early",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is smooth eco-driving (saving fuel/battery)?",
+        "How does smooth eco-driving (saving fuel/battery) work?"
+      ],
+      "searchKeywords": [
+        "smooth eco-driving (saving fuel/battery)",
+        "road travel",
+        "driving"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_carpool_commute",
+      "canonicalName": "Carpooling & Shared Commuting",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Road Travel",
+      "definition": "Cuts solo rush-hour congestion, parking headaches, and commuting costs while turning drives friendly.",
+      "simpleExplanation": "Cuts solo rush-hour congestion, parking headaches, and commuting costs while turning drives friendly.",
+      "detailedExplanation": "Cuts solo rush-hour congestion, parking headaches, and commuting costs while turning drives friendly.\n\n**Mode:** Urban Mobility\n**Rules / Etiquette:** Agree pickup punctuality, luggage space & fair fuel split upfront\n**Ticketing / Key Terms:** Verify riders inside trusted workplace/college circles",
+      "practicalExample": "Knowing **Carpooling & Shared Commuting** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Urban Mobility",
+      "rulesOrEtiquette": "Agree pickup punctuality, luggage space & fair fuel split upfront",
+      "ticketingTerms": "Verify riders inside trusted workplace/college circles",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is carpooling & shared commuting?",
+        "How does carpooling & shared commuting work?"
+      ],
+      "searchKeywords": [
+        "carpooling & shared commuting",
+        "road travel",
+        "urban mobility"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_school_bus_safe",
+      "canonicalName": "School Bus & Pickup Safety Rules",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Road Travel",
+      "definition": "Vital child safety habit neutralizing the wide danger blind zones surrounding tall school buses.",
+      "simpleExplanation": "Vital child safety habit neutralizing the wide danger blind zones surrounding tall school buses.",
+      "detailedExplanation": "Vital child safety habit neutralizing the wide danger blind zones surrounding tall school buses.\n\n**Mode:** Youth Safety\n**Rules / Etiquette:** Wait well back on curb; NEVER run behind or right under the bus front bumper\n**Ticketing / Key Terms:** Stop only after doors open fully; cross where driver clearly sees you",
+      "practicalExample": "Knowing **School Bus & Pickup Safety Rules** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Youth Safety",
+      "rulesOrEtiquette": "Wait well back on curb; NEVER run behind or right under the bus front bumper",
+      "ticketingTerms": "Stop only after doors open fully; cross where driver clearly sees you",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is school bus & pickup safety rules?",
+        "How does school bus & pickup safety rules work?"
+      ],
+      "searchKeywords": [
+        "school bus & pickup safety rules",
+        "road travel",
+        "youth safety"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_mountain_ghat",
+      "canonicalName": "Driving on Steep Hill & Ghat Roads",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Road Travel",
+      "definition": "Protects brake pads from dangerous fade while respecting tight mountain curves calmly.",
+      "simpleExplanation": "Protects brake pads from dangerous fade while respecting tight mountain curves calmly.",
+      "detailedExplanation": "Protects brake pads from dangerous fade while respecting tight mountain curves calmly.\n\n**Mode:** Driving Safety\n**Rules / Etiquette:** Use lower gears descending (engine braking!) to avoid overheating brakes\n**Ticketing / Key Terms:** Yield generously to *uphill* heavy traffic & avoid blind hairpin overtakes!",
+      "practicalExample": "Knowing **Driving on Steep Hill & Ghat Roads** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Driving Safety",
+      "rulesOrEtiquette": "Use lower gears descending (engine braking!) to avoid overheating brakes",
+      "ticketingTerms": "Yield generously to *uphill* heavy traffic & avoid blind hairpin overtakes!",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is driving on steep hill & ghat roads?",
+        "How does driving on steep hill & ghat roads work?"
+      ],
+      "searchKeywords": [
+        "driving on steep hill & ghat roads",
+        "road travel",
+        "driving safety"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_night_driving_s",
+      "canonicalName": "Night Driving Safety Tips",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Road Travel",
+      "definition": "Cuts dazzling eye strain and grants precious extra seconds spotting unlit hazards or crossings.",
+      "simpleExplanation": "Cuts dazzling eye strain and grants precious extra seconds spotting unlit hazards or crossings.",
+      "detailedExplanation": "Cuts dazzling eye strain and grants precious extra seconds spotting unlit hazards or crossings.\n\n**Mode:** Driving Safety\n**Rules / Etiquette:** Clean windshield inside/out, dim high beams for oncoming drivers, lower speed\n**Ticketing / Key Terms:** Look slightly right of glaring headlights to preserve night vision",
+      "practicalExample": "Knowing **Night Driving Safety Tips** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Driving Safety",
+      "rulesOrEtiquette": "Clean windshield inside/out, dim high beams for oncoming drivers, lower speed",
+      "ticketingTerms": "Look slightly right of glaring headlights to preserve night vision",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is night driving safety tips?",
+        "How does night driving safety tips work?"
+      ],
+      "searchKeywords": [
+        "night driving safety tips",
+        "road travel",
+        "driving safety"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_emergency_veh",
+      "canonicalName": "Yielding to Ambulances & Fire Trucks",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Road Travel",
+      "definition": "Every driver pulling politely aside opens a clean safe corridor through dense gridlock instantly.",
+      "simpleExplanation": "Every driver pulling politely aside opens a clean safe corridor through dense gridlock instantly.",
+      "detailedExplanation": "Every driver pulling politely aside opens a clean safe corridor through dense gridlock instantly.\n\n**Mode:** Civic Duty\n**Rules / Etiquette:** Check mirrors calmly, slow, pull cleanly aside—never tailgate behind them!\n**Ticketing / Key Terms:** Golden-hour minutes save real lives",
+      "practicalExample": "Knowing **Yielding to Ambulances & Fire Trucks** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Civic Duty",
+      "rulesOrEtiquette": "Check mirrors calmly, slow, pull cleanly aside—never tailgate behind them!",
+      "ticketingTerms": "Golden-hour minutes save real lives",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is yielding to ambulances & fire trucks?",
+        "How does yielding to ambulances & fire trucks work?"
+      ],
+      "searchKeywords": [
+        "yielding to ambulances & fire trucks",
+        "road travel",
+        "civic duty"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_park_and_ride",
+      "canonicalName": "Park-and-Ride & Multimodal Commuting",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Metro / Transit",
+      "definition": "Saves stressful downtown parking hunts while shortening unpredictable rush-hour commutes dramatically.",
+      "simpleExplanation": "Saves stressful downtown parking hunts while shortening unpredictable rush-hour commutes dramatically.",
+      "detailedExplanation": "Saves stressful downtown parking hunts while shortening unpredictable rush-hour commutes dramatically.\n\n**Mode:** Urban Mobility\n**Rules / Etiquette:** Combine bike/scooter/bus last-mile smoothly with fast rail trunk lines\n**Ticketing / Key Terms:** Check evening station-parking close times & lighting",
+      "practicalExample": "Knowing **Park-and-Ride & Multimodal Commuting** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Urban Mobility",
+      "rulesOrEtiquette": "Combine bike/scooter/bus last-mile smoothly with fast rail trunk lines",
+      "ticketingTerms": "Check evening station-parking close times & lighting",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is park-and-ride & multimodal commuting?",
+        "How does park-and-ride & multimodal commuting work?"
+      ],
+      "searchKeywords": [
+        "park-and-ride & multimodal commuting",
+        "metro / transit",
+        "urban mobility"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_airport_express",
+      "canonicalName": "Airport Transfers (Train vs. Bus vs. Cab)",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Airports",
+      "definition": "Pre-planning arrival-to-city transit avoids tired price-shock guesses right outside busy terminal doors.",
+      "simpleExplanation": "Pre-planning arrival-to-city transit avoids tired price-shock guesses right outside busy terminal doors.",
+      "detailedExplanation": "Pre-planning arrival-to-city transit avoids tired price-shock guesses right outside busy terminal doors.\n\n**Mode:** Transit\n**Rules / Etiquette:** Balance luggage count, rush-hour jams, solo safety & cost\n**Ticketing / Key Terms:** Official rail links bypass traffic jams predictably",
+      "practicalExample": "Knowing **Airport Transfers (Train vs. Bus vs. Cab)** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Transit",
+      "rulesOrEtiquette": "Balance luggage count, rush-hour jams, solo safety & cost",
+      "ticketingTerms": "Official rail links bypass traffic jams predictably",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is airport transfers (train vs. bus vs. cab)?",
+        "How does airport transfers (train vs. bus vs. cab) work?"
+      ],
+      "searchKeywords": [
+        "airport transfers (train vs. bus vs. cab)",
+        "airports",
+        "transit"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_luggage_claim",
+      "canonicalName": "Baggage Claim Etiquette",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Airports",
+      "definition": "Creates open sightlines for everyone—avoiding accidental identical-black-suitcase swaps!",
+      "simpleExplanation": "Creates open sightlines for everyone—avoiding accidental identical-black-suitcase swaps!",
+      "detailedExplanation": "Creates open sightlines for everyone—avoiding accidental identical-black-suitcase swaps!\n\n**Mode:** Arrival\n**Rules / Etiquette:** Stand 1 step behind the carousel line until spotting your bag\n**Ticketing / Key Terms:** Verify the tiny sticky barcode tag matches your claim receipt!",
+      "practicalExample": "Knowing **Baggage Claim Etiquette** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Arrival",
+      "rulesOrEtiquette": "Stand 1 step behind the carousel line until spotting your bag",
+      "ticketingTerms": "Verify the tiny sticky barcode tag matches your claim receipt!",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is baggage claim etiquette?",
+        "How does baggage claim etiquette work?"
+      ],
+      "searchKeywords": [
+        "baggage claim etiquette",
+        "airports",
+        "arrival"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_accessible_bus",
+      "canonicalName": "Priority Seating & Accessible Boarding",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Metro / Transit",
+      "definition": "Simple everyday warmth transforming crowded buses and trains into dignified shared spaces for everyone.",
+      "simpleExplanation": "Simple everyday warmth transforming crowded buses and trains into dignified shared spaces for everyone.",
+      "detailedExplanation": "Simple everyday warmth transforming crowded buses and trains into dignified shared spaces for everyone.\n\n**Mode:** Civic Etiquette\n**Rules / Etiquette:** Offer marked seats promptly to seniors, pregnant riders & disabled passengers\n**Ticketing / Key Terms:** Keep wheelchair anchor bays completely clear",
+      "practicalExample": "Knowing **Priority Seating & Accessible Boarding** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Civic Etiquette",
+      "rulesOrEtiquette": "Offer marked seats promptly to seniors, pregnant riders & disabled passengers",
+      "ticketingTerms": "Keep wheelchair anchor bays completely clear",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is priority seating & accessible boarding?",
+        "How does priority seating & accessible boarding work?"
+      ],
+      "searchKeywords": [
+        "priority seating & accessible boarding",
+        "metro / transit",
+        "civic etiquette"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_cable_car_rope",
+      "canonicalName": "Cable Cars, Ropeways & Funiculars",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Tourism Transit",
+      "definition": "Effortless panoramic hill ascents operating safely within calm wind thresholds.",
+      "simpleExplanation": "Effortless panoramic hill ascents operating safely within calm wind thresholds.",
+      "detailedExplanation": "Effortless panoramic hill ascents operating safely within calm wind thresholds.\n\n**Mode:** Scenic Transit\n**Rules / Etiquette:** Keep doors/hands inside; avoid rocking cabins; check wind closures\n**Ticketing / Key Terms:** Capacity weight limits strictly posted",
+      "practicalExample": "Knowing **Cable Cars, Ropeways & Funiculars** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Scenic Transit",
+      "rulesOrEtiquette": "Keep doors/hands inside; avoid rocking cabins; check wind closures",
+      "ticketingTerms": "Capacity weight limits strictly posted",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is cable cars, ropeways & funiculars?",
+        "How does cable cars, ropeways & funiculars work?"
+      ],
+      "searchKeywords": [
+        "cable cars, ropeways & funiculars",
+        "tourism transit",
+        "scenic transit"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_traffic_signs_col",
+      "canonicalName": "Universal Traffic-Sign Shape & Color Logic",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Road Travel",
+      "definition": "Quick visual literacy speeding instant split-second comprehension along unfamiliar highways abroad.",
+      "simpleExplanation": "Quick visual literacy speeding instant split-second comprehension along unfamiliar highways abroad.",
+      "detailedExplanation": "Quick visual literacy speeding instant split-second comprehension along unfamiliar highways abroad.\n\n**Mode:** Road Literacy\n**Rules / Etiquette:** Red/Octagon = Stop/Prohibit | Amber/Triangle = Caution | Blue/Circle = Mandatory/Info\n**Ticketing / Key Terms:** Symbols communicate across language barriers globally",
+      "practicalExample": "Knowing **Universal Traffic-Sign Shape & Color Logic** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Road Literacy",
+      "rulesOrEtiquette": "Red/Octagon = Stop/Prohibit | Amber/Triangle = Caution | Blue/Circle = Mandatory/Info",
+      "ticketingTerms": "Symbols communicate across language barriers globally",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is universal traffic-sign shape & color logic?",
+        "How does universal traffic-sign shape & color logic work?"
+      ],
+      "searchKeywords": [
+        "universal traffic-sign shape & color logic",
+        "road travel",
+        "road literacy"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_alcohol_zero_dr",
+      "canonicalName": "Zero Impaired Driving Rule",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Road Travel",
+      "definition": "Non-negotiable lifesaving commitment protecting drivers, passengers, and innocent strangers alike.",
+      "simpleExplanation": "Non-negotiable lifesaving commitment protecting drivers, passengers, and innocent strangers alike.",
+      "detailedExplanation": "Non-negotiable lifesaving commitment protecting drivers, passengers, and innocent strangers alike.\n\n**Mode:** Zero-Tolerance Safety\n**Rules / Etiquette:** Designate a sober driver, stay over, or book verified safe transit\n**Ticketing / Key Terms:** Sleepiness + meds + alcohol compound reaction delays dangerously",
+      "practicalExample": "Knowing **Zero Impaired Driving Rule** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Zero-Tolerance Safety",
+      "rulesOrEtiquette": "Designate a sober driver, stay over, or book verified safe transit",
+      "ticketingTerms": "Sleepiness + meds + alcohol compound reaction delays dangerously",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is zero impaired driving rule?",
+        "How does zero impaired driving rule work?"
+      ],
+      "searchKeywords": [
+        "zero impaired driving rule",
+        "road travel",
+        "zero-tolerance safety"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_commute_audio",
+      "canonicalName": "Safe Audio Awareness While Commuting",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Road Travel",
+      "definition": "Simple awareness habit pairing podcast enjoyment safely with real-world traffic alerts.",
+      "simpleExplanation": "Simple awareness habit pairing podcast enjoyment safely with real-world traffic alerts.",
+      "detailedExplanation": "Simple awareness habit pairing podcast enjoyment safely with real-world traffic alerts.\n\n**Mode:** Urban Safety\n**Rules / Etiquette:** Keep noise-cancellation OFF or one ear open near streets & train platforms\n**Ticketing / Key Terms:** Hear horns, bells, announcements & emergency sirens cleanly",
+      "practicalExample": "Knowing **Safe Audio Awareness While Commuting** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Urban Safety",
+      "rulesOrEtiquette": "Keep noise-cancellation OFF or one ear open near streets & train platforms",
+      "ticketingTerms": "Hear horns, bells, announcements & emergency sirens cleanly",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is safe audio awareness while commuting?",
+        "How does safe audio awareness while commuting work?"
+      ],
+      "searchKeywords": [
+        "safe audio awareness while commuting",
+        "road travel",
+        "urban safety"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_highway_rest_st",
+      "canonicalName": "Choosing Safe Highway Rest Stops",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Road Travel",
+      "definition": "Short brisk walks and water resets beat sluggish nonstop highway marathons every single time.",
+      "simpleExplanation": "Short brisk walks and water resets beat sluggish nonstop highway marathons every single time.",
+      "detailedExplanation": "Short brisk walks and water resets beat sluggish nonstop highway marathons every single time.\n\n**Mode:** Long Drives\n**Rules / Etiquette:** Pick well-lit staffed plazas, lock doors, stretch legs 10 minutes\n**Ticketing / Key Terms:** Avoid unlit lonely pull-offs at late night",
+      "practicalExample": "Knowing **Choosing Safe Highway Rest Stops** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Long Drives",
+      "rulesOrEtiquette": "Pick well-lit staffed plazas, lock doors, stretch legs 10 minutes",
+      "ticketingTerms": "Avoid unlit lonely pull-offs at late night",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is choosing safe highway rest stops?",
+        "How does choosing safe highway rest stops work?"
+      ],
+      "searchKeywords": [
+        "choosing safe highway rest stops",
+        "road travel",
+        "long drives"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_bike_chain_flat",
+      "canonicalName": "Basic Bicycle Tire & Brake Pre-Ride Check",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Road Travel",
+      "definition": "Prevents sudden mid-traffic broken cables, sluggish stopping, or pinch-flat rims.",
+      "simpleExplanation": "Prevents sudden mid-traffic broken cables, sluggish stopping, or pinch-flat rims.",
+      "detailedExplanation": "Prevents sudden mid-traffic broken cables, sluggish stopping, or pinch-flat rims.\n\n**Mode:** ABC Quick Check\n**Rules / Etiquette:** **A**ir pressure, **B**rakes squeeze firm, **C**hain smooth/oiled + bell & lights\n**Ticketing / Key Terms:** Takes 30 seconds before every commute",
+      "practicalExample": "Knowing **Basic Bicycle Tire & Brake Pre-Ride Check** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "ABC Quick Check",
+      "rulesOrEtiquette": "**A**ir pressure, **B**rakes squeeze firm, **C**hain smooth/oiled + bell & lights",
+      "ticketingTerms": "Takes 30 seconds before every commute",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is basic bicycle tire & brake pre-ride check?",
+        "How does basic bicycle tire & brake pre-ride check work?"
+      ],
+      "searchKeywords": [
+        "basic bicycle tire & brake pre-ride check",
+        "road travel",
+        "abc quick check"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_e_scooter_safe",
+      "canonicalName": "E-Scooter & Micromobility Safety",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Road Travel",
+      "definition": "Respectful riding balances nimble short-hop fun with safe welcoming sidewalks for everyone.",
+      "simpleExplanation": "Respectful riding balances nimble short-hop fun with safe welcoming sidewalks for everyone.",
+      "detailedExplanation": "Respectful riding balances nimble short-hop fun with safe welcoming sidewalks for everyone.\n\n**Mode:** Urban Mobility\n**Rules / Etiquette:** Single rider only, helmet on, slow near pedestrians, park upright off ramps!\n**Ticketing / Key Terms:** Keep walkways clear for wheelchairs & strollers",
+      "practicalExample": "Knowing **E-Scooter & Micromobility Safety** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Urban Mobility",
+      "rulesOrEtiquette": "Single rider only, helmet on, slow near pedestrians, park upright off ramps!",
+      "ticketingTerms": "Keep walkways clear for wheelchairs & strollers",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is e-scooter & micromobility safety?",
+        "How does e-scooter & micromobility safety work?"
+      ],
+      "searchKeywords": [
+        "e-scooter & micromobility safety",
+        "road travel",
+        "urban mobility"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_river_water_taxi",
+      "canonicalName": "Urban Ferries & Water Taxis",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Maritime",
+      "definition": "Scenic traffic-bypassing commutes connecting riverfronts and islands cleanly.",
+      "simpleExplanation": "Scenic traffic-bypassing commutes connecting riverfronts and islands cleanly.",
+      "detailedExplanation": "Scenic traffic-bypassing commutes connecting riverfronts and islands cleanly.\n\n**Mode:** Transit\n**Rules / Etiquette:** Board single-file calmly; watch wet gangway planks; follow weight signs\n**Ticketing / Key Terms:** Life-ring stations marked visibly along rails",
+      "practicalExample": "Knowing **Urban Ferries & Water Taxis** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Transit",
+      "rulesOrEtiquette": "Board single-file calmly; watch wet gangway planks; follow weight signs",
+      "ticketingTerms": "Life-ring stations marked visibly along rails",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is urban ferries & water taxis?",
+        "How does urban ferries & water taxis work?"
+      ],
+      "searchKeywords": [
+        "urban ferries & water taxis",
+        "maritime",
+        "transit"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_train_delay_app",
+      "canonicalName": "Tracking Live Train/Bus Status Officially",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Railways",
+      "definition": "Prevents waiting anxiously on the wrong platform during late-evening route reroutes.",
+      "simpleExplanation": "Prevents waiting anxiously on the wrong platform during late-evening route reroutes.",
+      "detailedExplanation": "Prevents waiting anxiously on the wrong platform during late-evening route reroutes.\n\n**Mode:** Transit\n**Rules / Etiquette:** Cross-check official railway/transit apps & platform LED boards\n**Ticketing / Key Terms:** Station announcements override third-party cached estimates",
+      "practicalExample": "Knowing **Tracking Live Train/Bus Status Officially** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Transit",
+      "rulesOrEtiquette": "Cross-check official railway/transit apps & platform LED boards",
+      "ticketingTerms": "Station announcements override third-party cached estimates",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is tracking live train/bus status officially?",
+        "How does tracking live train/bus status officially work?"
+      ],
+      "searchKeywords": [
+        "tracking live train/bus status officially",
+        "railways",
+        "transit"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_ticket_refund_r",
+      "canonicalName": "Checking Fare Cancellation & Reschedule Windows",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Ticketing",
+      "definition": "Protects trip budgets from harsh last-minute 100% forfeiture penalties.",
+      "simpleExplanation": "Protects trip budgets from harsh last-minute 100% forfeiture penalties.",
+      "detailedExplanation": "Protects trip budgets from harsh last-minute 100% forfeiture penalties.\n\n**Mode:** Booking\n**Rules / Etiquette:** Verify tiered deductions (*days vs hours before departure*) before booking\n**Ticketing / Key Terms:** Flexible fares pay off whenever plans stay uncertain",
+      "practicalExample": "Knowing **Checking Fare Cancellation & Reschedule Windows** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Booking",
+      "rulesOrEtiquette": "Verify tiered deductions (*days vs hours before departure*) before booking",
+      "ticketingTerms": "Flexible fares pay off whenever plans stay uncertain",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is checking fare cancellation & reschedule windows?",
+        "How does checking fare cancellation & reschedule windows work?"
+      ],
+      "searchKeywords": [
+        "checking fare cancellation & reschedule windows",
+        "ticketing",
+        "booking"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_fare_zones_cap",
+      "canonicalName": "Daily Fare Caps & Transit Zones",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Metro / Transit",
+      "definition": "Smart city-pass perk guaranteeing travelers never overpay for hopping across multiple buses and subways in one day.",
+      "simpleExplanation": "Smart city-pass perk guaranteeing travelers never overpay for hopping across multiple buses and subways in one day.",
+      "detailedExplanation": "Smart city-pass perk guaranteeing travelers never overpay for hopping across multiple buses and subways in one day.\n\n**Mode:** Ticketing\n**Rules / Etiquette:** Keep using the **exact same card/phone** so daily caps trigger automatically!\n**Ticketing / Key Terms:** Switching cards mid-day breaks automatic capping math",
+      "practicalExample": "Knowing **Daily Fare Caps & Transit Zones** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Ticketing",
+      "rulesOrEtiquette": "Keep using the **exact same card/phone** so daily caps trigger automatically!",
+      "ticketingTerms": "Switching cards mid-day breaks automatic capping math",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is daily fare caps & transit zones?",
+        "How does daily fare caps & transit zones work?"
+      ],
+      "searchKeywords": [
+        "daily fare caps & transit zones",
+        "metro / transit",
+        "ticketing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_highway_overtake",
+      "canonicalName": "Safe Overtaking Protocol on Highways",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Road Travel",
+      "definition": "Patience saves lives—most highway head-on collisions stem from rushed impatient passing.",
+      "simpleExplanation": "Patience saves lives—most highway head-on collisions stem from rushed impatient passing.",
+      "detailedExplanation": "Patience saves lives—most highway head-on collisions stem from rushed impatient passing.\n\n**Mode:** Driving Safety\n**Rules / Etiquette:** Never overtake on curves, hills, crossings, solid lines, or blind fog!\n**Ticketing / Key Terms:** Mirror → Signal → Check oncoming clearance → Pass briskly → Return smoothly",
+      "practicalExample": "Knowing **Safe Overtaking Protocol on Highways** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Driving Safety",
+      "rulesOrEtiquette": "Never overtake on curves, hills, crossings, solid lines, or blind fog!",
+      "ticketingTerms": "Mirror → Signal → Check oncoming clearance → Pass briskly → Return smoothly",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is safe overtaking protocol on highways?",
+        "How does safe overtaking protocol on highways work?"
+      ],
+      "searchKeywords": [
+        "safe overtaking protocol on highways",
+        "road travel",
+        "driving safety"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_aquaplane_safety",
+      "canonicalName": "Avoiding Hydroplaning on Wet Roads",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Road Travel",
+      "definition": "Maintains vital rubber grip cleanly during intense monsoon downpours.",
+      "simpleExplanation": "Maintains vital rubber grip cleanly during intense monsoon downpours.",
+      "detailedExplanation": "Maintains vital rubber grip cleanly during intense monsoon downpours.\n\n**Mode:** Weather Safety\n**Rules / Etiquette:** Healthy tire tread, steady speed, zero cruise-control on heavy puddles\n**Ticketing / Key Terms:** If skidding on water, ease off throttle keeping wheels straight",
+      "practicalExample": "Knowing **Avoiding Hydroplaning on Wet Roads** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Weather Safety",
+      "rulesOrEtiquette": "Healthy tire tread, steady speed, zero cruise-control on heavy puddles",
+      "ticketingTerms": "If skidding on water, ease off throttle keeping wheels straight",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is avoiding hydroplaning on wet roads?",
+        "How does avoiding hydroplaning on wet roads work?"
+      ],
+      "searchKeywords": [
+        "avoiding hydroplaning on wet roads",
+        "road travel",
+        "weather safety"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_child_car_seat",
+      "canonicalName": "Child Car-Seat Safety Basics",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Road Travel",
+      "definition": "Engineered specifically because adult seatbelts sit too high across small developing necks and hips.",
+      "simpleExplanation": "Engineered specifically because adult seatbelts sit too high across small developing necks and hips.",
+      "detailedExplanation": "Engineered specifically because adult seatbelts sit too high across small developing necks and hips.\n\n**Mode:** Family Safety\n**Rules / Etiquette:** Match rear/forward-facing seat strictly to child height/weight & manual\n**Ticketing / Key Terms:** Check snug harness straps (no puffy thick coats underneath)",
+      "practicalExample": "Knowing **Child Car-Seat Safety Basics** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Family Safety",
+      "rulesOrEtiquette": "Match rear/forward-facing seat strictly to child height/weight & manual",
+      "ticketingTerms": "Check snug harness straps (no puffy thick coats underneath)",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is child car-seat safety basics?",
+        "How does child car-seat safety basics work?"
+      ],
+      "searchKeywords": [
+        "child car-seat safety basics",
+        "road travel",
+        "family safety"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_tire_tread_air",
+      "canonicalName": "Tire Pressure & Tread Wear Literacy",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Road Travel",
+      "definition": "Boosts wet-road stopping grip, steering stability, fuel economy, and tire lifespan simultaneously.",
+      "simpleExplanation": "Boosts wet-road stopping grip, steering stability, fuel economy, and tire lifespan simultaneously.",
+      "detailedExplanation": "Boosts wet-road stopping grip, steering stability, fuel economy, and tire lifespan simultaneously.\n\n**Mode:** Maintenance\n**Rules / Etiquette:** Check pressure when tires are **cold** monthly using door-jamb sticker PSI\n**Ticketing / Key Terms:** Never rely on max PSI molded onto tire sidewall!",
+      "practicalExample": "Knowing **Tire Pressure & Tread Wear Literacy** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Maintenance",
+      "rulesOrEtiquette": "Check pressure when tires are **cold** monthly using door-jamb sticker PSI",
+      "ticketingTerms": "Never rely on max PSI molded onto tire sidewall!",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is tire pressure & tread wear literacy?",
+        "How does tire pressure & tread wear literacy work?"
+      ],
+      "searchKeywords": [
+        "tire pressure & tread wear literacy",
+        "road travel",
+        "maintenance"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_wiper_visibility",
+      "canonicalName": "Windshield Wipers & Washer Fluid Care",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Road Travel",
+      "definition": "Crystal clear glass cuts night glare and sudden monsoon blindness instantaneously.",
+      "simpleExplanation": "Crystal clear glass cuts night glare and sudden monsoon blindness instantaneously.",
+      "detailedExplanation": "Crystal clear glass cuts night glare and sudden monsoon blindness instantaneously.\n\n**Mode:** Maintenance\n**Rules / Etiquette:** Swap streaking wiper blades early; top clean washer fluid before trips\n**Ticketing / Key Terms:** Defog interior glass briskly using brief AC + vent airflow",
+      "practicalExample": "Knowing **Windshield Wipers & Washer Fluid Care** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Maintenance",
+      "rulesOrEtiquette": "Swap streaking wiper blades early; top clean washer fluid before trips",
+      "ticketingTerms": "Defog interior glass briskly using brief AC + vent airflow",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is windshield wipers & washer fluid care?",
+        "How does windshield wipers & washer fluid care work?"
+      ],
+      "searchKeywords": [
+        "windshield wipers & washer fluid care",
+        "road travel",
+        "maintenance"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_crosswalk_courtesy",
+      "canonicalName": "Driver Courtesy at Unsignalized Crosswalks",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Road Travel",
+      "definition": "Safe considerate urban driving nurturing calmer walkable neighborhoods.",
+      "simpleExplanation": "Safe considerate urban driving nurturing calmer walkable neighborhoods.",
+      "detailedExplanation": "Safe considerate urban driving nurturing calmer walkable neighborhoods.\n\n**Mode:** Civic Duty\n**Rules / Etiquette:** Slow smoothly, stop clearly *behind* stop line, wave gently—check adjacent lane!\n**Ticketing / Key Terms:** Avoid waving pedestrians blindly into fast passing neighboring traffic",
+      "practicalExample": "Knowing **Driver Courtesy at Unsignalized Crosswalks** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Civic Duty",
+      "rulesOrEtiquette": "Slow smoothly, stop clearly *behind* stop line, wave gently—check adjacent lane!",
+      "ticketingTerms": "Avoid waving pedestrians blindly into fast passing neighboring traffic",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is driver courtesy at unsignalized crosswalks?",
+        "How does driver courtesy at unsignalized crosswalks work?"
+      ],
+      "searchKeywords": [
+        "driver courtesy at unsignalized crosswalks",
+        "road travel",
+        "civic duty"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_rail_charter_pass",
+      "canonicalName": "Regional Rail Passes (Evaluation)",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Railways",
+      "definition": "Prevents assuming an all-you-can-ride pass automatically saves money without checking reservations.",
+      "simpleExplanation": "Prevents assuming an all-you-can-ride pass automatically saves money without checking reservations.",
+      "detailedExplanation": "Prevents assuming an all-you-can-ride pass automatically saves money without checking reservations.\n\n**Mode:** Ticketing\n**Rules / Etiquette:** Price individual point-to-point tickets vs pass + mandatory seat-reservation fees!\n**Ticketing / Key Terms:** Popular scenic trains often sell pass-holder quotas early",
+      "practicalExample": "Knowing **Regional Rail Passes (Evaluation)** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Ticketing",
+      "rulesOrEtiquette": "Price individual point-to-point tickets vs pass + mandatory seat-reservation fees!",
+      "ticketingTerms": "Popular scenic trains often sell pass-holder quotas early",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is regional rail passes (evaluation)?",
+        "How does regional rail passes (evaluation) work?"
+      ],
+      "searchKeywords": [
+        "regional rail passes (evaluation)",
+        "railways",
+        "ticketing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_luggage_wheel_care",
+      "canonicalName": "Stowing Overhead Bags Safely on Planes/Trains",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Airports",
+      "definition": "Simple loading discipline keeps cabins moving briskly and prevents falling-bag injuries.",
+      "simpleExplanation": "Simple loading discipline keeps cabins moving briskly and prevents falling-bag injuries.",
+      "detailedExplanation": "Simple loading discipline keeps cabins moving briskly and prevents falling-bag injuries.\n\n**Mode:** In-Transit\n**Rules / Etiquette:** Wheels-first on edge if deep bin; ask help instead of straining back/dropping on heads\n**Ticketing / Key Terms:** Keep heavy items low under seat when possible",
+      "practicalExample": "Knowing **Stowing Overhead Bags Safely on Planes/Trains** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "In-Transit",
+      "rulesOrEtiquette": "Wheels-first on edge if deep bin; ask help instead of straining back/dropping on heads",
+      "ticketingTerms": "Keep heavy items low under seat when possible",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is stowing overhead bags safely on planes/trains?",
+        "How does stowing overhead bags safely on planes/trains work?"
+      ],
+      "searchKeywords": [
+        "stowing overhead bags safely on planes/trains",
+        "airports",
+        "in-transit"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_motion_sickness",
+      "canonicalName": "Preventing Motion Sickness in Transit",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Travel Safety",
+      "definition": "Gentle practical cues easing car, ferry, and winding bus discomfort cleanly (ask clinicians for travel meds!).",
+      "simpleExplanation": "Gentle practical cues easing car, ferry, and winding bus discomfort cleanly (ask clinicians for travel meds!).",
+      "detailedExplanation": "Gentle practical cues easing car, ferry, and winding bus discomfort cleanly (ask clinicians for travel meds!).\n\n**Mode:** Comfort\n**Rules / Etiquette:** Look outward at distant horizon, pick steady middle seats, avoid reading small text\n**Ticketing / Key Terms:** Cool fresh air vent + light non-greasy snacks help steadily",
+      "practicalExample": "Knowing **Preventing Motion Sickness in Transit** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Comfort",
+      "rulesOrEtiquette": "Look outward at distant horizon, pick steady middle seats, avoid reading small text",
+      "ticketingTerms": "Cool fresh air vent + light non-greasy snacks help steadily",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is preventing motion sickness in transit?",
+        "How does preventing motion sickness in transit work?"
+      ],
+      "searchKeywords": [
+        "preventing motion sickness in transit",
+        "travel safety",
+        "comfort"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_airport_shuttle",
+      "canonicalName": "Free Terminal Shuttles & Transfer Times",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Airports",
+      "definition": "Prevents surprising missed connections across sprawling international aviation hubs.",
+      "simpleExplanation": "Prevents surprising missed connections across sprawling international aviation hubs.",
+      "detailedExplanation": "Prevents surprising missed connections across sprawling international aviation hubs.\n\n**Mode:** Transit\n**Rules / Etiquette:** Verify whether terminals are walkable airside or require landside bus transfers\n**Ticketing / Key Terms:** Huge airports can take 30–60 min crossing terminals + re-clearing security",
+      "practicalExample": "Knowing **Free Terminal Shuttles & Transfer Times** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Transit",
+      "rulesOrEtiquette": "Verify whether terminals are walkable airside or require landside bus transfers",
+      "ticketingTerms": "Huge airports can take 30–60 min crossing terminals + re-clearing security",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is free terminal shuttles & transfer times?",
+        "How does free terminal shuttles & transfer times work?"
+      ],
+      "searchKeywords": [
+        "free terminal shuttles & transfer times",
+        "airports",
+        "transit"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_auto_rickshaw_t",
+      "canonicalName": "Auto-Rickshaw & Local Tuk-Tuk Tips",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Road Travel",
+      "definition": "Agile zippy affordable last-mile connectors across bustling South and Southeast Asian streets.",
+      "simpleExplanation": "Agile zippy affordable last-mile connectors across bustling South and Southeast Asian streets.",
+      "detailedExplanation": "Agile zippy affordable last-mile connectors across bustling South and Southeast Asian streets.\n\n**Mode:** Local Transit\n**Rules / Etiquette:** Confirm meter use OR agree exact fare clearly before boarding\n**Ticketing / Key Terms:** Sit balanced inside; keep bags off open doorway edge",
+      "practicalExample": "Knowing **Auto-Rickshaw & Local Tuk-Tuk Tips** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Local Transit",
+      "rulesOrEtiquette": "Confirm meter use OR agree exact fare clearly before boarding",
+      "ticketingTerms": "Sit balanced inside; keep bags off open doorway edge",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is auto-rickshaw & local tuk-tuk tips?",
+        "How does auto-rickshaw & local tuk-tuk tips work?"
+      ],
+      "searchKeywords": [
+        "auto-rickshaw & local tuk-tuk tips",
+        "road travel",
+        "local transit"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_rail_food_order",
+      "canonicalName": "Safe Food Options on Long Train Rides",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Railways",
+      "definition": "Avoids heavy greasy upsets midway through multi-hour interstate rail trips.",
+      "simpleExplanation": "Avoids heavy greasy upsets midway through multi-hour interstate rail trips.",
+      "detailedExplanation": "Avoids heavy greasy upsets midway through multi-hour interstate rail trips.\n\n**Mode:** Comfort\n**Rules / Etiquette:** Carry home snacks, fruit & sealed water; check official pantry/station stalls\n**Ticketing / Key Terms:** Verify official sealed meal packaging and listed prices",
+      "practicalExample": "Knowing **Safe Food Options on Long Train Rides** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Comfort",
+      "rulesOrEtiquette": "Carry home snacks, fruit & sealed water; check official pantry/station stalls",
+      "ticketingTerms": "Verify official sealed meal packaging and listed prices",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is safe food options on long train rides?",
+        "How does safe food options on long train rides work?"
+      ],
+      "searchKeywords": [
+        "safe food options on long train rides",
+        "railways",
+        "comfort"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_no_roof_surf",
+      "canonicalName": "Zero Footboard or Roof Riding Rule",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Railways",
+      "definition": "Eliminates tragic fatal slips, overhead electrical arcs, and pole impacts instantly.",
+      "simpleExplanation": "Eliminates tragic fatal slips, overhead electrical arcs, and pole impacts instantly.",
+      "detailedExplanation": "Eliminates tragic fatal slips, overhead electrical arcs, and pole impacts instantly.\n\n**Mode:** Zero-Tolerance Safety\n**Rules / Etiquette:** Never ride on bus footboards, open train doors, or roofs—ever!\n**Ticketing / Key Terms:** Wait calmly for the next departure when vehicles fill",
+      "practicalExample": "Knowing **Zero Footboard or Roof Riding Rule** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Zero-Tolerance Safety",
+      "rulesOrEtiquette": "Never ride on bus footboards, open train doors, or roofs—ever!",
+      "ticketingTerms": "Wait calmly for the next departure when vehicles fill",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is zero footboard or roof riding rule?",
+        "How does zero footboard or roof riding rule work?"
+      ],
+      "searchKeywords": [
+        "zero footboard or roof riding rule",
+        "railways",
+        "zero-tolerance safety"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_highway_emergency",
+      "canonicalName": "Highway Emergency Contact & Milepost Use",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Road Travel",
+      "definition": "Combined with unified emergency numbers (`112`/`911`/`999`) keeps rescue fast outside cities.",
+      "simpleExplanation": "Combined with unified emergency numbers (`112`/`911`/`999`) keeps rescue fast outside cities.",
+      "detailedExplanation": "Combined with unified emergency numbers (`112`/`911`/`999`) keeps rescue fast outside cities.\n\n**Mode:** Emergency\n**Rules / Etiquette:** Read nearest green km/mile marker or exit sign when dialing dispatch\n**Ticketing / Key Terms:** Exact landmark cuts ambulance/tow response times drastically",
+      "practicalExample": "Knowing **Highway Emergency Contact & Milepost Use** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Emergency",
+      "rulesOrEtiquette": "Read nearest green km/mile marker or exit sign when dialing dispatch",
+      "ticketingTerms": "Exact landmark cuts ambulance/tow response times drastically",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is highway emergency contact & milepost use?",
+        "How does highway emergency contact & milepost use work?"
+      ],
+      "searchKeywords": [
+        "highway emergency contact & milepost use",
+        "road travel",
+        "emergency"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_ev_regen_brake",
+      "canonicalName": "Regenerative Braking in Hybrids & EVs",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Road Travel",
+      "definition": "Smooth gentle lifting lets drivers glide calmly toward red lights maximizing efficiency.",
+      "simpleExplanation": "Smooth gentle lifting lets drivers glide calmly toward red lights maximizing efficiency.",
+      "detailedExplanation": "Smooth gentle lifting lets drivers glide calmly toward red lights maximizing efficiency.\n\n**Mode:** EV Mobility\n**Rules / Etiquette:** Recaptures kinetic slowdown energy back into battery gently\n**Ticketing / Key Terms:** Saves physical brake pads noticeably across city stop-and-go",
+      "practicalExample": "Knowing **Regenerative Braking in Hybrids & EVs** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "EV Mobility",
+      "rulesOrEtiquette": "Recaptures kinetic slowdown energy back into battery gently",
+      "ticketingTerms": "Saves physical brake pads noticeably across city stop-and-go",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is regenerative braking in hybrids & evs?",
+        "How does regenerative braking in hybrids & evs work?"
+      ],
+      "searchKeywords": [
+        "regenerative braking in hybrids & evs",
+        "road travel",
+        "ev mobility"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_accessible_air",
+      "canonicalName": "Pre-Booking Airport Mobility Assistance",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Airports",
+      "definition": "Ensures smooth dignified curb-to-seat support without rushed last-minute scrambles.",
+      "simpleExplanation": "Ensures smooth dignified curb-to-seat support without rushed last-minute scrambles.",
+      "detailedExplanation": "Ensures smooth dignified curb-to-seat support without rushed last-minute scrambles.\n\n**Mode:** Inclusion\n**Rules / Etiquette:** Request wheelchair/aisle-chair/hearing assist directly on booking early\n**Ticketing / Key Terms:** Check battery specs strictly for powered wheelchairs",
+      "practicalExample": "Knowing **Pre-Booking Airport Mobility Assistance** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Inclusion",
+      "rulesOrEtiquette": "Request wheelchair/aisle-chair/hearing assist directly on booking early",
+      "ticketingTerms": "Check battery specs strictly for powered wheelchairs",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is pre-booking airport mobility assistance?",
+        "How does pre-booking airport mobility assistance work?"
+      ],
+      "searchKeywords": [
+        "pre-booking airport mobility assistance",
+        "airports",
+        "inclusion"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_bus_luggage_tag",
+      "canonicalName": "Intercity Coach Underneath Luggage Safety",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Road Travel",
+      "definition": "Reduces accidental pick-ups at busy intermediate night stops.",
+      "simpleExplanation": "Reduces accidental pick-ups at busy intermediate night stops.",
+      "detailedExplanation": "Reduces accidental pick-ups at busy intermediate night stops.\n\n**Mode:** Bus Transit\n**Rules / Etiquette:** Watch bag go inside compartment; take matching claim tag if offered\n**Ticketing / Key Terms:** Keep wallets, laptops & meds strictly on your lap/overhead rack",
+      "practicalExample": "Knowing **Intercity Coach Underneath Luggage Safety** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Bus Transit",
+      "rulesOrEtiquette": "Watch bag go inside compartment; take matching claim tag if offered",
+      "ticketingTerms": "Keep wallets, laptops & meds strictly on your lap/overhead rack",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is intercity coach underneath luggage safety?",
+        "How does intercity coach underneath luggage safety work?"
+      ],
+      "searchKeywords": [
+        "intercity coach underneath luggage safety",
+        "road travel",
+        "bus transit"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_rail_unreserved",
+      "canonicalName": "Unreserved / General Commuter Coach Tips",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Railways",
+      "definition": "Affordable backbone carrying millions of students and daily workers reliably every single morning.",
+      "simpleExplanation": "Affordable backbone carrying millions of students and daily workers reliably every single morning.",
+      "detailedExplanation": "Affordable backbone carrying millions of students and daily workers reliably every single morning.\n\n**Mode:** Railways\n**Rules / Etiquette:** Keep bag compact in front, small change ready, avoid rushing doors\n**Ticketing / Key Terms:** Peak office hours pack tightly—step slightly inward safely",
+      "practicalExample": "Knowing **Unreserved / General Commuter Coach Tips** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Railways",
+      "rulesOrEtiquette": "Keep bag compact in front, small change ready, avoid rushing doors",
+      "ticketingTerms": "Peak office hours pack tightly—step slightly inward safely",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is unreserved / general commuter coach tips?",
+        "How does unreserved / general commuter coach tips work?"
+      ],
+      "searchKeywords": [
+        "unreserved / general commuter coach tips",
+        "railways"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_cruise_seasick",
+      "canonicalName": "Preparing for Rough Sea Swells",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Maritime",
+      "definition": "Smart cabin placement dramatically reduces motion discomfort during open-ocean crossings.",
+      "simpleExplanation": "Smart cabin placement dramatically reduces motion discomfort during open-ocean crossings.",
+      "detailedExplanation": "Smart cabin placement dramatically reduces motion discomfort during open-ocean crossings.\n\n**Mode:** Comfort\n**Rules / Etiquette:** Pick mid-ship lower-deck cabins where rocking feels calmest\n**Ticketing / Key Terms:** Fresh upper-deck horizon air eases mild sway gently",
+      "practicalExample": "Knowing **Preparing for Rough Sea Swells** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Comfort",
+      "rulesOrEtiquette": "Pick mid-ship lower-deck cabins where rocking feels calmest",
+      "ticketingTerms": "Fresh upper-deck horizon air eases mild sway gently",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is preparing for rough sea swells?",
+        "How does preparing for rough sea swells work?"
+      ],
+      "searchKeywords": [
+        "preparing for rough sea swells",
+        "maritime",
+        "comfort"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_tunnel_driving",
+      "canonicalName": "Driving Safely Through Long Tunnels",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Road Travel",
+      "definition": "Instant visual-adaptation habit preventing dark-entry blind spots and stalled hazards underground.",
+      "simpleExplanation": "Instant visual-adaptation habit preventing dark-entry blind spots and stalled hazards underground.",
+      "detailedExplanation": "Instant visual-adaptation habit preventing dark-entry blind spots and stalled hazards underground.\n\n**Mode:** Driving Safety\n**Rules / Etiquette:** Remove sunglasses, turn headlights ON, keep steady gaps, avoid stopping inside\n**Ticketing / Key Terms:** Note marked green illuminated emergency side exits",
+      "practicalExample": "Knowing **Driving Safely Through Long Tunnels** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Driving Safety",
+      "rulesOrEtiquette": "Remove sunglasses, turn headlights ON, keep steady gaps, avoid stopping inside",
+      "ticketingTerms": "Note marked green illuminated emergency side exits",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is driving safely through long tunnels?",
+        "How does driving safely through long tunnels work?"
+      ],
+      "searchKeywords": [
+        "driving safely through long tunnels",
+        "road travel",
+        "driving safety"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_urban_bus_lane",
+      "canonicalName": "Dedicated Bus Rapid Transit (BRT) Lanes",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Road Travel",
+      "definition": "Simple road-space fairness moving hundreds of commuters rapidly and punctually during rush peaks.",
+      "simpleExplanation": "Simple road-space fairness moving hundreds of commuters rapidly and punctually during rush peaks.",
+      "detailedExplanation": "Simple road-space fairness moving hundreds of commuters rapidly and punctually during rush peaks.\n\n**Mode:** Urban Mobility\n**Rules / Etiquette:** Keep private cars strictly out of marked bus-only lanes!\n**Ticketing / Key Terms:** One articulated bus replaces ~40–60 solo cars in space",
+      "practicalExample": "Knowing **Dedicated Bus Rapid Transit (BRT) Lanes** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Urban Mobility",
+      "rulesOrEtiquette": "Keep private cars strictly out of marked bus-only lanes!",
+      "ticketingTerms": "One articulated bus replaces ~40–60 solo cars in space",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is dedicated bus rapid transit (brt) lanes?",
+        "How does dedicated bus rapid transit (brt) lanes work?"
+      ],
+      "searchKeywords": [
+        "dedicated bus rapid transit (brt) lanes",
+        "road travel",
+        "urban mobility"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_ferry_weather",
+      "canonicalName": "Respecting Ferry & Boat Weather Cancellations",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Maritime",
+      "definition": "Calm patience protects everyone’s safety whenever winds or swells turn unpredictable.",
+      "simpleExplanation": "Calm patience protects everyone’s safety whenever winds or swells turn unpredictable.",
+      "detailedExplanation": "Calm patience protects everyone’s safety whenever winds or swells turn unpredictable.\n\n**Mode:** Safety\n**Rules / Etiquette:** Never pressure small private boatmen out during storm warnings!\n**Ticketing / Key Terms:** Build spare buffer hours on island-to-airport return days",
+      "practicalExample": "Knowing **Respecting Ferry & Boat Weather Cancellations** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Safety",
+      "rulesOrEtiquette": "Never pressure small private boatmen out during storm warnings!",
+      "ticketingTerms": "Build spare buffer hours on island-to-airport return days",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is respecting ferry & boat weather cancellations?",
+        "How does respecting ferry & boat weather cancellations work?"
+      ],
+      "searchKeywords": [
+        "respecting ferry & boat weather cancellations",
+        "maritime",
+        "safety"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_ticket_screenshot",
+      "canonicalName": "Keeping Offline Ticket Backups",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Ticketing",
+      "definition": "Eliminates awkward frozen-spinner stress blocking busy ticket gates!",
+      "simpleExplanation": "Eliminates awkward frozen-spinner stress blocking busy ticket gates!",
+      "detailedExplanation": "Eliminates awkward frozen-spinner stress blocking busy ticket gates!\n\n**Mode:** Pre-Trip\n**Rules / Etiquette:** Save QR/PDF tickets directly to local phone wallet + offline Downloads\n**Ticketing / Key Terms:** Underground metro halls & rural stations often drop data bars",
+      "practicalExample": "Knowing **Keeping Offline Ticket Backups** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Pre-Trip",
+      "rulesOrEtiquette": "Save QR/PDF tickets directly to local phone wallet + offline Downloads",
+      "ticketingTerms": "Underground metro halls & rural stations often drop data bars",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is keeping offline ticket backups?",
+        "How does keeping offline ticket backups work?"
+      ],
+      "searchKeywords": [
+        "keeping offline ticket backups",
+        "ticketing",
+        "pre-trip"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_rail_women_fam",
+      "canonicalName": "Dedicated Safety Helplines & Reserved Coaches",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Railways",
+      "definition": "Empowers calm confident solo and family commuting around the clock.",
+      "simpleExplanation": "Empowers calm confident solo and family commuting around the clock.",
+      "detailedExplanation": "Empowers calm confident solo and family commuting around the clock.\n\n**Mode:** Safety\n**Rules / Etiquette:** Note official carriage helpline numbers & reserved family/women’s bays\n**Ticketing / Key Terms:** Stay near lit staffed zones during quiet late-night waits",
+      "practicalExample": "Knowing **Dedicated Safety Helplines & Reserved Coaches** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Safety",
+      "rulesOrEtiquette": "Note official carriage helpline numbers & reserved family/women’s bays",
+      "ticketingTerms": "Stay near lit staffed zones during quiet late-night waits",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is dedicated safety helplines & reserved coaches?",
+        "How does dedicated safety helplines & reserved coaches work?"
+      ],
+      "searchKeywords": [
+        "dedicated safety helplines & reserved coaches",
+        "railways",
+        "safety"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_air_carbon_note",
+      "canonicalName": "Understanding Direct vs. Indirect Flight Emissions",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Aviation",
+      "definition": "Practical perspective alongside rail alternatives for short regional hops.",
+      "simpleExplanation": "Practical perspective alongside rail alternatives for short regional hops.",
+      "detailedExplanation": "Practical perspective alongside rail alternatives for short regional hops.\n\n**Mode:** Sustainability\n**Rules / Etiquette:** Takeoffs burn heaviest fuel—non-stop routes reduce extra cycles slightly\n**Ticketing / Key Terms:** Packing lighter subtly trims overall aircraft fuel weight too",
+      "practicalExample": "Knowing **Understanding Direct vs. Indirect Flight Emissions** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Sustainability",
+      "rulesOrEtiquette": "Takeoffs burn heaviest fuel—non-stop routes reduce extra cycles slightly",
+      "ticketingTerms": "Packing lighter subtly trims overall aircraft fuel weight too",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is understanding direct vs. indirect flight emissions?",
+        "How does understanding direct vs. indirect flight emissions work?"
+      ],
+      "searchKeywords": [
+        "understanding direct vs. indirect flight emissions",
+        "aviation",
+        "sustainability"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_highway_animal",
+      "canonicalName": "Wildlife & Livestock Road Crossing Caution",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Road Travel",
+      "definition": "Protects both innocent animals and drivers against sudden high-speed collisions.",
+      "simpleExplanation": "Protects both innocent animals and drivers against sudden high-speed collisions.",
+      "detailedExplanation": "Protects both innocent animals and drivers against sudden high-speed collisions.\n\n**Mode:** Road Safety\n**Rules / Etiquette:** Slow sharply near forest signs & village dusk edges; avoid harsh swerves into oncoming lanes!\n**Ticketing / Key Terms:** Horn softly if safe to alert livestock without startling dangerously",
+      "practicalExample": "Knowing **Wildlife & Livestock Road Crossing Caution** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Road Safety",
+      "rulesOrEtiquette": "Slow sharply near forest signs & village dusk edges; avoid harsh swerves into oncoming lanes!",
+      "ticketingTerms": "Horn softly if safe to alert livestock without startling dangerously",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is wildlife & livestock road crossing caution?",
+        "How does wildlife & livestock road crossing caution work?"
+      ],
+      "searchKeywords": [
+        "wildlife & livestock road crossing caution",
+        "road travel",
+        "road safety"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_car_emerg_kit",
+      "canonicalName": "Compact Car Roadside Emergency Kit",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Road Travel",
+      "definition": "Small trunk tote converting scary midnight flats into manageable temporary pauses.",
+      "simpleExplanation": "Small trunk tote converting scary midnight flats into manageable temporary pauses.",
+      "detailedExplanation": "Small trunk tote converting scary midnight flats into manageable temporary pauses.\n\n**Mode:** Preparedness\n**Rules / Etiquette:** Jumper cables, flashlight, reflective triangle, gloves, water, basic first-aid, tow strap\n**Ticketing / Key Terms:** Check flashlight batteries twice yearly",
+      "practicalExample": "Knowing **Compact Car Roadside Emergency Kit** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Preparedness",
+      "rulesOrEtiquette": "Jumper cables, flashlight, reflective triangle, gloves, water, basic first-aid, tow strap",
+      "ticketingTerms": "Check flashlight batteries twice yearly",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is compact car roadside emergency kit?",
+        "How does compact car roadside emergency kit work?"
+      ],
+      "searchKeywords": [
+        "compact car roadside emergency kit",
+        "road travel",
+        "preparedness"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_shared_auto_etq",
+      "canonicalName": "Shared Auto & Shuttle Etiquette",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Road Travel",
+      "definition": "Everyday micro-courtesy making dense neighborhood transit warm and cooperative.",
+      "simpleExplanation": "Everyday micro-courtesy making dense neighborhood transit warm and cooperative.",
+      "detailedExplanation": "Everyday micro-courtesy making dense neighborhood transit warm and cooperative.\n\n**Mode:** Local Transit\n**Rules / Etiquette:** Pay fair exact change promptly; pass coins forward politely; clear doors smoothly\n**Ticketing / Key Terms:** Keep backpacks off fellow riders’ laps",
+      "practicalExample": "Knowing **Shared Auto & Shuttle Etiquette** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Local Transit",
+      "rulesOrEtiquette": "Pay fair exact change promptly; pass coins forward politely; clear doors smoothly",
+      "ticketingTerms": "Keep backpacks off fellow riders’ laps",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is shared auto & shuttle etiquette?",
+        "How does shared auto & shuttle etiquette work?"
+      ],
+      "searchKeywords": [
+        "shared auto & shuttle etiquette",
+        "road travel",
+        "local transit"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_bike_lane_resp",
+      "canonicalName": "Respecting Bicycle Lanes",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Road Travel",
+      "definition": "Protects vulnerable human-powered commuters sharing busy neighborhood avenues.",
+      "simpleExplanation": "Protects vulnerable human-powered commuters sharing busy neighborhood avenues.",
+      "detailedExplanation": "Protects vulnerable human-powered commuters sharing busy neighborhood avenues.\n\n**Mode:** Civic Duty\n**Rules / Etiquette:** Cars avoid parking or idling inside painted bike lanes; scooters obey low speeds\n**Ticketing / Key Terms:** Blocked lanes force cyclists dangerously straight into traffic",
+      "practicalExample": "Knowing **Respecting Bicycle Lanes** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Civic Duty",
+      "rulesOrEtiquette": "Cars avoid parking or idling inside painted bike lanes; scooters obey low speeds",
+      "ticketingTerms": "Blocked lanes force cyclists dangerously straight into traffic",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is respecting bicycle lanes?",
+        "How does respecting bicycle lanes work?"
+      ],
+      "searchKeywords": [
+        "respecting bicycle lanes",
+        "road travel",
+        "civic duty"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_rail_crossing_bag",
+      "canonicalName": "Carrying Babies & Strollers Safely on Transit",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Metro / Transit",
+      "definition": "Simple ergonomic safety keeping little passengers steady and cheerful across rails and buses.",
+      "simpleExplanation": "Simple ergonomic safety keeping little passengers steady and cheerful across rails and buses.",
+      "detailedExplanation": "Simple ergonomic safety keeping little passengers steady and cheerful across rails and buses.\n\n**Mode:** Family Safety\n**Rules / Etiquette:** Lock stroller brakes firmly, orient sideways against sudden jolts, use elevators over escalators!\n**Ticketing / Key Terms:** Ask kindly for platform gap help whenever boarding heavy prams",
+      "practicalExample": "Knowing **Carrying Babies & Strollers Safely on Transit** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Family Safety",
+      "rulesOrEtiquette": "Lock stroller brakes firmly, orient sideways against sudden jolts, use elevators over escalators!",
+      "ticketingTerms": "Ask kindly for platform gap help whenever boarding heavy prams",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is carrying babies & strollers safely on transit?",
+        "How does carrying babies & strollers safely on transit work?"
+      ],
+      "searchKeywords": [
+        "carrying babies & strollers safely on transit",
+        "metro / transit",
+        "family safety"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_driving_mirror_s",
+      "canonicalName": "Proper Mirror Adjustment (Reducing Blind Spots)",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Road Travel",
+      "definition": "Pro technique dramatically shrinking invisible motorcycle/car blind zones beside your trunk.",
+      "simpleExplanation": "Pro technique dramatically shrinking invisible motorcycle/car blind zones beside your trunk.",
+      "detailedExplanation": "Pro technique dramatically shrinking invisible motorcycle/car blind zones beside your trunk.\n\n**Mode:** Driving Skill\n**Rules / Etiquette:** Angle side mirrors slightly *outward* covering neighboring lanes instead of mirroring car doors!\n**Ticketing / Key Terms:** Still perform quick over-shoulder checks before changing lanes",
+      "practicalExample": "Knowing **Proper Mirror Adjustment (Reducing Blind Spots)** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Driving Skill",
+      "rulesOrEtiquette": "Angle side mirrors slightly *outward* covering neighboring lanes instead of mirroring car doors!",
+      "ticketingTerms": "Still perform quick over-shoulder checks before changing lanes",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is proper mirror adjustment (reducing blind spots)?",
+        "How does proper mirror adjustment (reducing blind spots) work?"
+      ],
+      "searchKeywords": [
+        "proper mirror adjustment (reducing blind spots)",
+        "road travel",
+        "driving skill"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_roundtrip_flex",
+      "canonicalName": "Booking Return Legs & Flexible Dates",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Ticketing",
+      "definition": "Balanced buying comparison saving hassles without hidden change-fee traps.",
+      "simpleExplanation": "Balanced buying comparison saving hassles without hidden change-fee traps.",
+      "detailedExplanation": "Balanced buying comparison saving hassles without hidden change-fee traps.\n\n**Mode:** Planning\n**Rules / Etiquette:** Check separate one-way prices vs bundled round-trips honestly\n**Ticketing / Key Terms:** Separate tickets simplify swapping *just one* airline leg if plans shift",
+      "practicalExample": "Knowing **Booking Return Legs & Flexible Dates** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Planning",
+      "rulesOrEtiquette": "Check separate one-way prices vs bundled round-trips honestly",
+      "ticketingTerms": "Separate tickets simplify swapping *just one* airline leg if plans shift",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is booking return legs & flexible dates?",
+        "How does booking return legs & flexible dates work?"
+      ],
+      "searchKeywords": [
+        "booking return legs & flexible dates",
+        "ticketing",
+        "planning"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_quiet_car_rail",
+      "canonicalName": "Quiet Cars & Silent Cabins on Commuter Rail",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Railways",
+      "definition": "Restores calm reading, napping, and peaceful scenic gazing for tired commuters.",
+      "simpleExplanation": "Restores calm reading, napping, and peaceful scenic gazing for tired commuters.",
+      "detailedExplanation": "Restores calm reading, napping, and peaceful scenic gazing for tired commuters.\n\n**Mode:** Transit Etiquette\n**Rules / Etiquette:** Silence phone ringers, skip speakerphone calls & loud videos\n**Ticketing / Key Terms:** Step into vestibule briefly if urgent call arrives",
+      "practicalExample": "Knowing **Quiet Cars & Silent Cabins on Commuter Rail** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Transit Etiquette",
+      "rulesOrEtiquette": "Silence phone ringers, skip speakerphone calls & loud videos",
+      "ticketingTerms": "Step into vestibule briefly if urgent call arrives",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is quiet cars & silent cabins on commuter rail?",
+        "How does quiet cars & silent cabins on commuter rail work?"
+      ],
+      "searchKeywords": [
+        "quiet cars & silent cabins on commuter rail",
+        "railways",
+        "transit etiquette"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_road_sign_give",
+      "canonicalName": "Yielding at Narrow Bridges & One-Lane Roads",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Road Travel",
+      "definition": "Smooth cooperative pacing preventing stubborn nose-to-nose gridlock on rustic lanes.",
+      "simpleExplanation": "Smooth cooperative pacing preventing stubborn nose-to-nose gridlock on rustic lanes.",
+      "detailedExplanation": "Smooth cooperative pacing preventing stubborn nose-to-nose gridlock on rustic lanes.\n\n**Mode:** Driving Courtesy\n**Rules / Etiquette:** Wait politely at wider turnout letting vehicles already inside finish crossing\n**Ticketing / Key Terms:** A brief polite headlight flash or hand nod clarifies turns",
+      "practicalExample": "Knowing **Yielding at Narrow Bridges & One-Lane Roads** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Driving Courtesy",
+      "rulesOrEtiquette": "Wait politely at wider turnout letting vehicles already inside finish crossing",
+      "ticketingTerms": "A brief polite headlight flash or hand nod clarifies turns",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is yielding at narrow bridges & one-lane roads?",
+        "How does yielding at narrow bridges & one-lane roads work?"
+      ],
+      "searchKeywords": [
+        "yielding at narrow bridges & one-lane roads",
+        "road travel",
+        "driving courtesy"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_airport_sleep_n",
+      "canonicalName": "Overnight Terminal Wait Safety",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Airports",
+      "definition": "Simple smart posture keeping belongings safe during long overnight connection waits.",
+      "simpleExplanation": "Simple smart posture keeping belongings safe during long overnight connection waits.",
+      "detailedExplanation": "Simple smart posture keeping belongings safe during long overnight connection waits.\n\n**Mode:** Transit\n**Rules / Etiquette:** Rest inside lit staffed concourses near gates; loop bag strap around leg/arm\n**Ticketing / Key Terms:** Keep essential docs zipped directly against body",
+      "practicalExample": "Knowing **Overnight Terminal Wait Safety** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Transit",
+      "rulesOrEtiquette": "Rest inside lit staffed concourses near gates; loop bag strap around leg/arm",
+      "ticketingTerms": "Keep essential docs zipped directly against body",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is overnight terminal wait safety?",
+        "How does overnight terminal wait safety work?"
+      ],
+      "searchKeywords": [
+        "overnight terminal wait safety",
+        "airports",
+        "transit"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_urban_walk_way",
+      "canonicalName": "Using Wayfinding Maps & Landmarks in New Cities",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Domestic Travel",
+      "definition": "Builds genuine neighborhood confidence and prevents bumping busy commuters.",
+      "simpleExplanation": "Builds genuine neighborhood confidence and prevents bumping busy commuters.",
+      "detailedExplanation": "Builds genuine neighborhood confidence and prevents bumping busy commuters.\n\n**Mode:** Navigation\n**Rules / Etiquette:** Orient to 1 major landmark (river/tower/metro line) + street grid direction\n**Ticketing / Key Terms:** Step calmly aside out of pedestrian flow before checking phones",
+      "practicalExample": "Knowing **Using Wayfinding Maps & Landmarks in New Cities** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Navigation",
+      "rulesOrEtiquette": "Orient to 1 major landmark (river/tower/metro line) + street grid direction",
+      "ticketingTerms": "Step calmly aside out of pedestrian flow before checking phones",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is using wayfinding maps & landmarks in new cities?",
+        "How does using wayfinding maps & landmarks in new cities work?"
+      ],
+      "searchKeywords": [
+        "using wayfinding maps & landmarks in new cities",
+        "domestic travel",
+        "navigation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_driver_hydrate",
+      "canonicalName": "Hydration & Light Meals on Long Drives",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Road Travel",
+      "definition": "Keeps focus crisp, reflexes nimble, and mood bright across full highway days.",
+      "simpleExplanation": "Keeps focus crisp, reflexes nimble, and mood bright across full highway days.",
+      "detailedExplanation": "Keeps focus crisp, reflexes nimble, and mood bright across full highway days.\n\n**Mode:** Comfort\n**Rules / Etiquette:** Keep cool water handy; pick lighter fresh meals over heavy greasy feasts\n**Ticketing / Key Terms:** Heavy refined lunches worsen midday drowsy sluggishness behind wheels",
+      "practicalExample": "Knowing **Hydration & Light Meals on Long Drives** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Comfort",
+      "rulesOrEtiquette": "Keep cool water handy; pick lighter fresh meals over heavy greasy feasts",
+      "ticketingTerms": "Heavy refined lunches worsen midday drowsy sluggishness behind wheels",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is hydration & light meals on long drives?",
+        "How does hydration & light meals on long drives work?"
+      ],
+      "searchKeywords": [
+        "hydration & light meals on long drives",
+        "road travel",
+        "comfort"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_transit_lost_itm",
+      "canonicalName": "Recovering Items Left on Buses, Trains or Cabs",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Metro / Transit",
+      "definition": "Swift accurate route details raise recovery odds dramatically across city transport hubs.",
+      "simpleExplanation": "Swift accurate route details raise recovery odds dramatically across city transport hubs.",
+      "detailedExplanation": "Swift accurate route details raise recovery odds dramatically across city transport hubs.\n\n**Mode:** Post-Trip\n**Rules / Etiquette:** Note exact coach number/route/time/ride ID immediately; file official lost-property report\n**Ticketing / Key Terms:** Never share home address/passwords to \"claim\" unverified finds",
+      "practicalExample": "Knowing **Recovering Items Left on Buses, Trains or Cabs** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Post-Trip",
+      "rulesOrEtiquette": "Note exact coach number/route/time/ride ID immediately; file official lost-property report",
+      "ticketingTerms": "Never share home address/passwords to \"claim\" unverified finds",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is recovering items left on buses, trains or cabs?",
+        "How does recovering items left on buses, trains or cabs work?"
+      ],
+      "searchKeywords": [
+        "recovering items left on buses, trains or cabs",
+        "metro / transit",
+        "post-trip"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_eco_tire_roof",
+      "canonicalName": "Removing Unused Roof Racks for Better Mileage",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Road Travel",
+      "definition": "Quiet effortless fuel and EV-range saver many drivers overlook completely.",
+      "simpleExplanation": "Quiet effortless fuel and EV-range saver many drivers overlook completely.",
+      "detailedExplanation": "Quiet effortless fuel and EV-range saver many drivers overlook completely.\n\n**Mode:** Maintenance\n**Rules / Etiquette:** Empty roof boxes drag aerodynamics noticeably at highway speeds\n**Ticketing / Key Terms:** Detach smoothly between big holiday road trips",
+      "practicalExample": "Knowing **Removing Unused Roof Racks for Better Mileage** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Maintenance",
+      "rulesOrEtiquette": "Empty roof boxes drag aerodynamics noticeably at highway speeds",
+      "ticketingTerms": "Detach smoothly between big holiday road trips",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is removing unused roof racks for better mileage?",
+        "How does removing unused roof racks for better mileage work?"
+      ],
+      "searchKeywords": [
+        "removing unused roof racks for better mileage",
+        "road travel",
+        "maintenance"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_rail_heritage",
+      "canonicalName": "Scenic Heritage & Mountain Railways",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Railways",
+      "definition": "Turns journeys themselves into unforgettable slow-motion museum experiences gliding past mist and valleys.",
+      "simpleExplanation": "Turns journeys themselves into unforgettable slow-motion museum experiences gliding past mist and valleys.",
+      "detailedExplanation": "Turns journeys themselves into unforgettable slow-motion museum experiences gliding past mist and valleys.\n\n**Mode:** Tourism Transit\n**Rules / Etiquette:** Book scenic window seats early; expect relaxed leisurely speeds\n**Ticketing / Key Terms:** UNESCO mountain toy-trains (e.g., Darjeeling, Nilgiri, Kalka–Shimla)",
+      "practicalExample": "Knowing **Scenic Heritage & Mountain Railways** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Tourism Transit",
+      "rulesOrEtiquette": "Book scenic window seats early; expect relaxed leisurely speeds",
+      "ticketingTerms": "UNESCO mountain toy-trains (e.g., Darjeeling, Nilgiri, Kalka–Shimla)",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is scenic heritage & mountain railways?",
+        "How does scenic heritage & mountain railways work?"
+      ],
+      "searchKeywords": [
+        "scenic heritage & mountain railways",
+        "railways",
+        "tourism transit"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_no_live_transit",
+      "canonicalName": "About Live Transit Times, Delays & Ticket Prices",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Transportation Note",
+      "definition": "Never rely on static references for live departure gates, surge fares, or road closures.",
+      "simpleExplanation": "Never rely on static references for live departure gates, surge fares, or road closures.",
+      "detailedExplanation": "Never rely on static references for live departure gates, surge fares, or road closures.\n\n**Mode:** Verification Boundary\n**Rules / Etiquette:** Verify live schedules, PNR, traffic & fares via official apps\n**Ticketing / Key Terms:** Offline library covers durable transit rules & safety only",
+      "practicalExample": "Knowing **About Live Transit Times, Delays & Ticket Prices** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Verification Boundary",
+      "rulesOrEtiquette": "Verify live schedules, PNR, traffic & fares via official apps",
+      "ticketingTerms": "Offline library covers durable transit rules & safety only",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is about live transit times, delays & ticket prices?",
+        "How does about live transit times, delays & ticket prices work?"
+      ],
+      "searchKeywords": [
+        "about live transit times, delays & ticket prices",
+        "transportation note",
+        "verification boundary"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "prac_trans_civic_patience",
+      "canonicalName": "Patience & Calm in Peak Transit Crowds",
+      "aliases": [],
+      "domain": "practical",
+      "category": "travel",
+      "subcategory": "transportation",
+      "topic": "Metro / Transit",
+      "definition": "Everyday kindness turns hectic rush hours into humane shared city rhythm.",
+      "simpleExplanation": "Everyday kindness turns hectic rush hours into humane shared city rhythm.",
+      "detailedExplanation": "Everyday kindness turns hectic rush hours into humane shared city rhythm.\n\n**Mode:** Civic Etiquette\n**Rules / Etiquette:** Skip pushing, hold doors gently only if safe, thank drivers & station staff\n**Ticketing / Key Terms:** Calm respectful crowds board measurably faster than frantic jostling",
+      "practicalExample": "Knowing **Patience & Calm in Peak Transit Crowds** makes everyday commuting and long-distance trips smoother and safer.",
+      "transportMode": "Civic Etiquette",
+      "rulesOrEtiquette": "Skip pushing, hold doors gently only if safe, thank drivers & station staff",
+      "ticketingTerms": "Calm respectful crowds board measurably faster than frantic jostling",
+      "relatedConcepts": [
+        "prac_trans_rail_booking",
+        "prac_trans_road_safety"
+      ],
+      "commonQuestions": [
+        "What is patience & calm in peak transit crowds?",
+        "How does patience & calm in peak transit crowds work?"
+      ],
+      "searchKeywords": [
+        "patience & calm in peak transit crowds",
+        "metro / transit",
+        "civic etiquette"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Transportation & Transit Reference (general evergreen ticketing terms, transit etiquette & road/rail safety; no live schedules/fares)",
+      "lastVerifiedDate": "2026-12-27"
+    }
+  ]
 }
