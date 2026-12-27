@@ -178,17 +178,17 @@ All new files follow the versioned `schemaVersion: "1.0.0"` container:
 - `reasoning/everyday_calculations.json` — Everyday Calculations *(100 records)*
 - `reasoning/estimation_and_measurement.json` — Estimation and Measurement *(100 records)*
 
-#### `general/` — Additional Human Knowledge (priority 70, 10 files)
-- `general/inventions_and_discoveries.json` — Inventions and Discoveries *(0 records, scaffold)*
-- `general/famous_personalities.json` — Famous Personalities *(0 records, scaffold)*
-- `general/organizations_and_institutions.json` — Organizations and Institutions *(0 records, scaffold)*
-- `general/festivals_and_celebrations.json` — Festivals and Celebrations *(0 records, scaffold)*
-- `general/transportation_and_vehicles.json` — Transportation and Vehicles *(0 records, scaffold)*
-- `general/materials_and_substances.json` — Materials and Substances *(0 records, scaffold)*
-- `general/products_and_brands.json` — Products and Brands *(0 records, scaffold)*
-- `general/occupations_and_trades.json` — Occupations and Trades *(0 records, scaffold)*
-- `general/architecture_and_buildings.json` — Architecture and Buildings *(0 records, scaffold)*
-- `general/general_knowledge.json` — General Knowledge *(0 records, scaffold)*
+#### `general/` — Additional Human Knowledge (priority 43, 10 files — **POPULATED: 1,018 records**)
+- `general/inventions_and_discoveries.json` — Inventions and Discoveries *(108 records)*
+- `general/famous_personalities.json` — Famous Personalities *(102 records, deduplicated against proper_nouns_and_entities.json)*
+- `general/organizations_and_institutions.json` — Organizations and Institutions *(104 records, deduplicated against proper_nouns_and_entities.json)*
+- `general/festivals_and_celebrations.json` — Festivals and Celebrations *(100 records)*
+- `general/transportation_and_vehicles.json` — Transportation and Vehicles *(101 records)*
+- `general/materials_and_substances.json` — Materials and Substances *(100 records)*
+- `general/products_and_brands.json` — Products and Brands *(103 records, deduplicated against proper_nouns_and_entities.json)*
+- `general/occupations_and_trades.json` — Occupations and Trades *(100 records)*
+- `general/architecture_and_buildings.json` — Architecture and Buildings *(100 records)*
+- `general/general_knowledge.json` — General Knowledge *(100 records)*
 
 #### `languages/` — Language and Communication Expansion (priority 71, 10 files)
 - `languages/world_languages.json` — World Languages *(0 records, scaffold)*

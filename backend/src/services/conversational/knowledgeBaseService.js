@@ -76,6 +76,12 @@ import {
   getReasoningTopicById,
   isExplicitReasoningTrigger,
 } from './reasoningSupportService.js';
+import {
+  answerGeneralQuery,
+  findGeneralRecord,
+  getGeneralTopicById,
+  isExplicitGeneralTrigger,
+} from './generalSupportService.js';
 
 const KNOWLEDGE_TOPICS = {
   artificial_intelligence: {
@@ -654,6 +660,9 @@ function getTopicById(id) {
   if (String(id).startsWith('rs:')) {
     return getReasoningTopicById(id);
   }
+  if (String(id).startsWith('gk:')) {
+    return getGeneralTopicById(id);
+  }
   if (KNOWLEDGE_TOPICS[id]) return KNOWLEDGE_TOPICS[id];
   const fileConcept = getConceptById(id);
   return fileConcept ? adaptConceptEntry(fileConcept) : null;
@@ -729,6 +738,13 @@ export function findKnowledgeTopic(query = '') {
     if (rsPriorityHit && rsPriorityHit.score >= 60) {
       const adapted = getReasoningTopicById(`rs:${rsPriorityHit.record.id}`);
       if (adapted) return { id: `rs:${rsPriorityHit.record.id}`, entry: adapted };
+    }
+  }
+  if (isExplicitGeneralTrigger(query)) {
+    const gkPriorityHit = findGeneralRecord(query);
+    if (gkPriorityHit && gkPriorityHit.score >= 60) {
+      const adapted = getGeneralTopicById(`gk:${gkPriorityHit.record.id}`);
+      if (adapted) return { id: `gk:${gkPriorityHit.record.id}`, entry: adapted };
     }
   }
   let best = null;
@@ -808,6 +824,11 @@ export function findKnowledgeTopic(query = '') {
       if (rsHit && rsHit.score >= 82) {
         const adapted = getReasoningTopicById(`rs:${rsHit.record.id}`);
         if (adapted) return { id: `rs:${rsHit.record.id}`, entry: adapted };
+      }
+      const gkHit = findGeneralRecord(query);
+      if (gkHit && gkHit.score >= 82) {
+        const adapted = getGeneralTopicById(`gk:${gkHit.record.id}`);
+        if (adapted) return { id: `gk:${gkHit.record.id}`, entry: adapted };
       }
     }
   }
@@ -1215,6 +1236,14 @@ export function answerGeneralQuestion(query = '', convState = {}) {
     const rsStyled = answerReasoningQuery(raw, convState, { allowFallbackMatch: true });
     if (rsStyled && rsStyled.handled) {
       return rsStyled;
+    }
+  }
+
+  // If the matched topic is a general knowledge / named entity record, render grounded profile!
+  if (matched.entry?.isGeneralRecord && matched.entry.generalRecord) {
+    const gkStyled = answerGeneralQuery(raw, convState, { allowFallbackMatch: true });
+    if (gkStyled && gkStyled.handled) {
+      return gkStyled;
     }
   }
 

@@ -23,6 +23,7 @@ import { answerPracticalQuery, isExplicitPracticalTrigger, isLivePracticalQuery 
 import { answerEnvironmentQuery, isExplicitEnvironmentTrigger, isLiveEnvironmentQuery } from './environmentSupportService.js';
 import { answerCreativeQuery, isExplicitCreativeTrigger } from './creativeSupportService.js';
 import { answerReasoningQuery, isExplicitReasoningTrigger } from './reasoningSupportService.js';
+import { answerGeneralQuery, isExplicitGeneralTrigger } from './generalSupportService.js';
 
 export const CONVERSATIONAL_INTENTS = {
     GREETING: 'GREETING',
@@ -810,6 +811,27 @@ export function generateConversationalResponse(text = '', options = {}) {
                 lastDictionaryWord: null,
                 listedItems: rsDirect.listedItems && rsDirect.listedItems.length > 0
                     ? rsDirect.listedItems
+                    : (convState.lastListedItems || []),
+            };
+        }
+    }
+
+    // 2l. High-priority explicit General Knowledge & Named Entity requests (reusing proper_nouns_and_entities.json)
+    const isGkFollowUp = Boolean(
+        convState?.lastTopicId?.startsWith('gk:')
+        && /\b(?:it|its|this|that|facts?|more\s+details?)\b/i.test(trimmed)
+    );
+    if (isExplicitGeneralTrigger(trimmed) || isGkFollowUp) {
+        const gkDirect = answerGeneralQuery(trimmed, convState, { allowFallbackMatch: isGkFollowUp });
+        if (gkDirect && gkDirect.handled) {
+            return {
+                conversationalIntent: CONVERSATIONAL_INTENTS.CONCEPT_EXPLANATION,
+                response: gkDirect.answer,
+                topicId: gkDirect.topicId || convState.lastTopicId || null,
+                topicTitle: gkDirect.topicTitle || convState.lastTopicTitle || null,
+                lastDictionaryWord: null,
+                listedItems: gkDirect.listedItems && gkDirect.listedItems.length > 0
+                    ? gkDirect.listedItems
                     : (convState.lastListedItems || []),
             };
         }

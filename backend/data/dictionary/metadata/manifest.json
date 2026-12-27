@@ -1,15 +1,15 @@
 {
   "schemaVersion": "2.0.0",
-  "manifestVersion": "3.1.0",
+  "manifestVersion": "3.2.0",
   "lastUpdated": "2026-12-27",
   "storageBackend": "file-based-only (zero MongoDB dictionary/concept storage)",
   "dictionaryRoot": "backend/data/dictionary",
   "totals": {
     "localJsonDatasets": 131,
-    "populatedDatasets": 111,
-    "scaffoldDatasets": 20,
-    "localJsonRecords": 22045,
-    "localJsonBytes": 36207438,
+    "populatedDatasets": 121,
+    "scaffoldDatasets": 10,
+    "localJsonRecords": 23063,
+    "localJsonBytes": 37290251,
     "localJsonByCategory": {
       "abbreviations": 1098,
       "vocabulary": 2402,
@@ -31,7 +31,8 @@
       "languages": 0
     },
     "externalWordNetUniqueLemmas": 147478,
-    "externalWordNetPosIndexEntries": 155467
+    "externalWordNetPosIndexEntries": 155467,
+    "totalDatasets": 131
   },
   "sources": [
     {
@@ -4194,20 +4195,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 108,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 108
       },
-      "byteSize": 1394,
+      "byteSize": 121681,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
-      "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "datasetVersion": "1.0.0",
+      "lastUpdated": "2026-12-27",
+      "provenance": "DOERA AI General Knowledge & Named Entity Library (curated offline, deduplicated against entities/proper_nouns_and_entities.json, CC0-1.0 compatible)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 70,
+      "contentStatus": "populated",
+      "searchPriority": 43,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -4231,20 +4232,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 102,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 102
       },
-      "byteSize": 1395,
+      "byteSize": 108270,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
-      "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "datasetVersion": "1.0.0",
+      "lastUpdated": "2026-12-27",
+      "provenance": "DOERA AI General Knowledge & Named Entity Library (curated offline, deduplicated against entities/proper_nouns_and_entities.json, CC0-1.0 compatible)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 70,
+      "contentStatus": "populated",
+      "searchPriority": 43,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -4268,20 +4269,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 104,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 104
       },
-      "byteSize": 1412,
+      "byteSize": 116324,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
-      "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "datasetVersion": "1.0.0",
+      "lastUpdated": "2026-12-27",
+      "provenance": "DOERA AI General Knowledge & Named Entity Library (curated offline, deduplicated against entities/proper_nouns_and_entities.json, CC0-1.0 compatible)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 70,
+      "contentStatus": "populated",
+      "searchPriority": 43,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -4305,20 +4306,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 100,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 100
       },
-      "byteSize": 1388,
+      "byteSize": 104418,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
-      "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "datasetVersion": "1.0.0",
+      "lastUpdated": "2026-12-27",
+      "provenance": "DOERA AI General Knowledge & Named Entity Library (curated offline, deduplicated against entities/proper_nouns_and_entities.json, CC0-1.0 compatible)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 70,
+      "contentStatus": "populated",
+      "searchPriority": 43,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -4342,20 +4343,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 101,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 101
       },
-      "byteSize": 1406,
+      "byteSize": 106076,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
-      "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "datasetVersion": "1.0.0",
+      "lastUpdated": "2026-12-27",
+      "provenance": "DOERA AI General Knowledge & Named Entity Library (curated offline, deduplicated against entities/proper_nouns_and_entities.json, CC0-1.0 compatible)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 70,
+      "contentStatus": "populated",
+      "searchPriority": 43,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -4379,20 +4380,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 100,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 100
       },
-      "byteSize": 1385,
+      "byteSize": 104016,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
-      "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "datasetVersion": "1.0.0",
+      "lastUpdated": "2026-12-27",
+      "provenance": "DOERA AI General Knowledge & Named Entity Library (curated offline, deduplicated against entities/proper_nouns_and_entities.json, CC0-1.0 compatible)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 70,
+      "contentStatus": "populated",
+      "searchPriority": 43,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -4416,20 +4417,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 103,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 103
       },
-      "byteSize": 1365,
+      "byteSize": 123476,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
-      "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "datasetVersion": "1.0.0",
+      "lastUpdated": "2026-12-27",
+      "provenance": "DOERA AI General Knowledge & Named Entity Library (curated offline, deduplicated against entities/proper_nouns_and_entities.json, CC0-1.0 compatible)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 70,
+      "contentStatus": "populated",
+      "searchPriority": 43,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -4453,20 +4454,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 100,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 100
       },
-      "byteSize": 1376,
+      "byteSize": 101139,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
-      "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "datasetVersion": "1.0.0",
+      "lastUpdated": "2026-12-27",
+      "provenance": "DOERA AI General Knowledge & Named Entity Library (curated offline, deduplicated against entities/proper_nouns_and_entities.json, CC0-1.0 compatible)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 70,
+      "contentStatus": "populated",
+      "searchPriority": 43,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -4490,20 +4491,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 100,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 100
       },
-      "byteSize": 1393,
+      "byteSize": 104388,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
-      "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "datasetVersion": "1.0.0",
+      "lastUpdated": "2026-12-27",
+      "provenance": "DOERA AI General Knowledge & Named Entity Library (curated offline, deduplicated against entities/proper_nouns_and_entities.json, CC0-1.0 compatible)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 70,
+      "contentStatus": "populated",
+      "searchPriority": 43,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -4527,20 +4528,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 100,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 100
       },
-      "byteSize": 1347,
+      "byteSize": 106886,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
-      "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "datasetVersion": "1.0.0",
+      "lastUpdated": "2026-12-27",
+      "provenance": "DOERA AI General Knowledge & Named Entity Library (curated offline, deduplicated against entities/proper_nouns_and_entities.json, CC0-1.0 compatible)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 70,
+      "contentStatus": "populated",
+      "searchPriority": 43,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
