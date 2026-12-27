@@ -31,6 +31,11 @@ import {
     enforceResponseTypeFormat,
     isAnswerDomainGrounded,
 } from './universalQuestionEngine.js';
+import {
+    findExactExpansionRecord,
+    formatExactDomainRecord,
+    buildRetrievalDiagnostics,
+} from './exactCanonicalIndex.js';
 
 export const CONVERSATIONAL_INTENTS = {
     GREETING: 'GREETING',
@@ -541,9 +546,23 @@ function handleCreativeOrCalculation(text = '', intent) {
  * Generate a complete, natural conversational response for any non-specialist-workflow user prompt.
  */
 export function generateConversationalResponse(text = '', options = {}) {
+    const _tStart = Date.now();
+    const includeDiagnostics = Boolean(options.includeDiagnostics);
     const trimmed = sanitizeUserQuery(text);
     const convState = options.convState
         || extractConversationalStateFromHistory(options.historyContext || '', options.rawMessages || []);
+
+    const finish = (payload, diag = {}) => {
+        if (includeDiagnostics) {
+            payload.diagnostics = buildRetrievalDiagnostics({
+                intent: payload.conversationalIntent || null,
+                conceptId: payload.topicId || null,
+                durationMs: Date.now() - _tStart,
+                ...diag,
+            });
+        }
+        return payload;
+    };
 
     if (trimmed.length > MAX_QUERY_LENGTH) {
         return {
@@ -685,6 +704,30 @@ export function generateConversationalResponse(text = '', options = {}) {
                     };
                 }
             }
+        }
+    }
+
+    // 2a-x. O(1) Exact Multi-Word Canonical Title Match across the 12 expansion domains
+    // Prevents partial single-word triggers in earlier domains or core topics from shadowing an exact JSON record.
+    // Single-word entries remain owned by dictionaryService.js & core concepts; comparisons/subconcepts already ran above.
+    const exactHit = findExactExpansionRecord(trimmed);
+    if (exactHit && exactHit.record) {
+        const formatted = formatExactDomainRecord(exactHit);
+        if (formatted) {
+            return finish({
+                conversationalIntent: CONVERSATIONAL_INTENTS.CONCEPT_EXPLANATION,
+                response: formatted,
+                topicId: `${exactHit.domain}:${exactHit.recordId}`,
+                topicTitle: exactHit.canonicalName,
+                lastDictionaryWord: null,
+                listedItems: [],
+            }, {
+                domain: exactHit.domain,
+                datasetId: exactHit.datasetId,
+                recordId: exactHit.recordId,
+                retrievalMethod: 'exact_canonical_index',
+                validationOutcome: 'exact_match',
+            });
         }
     }
 
