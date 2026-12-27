@@ -86,7 +86,7 @@ function isProtectedNonPracticalQuery(text = '') {
 export function isLivePracticalQuery(text = '') {
   const lower = String(text || '').toLowerCase().trim();
   if (!lower || isProtectedNonPracticalQuery(lower)) return false;
-  return /\b(?:today['’]?s?\s+(?:gold|silver|petrol|diesel|fuel|flight|ticket|train|share|stock|dollar|usd|inr)\s+(?:price|rate|fare)|live\s+(?:flight|train|ticket|price|fare|stock|exchange|forex|interest)\s*(?:prices?|rates?|fares?|status|availability)?|current\s+(?:fd|fixed\s+deposit|savings|home\s+loan|personal\s+loan|repo|interest|gst|tax)\s+(?:rates?|slabs?)|(?:202[6-9]|latest|current|new)\s+income\s+tax\s+slabs?|is\s+[a-z0-9\s-]{2,30}\s+in\s+stock(?:\s+right\s+now)?|check\s+(?:live\s+)?stock\s+availability|current\s+(?:visa|covid|travel)\s+(?:restrictions?|advisories?|ban)|what\s+is\s+the\s+price\s+of\s+[a-z0-9\s-]{2,30}\s+(?:today|right\s+now))\b/i.test(lower);
+  return /\b(?:today['’]?s?\s+(?:gold|silver|petrol|diesel|fuel|flight|ticket|train|share|stock|dollar|usd|inr)\s+(?:price|rate|fare)|live\s+(?:flight|train|ticket|price|fare|stock|exchange|forex|interest)\s*(?:prices?|rates?|fares?|status|availability)?|current\s+(?:fd|fixed\s+deposit|savings|home\s+loan|personal\s+loan|repo|interest|gst|tax)(?:\s+interest)?\s+(?:rates?|slabs?)|(?:202[6-9]|latest|current|new)\s+income\s+tax\s+slabs?|is\s+[a-z0-9\s-]{2,30}\s+in\s+stock(?:\s+right\s+now)?|check\s+(?:live\s+)?stock\s+availability|current\s+(?:visa|covid|travel)\s+(?:restrictions?|advisories?|ban)|what\s+is\s+the\s+price\s+of\s+[a-z0-9\s-]{2,30}\s+(?:today|right\s+now))\b/i.test(lower);
 }
 
 function getPracticalIndex() {

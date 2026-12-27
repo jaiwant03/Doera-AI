@@ -19,7 +19,7 @@ import { answerLifestyleQuery, isExplicitLifestyleTrigger } from './lifestyleSup
 import { answerHealthQuery, isExplicitHealthTrigger } from './healthSupportService.js';
 import { answerEntertainmentQuery, isExplicitEntertainmentTrigger } from './entertainmentSupportService.js';
 import { answerSocietyQuery, isExplicitSocietyTrigger } from './societySupportService.js';
-import { answerPracticalQuery, isExplicitPracticalTrigger } from './practicalSupportService.js';
+import { answerPracticalQuery, isExplicitPracticalTrigger, isLivePracticalQuery } from './practicalSupportService.js';
 
 export const CONVERSATIONAL_INTENTS = {
     GREETING: 'GREETING',
@@ -596,6 +596,21 @@ export function generateConversationalResponse(text = '', options = {}) {
                 topicTitle: convState.lastTopicTitle || null,
                 lastDictionaryWord: convState.lastDictionaryWord || null,
                 listedItems: convState.lastListedItems || [],
+            };
+        }
+    }
+
+    // 2a-live. Honest offline boundary for real-time prices, stock, visa restrictions, live bank interest rates, or active tax slabs
+    if (isLivePracticalQuery(trimmed)) {
+        const pracLive = answerPracticalQuery(trimmed, convState, { allowFallbackMatch: false });
+        if (pracLive && pracLive.handled) {
+            return {
+                conversationalIntent: CONVERSATIONAL_INTENTS.EDUCATIONAL_QUESTION,
+                response: pracLive.answer,
+                topicId: pracLive.topicId || convState.lastTopicId || null,
+                topicTitle: pracLive.topicTitle || convState.lastTopicTitle || null,
+                lastDictionaryWord: null,
+                listedItems: [],
             };
         }
     }
