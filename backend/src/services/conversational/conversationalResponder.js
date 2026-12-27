@@ -21,10 +21,15 @@ import { answerEntertainmentQuery, isExplicitEntertainmentTrigger } from './ente
 import { answerSocietyQuery, isExplicitSocietyTrigger } from './societySupportService.js';
 import { answerPracticalQuery, isExplicitPracticalTrigger, isLivePracticalQuery } from './practicalSupportService.js';
 import { answerEnvironmentQuery, isExplicitEnvironmentTrigger, isLiveEnvironmentQuery } from './environmentSupportService.js';
-import { answerCreativeQuery, isExplicitCreativeTrigger } from './creativeSupportService.js';
+import { answerCreativeQuery, isExplicitCreativeTrigger, findCreativeRecord } from './creativeSupportService.js';
 import { answerReasoningQuery, isExplicitReasoningTrigger } from './reasoningSupportService.js';
-import { answerGeneralQuery, isExplicitGeneralTrigger } from './generalSupportService.js';
+import { answerGeneralQuery, isExplicitGeneralTrigger, findGeneralRecord } from './generalSupportService.js';
 import { answerLanguageQuery, isExplicitLanguageTrigger } from './languagesSupportService.js';
+import {
+    handleUniversalHighPrecisionQuery,
+    getNormalizedConceptCandidates,
+    enforceResponseTypeFormat,
+} from './universalQuestionEngine.js';
 
 export const CONVERSATIONAL_INTENTS = {
     GREETING: 'GREETING',
@@ -635,6 +640,53 @@ export function generateConversationalResponse(text = '', options = {}) {
         }
     }
 
+    // 2a-u. Universal High-Precision Engine (subjective recommendations, current/live honesty notice, display-math formulas, percentage-out-of-Y, full-stack roadmap, formal leave letter)
+    const universalDirect = handleUniversalHighPrecisionQuery(trimmed, convState);
+    if (universalDirect && universalDirect.handled) {
+        return {
+            conversationalIntent: universalDirect.conversationalIntent || CONVERSATIONAL_INTENTS.GENERAL_QUESTION,
+            response: universalDirect.response,
+            topicId: universalDirect.topicId || null,
+            topicTitle: universalDirect.topicTitle || null,
+            lastDictionaryWord: null,
+            listedItems: universalDirect.listedItems || [],
+        };
+    }
+
+    // 2a-n. Technical/domain prepositional query override (e.g., "What is hooks in React?", "What are components in React?", "Document Object Model in React")
+    if (/\b(?:in|of)\s+(?:react|javascript|typescript|java|python|node|css|html|sql|git|docker|kubernetes|web\s+development|programming|machine\s+learning|biology|physics|chemistry|mathematics|statistics)\b/i.test(trimmed)) {
+        const normCands = getNormalizedConceptCandidates(trimmed);
+        if (normCands.length > 0) {
+            if (/\bdocument\s+object\s+model\b/i.test(trimmed)) {
+                const domAns = answerGeneralQuestion('What is DOM in React?', convState);
+                if (domAns && domAns.handled) {
+                    return {
+                        conversationalIntent: CONVERSATIONAL_INTENTS.CONCEPT_EXPLANATION,
+                        response: domAns.answer,
+                        topicId: domAns.topicId || 'dom',
+                        topicTitle: domAns.topicTitle || 'DOM (Document Object Model)',
+                        lastDictionaryWord: null,
+                        listedItems: domAns.listedItems || [],
+                    };
+                }
+            }
+            const techKb = findKnowledgeTopic(trimmed);
+            if (techKb && techKb.entry && !String(techKb.id).startsWith('career:') && !String(techKb.id).startsWith('edu:')) {
+                const kbAns = answerGeneralQuestion(trimmed, convState);
+                if (kbAns && kbAns.handled) {
+                    return {
+                        conversationalIntent: CONVERSATIONAL_INTENTS.CONCEPT_EXPLANATION,
+                        response: kbAns.answer,
+                        topicId: kbAns.topicId || techKb.id,
+                        topicTitle: kbAns.topicTitle || techKb.entry.title,
+                        lastDictionaryWord: null,
+                        listedItems: kbAns.listedItems || [],
+                    };
+                }
+            }
+        }
+    }
+
     // 2b. High-priority explicit Education domain requests (e.g., CGPA, SGPA, 12-mark DBMS, 20 Biology MCQs, 7-day timetable, placement interviews, recursion with examples)
     if (isExplicitEducationTrigger(trimmed)) {
         const eduDirect = answerEducationQuery(trimmed, convState, { allowFallbackMatch: false });
@@ -885,7 +937,38 @@ export function generateConversationalResponse(text = '', options = {}) {
                 };
             }
             const lookup = lookupWord(dictQuery.word, dictQuery.contextDomain);
-            const response = formatDictionaryResponse(lookup, {
+            // If WordNet/dictionary misses a word (e.g., "graphene", "storyboard", "screenwriting"), rescue from our verified domain datasets!
+            if (!lookup.found && !dictQuery.relationType) {
+                const gkRescue = findGeneralRecord(dictQuery.word) || findGeneralRecord(trimmed);
+                if (gkRescue && gkRescue.score >= 60) {
+                    const gkAns = answerGeneralQuery(gkRescue.record.canonicalName, convState, { allowFallbackMatch: true });
+                    if (gkAns && gkAns.handled) {
+                        return {
+                            conversationalIntent: CONVERSATIONAL_INTENTS.CONCEPT_EXPLANATION,
+                            response: gkAns.answer,
+                            topicId: gkAns.topicId,
+                            topicTitle: gkAns.topicTitle,
+                            lastDictionaryWord: null,
+                            listedItems: [],
+                        };
+                    }
+                }
+                const crHit = findCreativeRecord(dictQuery.word) || findCreativeRecord(trimmed);
+                if (crHit && crHit.score >= 55) {
+                    const crAns = answerCreativeQuery(crHit.record.canonicalName, convState, { allowFallbackMatch: true });
+                    if (crAns && crAns.handled) {
+                        return {
+                            conversationalIntent: CONVERSATIONAL_INTENTS.CONCEPT_EXPLANATION,
+                            response: crAns.answer,
+                            topicId: crAns.topicId,
+                            topicTitle: crAns.topicTitle,
+                            lastDictionaryWord: null,
+                            listedItems: [],
+                        };
+                    }
+                }
+            }
+            const rawResponse = formatDictionaryResponse(lookup, {
                 isSimple: dictQuery.isSimple,
                 isUsageRequest: dictQuery.isUsageRequest,
                 anotherExample: dictQuery.anotherExample,
@@ -893,6 +976,9 @@ export function generateConversationalResponse(text = '', options = {}) {
                 requestedCount: dictQuery.requestedCount || null,
                 requestedPosForm: dictQuery.requestedPosForm || null,
             });
+            const response = (!dictQuery.relationType && !dictQuery.isUsageRequest && !dictQuery.anotherExample && /\bin\s+one\s+sentence\b/i.test(trimmed))
+                ? enforceResponseTypeFormat(rawResponse, trimmed)
+                : rawResponse;
             return {
                 conversationalIntent: intent,
                 response,
