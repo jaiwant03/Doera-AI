@@ -194,7 +194,7 @@ export function isExplicitPracticalTrigger(text = '') {
   const lower = String(text || '').toLowerCase().trim();
   if (!lower || isProtectedNonPracticalQuery(lower)) return false;
   if (isLivePracticalQuery(lower)) return true;
-  if (/\b(?:recipe\s+for|how\s+to\s+(?:make|cook|bake|prepare|fix|unclog|reset|clean|fold|iron|pack|file|dispute|spot|avoid|prevent|reboot|free\s+up|zip|unzip|scan|measure|calculate|split|organize|budget))\b/i.test(lower)) {
+  if (/\b(?:recipe\s+for|how\s+(?:to|do\s+i|can\s+i)\s+(?:make|cook|bake|prepare|fix|unclog|reset|clean|fold|iron|pack|file|dispute|spot|avoid|prevent|reboot|free\s+up|zip|unzip|scan|measure|calculate|split|organize|budget))\b/i.test(lower)) {
     return true;
   }
   if (/\b(?:upi\s+pin|neft\s+vs\s+rtgs|rtgs\s+vs\s+neft|imps|ifsc\s+code|chargeback|consumer\s+helpline|dark\s+patterns?|phishing\s+scam|digital\s+arrest|sim[\s-]swap|3-2-1\s+backup|passkey|two[\s-]factor\s+auth|2fa|carry[\s-]on\s+liquid|passport\s+validity|pnr\s+number|rac\s+ticket|emergency\s+fund|50\s*[/-]\s*30\s*[/-]\s*20|compound\s+interest\s+formula|free[\s-]look\s+period|right\s+to\s+redressal|overcharging\s+above\s+mrp|key\s+fact\s+statement)\b/i.test(lower)) {

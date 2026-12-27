@@ -284,7 +284,7 @@ export function runReasoningTask(text = '') {
   }
 
   // 5. Solve this puzzle (generic prompt without exact puzzle text)
-  if (/^\s*(?:solve|explain)\s+(?:this|a)\s+(?:puzzle|riddle)\.?$/i.test(lower)) {
+  if (/^\s*(?:solve|explain)\s+(?:this|a)\s+(?:(?:reasoning|logic|math|word)\s+)?(?:puzzle|riddle)\.?$/i.test(lower)) {
     return {
       handled: true,
       topicId: 'rs:task_puzzle_guide',
