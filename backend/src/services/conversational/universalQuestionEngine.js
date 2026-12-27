@@ -481,6 +481,230 @@ function handleMultiDomainQuery(raw = '') {
   return null;
 }
 
+const COMPARISON_TABLES = [
+  {
+    re: /\bstate\b.*\bhooks?\b|\bhooks?\b.*\bstate\b/i,
+    title: 'State vs Hooks in React',
+    topicId: 'cmp:react_state_vs_hooks',
+    rows: [
+      ['Meaning', 'State is data managed by a React component that can change over time.', 'Hooks are special React functions that let function components use React features.'],
+      ['Purpose', 'Stores and manages changing component data.', 'Provides access to features such as state, context, refs, and effects.'],
+      ['Usage', 'State is commonly managed using the `useState` hook.', 'Hooks are called inside function components or custom hooks, following the Rules of Hooks.'],
+      ['Examples', 'A counter value, username, or selected item.', '`useState`, `useEffect`, `useContext`, `useRef`.'],
+      ['Relationship', 'State is a concept/data managed by React.', 'Hooks are one mechanism for working with state and other React capabilities.'],
+    ],
+    colA: 'State in React',
+    colB: 'Hooks in React',
+    conclusion: 'State is information a component manages, whereas Hooks are functions that allow function components to use React features. `useState` is one Hook used to manage state.',
+  },
+  {
+    re: /\bstate\b.*\bprops\b|\bprops\b.*\bstate\b/i,
+    title: 'State vs Props in React',
+    topicId: 'cmp:react_state_vs_props',
+    rows: [
+      ['Meaning', 'Data owned and managed internally by a component.', 'Read-only inputs passed into a component from its parent.'],
+      ['Mutability', 'Mutable via its setter function (e.g., `setCount`).', 'Immutable inside the receiving child component.'],
+      ['Ownership', 'Owned by the component that declares it.', 'Owned by the parent component passing it down.'],
+      ['Triggering Re-render', 'Updating state triggers a re-render of the component.', 'Receiving new props from a parent triggers a re-render.'],
+      ['Typical Use', 'Form input text, toggle flags, counters, UI state.', 'Titles, callbacks, user data, configuration options.'],
+    ],
+    colA: 'State',
+    colB: 'Props',
+    conclusion: 'Use **state** for data that a component owns and updates over time, and **props** to pass data or callbacks from a parent down to a child.',
+  },
+  {
+    re: /\bjava\b(?!script).*\bpython\b|\bpython\b.*\bjava\b(?!script)/i,
+    title: 'Java vs Python',
+    topicId: 'cmp:java_vs_python',
+    rows: [
+      ['Typing', 'Statically typed (types checked at compile time).', 'Dynamically typed (types checked at runtime).'],
+      ['Execution', 'Compiled to JVM bytecode, then run on the JVM.', 'Interpreted/compiled to bytecode via CPython (or PyPy).'],
+      ['Syntax', 'Verbose, curly-brace `{}` blocks, explicit class declarations.', 'Concise, indentation-based blocks, minimal boilerplate.'],
+      ['Speed', 'Generally faster runtime performance for CPU-bound tasks.', 'Slower pure Python loops, fast with C-backed libraries (NumPy).'],
+      ['Common Use Cases', 'Enterprise backends, Android apps, banking systems.', 'AI/ML, data science, automation, scripting, web backends.'],
+    ],
+    colA: 'Java',
+    colB: 'Python',
+    conclusion: 'Choose **Java** for large-scale strongly typed enterprise/Android systems and **Python** for rapid prototyping, AI/ML, and data science.',
+  },
+  {
+    re: /\bram\b.*\brom\b|\brom\b.*\bram\b/i,
+    title: 'RAM vs ROM',
+    topicId: 'cmp:ram_vs_rom',
+    rows: [
+      ['Full Form', 'Random Access Memory.', 'Read-Only Memory.'],
+      ['Volatility', 'Volatile (data is lost when power is turned off).', 'Non-volatile (data persists without power).'],
+      ['Read / Write', 'Fast read and write during normal operation.', 'Primarily read-only (firmware updated rarely).'],
+      ['Typical Contents', 'Running programs, OS working data, open tabs.', 'Boot firmware (BIOS/UEFI), hardware startup code.'],
+      ['Speed & Capacity', 'Very fast; typically GBs (8–64 GB+).', 'Slower writes; small fixed capacity (MBs).'],
+    ],
+    colA: 'RAM',
+    colB: 'ROM',
+    conclusion: '**RAM** serves as a computer\'s temporary active workspace, while **ROM** permanently stores essential startup firmware.',
+  },
+  {
+    re: /\bmitosis\b.*\bmeiosis\b|\bmeiosis\b.*\bmitosis\b/i,
+    title: 'Mitosis vs Meiosis',
+    topicId: 'cmp:mitosis_vs_meiosis',
+    rows: [
+      ['Purpose', 'Growth, tissue repair, and asexual reproduction.', 'Production of haploid gametes (sperm and egg) for sexual reproduction.'],
+      ['Number of Divisions', '1 cell division.', '2 consecutive divisions (Meiosis I and II).'],
+      ['Daughter Cells', '2 genetically identical diploid cells.', '4 genetically distinct haploid cells.'],
+      ['Chromosome Number', 'Remains the same (2n → 2n).', 'Halved (2n → n).'],
+      ['Crossing-Over', 'Does not occur.', 'Occurs in Prophase I, creating genetic variation.'],
+    ],
+    colA: 'Mitosis',
+    colB: 'Meiosis',
+    conclusion: '**Mitosis** makes identical cells for body growth and repair, while **meiosis** produces varied gametes for sexual reproduction.',
+  },
+  {
+    re: /\bgdp\b.*\bgnp\b|\bgnp\b.*\bgdp\b/i,
+    title: 'GDP vs GNP',
+    topicId: 'cmp:gdp_vs_gnp',
+    rows: [
+      ['Full Form', 'Gross Domestic Product.', 'Gross National Product.'],
+      ['Basis', 'Geographic location (production *inside* a country\'s borders).', 'Nationality/ownership (production by a country\'s *citizens/residents* anywhere).'],
+      ['Foreigners Producing Inside', 'Included in GDP.', 'Excluded from GNP.'],
+      ['Citizens Producing Abroad', 'Excluded from GDP.', 'Included in GNP.'],
+      ['Formula Relation', 'Baseline domestic output measure.', 'GNP = GDP + Net Factor Income from Abroad (NFIA).'],
+    ],
+    colA: 'GDP',
+    colB: 'GNP',
+    conclusion: '**GDP** measures where production happens (borders), while **GNP** measures who owns the production (citizens/residents).',
+  },
+  {
+    re: /\bsupervised\b.*\bunsupervised\b|\bunsupervised\b.*\bsupervised\b/i,
+    title: 'Supervised vs Unsupervised Learning',
+    topicId: 'cmp:supervised_vs_unsupervised',
+    rows: [
+      ['Training Data', 'Uses labeled examples (input + known target answer).', 'Uses unlabeled data (inputs only, no target labels).'],
+      ['Goal', 'Predict accurate outputs or classify unseen inputs.', 'Discover hidden structure, clusters, or anomalies.'],
+      ['Common Tasks', 'Classification, regression.', 'Clustering, dimensionality reduction, anomaly detection.'],
+      ['Algorithms', 'Linear/logistic regression, decision trees, SVMs, neural nets.', 'K-means, hierarchical clustering, PCA, autoencoders.'],
+      ['Evaluation', 'Direct accuracy, F1, RMSE against ground-truth labels.', 'Internal/extrinsic metrics (silhouette score, reconstruction loss).'],
+    ],
+    colA: 'Supervised Learning',
+    colB: 'Unsupervised Learning',
+    conclusion: 'Use **supervised learning** when you have labeled outcomes to predict, and **unsupervised learning** when exploring patterns in unlabeled data.',
+  },
+  {
+    re: /\bfrontend\b.*\bbackend\b|\bbackend\b.*\bfrontend\b/i,
+    title: 'Frontend vs Backend Development',
+    topicId: 'cmp:frontend_vs_backend',
+    rows: [
+      ['Meaning', 'Everything users see and interact with in the browser/app.', 'Server-side logic, APIs, authentication, and databases behind the scenes.'],
+      ['Purpose', 'Deliver responsive, accessible, intuitive user interfaces.', 'Process requests securely, store data, and enforce business rules.'],
+      ['Technologies', 'HTML, CSS, JavaScript, TypeScript, React, Vue, Angular.', 'Node.js, Python, Java, Go, SQL, MongoDB, Redis.'],
+      ['Responsibilities', 'Layout, forms, state management, UI performance, accessibility.', 'Routing, validation, auth, database queries, security, scaling.'],
+      ['Examples', 'Buttons, navigation menus, charts, dark-mode toggle.', 'Login endpoint, payment processing, database backup.'],
+    ],
+    colA: 'Frontend',
+    colB: 'Backend',
+    conclusion: '**Frontend** handles the user experience and presentation layer, while **backend** powers the logic, security, and data layer.',
+  },
+  {
+    re: /\btcp\b.*\budp\b|\budp\b.*\btcp\b/i,
+    title: 'TCP vs UDP',
+    topicId: 'cmp:tcp_vs_udp',
+    rows: [
+      ['Connection', 'Connection-oriented (3-way handshake before sending).', 'Connectionless (sends packets directly without handshake).'],
+      ['Reliability', 'Reliable (acknowledgments, retransmissions, error checks).', 'Best-effort (no guarantee of delivery or ordering).'],
+      ['Ordering', 'Packets reassembled in exact original order.', 'Packets may arrive out of order or be dropped.'],
+      ['Speed / Overhead', 'Higher header overhead, slightly lower speed.', 'Minimal overhead, very low latency.'],
+      ['Common Uses', 'HTTP/HTTPS, email (SMTP), file transfer (FTP/SSH).', 'Live video/voice streaming, DNS lookups, online gaming.'],
+    ],
+    colA: 'TCP',
+    colB: 'UDP',
+    conclusion: 'Use **TCP** when every byte must arrive intact and in order, and **UDP** when low latency matters more than retransmitting lost packets.',
+  },
+  {
+    re: /\brenewable\b.*\bnon[\s-]?renewable\b|\bnon[\s-]?renewable\b.*\brenewable\b/i,
+    title: 'Renewable vs Non-Renewable Energy',
+    topicId: 'cmp:renewable_vs_nonrenewable',
+    rows: [
+      ['Replenishment', 'Replenishes naturally on human timescales.', 'Finite reserves formed over millions of years.'],
+      ['Examples', 'Solar, wind, hydro, geothermal, biomass.', 'Coal, petroleum (oil), natural gas, uranium.'],
+      ['Environmental Impact', 'Much lower operational greenhouse-gas emissions.', 'Higher CO₂ emissions and air pollution (fossil fuels).'],
+      ['Sustainability', 'Long-term sustainable energy supply.', 'Depletes over time as reserves are extracted.'],
+      ['Key Trade-Off', 'Weather/storage intermittency for solar and wind.', 'Dispatchable power but finite supply and emissions.'],
+    ],
+    colA: 'Renewable Energy',
+    colB: 'Non-Renewable Energy',
+    conclusion: '**Renewable energy** comes from naturally replenishing sources with lower emissions, while **non-renewable energy** draws from finite resources.',
+  },
+];
+
+function solveSimpleLinearEquation(raw = '') {
+  // Matches e.g. "Solve 2x + 5 = 15", "solve 3x - 4 = 11", "solve x + 7 = 20"
+  const m = String(raw || '').match(/\bsolve\s+([+-]?\d*)\s*x\s*([+-]\s*\d+)?\s*=\s*([+-]?\d+(?:\.\d+)?)/i);
+  if (!m) return null;
+  const rawA = m[1].trim();
+  const a = rawA === '' || rawA === '+' ? 1 : rawA === '-' ? -1 : parseFloat(rawA);
+  if (!a || !Number.isFinite(a)) return null;
+  const b = m[2] ? parseFloat(m[2].replace(/\s+/g, '')) : 0;
+  const c = parseFloat(m[3]);
+  const rhs = c - b;
+  const x = rhs / a;
+  const fmt = (n) => Number.isInteger(n) ? String(n) : Number(n.toFixed(4)).toString();
+  const bStr = b === 0 ? '' : b > 0 ? ` + ${b}` : ` - ${Math.abs(b)}`;
+  return {
+    handled: true,
+    conversationalIntent: 'CALCULATION',
+    topicId: 'calc:linear_equation',
+    topicTitle: 'Linear Equation Solution',
+    listedItems: [],
+    response: [
+      `**Step-by-Step Solution: \`${a}x${bStr} = ${c}\`**`,
+      `**Given:** \`${a}x${bStr} = ${c}\``,
+      `**Steps:**\n1. Isolate the \`x\` term: \`${a}x = ${c} ${b >= 0 ? '-' : '+'} ${Math.abs(b)} = ${fmt(rhs)}\`\n2. Divide both sides by \`${a}\`: \`x = ${fmt(rhs)} ÷ ${a} = ${fmt(x)}\``,
+      `**Answer:** **\`x = ${fmt(x)}\`**`,
+    ].join('\n\n'),
+  };
+}
+
+function handleUniversalComparison(raw = '') {
+  const lower = String(raw || '').toLowerCase();
+  // Similarities request must NOT return a differences-only table!
+  if (/\bsimilarities\b/i.test(lower)) {
+    if (/\bjava\b(?!script)/i.test(lower) && /\bpython\b/i.test(lower)) {
+      return {
+        handled: true,
+        conversationalIntent: 'COMPARISON',
+        topicId: 'sim:java_and_python',
+        topicTitle: 'Similarities Between Java and Python',
+        listedItems: [],
+        response: [
+          `**Similarities Between Java and Python**`,
+          `- Both are **high-level, general-purpose** programming languages.\n- Both support **object-oriented programming (OOP)** (classes, objects, inheritance, polymorphism).\n- Both provide **automatic garbage collection** for memory management.\n- Both are **cross-platform** (Java via JVM; Python via Python interpreters).\n- Both have large **standard libraries** and mature global developer ecosystems.`,
+        ].join('\n\n'),
+      };
+    }
+    return null;
+  }
+
+  const isComparisonAsk = /\b(?:differentiate|difference\s+between|differences?\s+between|compare|how\s+(?:does|are)\s+.+\s+(?:differ|different)|distinguish\s+between|\bvs\b|versus)\b/i.test(lower);
+  if (!isComparisonAsk) return null;
+
+  for (const tbl of COMPARISON_TABLES) {
+    if (tbl.re.test(raw)) {
+      const table = [
+        `| Basis | ${tbl.colA} | ${tbl.colB} |`,
+        `| --- | --- | --- |`,
+        ...tbl.rows.map(([basis, a, b]) => `| **${basis}** | ${a} | ${b} |`),
+      ].join('\n');
+      return {
+        handled: true,
+        conversationalIntent: 'COMPARISON',
+        topicId: tbl.topicId,
+        topicTitle: tbl.title,
+        listedItems: [],
+        response: `### ${tbl.title}\n\n${table}\n\n**Conclusion:** ${tbl.conclusion}`,
+      };
+    }
+  }
+  return null;
+}
+
 /**
  * High-precision universal handler invoked BEFORE weak domain fallbacks or WordNet.
  * Returns { handled: true, conversationalIntent, response, topicId, topicTitle, listedItems } or null.
@@ -505,6 +729,12 @@ export function handleUniversalHighPrecisionQuery(rawText = '', convState = {}) 
   if (subHit && subHit.handled) {
     return subHit;
   }
+
+  // 0a-cmp. Universal Comparison Table & Linear Equation Solver (never leaks exam-writing strategy tips!)
+  const cmpHit = handleUniversalComparison(raw);
+  if (cmpHit && cmpHit.handled) return cmpHit;
+  const eqHit = solveSimpleLinearEquation(raw);
+  if (eqHit && eqHit.handled) return eqHit;
 
   // 0b. Social, emotional statements & positive-word / encouragement requests (clears old technical topicId!)
   if (/\b(?:i\s+am|i'?m|feeling|feel)\s+(?:very\s+|so\s+|really\s+|a\s+bit\s+|pretty\s+|super\s+)?(?:upset|frustrated|sad|down|stressed|anxious|overwhelmed|lonely|hurt|disappointed)\b/i.test(lower)

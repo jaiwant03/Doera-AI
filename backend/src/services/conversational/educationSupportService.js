@@ -323,7 +323,10 @@ export function findEducationRecord(query = '') {
   }
 
   // Fast scoring across preindexed records (zero RegExp allocations!)
+  const isActualComparison = /\b(?:differentiate|differences?\s+between|distinguish|compare|\bvs\b|versus|differ\s+from|different\s+from)\b/i.test(rawQuery);
+  const asksExamWritingFormat = /\b(?:how\s+to\s+(?:write|format|present)|exam\s+tip|format\s+(?:for|of)|basis\s+column|paragraphs?\s+or\s+tables?)\b/i.test(rawQuery);
   for (const entry of idx.preindexed) {
+    if (isActualComparison && !asksExamWritingFormat && entry.rec.topic === 'Answer Writing') continue;
     const sc = scorePreindexed(entry, normCandidate, genericStripped, queryTokens, hasCatExamCue, rawQuery);
     if (sc > bestScore) {
       best = entry.rec;
