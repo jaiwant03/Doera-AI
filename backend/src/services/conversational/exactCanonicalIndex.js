@@ -137,16 +137,12 @@ export function formatExactDomainRecord(hit) {
   const rec = hit.record;
   const lines = [`### ${rec.canonicalName}`];
 
-  const mainText =
-    rec.simpleExplanation ||
-    rec.explanation ||
-    rec.definition ||
-    rec.meaning ||
-    rec.summary ||
-    rec.description ||
-    '';
-  if (mainText) {
-    lines.push('', String(mainText).trim());
+  const defText = String(rec.definition || rec.meaning || rec.description || '').trim();
+  const simpleText = String(rec.simpleExplanation || rec.explanation || rec.summary || '').trim();
+  if (defText && simpleText && defText.toLowerCase() !== simpleText.toLowerCase()) {
+    lines.push('', defText, '', `**In simple terms:** ${simpleText}`);
+  } else if (defText || simpleText) {
+    lines.push('', defText || simpleText);
   }
 
   if (Array.isArray(rec.keyPoints) && rec.keyPoints.length > 0) {
@@ -171,8 +167,13 @@ export function formatExactDomainRecord(hit) {
   }
 
   if (Array.isArray(rec.relatedConcepts) && rec.relatedConcepts.length > 0) {
-    const cleanRel = rec.relatedConcepts.slice(0, 5).map((r) => String(r).replace(/_/g, ' '));
-    lines.push('', `**Related Concepts:** ${cleanRel.join(', ')}`);
+    const cleanRel = rec.relatedConcepts
+      .slice(0, 5)
+      .map((r) => String(r).replace(/^(?:edu|cr|gk|rs|lg|env|prac|soc|ent|hlth|life|car)_/i, '').replace(/_/g, ' ').trim())
+      .filter(Boolean);
+    if (cleanRel.length > 0) {
+      lines.push('', `**Related Concepts:** ${cleanRel.join(', ')}`);
+    }
   }
 
   return lines.join('\n');
