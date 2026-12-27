@@ -24,6 +24,7 @@ import { answerEnvironmentQuery, isExplicitEnvironmentTrigger, isLiveEnvironment
 import { answerCreativeQuery, isExplicitCreativeTrigger } from './creativeSupportService.js';
 import { answerReasoningQuery, isExplicitReasoningTrigger } from './reasoningSupportService.js';
 import { answerGeneralQuery, isExplicitGeneralTrigger } from './generalSupportService.js';
+import { answerLanguageQuery, isExplicitLanguageTrigger } from './languagesSupportService.js';
 
 export const CONVERSATIONAL_INTENTS = {
     GREETING: 'GREETING',
@@ -832,6 +833,27 @@ export function generateConversationalResponse(text = '', options = {}) {
                 lastDictionaryWord: null,
                 listedItems: gkDirect.listedItems && gkDirect.listedItems.length > 0
                     ? gkDirect.listedItems
+                    : (convState.lastListedItems || []),
+            };
+        }
+    }
+
+    // 2m. High-priority explicit World Languages, Linguistics, Pronunciation & Communication requests
+    const isLgFollowUp = Boolean(
+        convState?.lastTopicId?.startsWith('lg:')
+        && /\b(?:it|its|this|that|examples?|script|pronunciation|more\s+details?)\b/i.test(trimmed)
+    );
+    if (isExplicitLanguageTrigger(trimmed) || isLgFollowUp) {
+        const lgDirect = answerLanguageQuery(trimmed, convState, { allowFallbackMatch: isLgFollowUp });
+        if (lgDirect && lgDirect.handled) {
+            return {
+                conversationalIntent: CONVERSATIONAL_INTENTS.CONCEPT_EXPLANATION,
+                response: lgDirect.answer,
+                topicId: lgDirect.topicId || convState.lastTopicId || null,
+                topicTitle: lgDirect.topicTitle || convState.lastTopicTitle || null,
+                lastDictionaryWord: null,
+                listedItems: lgDirect.listedItems && lgDirect.listedItems.length > 0
+                    ? lgDirect.listedItems
                     : (convState.lastListedItems || []),
             };
         }

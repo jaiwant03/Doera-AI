@@ -104,6 +104,10 @@ function getGeneralIndex() {
         stripApostrophes(rec.canonicalName),
         ...(Array.isArray(rec.aliases) ? rec.aliases : []),
       ]);
+      const parenMatch = String(rec.canonicalName || '').match(/\(([A-Za-z0-9&-]{2,12})\)/);
+      if (parenMatch) {
+        keys.add(parenMatch[1]);
+      }
       const noParen = rec.canonicalName.replace(/\s*\([^)]*\)\s*/g, ' ').trim();
       const noParenNormRaw = normalizePhraseKey(noParen);
       if (

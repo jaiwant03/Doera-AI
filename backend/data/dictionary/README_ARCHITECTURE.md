@@ -190,17 +190,17 @@ All new files follow the versioned `schemaVersion: "1.0.0"` container:
 - `general/architecture_and_buildings.json` — Architecture and Buildings *(100 records)*
 - `general/general_knowledge.json` — General Knowledge *(100 records)*
 
-#### `languages/` — Language and Communication Expansion (priority 71, 10 files)
-- `languages/world_languages.json` — World Languages *(0 records, scaffold)*
-- `languages/pronunciation_and_phonetics.json` — Pronunciation and Phonetics *(0 records, scaffold)*
-- `languages/linguistics.json` — Linguistics *(0 records, scaffold)*
-- `languages/sentence_patterns.json` — Sentence Patterns *(0 records, scaffold)*
-- `languages/conversational_english.json` — Conversational English *(0 records, scaffold)*
-- `languages/business_english.json` — Business English *(0 records, scaffold)*
-- `languages/writing_and_composition.json` — Writing and Composition *(0 records, scaffold)*
-- `languages/translation_examples.json` — Translation Examples *(0 records, scaffold)*
-- `languages/common_language_errors.json` — Common Language Errors *(0 records, scaffold)*
-- `languages/vocabulary_relationships.json` — Vocabulary Relationships *(0 records, scaffold)*
+#### `languages/` — Language and Communication Expansion (priority 45, 10 files — **POPULATED: 1,003 records**)
+- `languages/world_languages.json` — World Languages *(102 records, native scripts preserved)*
+- `languages/pronunciation_and_phonetics.json` — Pronunciation and Phonetics *(100 records, IPA & common tricky words)*
+- `languages/linguistics.json` — Linguistics *(101 records)*
+- `languages/sentence_patterns.json` — Sentence Patterns *(100 records)*
+- `languages/conversational_english.json` — Conversational English *(100 records)*
+- `languages/business_english.json` — Business English *(100 records)*
+- `languages/writing_and_composition.json` — Writing and Composition *(100 records)*
+- `languages/translation_examples.json` — Translation Examples *(100 records, 6-language phrasebook, complementary to `translation/six_language_lexicon.json`)*
+- `languages/common_language_errors.json` — Common Language Errors *(100 records, complementary to `grammar/english_grammar.json`)*
+- `languages/vocabulary_relationships.json` — Vocabulary Relationships *(100 records, complementary to WordNet)*
 
 ## 3. Zero-Duplication Ownership Policy
 

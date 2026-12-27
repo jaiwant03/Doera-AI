@@ -82,6 +82,12 @@ import {
   getGeneralTopicById,
   isExplicitGeneralTrigger,
 } from './generalSupportService.js';
+import {
+  answerLanguageQuery,
+  findLanguageRecord,
+  getLanguageTopicById,
+  isExplicitLanguageTrigger,
+} from './languagesSupportService.js';
 
 const KNOWLEDGE_TOPICS = {
   artificial_intelligence: {
@@ -663,6 +669,9 @@ function getTopicById(id) {
   if (String(id).startsWith('gk:')) {
     return getGeneralTopicById(id);
   }
+  if (String(id).startsWith('lg:')) {
+    return getLanguageTopicById(id);
+  }
   if (KNOWLEDGE_TOPICS[id]) return KNOWLEDGE_TOPICS[id];
   const fileConcept = getConceptById(id);
   return fileConcept ? adaptConceptEntry(fileConcept) : null;
@@ -747,6 +756,13 @@ export function findKnowledgeTopic(query = '') {
       if (adapted) return { id: `gk:${gkPriorityHit.record.id}`, entry: adapted };
     }
   }
+  if (isExplicitLanguageTrigger(query)) {
+    const lgPriorityHit = findLanguageRecord(query);
+    if (lgPriorityHit && lgPriorityHit.score >= 60) {
+      const adapted = getLanguageTopicById(`lg:${lgPriorityHit.record.id}`);
+      if (adapted) return { id: `lg:${lgPriorityHit.record.id}`, entry: adapted };
+    }
+  }
   let best = null;
   let bestLen = 0;
   for (const [id, entry] of Object.entries(KNOWLEDGE_TOPICS)) {
@@ -829,6 +845,11 @@ export function findKnowledgeTopic(query = '') {
       if (gkHit && gkHit.score >= 82) {
         const adapted = getGeneralTopicById(`gk:${gkHit.record.id}`);
         if (adapted) return { id: `gk:${gkHit.record.id}`, entry: adapted };
+      }
+      const lgHit = findLanguageRecord(query);
+      if (lgHit && lgHit.score >= 82) {
+        const adapted = getLanguageTopicById(`lg:${lgHit.record.id}`);
+        if (adapted) return { id: `lg:${lgHit.record.id}`, entry: adapted };
       }
     }
   }
@@ -1244,6 +1265,14 @@ export function answerGeneralQuestion(query = '', convState = {}) {
     const gkStyled = answerGeneralQuery(raw, convState, { allowFallbackMatch: true });
     if (gkStyled && gkStyled.handled) {
       return gkStyled;
+    }
+  }
+
+  // If the matched topic is a world language / linguistics / communication record, render cleanly!
+  if (matched.entry?.isLanguageRecord && matched.entry.languageRecord) {
+    const lgStyled = answerLanguageQuery(raw, convState, { allowFallbackMatch: true });
+    if (lgStyled && lgStyled.handled) {
+      return lgStyled;
     }
   }
 

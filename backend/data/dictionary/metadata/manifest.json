@@ -1,15 +1,15 @@
 {
   "schemaVersion": "2.0.0",
-  "manifestVersion": "3.2.0",
+  "manifestVersion": "3.3.0",
   "lastUpdated": "2026-12-27",
   "storageBackend": "file-based-only (zero MongoDB dictionary/concept storage)",
   "dictionaryRoot": "backend/data/dictionary",
   "totals": {
     "localJsonDatasets": 131,
-    "populatedDatasets": 121,
-    "scaffoldDatasets": 10,
-    "localJsonRecords": 23063,
-    "localJsonBytes": 37290251,
+    "populatedDatasets": 131,
+    "scaffoldDatasets": 0,
+    "localJsonRecords": 24066,
+    "localJsonBytes": 38394496,
     "localJsonByCategory": {
       "abbreviations": 1098,
       "vocabulary": 2402,
@@ -4565,20 +4565,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 102,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 102
       },
-      "byteSize": 1374,
+      "byteSize": 113105,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
-      "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "datasetVersion": "1.0.0",
+      "lastUpdated": "2026-12-27",
+      "provenance": "DOERA AI World Languages, Linguistics & Communication Library (offline curated, CC0-1.0 compatible; complements grammar/, vocabulary/, and translation/ without duplicating records)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 71,
+      "contentStatus": "populated",
+      "searchPriority": 45,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -4602,20 +4602,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 100,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 100
       },
-      "byteSize": 1424,
+      "byteSize": 101405,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
-      "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "datasetVersion": "1.0.0",
+      "lastUpdated": "2026-12-27",
+      "provenance": "DOERA AI World Languages, Linguistics & Communication Library (offline curated, CC0-1.0 compatible; complements grammar/, vocabulary/, and translation/ without duplicating records)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 71,
+      "contentStatus": "populated",
+      "searchPriority": 45,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -4639,20 +4639,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 101,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 101
       },
-      "byteSize": 1360,
+      "byteSize": 111011,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
-      "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "datasetVersion": "1.0.0",
+      "lastUpdated": "2026-12-27",
+      "provenance": "DOERA AI World Languages, Linguistics & Communication Library (offline curated, CC0-1.0 compatible; complements grammar/, vocabulary/, and translation/ without duplicating records)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 71,
+      "contentStatus": "populated",
+      "searchPriority": 45,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -4676,20 +4676,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 100,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 100
       },
-      "byteSize": 1382,
+      "byteSize": 98057,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
-      "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "datasetVersion": "1.0.0",
+      "lastUpdated": "2026-12-27",
+      "provenance": "DOERA AI World Languages, Linguistics & Communication Library (offline curated, CC0-1.0 compatible; complements grammar/, vocabulary/, and translation/ without duplicating records)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 71,
+      "contentStatus": "populated",
+      "searchPriority": 45,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -4713,20 +4713,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 100,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 100
       },
-      "byteSize": 1399,
+      "byteSize": 102450,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
-      "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "datasetVersion": "1.0.0",
+      "lastUpdated": "2026-12-27",
+      "provenance": "DOERA AI World Languages, Linguistics & Communication Library (offline curated, CC0-1.0 compatible; complements grammar/, vocabulary/, and translation/ without duplicating records)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 71,
+      "contentStatus": "populated",
+      "searchPriority": 45,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -4750,20 +4750,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 100,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 100
       },
-      "byteSize": 1387,
+      "byteSize": 105642,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
-      "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "datasetVersion": "1.0.0",
+      "lastUpdated": "2026-12-27",
+      "provenance": "DOERA AI World Languages, Linguistics & Communication Library (offline curated, CC0-1.0 compatible; complements grammar/, vocabulary/, and translation/ without duplicating records)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 71,
+      "contentStatus": "populated",
+      "searchPriority": 45,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -4787,20 +4787,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 100,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 100
       },
-      "byteSize": 1411,
+      "byteSize": 105205,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
-      "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "datasetVersion": "1.0.0",
+      "lastUpdated": "2026-12-27",
+      "provenance": "DOERA AI World Languages, Linguistics & Communication Library (offline curated, CC0-1.0 compatible; complements grammar/, vocabulary/, and translation/ without duplicating records)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 71,
+      "contentStatus": "populated",
+      "searchPriority": 45,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -4829,20 +4829,20 @@
         "kn",
         "hi"
       ],
-      "recordCount": 0,
+      "recordCount": 100,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 100
       },
-      "byteSize": 1491,
+      "byteSize": 175936,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
-      "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "datasetVersion": "1.0.0",
+      "lastUpdated": "2026-12-27",
+      "provenance": "DOERA AI World Languages, Linguistics & Communication Library (offline curated, CC0-1.0 compatible; complements grammar/, vocabulary/, and translation/ without duplicating records)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 71,
+      "contentStatus": "populated",
+      "searchPriority": 45,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -4866,20 +4866,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 100,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 100
       },
-      "byteSize": 1434,
+      "byteSize": 102006,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
-      "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "datasetVersion": "1.0.0",
+      "lastUpdated": "2026-12-27",
+      "provenance": "DOERA AI World Languages, Linguistics & Communication Library (offline curated, CC0-1.0 compatible; complements grammar/, vocabulary/, and translation/ without duplicating records)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 71,
+      "contentStatus": "populated",
+      "searchPriority": 45,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -4903,20 +4903,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 100,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 100
       },
-      "byteSize": 1420,
+      "byteSize": 103510,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
-      "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "datasetVersion": "1.0.0",
+      "lastUpdated": "2026-12-27",
+      "provenance": "DOERA AI World Languages, Linguistics & Communication Library (offline curated, CC0-1.0 compatible; complements grammar/, vocabulary/, and translation/ without duplicating records)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 71,
+      "contentStatus": "populated",
+      "searchPriority": 45,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
