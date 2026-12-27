@@ -1,6 +1,6 @@
 # DOERA AI — General-Purpose Offline Knowledge Library Architecture
 
-> **Status Notice:** Of the 12 domain directories introduced in this architecture expansion, **`education/` (`10` files, `1,154` records)**, **`career/` (`10` files, `1,082` records)**, **`lifestyle/` (`10` files, `1,035` records)**, **`health/` (`10` files, `1,034` records)**, **`entertainment/` (`10` files, `1,037` records)**, and **`society/` (`10` files, `1,038` records)** are now populated (`contentStatus: "populated"`). The remaining **6 domains (`60` files)** remain **empty scaffolds only (`records: []`, `recordCount: 0`)** awaiting separate content prompts.
+> **Status Notice:** Of the 12 domain directories introduced in this architecture expansion, **`education/` (`10` files, `1,154` records)**, **`career/` (`10` files, `1,082` records)**, **`lifestyle/` (`10` files, `1,035` records)**, **`health/` (`10` files, `1,034` records)**, **`entertainment/` (`10` files, `1,037` records)**, **`society/` (`10` files, `1,038` records)**, and **`practical/` (`10` files, `1,048` records)** are now populated (`contentStatus: "populated"`). The remaining **5 domains (`50` files)** remain **empty scaffolds only (`records: []`, `recordCount: 0`)** awaiting separate content prompts.
 
 All datasets are stored strictly as local UTF-8 JSON files under `backend/data/dictionary/` (zero MongoDB dictionary storage, zero external AI APIs, zero downloaded LLM weights).
 
@@ -130,17 +130,17 @@ All new files follow the versioned `schemaVersion: "1.0.0"` container:
 - `society/social_issues.json` — Social Issues *(102 records)*
 - `society/ethics_and_morality.json` — Ethics and Morality *(102 records)*
 
-#### `practical/` — Practical Everyday Knowledge (priority 66, 10 files)
-- `practical/travel_and_tourism.json` — Travel and Tourism *(0 records, scaffold)*
-- `practical/cooking_and_recipes.json` — Cooking and Recipes *(0 records, scaffold)*
-- `practical/personal_finance.json` — Personal Finance *(0 records, scaffold)*
-- `practical/everyday_how_to.json` — Everyday How-To *(0 records, scaffold)*
-- `practical/digital_literacy.json` — Digital Literacy *(0 records, scaffold)*
-- `practical/shopping_and_products.json` — Shopping and Products *(0 records, scaffold)*
-- `practical/transportation.json` — Transportation *(0 records, scaffold)*
-- `practical/household_management.json` — Household Management *(0 records, scaffold)*
-- `practical/banking_and_payments.json` — Banking and Payments *(0 records, scaffold)*
-- `practical/consumer_awareness.json` — Consumer Awareness *(0 records, scaffold)*
+#### `practical/` — Practical Everyday Knowledge (priority 37, 10 files — **POPULATED: 1,048 records**)
+- `practical/travel_and_tourism.json` — Travel and Tourism *(105 records)*
+- `practical/transportation.json` — Transportation *(102 records)*
+- `practical/cooking_and_recipes.json` — Cooking and Recipes *(110 records)*
+- `practical/personal_finance.json` — Personal Finance *(105 records)*
+- `practical/banking_and_payments.json` — Banking and Payments *(102 records)*
+- `practical/everyday_how_to.json` — Everyday How-To *(113 records)*
+- `practical/household_management.json` — Household Management *(102 records)*
+- `practical/shopping_and_products.json` — Shopping and Products *(102 records)*
+- `practical/digital_literacy.json` — Digital Literacy *(105 records)*
+- `practical/consumer_awareness.json` — Consumer Awareness *(102 records)*
 
 #### `environment/` — Environment, Geography and Living Things (priority 67, 10 files)
 - `environment/animals_and_birds.json` — Animals and Birds *(0 records, scaffold)*

@@ -19,6 +19,7 @@ import { answerLifestyleQuery, isExplicitLifestyleTrigger } from './lifestyleSup
 import { answerHealthQuery, isExplicitHealthTrigger } from './healthSupportService.js';
 import { answerEntertainmentQuery, isExplicitEntertainmentTrigger } from './entertainmentSupportService.js';
 import { answerSocietyQuery, isExplicitSocietyTrigger } from './societySupportService.js';
+import { answerPracticalQuery, isExplicitPracticalTrigger } from './practicalSupportService.js';
 
 export const CONVERSATIONAL_INTENTS = {
     GREETING: 'GREETING',
@@ -696,6 +697,23 @@ export function generateConversationalResponse(text = '', options = {}) {
                 lastDictionaryWord: null,
                 listedItems: socDirect.listedItems && socDirect.listedItems.length > 0
                     ? socDirect.listedItems
+                    : (convState.lastListedItems || []),
+            };
+        }
+    }
+
+    // 2h. High-priority explicit Practical Everyday Knowledge requests (evergreen only; no live prices/stock/rates!)
+    if (isExplicitPracticalTrigger(trimmed)) {
+        const pracDirect = answerPracticalQuery(trimmed, convState, { allowFallbackMatch: false });
+        if (pracDirect && pracDirect.handled) {
+            return {
+                conversationalIntent: CONVERSATIONAL_INTENTS.EDUCATIONAL_QUESTION,
+                response: pracDirect.answer,
+                topicId: pracDirect.topicId || convState.lastTopicId || null,
+                topicTitle: pracDirect.topicTitle || convState.lastTopicTitle || null,
+                lastDictionaryWord: null,
+                listedItems: pracDirect.listedItems && pracDirect.listedItems.length > 0
+                    ? pracDirect.listedItems
                     : (convState.lastListedItems || []),
             };
         }

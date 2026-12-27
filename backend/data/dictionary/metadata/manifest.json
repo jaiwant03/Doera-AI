@@ -6,8 +6,8 @@
   "dictionaryRoot": "backend/data/dictionary",
   "totals": {
     "localJsonDatasets": 131,
-    "populatedDatasets": 70,
-    "scaffoldDatasets": 61,
+    "populatedDatasets": 81,
+    "scaffoldDatasets": 50,
     "localJsonRecords": 19005,
     "localJsonBytes": 30225336,
     "localJsonByCategory": {

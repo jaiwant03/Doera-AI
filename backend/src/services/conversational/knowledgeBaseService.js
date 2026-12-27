@@ -52,6 +52,12 @@ import {
   getSocietyTopicById,
   isExplicitSocietyTrigger,
 } from './societySupportService.js';
+import {
+  answerPracticalQuery,
+  findPracticalRecord,
+  getPracticalTopicById,
+  isExplicitPracticalTrigger,
+} from './practicalSupportService.js';
 
 const KNOWLEDGE_TOPICS = {
   artificial_intelligence: {
@@ -618,6 +624,9 @@ function getTopicById(id) {
   if (String(id).startsWith('soc:')) {
     return getSocietyTopicById(id);
   }
+  if (String(id).startsWith('prac:')) {
+    return getPracticalTopicById(id);
+  }
   if (KNOWLEDGE_TOPICS[id]) return KNOWLEDGE_TOPICS[id];
   const fileConcept = getConceptById(id);
   return fileConcept ? adaptConceptEntry(fileConcept) : null;
@@ -665,6 +674,13 @@ export function findKnowledgeTopic(query = '') {
     if (socPriorityHit && socPriorityHit.score >= 60) {
       const adapted = getSocietyTopicById(`soc:${socPriorityHit.record.id}`);
       if (adapted) return { id: `soc:${socPriorityHit.record.id}`, entry: adapted };
+    }
+  }
+  if (isExplicitPracticalTrigger(query)) {
+    const pracPriorityHit = findPracticalRecord(query);
+    if (pracPriorityHit && pracPriorityHit.score >= 60) {
+      const adapted = getPracticalTopicById(`prac:${pracPriorityHit.record.id}`);
+      if (adapted) return { id: `prac:${pracPriorityHit.record.id}`, entry: adapted };
     }
   }
   let best = null;
@@ -724,6 +740,11 @@ export function findKnowledgeTopic(query = '') {
       if (socHit && socHit.score >= 82) {
         const adapted = getSocietyTopicById(`soc:${socHit.record.id}`);
         if (adapted) return { id: `soc:${socHit.record.id}`, entry: adapted };
+      }
+      const pracHit = findPracticalRecord(query);
+      if (pracHit && pracHit.score >= 82) {
+        const adapted = getPracticalTopicById(`prac:${pracHit.record.id}`);
+        if (adapted) return { id: `prac:${pracHit.record.id}`, entry: adapted };
       }
     }
   }
@@ -802,6 +823,14 @@ export function answerGeneralQuestion(query = '', convState = {}) {
     const socPriority = answerSocietyQuery(raw, convState, { allowFallbackMatch: false });
     if (socPriority && socPriority.handled) {
       return socPriority;
+    }
+  }
+
+  // 0a7. Explicit Practical Everyday Knowledge triggers ONLY (evergreen only; no live prices/rates/stock)
+  if (isExplicitPracticalTrigger(raw)) {
+    const pracPriority = answerPracticalQuery(raw, convState, { allowFallbackMatch: false });
+    if (pracPriority && pracPriority.handled) {
+      return pracPriority;
     }
   }
 
@@ -997,6 +1026,10 @@ export function answerGeneralQuestion(query = '', convState = {}) {
       if (socFallback && socFallback.handled) {
         return socFallback;
       }
+      const pracFallback = answerPracticalQuery(raw, convState, { allowFallbackMatch: true });
+      if (pracFallback && pracFallback.handled) {
+        return pracFallback;
+      }
     }
 
     return {
@@ -1051,6 +1084,14 @@ export function answerGeneralQuestion(query = '', convState = {}) {
     const socStyled = answerSocietyQuery(raw, convState, { allowFallbackMatch: true });
     if (socStyled && socStyled.handled) {
       return socStyled;
+    }
+  }
+
+  // If the matched topic is a practical record (including multi-turn pronoun follow-ups), render evergreen guide!
+  if (matched.entry?.isPracticalRecord && matched.entry.practicalRecord) {
+    const pracStyled = answerPracticalQuery(raw, convState, { allowFallbackMatch: true });
+    if (pracStyled && pracStyled.handled) {
+      return pracStyled;
     }
   }
 
