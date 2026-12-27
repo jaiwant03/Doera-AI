@@ -16,6 +16,7 @@ import { findEntityEntry } from './conceptKnowledgeLoader.js';
 import { findGeneralRecord } from './generalSupportService.js';
 import { findSocietyRecord } from './societySupportService.js';
 import { answerEntertainmentQuery } from './entertainmentSupportService.js';
+import { resolveSubconceptQuery } from './subconceptEngine.js';
 
 const QUESTION_WRAPPER_RE = /^(?:please\s+|can\s+you\s+|could\s+you\s+|would\s+you\s+|i\s+want\s+to\s+(?:know|understand|learn)\s+)*(?:what\s+(?:is|are|was|were)(?:\s+(?:the\s+meaning\s+of|meant\s+by|a|an|the))?|what\s+does|explain|tell\s+me\s+(?:about|what)|define|meaning\s+of|describe|how\s+(?:does|do))\s+/i;
 
@@ -377,7 +378,8 @@ export function detectEntityFacet(rawText = '') {
   if (/\b(?:careers?|jobs?|roles?|opportunities)\b/i.test(lower)) return 'careers';
   if (/\b(?:skills?\s+(?:should\s+i|do\s+i|to\s+learn)|learn\s+first)\b/i.test(lower)) return 'skills';
   if (/\b(?:rules?|how\s+to\s+play|scoring)\b/i.test(lower)) return 'rules';
-  return 'biography';
+  if (/\b(?:who\s+(?:is|was)|life|biography|great\s+personality|tell\s+me\s+about)\b/i.test(lower)) return 'biography';
+  return 'none';
 }
 
 function formatEntityByFacet(resolved, facet = 'biography') {
@@ -496,6 +498,12 @@ export function handleUniversalHighPrecisionQuery(rawText = '', convState = {}) 
   // 0a. Preserve crisis/self-harm safety — ALWAYS let emotionalSupportService.js handle crisis lines!
   if (/\b(?:kill\s+myself|end\s+my\s+life|want\s+to\s+die|suicid(?:e|al)|self[\s-]?harm|hurt\s+myself|no\s+reason\s+to\s+live)\b/i.test(lower)) {
     return null;
+  }
+
+  // 0a-sub. Exact Parent–Child Subconcept & Scope Priority (e.g., "What is useContext() in React Hooks?" -> ONLY useContext, NOT React Hooks!)
+  const subHit = resolveSubconceptQuery(raw, convState);
+  if (subHit && subHit.handled) {
+    return subHit;
   }
 
   // 0b. Social, emotional statements & positive-word / encouragement requests (clears old technical topicId!)
@@ -644,13 +652,14 @@ export function handleUniversalHighPrecisionQuery(rawText = '', convState = {}) 
   // Explicit named-entity question with any paraphrase ("Tell me the life history of X", "What were X's contributions?", "Why is X remembered?", "Explain X's biography")
   const explicitEntityMatch =
     raw.match(/^\s*(?:can\s+you\s+)?(?:tell\s+me\s+|explain\s+|what\s+(?:is|are|were)\s+)?(?:the\s+)?(?:life\s+)?(?:history|biography|life|teachings|contributions|achievements|legacy)\s+of\s+(?:the\s+)?([A-Za-z0-9 .,'’-]{2,60})\s*[?.!]*$/i)
-    || raw.match(/^\s*(?:who\s+(?:is|was)|tell\s+me\s+about|can\s+you\s+tell\s+me\s+about|i\s+want\s+to\s+know\s+about|give\s+me\s+information\s+about|what\s+did|why\s+is|explain)\s+(?:the\s+)?([A-Za-z0-9 .,'’-]{2,60})\s*[?.!]*$/i);
+    || raw.match(/^\s*(?:explain|tell\s+me(?:\s+about)?)\s+([A-Za-z0-9 .,'’-]{2,50})['’]s\s+(?:biography|life|history|teachings|contributions|achievements|legacy)\s*[?.!]*$/i)
+    || raw.match(/^\s*(?:who\s+(?:is|was)|tell\s+me\s+about|can\s+you\s+tell\s+me\s+about|i\s+want\s+to\s+know\s+about|give\s+me\s+information\s+about|what\s+did|why\s+is)\s+(?:the\s+)?([A-Za-z0-9 .,'’-]{2,60})\s*[?.!]*$/i);
   if (explicitEntityMatch) {
     const subject = explicitEntityMatch[1]
       .replace(/['’]s\s*(?:biography|teachings|contributions|life|history|achievements|legacy)?$/i, '')
       .replace(/\s+(?:do|famous|remembered|important.*|biography|teachings|contributions)$/i, '')
       .trim();
-    if (subject && !/^(?:history|school|science|world|india|react|dom|javascript|python|java|node|quantum|statistics|eda|this|that|it|him|her|his|their|them)$/i.test(subject)) {
+    if (subject && !/^(?:history|school|science|world|india|react|dom|javascript|python|java|node|quantum|statistics|eda|honesty|resilience|integrity|transparency|adaptability|empathy|this|that|it|him|her|his|their|them)$/i.test(subject)) {
       const resolved = resolveEntityOrHistory(subject);
       if (resolved) {
         return {
