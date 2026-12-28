@@ -150,10 +150,42 @@ class UniversalIntentService {
       a.type?.startsWith('image/') || /\.(png|jpe?g|webp|gif|svg)$/i.test(a.name || '')
     );
 
+    // Normalize common phrasing variants ("what is mean by X" -> "what is meant by X")
+    const normalizedLower = lower.replace(/\bwhat\s+(?:is|are)\s+mean\s+by\b/g, 'what is meant by');
+
+    // Separate mathematical knowledge/formulas & inline numerical calculations from dataset-analysis operations
+    const hasExplicitDatasetEvidence =
+      hasSpreadsheetAttachment ||
+      /\b(?:uploaded|attached|provided|this|my|the)\s+(?:[a-z]+\s+){0,2}(?:dataset|dataframe|csv|xlsx?|excel|spreadsheet|sheet|table|file)\b/i.test(normalizedLower) ||
+      /\b(?:dataset|dataframe|csv|xlsx?|excel|spreadsheet)\b/i.test(normalizedLower) ||
+      /\b(?:column|columns|row|rows)\b/i.test(normalizedLower) ||
+      /\bcorrelation\s+matrix\s+(?:from|for|of)\b/i.test(normalizedLower) ||
+      /\b(?:eda|exploratory\s+data\s+analysis)\s+(?:on|of|for)\b/i.test(normalizedLower);
+
+    const isMathFormulaOrKnowledgeQuery =
+      !hasExplicitDatasetEvidence &&
+      (
+        /\bformula\s+for\b/i.test(normalizedLower) ||
+        /\bwhat\s+is\s+the\s+formula\b/i.test(normalizedLower) ||
+        /\b(?:what\s+(?:is|are)|explain|define|describe|meaning\s+of|what\s+is\s+meant\s+by|what\s+does)\s+(?:a\s+|an\s+|the\s+)?(?:mean|arithmetic\s+mean|median|mode|variance|standard\s+deviation|std\s*dev|stdev|correlation|regression|probability|statistics|normal\s+distribution|iqr|interquartile\s+range|covariance|z-?score|skewness|kurtosis|percentile|normali[sz]ation|standardi[sz]ation)\b/i.test(normalizedLower)
+      );
+
+    const hasInlineNumberList =
+      /(?:-?\d+(?:\.\d+)?\s*,\s*){2,}-?\d+(?:\.\d+)?/.test(normalizedLower) ||
+      /(?:of|for)\s+(?:these\s+values\s*:?\s*|the\s+(?:list|numbers|values)\s*:?\s*)?(?:-?\d+(?:\.\d+)?[\s,]+){2,}-?\d+(?:\.\d+)?/i.test(normalizedLower);
+
+    const isInlineNumericalCalc =
+      !hasExplicitDatasetEvidence &&
+      hasInlineNumberList &&
+      /\b(?:mean|average|median|mode|range|variance|standard\s+deviation|std\s*dev|stdev|sum|total)\b/i.test(normalizedLower);
+
     const isStatisticalCalculation =
-      !/^\s*i\s+mean\b/i.test(lower) &&
-      !/\b(?:what\s+does\s+.+\s+mean|mean\s+in\b|meaning\s+of|define\s+|definition\s+of)\b/i.test(lower) &&
-      /\b(range|interquartile|interquartile\s*range|iqr|covariance|mean|median|mode|variance|variation|standard\s+deviation|std\s*dev|stdev|coefficient\s*of\s*variation|\bcv\b|skewness|kurtosis|quartiles?|percentiles?|z-score|sum|total|correlation)\b/i.test(lower);
+      !isMathFormulaOrKnowledgeQuery &&
+      !isInlineNumericalCalc &&
+      hasExplicitDatasetEvidence &&
+      !/^\s*i\s+mean\b/i.test(normalizedLower) &&
+      !/\b(?:what\s+does\s+.+\s+mean|mean\s+in\b|meaning\s+of|define\s+|definition\s+of)\b/i.test(normalizedLower) &&
+      /\b(range|interquartile|interquartile\s*range|iqr|covariance|mean|median|mode|variance|variation|standard\s+deviation|std\s*dev|stdev|coefficient\s*of\s*variation|\bcv\b|skewness|kurtosis|quartiles?|percentiles?|z-score|sum|total|correlation)\b/i.test(normalizedLower);
 
     const isDocAnalysis = (hasAttachments && !hasSpreadsheetAttachment && !hasImageAttachment) ||
       nlu.detectedFeatures.includes('DOCUMENT_ANALYSIS') ||
@@ -186,7 +218,9 @@ class UniversalIntentService {
     const isConceptQuestionShape = /^\s*(?:what\s+(?:is|are|does)|explain|define|describe|tell\s+me\s+(?:about|the\s+meaning)|meaning\s+of)\b/i.test(lower);
     const isLinguisticMeaning =
       !hasSpreadsheetAttachment &&
-      (isEduQuery ||
+      (isMathFormulaOrKnowledgeQuery ||
+        isInlineNumericalCalc ||
+        isEduQuery ||
         isCareerQuery ||
         isCareerDocWrite ||
         isLifestyleQuery ||
@@ -203,17 +237,19 @@ class UniversalIntentService {
         (isConceptQuestionShape && (Boolean(findConceptByPhrase(text)) || Boolean(findGrammarTopic(text)) || Boolean(findEntityEntry(text)))) ||
         Boolean(findConfusablePair(text)) ||
         Boolean(findIrregularVerbQuery(text)) ||
-        /\b(?:what\s+(?:is\s+|does\s+)?.+\s+means?\b|what\s+is\s+meant\s+(?:by|my)\b|what\s+do\s+(?:you|u)\s+mean\s+by|tell\s+(?:me\s+)?what\s+.+\s+means?|mean\s+in\b|meaning\s+(?:of|for)\b|[a-z]+\s+(?:meaning|definition)$|define\s+|definition\s+of|synonyms?\s+(?:of|for)|opposite\s+(?:of|for)|antonym\s+(?:of|for)|(?:noun|verb|adjective|adverb)\s+form\s+of|translate\s+|in\s+(?:tamil|telugu|malayalam|kannada|hindi)\b|how\s+(?:do\s+i|to)\s+say\s+.+\s+in\s+)/i.test(lower));
+        /\b(?:what\s+(?:is\s+|does\s+)?.+\s+means?\b|what\s+is\s+meant\s+(?:by|my)\b|what\s+do\s+(?:you|u)\s+mean\s+by|tell\s+(?:me\s+)?what\s+.+\s+means?|mean\s+in\b|meaning\s+(?:of|for)\b|[a-z]+\s+(?:meaning|definition)$|define\s+|definition\s+of|synonyms?\s+(?:of|for)|opposite\s+(?:of|for)|antonym\s+(?:of|for)|(?:noun|verb|adjective|adverb)\s+form\s+of|translate\s+|in\s+(?:tamil|telugu|malayalam|kannada|hindi)\b|how\s+(?:do\s+i|to)\s+say\s+.+\s+in\s+)/i.test(normalizedLower));
 
     const isDataAnalysis = hasSpreadsheetAttachment ||
-      (!isDocAnalysis && !hasImageAttachment && !isImageTextRequest && !isEventOrBudgetPlanContext && !isLinguisticMeaning && (isStatisticalCalculation || nlu.detectedFeatures.includes('DATA_ANALYSIS'))) || (
+      (!isDocAnalysis && !hasImageAttachment && !isImageTextRequest && !isEventOrBudgetPlanContext && !isLinguisticMeaning && !isMathFormulaOrKnowledgeQuery && !isInlineNumericalCalc && (isStatisticalCalculation || (hasExplicitDatasetEvidence && nlu.detectedFeatures.includes('DATA_ANALYSIS')))) || (
       !isDocAnalysis &&
       !hasImageAttachment &&
       !isImageTextRequest &&
       !isEventOrBudgetPlanContext &&
       !isLinguisticMeaning &&
-      /\b(?:analyze|analysis|eda|trend|distribution|correlation|dataset|csv|excel|spreadsheet|sheet|metrics|statistics|table|data|chart|expenses?|spending|sales|revenue|profit|cost|price|transactions?|columns?|rows?|top\s*\d+|lowest|highest|average|mean|median|mode|variance|variation|standard\s*deviation|std\s*dev|stdev|coefficient\s*of\s*variation|cv|skewness|kurtosis|quartiles?|iqr|interquartile|covariance|range|sum|total|rank|growth|outliers?|anomalies|spread|middle\s*value|most\s*frequent|how\s*much\s*variation|filter\s+(?:only|by|where))\b/i.test(lower) &&
-      (hasSpreadsheetAttachment || /\b(?:dataset|dataframe|spreadsheet|excel|csv|numbers|rows|columns|expenses?|sales|table|chart|amount|day|year|month|values|records)\b/i.test(lower) || Boolean(historyContext))
+      !isMathFormulaOrKnowledgeQuery &&
+      !isInlineNumericalCalc &&
+      hasExplicitDatasetEvidence &&
+      /\b(?:analyze|analysis|eda|trend|distribution|correlation|dataset|csv|excel|spreadsheet|sheet|metrics|statistics|table|data|chart|expenses?|spending|sales|revenue|profit|cost|price|transactions?|columns?|rows?|top\s*\d+|lowest|highest|average|mean|median|mode|variance|variation|standard\s*deviation|std\s*dev|stdev|coefficient\s*of\s*variation|cv|skewness|kurtosis|quartiles?|iqr|interquartile|covariance|range|sum|total|rank|growth|outliers?|anomalies|spread|middle\s*value|most\s*frequent|how\s*much\s*variation|filter\s+(?:only|by|where))\b/i.test(normalizedLower)
     );
     const isEmailSendExplicit =
       !hasSpreadsheetAttachment &&
@@ -356,7 +392,7 @@ class UniversalIntentService {
       );
 
     // Fast-path: Immediate deterministic bypass for unambiguous requests with strong keyword signatures
-    const isDataAnalysisResolved = hasSpreadsheetAttachment || (!isEventOrBudgetPlanContext && !isLinguisticMeaning && (isStatisticalCalculation || nlu.detectedFeatures.includes('DATA_ANALYSIS')));
+    const isDataAnalysisResolved = hasSpreadsheetAttachment || (!isEventOrBudgetPlanContext && !isLinguisticMeaning && !isMathFormulaOrKnowledgeQuery && !isInlineNumericalCalc && (isStatisticalCalculation || (hasExplicitDatasetEvidence && nlu.detectedFeatures.includes('DATA_ANALYSIS'))));
     if (isPureConversational) {
       return this.deterministicClassify(text, {
         hasAttachments,
