@@ -453,7 +453,7 @@ export function handleDomainDisambiguationQuery(rawText = '') {
   }
 
   // 4. Bare ambiguous normalization ("What is mean by normalisation?")
-  if (/^\s*(?:what\s+(?:is\s+(?:meant\s+by|the\s+meaning\s+of)?|does)|explain|define|meaning\s+of)\s+(?:the\s+)?normali[sz]ation\b[?.!\s]*$/i.test(norm)) {
+  if (/^\s*(?:what\s+(?:is(?:\s+(?:meant\s+by|the\s+meaning\s+of))?|does)|explain|define|meaning\s+of)\s+(?:the\s+)?normali[sz]ation\b[?.!\s]*$/i.test(norm)) {
     return {
       handled: true,
       topicId: 'disambig:normalization',
@@ -492,7 +492,7 @@ export function handleDomainDisambiguationQuery(rawText = '') {
   }
 
   // 6. Bare Standardization ("What is standardisation?") — general meaning, NOT conflated with normalization
-  if (/^\s*(?:what\s+(?:is\s+(?:meant\s+by|the\s+meaning\s+of)?|does)|explain|define|meaning\s+of)\s+(?:the\s+)?standardi[sz]ation\b[?.!\s]*$/i.test(norm)) {
+  if (/^\s*(?:what\s+(?:is(?:\s+(?:meant\s+by|the\s+meaning\s+of))?|does)|explain|define|meaning\s+of)\s+(?:the\s+)?standardi[sz]ation\b[?.!\s]*$/i.test(norm)) {
     return {
       handled: true,
       topicId: 'dict:standardization',
