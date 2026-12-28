@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "campaign": "DOERA AI 1,000+ Unique Verified Concepts Per Domain",
-  "updatedAt": "2026-12-28T14:55:24.991Z",
+  "updatedAt": "2026-12-28T15:07:09.256Z",
   "policy": {
     "noFabrication": true,
     "noDuplicateInflation": true,
@@ -27,11 +27,11 @@
       "lastCompletedBatch": "bayesian_glm_distributions_sqc_reliability_diagnostics (+50 verified)"
     },
     "data-science": {
-      "existing": 64,
+      "existing": 104,
       "target": 1000,
       "status": "in_progress",
-      "nextBatch": "causal_inference_uplift_recommender_systems",
-      "lastCompletedBatch": "experimentation_metrics_production_ml_governance (+12 verified)"
+      "nextBatch": "recommender_systems_graph_analytics_forecasting_ethics",
+      "lastCompletedBatch": "causal_pipelines_lifecycle_python_stack_ethics (+40 verified)"
     },
     "data-analytics": {
       "existing": 24,
