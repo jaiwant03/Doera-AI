@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "campaign": "DOERA AI 1,000+ Unique Verified Concepts Per Domain",
-  "updatedAt": "2026-12-28T14:43:15.111Z",
+  "updatedAt": "2026-12-28T14:45:57.020Z",
   "policy": {
     "noFabrication": true,
     "noDuplicateInflation": true,
@@ -13,24 +13,25 @@
   "note": "Honest resumable tracker. Authoring 20,000 genuinely unique, provenance-verified concepts requires staged domain-by-domain batches. Existing verified bulk offline knowledge (24,066 records across 131 JSON files) remains in backend/data/dictionary/.",
   "domains": {
     "mathematics": {
-      "existing": 26,
+      "existing": 39,
       "target": 1000,
       "status": "in_progress",
-      "nextBatch": "differential_equations_number_theory_numerical_methods",
-      "lastCompletedBatch": "calculus_and_linear_algebra (+19 verified)"
+      "nextBatch": "geometry_trigonometry_combinatorics_abstract_algebra",
+      "lastCompletedBatch": "differential_equations_number_theory_numerical_methods (+13 verified)"
     },
     "statistics": {
-      "existing": 84,
+      "existing": 100,
       "target": 1000,
       "status": "in_progress",
-      "nextBatch": "time_series_survival_experimental_design",
-      "lastCompletedBatch": "hypothesis_testing_and_bayesian (+24 verified)"
+      "nextBatch": "multivariate_sampling_nonparametric_deep_dive",
+      "lastCompletedBatch": "time_series_survival_experimental_design (+16 verified)"
     },
     "data-science": {
-      "existing": 42,
+      "existing": 52,
       "target": 1000,
       "status": "in_progress",
-      "nextBatch": "feature_engineering_storytelling_lifecycle"
+      "nextBatch": "experimentation_metrics_production_ml_governance",
+      "lastCompletedBatch": "feature_engineering_storytelling_lifecycle (+10 verified)"
     },
     "data-analytics": {
       "existing": 24,
