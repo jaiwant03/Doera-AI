@@ -41,6 +41,7 @@ import {
     handleFormulaQuery,
     handleDomainDisambiguationQuery,
 } from './mathAndStatsEngine.js';
+import { queryDomainKnowledge } from '../knowledge/knowledgeRetriever.js';
 
 export const CONVERSATIONAL_INTENTS = {
     GREETING: 'GREETING',
@@ -715,6 +716,24 @@ export function generateConversationalResponse(text = '', options = {}) {
             recordId: disambigHit.topicId,
             retrievalMethod: disambigHit.retrievalMethod,
             validationOutcome: 'exact_disambiguated',
+        });
+    }
+
+    // 2a-k. Modular Domain Knowledge Architecture exact resolver (backend/data/knowledge/, 20 domains)
+    const dkHit = queryDomainKnowledge(trimmed);
+    if (dkHit && dkHit.handled && dkHit.status === 'resolved' && /^exact_/.test(dkHit.matchTier || '') && !/\b(?:differentiate|compare|versus|\bvs\b|difference\s+between)\b/i.test(trimmed)) {
+        return finish({
+            conversationalIntent: CONVERSATIONAL_INTENTS.CONCEPT_EXPLANATION,
+            response: dkHit.response,
+            topicId: `dk:${dkHit.recordId}`,
+            topicTitle: dkHit.canonicalName,
+            lastDictionaryWord: null,
+            listedItems: [],
+        }, {
+            domain: dkHit.domain,
+            recordId: dkHit.recordId,
+            retrievalMethod: `domain_knowledge:${dkHit.matchTier}`,
+            validationOutcome: dkHit.grounding?.valid ? 'grounded' : 'ok',
         });
     }
 
