@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "campaign": "DOERA AI 1,000+ Unique Verified Concepts Per Domain",
-  "updatedAt": "2026-12-28",
+  "updatedAt": "2026-12-28T14:43:15.111Z",
   "policy": {
     "noFabrication": true,
     "noDuplicateInflation": true,
@@ -12,25 +12,127 @@
   "targetPerDomain": 1000,
   "note": "Honest resumable tracker. Authoring 20,000 genuinely unique, provenance-verified concepts requires staged domain-by-domain batches. Existing verified bulk offline knowledge (24,066 records across 131 JSON files) remains in backend/data/dictionary/.",
   "domains": {
-    "mathematics": { "existing": 7, "target": 1000, "status": "in_progress", "nextBatch": "arithmetic_algebra_calculus_linear_algebra" },
-    "statistics": { "existing": 60, "target": 1000, "status": "in_progress", "nextBatch": "hypothesis_testing_distributions_bayesian" },
-    "data-science": { "existing": 42, "target": 1000, "status": "in_progress", "nextBatch": "feature_engineering_storytelling_lifecycle" },
-    "data-analytics": { "existing": 24, "target": 1000, "status": "in_progress", "nextBatch": "metrics_bi_excel_sql_powerbi_tableau" },
-    "machine-learning": { "existing": 59, "target": 1000, "status": "in_progress", "nextBatch": "feature_selection_calibration_model_ops" },
-    "artificial-intelligence": { "existing": 38, "target": 1000, "status": "in_progress", "nextBatch": "planning_csp_logic_robotics_eval" },
-    "deep-learning": { "existing": 27, "target": 1000, "status": "in_progress", "nextBatch": "diffusion_gnn_vae_losses_init" },
-    "programming": { "existing": 17, "target": 1000, "status": "in_progress", "nextBatch": "per_language_syntax_collections_concurrency" },
-    "data-structures-algorithms": { "existing": 31, "target": 1000, "status": "in_progress", "nextBatch": "trees_graphs_dp_bit_manipulation_math" },
-    "frontend-development": { "existing": 39, "target": 1000, "status": "in_progress", "nextBatch": "angular_vue_browser_apis_perf_testing" },
-    "backend-development": { "existing": 8, "target": 1000, "status": "in_progress", "nextBatch": "django_flask_fastapi_spring_caching_queues" },
-    "full-stack-development": { "existing": 9, "target": 1000, "status": "in_progress", "nextBatch": "mern_mean_pern_realtime_uploads_payments" },
-    "databases": { "existing": 39, "target": 1000, "status": "in_progress", "nextBatch": "mysql_postgres_triggers_procs_5nf" },
-    "data-engineering": { "existing": 8, "target": 1000, "status": "in_progress", "nextBatch": "spark_internals_governance_quality_lineage" },
-    "cloud-computing": { "existing": 16, "target": 1000, "status": "in_progress", "nextBatch": "aws_azure_gcp_services_iam_cost_dr" },
-    "devops": { "existing": 24, "target": 1000, "status": "in_progress", "nextBatch": "github_actions_jenkins_gitlab_gitops_linux" },
-    "computer-science-fundamentals": { "existing": 18, "target": 1000, "status": "in_progress", "nextBatch": "number_systems_cpu_scheduling_page_replace" },
-    "computer-networks": { "existing": 11, "target": 1000, "status": "in_progress", "nextBatch": "ipv4_ipv6_vlan_vpn_wireless_routing" },
-    "cybersecurity": { "existing": 11, "target": 1000, "status": "in_progress", "nextBatch": "owasp_threat_modeling_pki_incident_response" },
-    "software-engineering": { "existing": 16, "target": 1000, "status": "in_progress", "nextBatch": "design_patterns_uml_requirements_qa" }
+    "mathematics": {
+      "existing": 26,
+      "target": 1000,
+      "status": "in_progress",
+      "nextBatch": "differential_equations_number_theory_numerical_methods",
+      "lastCompletedBatch": "calculus_and_linear_algebra (+19 verified)"
+    },
+    "statistics": {
+      "existing": 84,
+      "target": 1000,
+      "status": "in_progress",
+      "nextBatch": "time_series_survival_experimental_design",
+      "lastCompletedBatch": "hypothesis_testing_and_bayesian (+24 verified)"
+    },
+    "data-science": {
+      "existing": 42,
+      "target": 1000,
+      "status": "in_progress",
+      "nextBatch": "feature_engineering_storytelling_lifecycle"
+    },
+    "data-analytics": {
+      "existing": 24,
+      "target": 1000,
+      "status": "in_progress",
+      "nextBatch": "metrics_bi_excel_sql_powerbi_tableau"
+    },
+    "machine-learning": {
+      "existing": 59,
+      "target": 1000,
+      "status": "in_progress",
+      "nextBatch": "feature_selection_calibration_model_ops"
+    },
+    "artificial-intelligence": {
+      "existing": 38,
+      "target": 1000,
+      "status": "in_progress",
+      "nextBatch": "planning_csp_logic_robotics_eval"
+    },
+    "deep-learning": {
+      "existing": 27,
+      "target": 1000,
+      "status": "in_progress",
+      "nextBatch": "diffusion_gnn_vae_losses_init"
+    },
+    "programming": {
+      "existing": 17,
+      "target": 1000,
+      "status": "in_progress",
+      "nextBatch": "per_language_syntax_collections_concurrency"
+    },
+    "data-structures-algorithms": {
+      "existing": 31,
+      "target": 1000,
+      "status": "in_progress",
+      "nextBatch": "trees_graphs_dp_bit_manipulation_math"
+    },
+    "frontend-development": {
+      "existing": 39,
+      "target": 1000,
+      "status": "in_progress",
+      "nextBatch": "angular_vue_browser_apis_perf_testing"
+    },
+    "backend-development": {
+      "existing": 8,
+      "target": 1000,
+      "status": "in_progress",
+      "nextBatch": "django_flask_fastapi_spring_caching_queues"
+    },
+    "full-stack-development": {
+      "existing": 9,
+      "target": 1000,
+      "status": "in_progress",
+      "nextBatch": "mern_mean_pern_realtime_uploads_payments"
+    },
+    "databases": {
+      "existing": 39,
+      "target": 1000,
+      "status": "in_progress",
+      "nextBatch": "mysql_postgres_triggers_procs_5nf"
+    },
+    "data-engineering": {
+      "existing": 8,
+      "target": 1000,
+      "status": "in_progress",
+      "nextBatch": "spark_internals_governance_quality_lineage"
+    },
+    "cloud-computing": {
+      "existing": 16,
+      "target": 1000,
+      "status": "in_progress",
+      "nextBatch": "aws_azure_gcp_services_iam_cost_dr"
+    },
+    "devops": {
+      "existing": 24,
+      "target": 1000,
+      "status": "in_progress",
+      "nextBatch": "github_actions_jenkins_gitlab_gitops_linux"
+    },
+    "computer-science-fundamentals": {
+      "existing": 18,
+      "target": 1000,
+      "status": "in_progress",
+      "nextBatch": "number_systems_cpu_scheduling_page_replace"
+    },
+    "computer-networks": {
+      "existing": 11,
+      "target": 1000,
+      "status": "in_progress",
+      "nextBatch": "ipv4_ipv6_vlan_vpn_wireless_routing"
+    },
+    "cybersecurity": {
+      "existing": 11,
+      "target": 1000,
+      "status": "in_progress",
+      "nextBatch": "owasp_threat_modeling_pki_incident_response"
+    },
+    "software-engineering": {
+      "existing": 16,
+      "target": 1000,
+      "status": "in_progress",
+      "nextBatch": "design_patterns_uml_requirements_qa"
+    }
   }
 }

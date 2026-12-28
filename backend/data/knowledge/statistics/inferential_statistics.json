@@ -92,7 +92,7 @@
     {
       "id": "inf_t_test",
       "canonicalName": "Student's t-Test",
-      "aliases": ["t-test", "independent t-test", "paired t-test"],
+      "aliases": ["t-test", "independent t-test"],
       "domain": "statistics",
       "subdomain": "inferential-statistics",
       "category": "hypothesis-test",
