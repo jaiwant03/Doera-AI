@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "1.0.0",
+  "domain": "data-analytics",
+  "version": "1.0.0",
+  "records": [
+    { "id": "da_univariate", "canonicalName": "Univariate Analysis", "aliases": ["single variable analysis"], "domain": "data-analytics", "subdomain": "eda", "category": "analysis-type", "definition": "Univariate analysis examines a single variable at a time using summary statistics, frequency tables, histograms, or box plots.", "source": "NIST Engineering Statistics Handbook", "sourceType": "standard", "verificationStatus": "verified", "version": "1.0.0" },
+    { "id": "da_bivariate", "canonicalName": "Bivariate Analysis", "aliases": ["two variable analysis"], "domain": "data-analytics", "subdomain": "eda", "category": "analysis-type", "definition": "Bivariate analysis examines the relationship between two variables using scatter plots, correlation coefficients, cross-tabulations, or grouped comparisons.", "source": "NIST Engineering Statistics Handbook", "sourceType": "standard", "verificationStatus": "verified", "version": "1.0.0" },
+    { "id": "da_multivariate", "canonicalName": "Multivariate Analysis", "aliases": ["multi variable analysis"], "domain": "data-analytics", "subdomain": "eda", "category": "analysis-type", "definition": "Multivariate analysis examines relationships across three or more variables simultaneously using pair plots, correlation heatmaps, or dimensionality reduction.", "source": "NIST Engineering Statistics Handbook", "sourceType": "standard", "verificationStatus": "verified", "version": "1.0.0" }
+  ]
+}

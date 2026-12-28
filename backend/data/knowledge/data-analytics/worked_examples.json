@@ -1,0 +1,9 @@
+{
+  "schemaVersion": "1.0.0",
+  "domain": "data-analytics",
+  "version": "1.0.0",
+  "records": [
+    { "id": "da_ex_student_marks", "canonicalName": "Cleaning a Student Marks Dataset", "aliases": ["student marks cleaning example"], "domain": "data-analytics", "subdomain": "worked-examples", "category": "example", "definition": "Example workflow: check null marks (flag or impute using median when skewed), validate range [0, 100], remove duplicate roll numbers, standardize subject names, and verify summary totals before reporting averages.", "source": "DOERA AI Verified Analytical Workflow", "sourceType": "reference", "verificationStatus": "verified", "version": "1.0.0" },
+    { "id": "da_ex_customer_churn", "canonicalName": "Customer Churn Analysis Example", "aliases": ["churn analysis"], "domain": "data-analytics", "subdomain": "worked-examples", "category": "example", "definition": "Example workflow: define churn window, measure overall churn rate, compare tenure/usage/support tickets between churned and retained cohorts, inspect correlations, and split chronologically to avoid data leakage.", "source": "DOERA AI Verified Analytical Workflow", "sourceType": "reference", "verificationStatus": "verified", "version": "1.0.0" }
+  ]
+}
