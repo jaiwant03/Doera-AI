@@ -161,7 +161,9 @@ class UniversalIntentService {
       /\b(?:column|columns|row|rows)\b/i.test(normalizedLower) ||
       /\bcorrelation\s+matrix\s+(?:from|for|of)\b/i.test(normalizedLower) ||
       /\b(?:eda|exploratory\s+data\s+analysis)\s+(?:on|of|for)\b/i.test(normalizedLower) ||
-      /\b(?:chart|graph|plot|visualize|visualise)\s+(?:from|of|for)\s+(?:the\s+|my\s+|this\s+)?(?:uploaded|attached|provided|financial|sales|expense|csv|excel)\b/i.test(normalizedLower);
+      /\b(?:chart|graph|plot|visualize|visualise)\s+(?:from|of|for)\s+(?:the\s+|my\s+|this\s+)?(?:uploaded|attached|provided|financial|sales|expense|csv|excel)\b/i.test(normalizedLower) ||
+      /\b(?:create|generate|make|build|plot|draw)\s+(?:a\s+|an\s+|the\s+)?(?:bar|line|pie|scatter|histogram|area)?\s*(?:chart|graph|plot|dashboard)\b/i.test(normalizedLower) ||
+      /\b(?:analy[sz]e|analysis\s+of)\s+(?:my|the|this)\s+(?:sales|expenses?|revenue|profit|spending|transactions?|financial)\b/i.test(normalizedLower);
 
     const isMathFormulaOrKnowledgeQuery =
       !hasExplicitDatasetEvidence &&
