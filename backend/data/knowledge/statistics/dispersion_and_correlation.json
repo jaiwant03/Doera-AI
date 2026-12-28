@@ -6,7 +6,7 @@
     {
       "id": "stats_variance",
       "canonicalName": "Variance",
-      "aliases": ["population variance", "sample variance"],
+      "aliases": ["population variance"],
       "domain": "statistics",
       "subdomain": "descriptive-statistics",
       "category": "dispersion",
