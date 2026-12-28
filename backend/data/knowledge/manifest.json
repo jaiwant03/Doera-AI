@@ -67,15 +67,22 @@
     { "id": "prog_oop", "domain": "programming", "path": "programming/oop_and_java.json", "version": "1.0.0" },
     { "id": "dsa_core", "domain": "data-structures-algorithms", "path": "data-structures-algorithms/core_structures.json", "version": "1.0.0" },
     { "id": "fe_react", "domain": "frontend-development", "path": "frontend-development/react_concepts.json", "version": "1.0.0" },
+    { "id": "fe_html_css", "domain": "frontend-development", "path": "frontend-development/html_and_css.json", "version": "1.0.0" },
+    { "id": "fe_js_ts", "domain": "frontend-development", "path": "frontend-development/javascript_and_ts.json", "version": "1.0.0" },
+    { "id": "fe_react_eco", "domain": "frontend-development", "path": "frontend-development/react_ecosystem.json", "version": "1.0.0" },
     { "id": "be_apis", "domain": "backend-development", "path": "backend-development/apis_and_runtime.json", "version": "1.0.0" },
+    { "id": "be_node_apis", "domain": "backend-development", "path": "backend-development/node_express_and_apis.json", "version": "1.0.0" },
     { "id": "fs_core", "domain": "full-stack-development", "path": "full-stack-development/architecture.json", "version": "1.0.0" },
+    { "id": "fs_auth_sec", "domain": "full-stack-development", "path": "full-stack-development/auth_and_security.json", "version": "1.0.0" },
     { "id": "db_normalization", "domain": "databases", "path": "databases/normalization_and_sql.json", "version": "1.0.0" },
     { "id": "de_core", "domain": "data-engineering", "path": "data-engineering/pipelines.json", "version": "1.0.0" },
     { "id": "cloud_core", "domain": "cloud-computing", "path": "cloud-computing/core_models.json", "version": "1.0.0" },
     { "id": "devops_core", "domain": "devops", "path": "devops/ci_cd_and_containers.json", "version": "1.0.0" },
+    { "id": "devops_deploy", "domain": "devops", "path": "devops/deployment_and_docker.json", "version": "1.0.0" },
     { "id": "cs_fundamentals", "domain": "computer-science-fundamentals", "path": "computer-science-fundamentals/core.json", "version": "1.0.0" },
     { "id": "net_core", "domain": "computer-networks", "path": "computer-networks/protocols.json", "version": "1.0.0" },
     { "id": "sec_core", "domain": "cybersecurity", "path": "cybersecurity/core_concepts.json", "version": "1.0.0" },
-    { "id": "se_core", "domain": "software-engineering", "path": "software-engineering/principles.json", "version": "1.0.0" }
+    { "id": "se_core", "domain": "software-engineering", "path": "software-engineering/principles.json", "version": "1.0.0" },
+    { "id": "se_arch_test", "domain": "software-engineering", "path": "software-engineering/architecture_and_testing.json", "version": "1.0.0" }
   ]
 }

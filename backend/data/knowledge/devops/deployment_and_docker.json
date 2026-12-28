@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "1.0.0",
+  "domain": "devops",
+  "version": "1.0.0",
+  "records": [
+    { "id": "devops_git", "canonicalName": "Git", "aliases": ["Git version control"], "domain": "devops", "subdomain": "version-control", "category": "tool", "definition": "Git is a distributed version control system that tracks source code history using commits, branches, merges, and cryptographic hashes.", "source": "Git Official Documentation", "sourceType": "official-docs", "verificationStatus": "verified", "version": "1.0.0" },
+    { "id": "devops_docker", "canonicalName": "Docker", "aliases": ["Docker containers"], "domain": "devops", "subdomain": "containers", "category": "tool", "definition": "Docker packages applications and their runtime dependencies into portable, isolated containers for consistent execution across development and production.", "source": "Docker Official Documentation", "sourceType": "official-docs", "verificationStatus": "verified", "version": "1.0.0" },
+    { "id": "devops_reverse_proxy", "canonicalName": "Reverse Proxy", "aliases": ["Nginx reverse proxy"], "domain": "devops", "subdomain": "networking", "category": "infrastructure", "definition": "A reverse proxy sits in front of backend servers to handle TLS termination, load balancing, caching, compression, and request routing.", "source": "MDN Web Docs / Standard Infrastructure Reference", "sourceType": "official-docs", "verificationStatus": "verified", "version": "1.0.0" },
+    { "id": "devops_env_vars", "canonicalName": "Environment Variables", "aliases": ["env vars", ".env"], "domain": "devops", "subdomain": "configuration", "category": "practice", "definition": "Environment variables externalize runtime configuration and secrets (such as API keys and database URLs) from source code.", "source": "Twelve-Factor App Methodology", "sourceType": "standard", "verificationStatus": "verified", "version": "1.0.0" },
+    { "id": "devops_rollback", "canonicalName": "Deployment Rollback", "aliases": ["rollback strategy"], "domain": "devops", "subdomain": "reliability", "category": "practice", "definition": "A rollback restores a service to its previous known-good release artifact or configuration quickly when a new deployment exhibits failures.", "source": "Google SRE Workbook", "sourceType": "textbook", "verificationStatus": "verified", "version": "1.0.0" }
+  ]
+}
