@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "campaign": "DOERA AI 1,000+ Unique Verified Concepts Per Domain",
-  "updatedAt": "2026-12-28T14:45:57.020Z",
+  "updatedAt": "2026-12-28T14:48:34.726Z",
   "policy": {
     "noFabrication": true,
     "noDuplicateInflation": true,
@@ -13,25 +13,25 @@
   "note": "Honest resumable tracker. Authoring 20,000 genuinely unique, provenance-verified concepts requires staged domain-by-domain batches. Existing verified bulk offline knowledge (24,066 records across 131 JSON files) remains in backend/data/dictionary/.",
   "domains": {
     "mathematics": {
-      "existing": 39,
+      "existing": 51,
       "target": 1000,
       "status": "in_progress",
-      "nextBatch": "geometry_trigonometry_combinatorics_abstract_algebra",
-      "lastCompletedBatch": "differential_equations_number_theory_numerical_methods (+13 verified)"
+      "nextBatch": "topology_functional_analysis_graph_theory",
+      "lastCompletedBatch": "geometry_trigonometry_combinatorics_abstract_algebra (+12 verified)"
     },
     "statistics": {
-      "existing": 100,
+      "existing": 114,
       "target": 1000,
       "status": "in_progress",
-      "nextBatch": "multivariate_sampling_nonparametric_deep_dive",
-      "lastCompletedBatch": "time_series_survival_experimental_design (+16 verified)"
+      "nextBatch": "bayesian_inference_glm_econometrics",
+      "lastCompletedBatch": "multivariate_sampling_nonparametric_deep_dive (+14 verified)"
     },
     "data-science": {
-      "existing": 52,
+      "existing": 64,
       "target": 1000,
       "status": "in_progress",
-      "nextBatch": "experimentation_metrics_production_ml_governance",
-      "lastCompletedBatch": "feature_engineering_storytelling_lifecycle (+10 verified)"
+      "nextBatch": "causal_inference_uplift_recommender_systems",
+      "lastCompletedBatch": "experimentation_metrics_production_ml_governance (+12 verified)"
     },
     "data-analytics": {
       "existing": 24,
