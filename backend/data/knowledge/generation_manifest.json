@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "campaign": "DOERA AI 1,000+ Unique Verified Concepts Per Domain",
-  "updatedAt": "2026-12-28T15:10:18.682Z",
+  "updatedAt": "2026-12-28T15:15:25.585Z",
   "policy": {
     "noFabrication": true,
     "noDuplicateInflation": true,
@@ -34,10 +34,11 @@
       "lastCompletedBatch": "causal_pipelines_lifecycle_python_stack_ethics (+40 verified)"
     },
     "data-analytics": {
-      "existing": 24,
+      "existing": 56,
       "target": 1000,
       "status": "in_progress",
-      "nextBatch": "metrics_bi_excel_sql_powerbi_tableau"
+      "nextBatch": "sql_window_patterns_kpi_catalog_finance_retail_analytics",
+      "lastCompletedBatch": "bi_excel_powerbi_tableau_cohort_funnel_viz (+32 verified)"
     },
     "machine-learning": {
       "existing": 104,
@@ -47,16 +48,18 @@
       "lastCompletedBatch": "algorithms_clustering_dimred_tuning_imbalance_rl_ops (+45 verified)"
     },
     "artificial-intelligence": {
-      "existing": 38,
+      "existing": 73,
       "target": 1000,
       "status": "in_progress",
-      "nextBatch": "planning_csp_logic_robotics_eval"
+      "nextBatch": "nlp_parsing_semantics_robotics_control_xai_eval",
+      "lastCompletedBatch": "search_logic_planning_agents_fuzzy_evo_recsys_safety (+35 verified)"
     },
     "deep-learning": {
-      "existing": 27,
+      "existing": 57,
       "target": 1000,
       "status": "in_progress",
-      "nextBatch": "diffusion_gnn_vae_losses_init"
+      "nextBatch": "multimodal_speech_lora_peft_flash_attention_scaling",
+      "lastCompletedBatch": "layers_losses_init_opt_modern_architectures_efficiency (+30 verified)"
     },
     "programming": {
       "existing": 17,
