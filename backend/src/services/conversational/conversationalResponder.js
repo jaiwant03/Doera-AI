@@ -720,21 +720,25 @@ export function generateConversationalResponse(text = '', options = {}) {
     }
 
     // 2a-k. Modular Domain Knowledge Architecture exact resolver (backend/data/knowledge/, 20 domains)
-    const dkHit = queryDomainKnowledge(trimmed);
-    if (dkHit && dkHit.handled && dkHit.status === 'resolved' && /^exact_/.test(dkHit.matchTier || '') && !/\b(?:differentiate|compare|versus|\bvs\b|difference\s+between)\b/i.test(trimmed)) {
-        return finish({
-            conversationalIntent: CONVERSATIONAL_INTENTS.CONCEPT_EXPLANATION,
-            response: dkHit.response,
-            topicId: `dk:${dkHit.recordId}`,
-            topicTitle: dkHit.canonicalName,
-            lastDictionaryWord: null,
-            listedItems: [],
-        }, {
-            domain: dkHit.domain,
-            recordId: dkHit.recordId,
-            retrievalMethod: `domain_knowledge:${dkHit.matchTier}`,
-            validationOutcome: dkHit.grounding?.valid ? 'grounded' : 'ok',
-        });
+    // Defers to existing richer core KNOWLEDGE_TOPICS entries when already covered (preserves topicId & multi-turn follow-ups).
+    const existingCoreTopic = findKnowledgeTopic(trimmed);
+    if (!existingCoreTopic) {
+        const dkHit = queryDomainKnowledge(trimmed);
+        if (dkHit && dkHit.handled && dkHit.status === 'resolved' && /^exact_/.test(dkHit.matchTier || '') && !/\b(?:differentiate|compare|versus|\bvs\b|difference\s+between)\b/i.test(trimmed)) {
+            return finish({
+                conversationalIntent: CONVERSATIONAL_INTENTS.CONCEPT_EXPLANATION,
+                response: dkHit.response,
+                topicId: `dk:${dkHit.recordId}`,
+                topicTitle: dkHit.canonicalName,
+                lastDictionaryWord: null,
+                listedItems: [],
+            }, {
+                domain: dkHit.domain,
+                recordId: dkHit.recordId,
+                retrievalMethod: `domain_knowledge:${dkHit.matchTier}`,
+                validationOutcome: dkHit.grounding?.valid ? 'grounded' : 'ok',
+            });
+        }
     }
 
     // 2a-u. Universal High-Precision Engine (subjective recommendations, current/live honesty notice, display-math formulas, percentage-out-of-Y, full-stack roadmap, formal leave letter)
