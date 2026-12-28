@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "1.0.0",
+  "domain": "mathematics",
+  "version": "1.0.0",
+  "records": [
+    {
+      "id": "math_percentage",
+      "canonicalName": "Percentage",
+      "aliases": ["percent", "percentage formula"],
+      "domain": "mathematics",
+      "subdomain": "arithmetic",
+      "category": "formula-concept",
+      "definition": "A percentage expresses a quantity as a fraction of 100.",
+      "simpleExplanation": "It tells you how many parts out of 100 a value represents.",
+      "formula": "\\text{Percentage} = \\left(\\frac{\\text{Part}}{\\text{Whole}}\\right) \\times 100",
+      "variables": [
+        { "symbol": "Part", "meaning": "Obtained or subset value" },
+        { "symbol": "Whole", "meaning": "Total reference value (must be non-zero)" }
+      ],
+      "assumptions": ["Whole != 0"],
+      "examples": ["45 out of 60 = (45 / 60) * 100 = 75%."],
+      "source": "Standard Arithmetic Curriculum",
+      "sourceType": "textbook",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "math_simple_interest",
+      "canonicalName": "Simple Interest",
+      "aliases": ["SI", "simple interest formula"],
+      "domain": "mathematics",
+      "subdomain": "financial-math",
+      "category": "formula-concept",
+      "definition": "Simple interest is interest calculated strictly on the original principal amount over time.",
+      "formula": "SI = \\frac{P \\times R \\times T}{100}",
+      "variables": [
+        { "symbol": "P", "meaning": "Principal amount", "unit": "currency" },
+        { "symbol": "R", "meaning": "Annual interest rate", "unit": "%" },
+        { "symbol": "T", "meaning": "Time period", "unit": "years" }
+      ],
+      "assumptions": ["Rate R is expressed as a percentage per year", "No compounding"],
+      "examples": ["P = 1000, R = 5%, T = 2 years => SI = 100."],
+      "source": "Standard Financial Mathematics Reference",
+      "sourceType": "textbook",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "math_compound_interest",
+      "canonicalName": "Compound Interest",
+      "aliases": ["CI", "compound interest formula"],
+      "domain": "mathematics",
+      "subdomain": "financial-math",
+      "category": "formula-concept",
+      "definition": "Compound interest is interest calculated on both the initial principal and the accumulated interest from prior periods.",
+      "formula": "A = P\\left(1 + \\frac{r}{n}\\right)^{nt}",
+      "variables": [
+        { "symbol": "A", "meaning": "Total accumulated amount", "unit": "currency" },
+        { "symbol": "P", "meaning": "Initial principal", "unit": "currency" },
+        { "symbol": "r", "meaning": "Annual nominal interest rate (decimal)" },
+        { "symbol": "n", "meaning": "Compounding periods per year" },
+        { "symbol": "t", "meaning": "Time in years", "unit": "years" }
+      ],
+      "assumptions": ["n > 0", "Rate r is constant over time"],
+      "source": "Standard Financial Mathematics Reference",
+      "sourceType": "textbook",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    }
+  ]
+}

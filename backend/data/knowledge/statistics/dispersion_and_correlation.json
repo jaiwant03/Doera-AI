@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "1.0.0",
+  "domain": "statistics",
+  "version": "1.0.0",
+  "records": [
+    {
+      "id": "stats_variance",
+      "canonicalName": "Variance",
+      "aliases": ["population variance", "sample variance"],
+      "domain": "statistics",
+      "subdomain": "descriptive-statistics",
+      "category": "dispersion",
+      "relatedConceptIds": ["stats_standard_deviation", "stats_arithmetic_mean"],
+      "definition": "Variance measures the average squared deviation of observations from their mean.",
+      "formula": "\\sigma^2 = \\frac{\\sum_{i=1}^{N} (x_i - \\mu)^2}{N}",
+      "variables": [
+        { "symbol": "\\sigma^2", "meaning": "Population variance" },
+        { "symbol": "x_i", "meaning": "Each observation" },
+        { "symbol": "\\mu", "meaning": "Population mean" },
+        { "symbol": "N", "meaning": "Population size (N > 0)" }
+      ],
+      "assumptions": ["For sample variance use denominator n - 1 (Bessel's correction)"],
+      "source": "NIST Engineering Statistics Handbook",
+      "sourceType": "standard",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "stats_standard_deviation",
+      "canonicalName": "Standard Deviation",
+      "aliases": ["std dev", "stdev", "sigma"],
+      "domain": "statistics",
+      "subdomain": "descriptive-statistics",
+      "category": "dispersion",
+      "relatedConceptIds": ["stats_variance", "stats_arithmetic_mean"],
+      "definition": "Standard deviation is the square root of variance, measuring spread in the same units as the data.",
+      "formula": "\\sigma = \\sqrt{\\frac{\\sum_{i=1}^{N} (x_i - \\mu)^2}{N}}",
+      "variables": [
+        { "symbol": "\\sigma", "meaning": "Population standard deviation" },
+        { "symbol": "x_i", "meaning": "Each observation" },
+        { "symbol": "\\mu", "meaning": "Population mean" },
+        { "symbol": "N", "meaning": "Population size" }
+      ],
+      "assumptions": ["Uses same units as original variable"],
+      "source": "NIST Engineering Statistics Handbook",
+      "sourceType": "standard",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "stats_pearson_correlation",
+      "canonicalName": "Pearson Correlation Coefficient",
+      "aliases": ["correlation coefficient", "pearson r"],
+      "domain": "statistics",
+      "subdomain": "bivariate-statistics",
+      "category": "correlation",
+      "definition": "Pearson correlation measures the strength and direction of the linear relationship between two continuous variables, ranging from -1 to +1.",
+      "formula": "r = \\frac{\\sum (x_i - \\bar{x})(y_i - \\bar{y})}{\\sqrt{\\sum (x_i - \\bar{x})^2 \\sum (y_i - \\bar{y})^2}}",
+      "variables": [
+        { "symbol": "r", "meaning": "Pearson correlation coefficient (-1 to +1)" },
+        { "symbol": "x_i, y_i", "meaning": "Paired observations" },
+        { "symbol": "\\bar{x}, \\bar{y}", "meaning": "Sample means of X and Y" }
+      ],
+      "assumptions": ["Linear relationship", "Continuous variables", "Non-zero variance in both variables"],
+      "limitations": ["Correlation does not imply causation."],
+      "source": "NIST Engineering Statistics Handbook",
+      "sourceType": "standard",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    }
+  ]
+}

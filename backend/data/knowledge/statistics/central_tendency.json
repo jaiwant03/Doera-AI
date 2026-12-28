@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "1.0.0",
+  "domain": "statistics",
+  "version": "1.0.0",
+  "records": [
+    {
+      "id": "stats_arithmetic_mean",
+      "canonicalName": "Arithmetic Mean",
+      "aliases": ["mean", "average", "sample mean"],
+      "domain": "statistics",
+      "subdomain": "descriptive-statistics",
+      "category": "central-tendency",
+      "relatedConceptIds": ["stats_median", "stats_mode", "stats_standard_deviation"],
+      "definition": "The arithmetic mean is the sum of all numerical observations divided by the total number of observations.",
+      "simpleExplanation": "Add all the numbers together and divide by how many numbers there are.",
+      "purpose": "Summarizes the central balance point of a numerical dataset.",
+      "formula": "\\bar{x} = \\frac{\\sum_{i=1}^{n} x_i}{n}",
+      "variables": [
+        { "symbol": "\\bar{x}", "meaning": "Arithmetic mean" },
+        { "symbol": "x_i", "meaning": "Each individual observation" },
+        { "symbol": "n", "meaning": "Total number of observations (n > 0)" }
+      ],
+      "assumptions": ["Numerical (interval or ratio) data", "n > 0"],
+      "examples": ["Mean of 10, 20, 30 is (10 + 20 + 30) / 3 = 20."],
+      "limitations": ["Sensitive to extreme outliers."],
+      "source": "NIST Engineering Statistics Handbook",
+      "sourceType": "standard",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "stats_median",
+      "canonicalName": "Median",
+      "aliases": ["statistical median", "middle value"],
+      "domain": "statistics",
+      "subdomain": "descriptive-statistics",
+      "category": "central-tendency",
+      "relatedConceptIds": ["stats_arithmetic_mean", "stats_mode"],
+      "definition": "The median is the middle value of an ordered dataset separating the lower half from the upper half.",
+      "simpleExplanation": "Sort the numbers from smallest to largest and pick the middle one (or average the two middle ones).",
+      "steps": [
+        "Sort all observations in ascending order.",
+        "If n is odd, select the observation at position (n + 1) / 2.",
+        "If n is even, average the observations at positions n / 2 and n / 2 + 1."
+      ],
+      "formula": "\\text{Median} = x_{\\left(\\frac{n+1}{2}\\right)}",
+      "variables": [
+        { "symbol": "x_{(k)}", "meaning": "k-th value in sorted order" },
+        { "symbol": "n", "meaning": "Total number of observations" }
+      ],
+      "assumptions": ["Observations must be sortable (ordinal or higher)"],
+      "examples": ["Median of 4, 8, 10, 12, 15 is 10."],
+      "advantages": ["Robust against extreme outliers and skewed distributions."],
+      "source": "NIST Engineering Statistics Handbook",
+      "sourceType": "standard",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "stats_mode",
+      "canonicalName": "Mode",
+      "aliases": ["statistical mode", "most frequent value"],
+      "domain": "statistics",
+      "subdomain": "descriptive-statistics",
+      "category": "central-tendency",
+      "relatedConceptIds": ["stats_arithmetic_mean", "stats_median"],
+      "definition": "The mode is the value that occurs most frequently in a dataset.",
+      "simpleExplanation": "It is the number or category that shows up the most times.",
+      "examples": ["Mode of 2, 2, 3, 4, 4, 4, 5 is 4 (occurs 3 times)."],
+      "advantages": ["Works for categorical as well as numerical data."],
+      "limitations": ["A dataset may have no mode or multiple modes (bimodal/multimodal)."],
+      "source": "NIST Engineering Statistics Handbook",
+      "sourceType": "standard",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    }
+  ]
+}
