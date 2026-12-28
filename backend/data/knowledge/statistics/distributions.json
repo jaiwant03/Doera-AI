@@ -1,0 +1,182 @@
+{
+  "schemaVersion": "1.0.0",
+  "domain": "statistics",
+  "version": "1.0.0",
+  "records": [
+    {
+      "id": "dist_bernoulli",
+      "canonicalName": "Bernoulli Distribution",
+      "aliases": ["Bernoulli"],
+      "domain": "statistics",
+      "subdomain": "distributions",
+      "category": "discrete-distribution",
+      "definition": "Models a single binary trial with success probability p (X = 1) and failure probability 1 - p (X = 0).",
+      "formula": "P(X = k) = p^k (1 - p)^{1 - k}",
+      "variables": [
+        { "symbol": "p", "meaning": "Success probability (0 <= p <= 1)" },
+        { "symbol": "k", "meaning": "Outcome in {0, 1}" }
+      ],
+      "assumptions": ["Single trial, two outcomes", "Mean = p, Variance = p(1 - p)"],
+      "examples": ["Single coin flip (p = 0.5)."],
+      "source": "NIST Engineering Statistics Handbook",
+      "sourceType": "standard",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "dist_binomial",
+      "canonicalName": "Binomial Distribution",
+      "aliases": ["Binomial"],
+      "domain": "statistics",
+      "subdomain": "distributions",
+      "category": "discrete-distribution",
+      "definition": "Models the number of successes in n independent Bernoulli trials, each with constant success probability p.",
+      "formula": "P(X = k) = \\binom{n}{k} p^k (1 - p)^{n - k}",
+      "variables": [
+        { "symbol": "n", "meaning": "Number of independent trials" },
+        { "symbol": "p", "meaning": "Success probability per trial" },
+        { "symbol": "k", "meaning": "Number of successes (0..n)" }
+      ],
+      "assumptions": ["Fixed n, independent trials, constant p", "Mean = np, Variance = np(1 - p)"],
+      "examples": ["Number of heads in 10 fair coin flips (n = 10, p = 0.5, mean = 5)."],
+      "source": "NIST Engineering Statistics Handbook",
+      "sourceType": "standard",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "dist_poisson",
+      "canonicalName": "Poisson Distribution",
+      "aliases": ["Poisson"],
+      "domain": "statistics",
+      "subdomain": "distributions",
+      "category": "discrete-distribution",
+      "definition": "Models the count of independent events occurring in a fixed interval of time or space at constant average rate lambda.",
+      "formula": "P(X = k) = \\frac{\\lambda^k e^{-\\lambda}}{k!}",
+      "variables": [
+        { "symbol": "\\lambda", "meaning": "Average event rate (lambda > 0)" },
+        { "symbol": "k", "meaning": "Non-negative integer event count" }
+      ],
+      "assumptions": ["Constant rate, independent events", "Mean = lambda, Variance = lambda"],
+      "examples": ["Calls arriving at a help desk per hour with lambda = 4."],
+      "source": "NIST Engineering Statistics Handbook",
+      "sourceType": "standard",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "dist_uniform",
+      "canonicalName": "Uniform Distribution",
+      "aliases": ["continuous uniform distribution"],
+      "domain": "statistics",
+      "subdomain": "distributions",
+      "category": "continuous-distribution",
+      "definition": "Assigns constant probability density across a bounded interval [a, b].",
+      "formula": "f(x) = \\frac{1}{b - a}",
+      "variables": [
+        { "symbol": "a, b", "meaning": "Lower and upper interval bounds (b > a)" }
+      ],
+      "assumptions": ["x in [a, b]", "Mean = (a + b)/2, Variance = (b - a)^2 / 12"],
+      "examples": ["Random real number drawn uniformly on [0, 1]."],
+      "source": "NIST Engineering Statistics Handbook",
+      "sourceType": "standard",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "dist_normal",
+      "canonicalName": "Normal Distribution",
+      "aliases": ["Gaussian distribution", "bell curve"],
+      "domain": "statistics",
+      "subdomain": "distributions",
+      "category": "continuous-distribution",
+      "definition": "Symmetric, bell-shaped continuous distribution completely characterized by mean mu and standard deviation sigma.",
+      "formula": "f(x) = \\frac{1}{\\sigma\\sqrt{2\\pi}} e^{-\\frac{(x - \\mu)^2}{2\\sigma^2}}",
+      "variables": [
+        { "symbol": "\\mu", "meaning": "Mean (center)" },
+        { "symbol": "\\sigma", "meaning": "Standard deviation (sigma > 0)" }
+      ],
+      "assumptions": ["Mean = mu, Variance = sigma^2", "68-95-99.7 empirical rule within 1, 2, 3 sigma"],
+      "examples": ["Human adult heights within a homogeneous population."],
+      "source": "NIST Engineering Statistics Handbook",
+      "sourceType": "standard",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "dist_standard_normal",
+      "canonicalName": "Standard Normal Distribution",
+      "aliases": ["Z distribution"],
+      "domain": "statistics",
+      "subdomain": "distributions",
+      "category": "continuous-distribution",
+      "parentId": "dist_normal",
+      "definition": "A special normal distribution with mean 0 and standard deviation 1, denoted Z ~ N(0, 1).",
+      "formula": "\\phi(z) = \\frac{1}{\\sqrt{2\\pi}} e^{-\\frac{z^2}{2}}",
+      "variables": [{ "symbol": "z", "meaning": "Standard normal variable" }],
+      "assumptions": ["Mean = 0, Variance = 1"],
+      "source": "NIST Engineering Statistics Handbook",
+      "sourceType": "standard",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "dist_exponential",
+      "canonicalName": "Exponential Distribution",
+      "aliases": ["exponential"],
+      "domain": "statistics",
+      "subdomain": "distributions",
+      "category": "continuous-distribution",
+      "definition": "Models waiting time between independent events in a Poisson process with rate lambda.",
+      "formula": "f(x) = \\lambda e^{-\\lambda x}",
+      "variables": [{ "symbol": "\\lambda", "meaning": "Rate parameter (lambda > 0)" }],
+      "assumptions": ["x >= 0, memoryless property", "Mean = 1/lambda, Variance = 1/lambda^2"],
+      "source": "NIST Engineering Statistics Handbook",
+      "sourceType": "standard",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "dist_student_t",
+      "canonicalName": "Student's t-Distribution",
+      "aliases": ["t-distribution", "t distribution"],
+      "domain": "statistics",
+      "subdomain": "distributions",
+      "category": "continuous-distribution",
+      "definition": "Symmetric, heavier-tailed distribution used when estimating population means from small samples with unknown population variance.",
+      "assumptions": ["Parameterized by degrees of freedom df > 0", "Converges to N(0, 1) as df grows large"],
+      "source": "NIST Engineering Statistics Handbook",
+      "sourceType": "standard",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "dist_chi_square",
+      "canonicalName": "Chi-Square Distribution",
+      "aliases": ["chi squared distribution", "chi-squared"],
+      "domain": "statistics",
+      "subdomain": "distributions",
+      "category": "continuous-distribution",
+      "definition": "Right-skewed continuous distribution arising as the sum of squares of k independent standard normal variables; used in goodness-of-fit and independence tests.",
+      "assumptions": ["x >= 0, degrees of freedom k > 0", "Mean = k, Variance = 2k"],
+      "source": "NIST Engineering Statistics Handbook",
+      "sourceType": "standard",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "dist_f",
+      "canonicalName": "F-Distribution",
+      "aliases": ["Snedecor F distribution"],
+      "domain": "statistics",
+      "subdomain": "distributions",
+      "category": "continuous-distribution",
+      "definition": "Right-skewed ratio distribution of two scaled independent chi-square variables, widely used in ANOVA and variance-ratio tests.",
+      "assumptions": ["Numerator df1 > 0, denominator df2 > 0, x >= 0"],
+      "source": "NIST Engineering Statistics Handbook",
+      "sourceType": "standard",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    }
+  ]
+}

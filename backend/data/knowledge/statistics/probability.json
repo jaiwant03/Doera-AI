@@ -1,0 +1,175 @@
+{
+  "schemaVersion": "1.0.0",
+  "domain": "statistics",
+  "version": "1.0.0",
+  "records": [
+    {
+      "id": "prob_classical",
+      "canonicalName": "Classical Probability",
+      "aliases": ["theoretical probability"],
+      "domain": "statistics",
+      "subdomain": "probability",
+      "category": "probability-concept",
+      "definition": "Classical probability assigns likelihood as the ratio of favorable outcomes to total equally likely outcomes.",
+      "formula": "P(E) = \\frac{n(E)}{n(S)}",
+      "variables": [
+        { "symbol": "n(E)", "meaning": "Number of favorable outcomes" },
+        { "symbol": "n(S)", "meaning": "Total number of equally likely outcomes" }
+      ],
+      "assumptions": ["All outcomes in sample space S are equally likely and finite"],
+      "source": "Blitzstein & Hwang, Introduction to Probability",
+      "sourceType": "textbook",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "prob_empirical",
+      "canonicalName": "Empirical Probability",
+      "aliases": ["experimental probability"],
+      "domain": "statistics",
+      "subdomain": "probability",
+      "category": "probability-concept",
+      "definition": "Empirical probability estimates an event's likelihood from observed relative frequency across repeated trials.",
+      "source": "Blitzstein & Hwang, Introduction to Probability",
+      "sourceType": "textbook",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "prob_conditional",
+      "canonicalName": "Conditional Probability",
+      "aliases": ["P(A|B)"],
+      "domain": "statistics",
+      "subdomain": "probability",
+      "category": "probability-concept",
+      "definition": "Conditional probability measures the likelihood of event A occurring given that event B has already occurred.",
+      "formula": "P(A \\mid B) = \\frac{P(A \\cap B)}{P(B)}",
+      "variables": [
+        { "symbol": "P(A \\cap B)", "meaning": "Joint probability of A and B" },
+        { "symbol": "P(B)", "meaning": "Probability of B (P(B) > 0)" }
+      ],
+      "assumptions": ["P(B) > 0"],
+      "source": "Blitzstein & Hwang, Introduction to Probability",
+      "sourceType": "textbook",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "prob_independent",
+      "canonicalName": "Independent Events",
+      "aliases": ["statistical independence"],
+      "domain": "statistics",
+      "subdomain": "probability",
+      "category": "event-relation",
+      "definition": "Two events A and B are independent when the occurrence of one does not alter the probability of the other: P(A and B) = P(A) * P(B).",
+      "source": "Blitzstein & Hwang, Introduction to Probability",
+      "sourceType": "textbook",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "prob_mutually_exclusive",
+      "canonicalName": "Mutually Exclusive Events",
+      "aliases": ["disjoint events"],
+      "domain": "statistics",
+      "subdomain": "probability",
+      "category": "event-relation",
+      "definition": "Mutually exclusive events cannot occur simultaneously, so P(A and B) = 0.",
+      "source": "Blitzstein & Hwang, Introduction to Probability",
+      "sourceType": "textbook",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "prob_complementary",
+      "canonicalName": "Complementary Events",
+      "aliases": ["complement rule"],
+      "domain": "statistics",
+      "subdomain": "probability",
+      "category": "event-relation",
+      "definition": "The complement of event A consists of all outcomes where A does not occur, satisfying P(A') = 1 - P(A).",
+      "source": "Blitzstein & Hwang, Introduction to Probability",
+      "sourceType": "textbook",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "prob_bayes_theorem",
+      "canonicalName": "Bayes' Theorem",
+      "aliases": ["Bayes theorem", "Bayes rule", "Bayes formula"],
+      "domain": "statistics",
+      "subdomain": "probability",
+      "category": "theorem",
+      "definition": "Bayes' theorem updates the prior probability of hypothesis A after observing evidence B using the likelihood P(B|A) and marginal evidence probability P(B).",
+      "formula": "P(A \\mid B) = \\frac{P(B \\mid A) \\, P(A)}{P(B)}",
+      "variables": [
+        { "symbol": "P(A \\mid B)", "meaning": "Posterior probability" },
+        { "symbol": "P(B \\mid A)", "meaning": "Likelihood" },
+        { "symbol": "P(A)", "meaning": "Prior probability" },
+        { "symbol": "P(B)", "meaning": "Marginal probability of evidence (P(B) > 0)" }
+      ],
+      "assumptions": ["P(B) > 0"],
+      "source": "Blitzstein & Hwang, Introduction to Probability",
+      "sourceType": "textbook",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "prob_permutations",
+      "canonicalName": "Permutations",
+      "aliases": ["permutation", "nPr"],
+      "domain": "statistics",
+      "subdomain": "probability",
+      "category": "combinatorics",
+      "definition": "A permutation counts ordered arrangements of r items selected from n distinct items.",
+      "formula": "P(n, r) = \\frac{n!}{(n - r)!}",
+      "variables": [
+        { "symbol": "n", "meaning": "Total distinct items" },
+        { "symbol": "r", "meaning": "Items arranged (0 <= r <= n)" }
+      ],
+      "assumptions": ["Order matters", "No repetition"],
+      "source": "Standard Combinatorics & Probability Reference",
+      "sourceType": "textbook",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "prob_combinations",
+      "canonicalName": "Combinations",
+      "aliases": ["combination", "nCr"],
+      "domain": "statistics",
+      "subdomain": "probability",
+      "category": "combinatorics",
+      "definition": "A combination counts unordered selections of r items from n distinct items.",
+      "formula": "C(n, r) = \\frac{n!}{r!(n - r)!}",
+      "variables": [
+        { "symbol": "n", "meaning": "Total distinct items" },
+        { "symbol": "r", "meaning": "Items chosen (0 <= r <= n)" }
+      ],
+      "assumptions": ["Order does not matter", "No repetition"],
+      "source": "Standard Combinatorics & Probability Reference",
+      "sourceType": "textbook",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "prob_expected_value",
+      "canonicalName": "Expected Value",
+      "aliases": ["expectation", "random variable mean"],
+      "domain": "statistics",
+      "subdomain": "probability",
+      "category": "random-variable",
+      "definition": "Expected value is the probability-weighted average outcome of a random variable.",
+      "formula": "E[X] = \\sum_{x} x \\, P(X = x)",
+      "variables": [
+        { "symbol": "x", "meaning": "Possible outcome value" },
+        { "symbol": "P(X = x)", "meaning": "Probability of outcome x" }
+      ],
+      "assumptions": ["Discrete case shown; replace sum with integral for continuous variables"],
+      "source": "Blitzstein & Hwang, Introduction to Probability",
+      "sourceType": "textbook",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    }
+  ]
+}
