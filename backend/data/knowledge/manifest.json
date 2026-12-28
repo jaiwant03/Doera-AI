@@ -96,9 +96,14 @@
     { "id": "devops_k8s", "domain": "devops", "path": "devops/kubernetes_and_containers.json", "version": "1.0.0" },
     { "id": "devops_cicd_sre", "domain": "devops", "path": "devops/cicd_iac_and_sre.json", "version": "1.0.0" },
     { "id": "cs_fundamentals", "domain": "computer-science-fundamentals", "path": "computer-science-fundamentals/core.json", "version": "1.0.0" },
+    { "id": "cs_arch_os", "domain": "computer-science-fundamentals", "path": "computer-science-fundamentals/architecture_and_os.json", "version": "1.0.0" },
+    { "id": "cs_discrete_math", "domain": "computer-science-fundamentals", "path": "computer-science-fundamentals/discrete_math.json", "version": "1.0.0" },
     { "id": "net_core", "domain": "computer-networks", "path": "computer-networks/protocols.json", "version": "1.0.0" },
+    { "id": "net_models", "domain": "computer-networks", "path": "computer-networks/models_and_protocols.json", "version": "1.0.0" },
     { "id": "sec_core", "domain": "cybersecurity", "path": "cybersecurity/core_concepts.json", "version": "1.0.0" },
+    { "id": "sec_crypto", "domain": "cybersecurity", "path": "cybersecurity/security_and_crypto.json", "version": "1.0.0" },
     { "id": "se_core", "domain": "software-engineering", "path": "software-engineering/principles.json", "version": "1.0.0" },
-    { "id": "se_arch_test", "domain": "software-engineering", "path": "software-engineering/architecture_and_testing.json", "version": "1.0.0" }
+    { "id": "se_arch_test", "domain": "software-engineering", "path": "software-engineering/architecture_and_testing.json", "version": "1.0.0" },
+    { "id": "se_lifecycle", "domain": "software-engineering", "path": "software-engineering/lifecycle_and_agile.json", "version": "1.0.0" }
   ]
 }

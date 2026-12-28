@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "1.0.0",
+  "domain": "computer-science-fundamentals",
+  "version": "1.0.0",
+  "records": [
+    { "id": "dm_propositional_logic", "canonicalName": "Propositional Logic", "aliases": ["boolean logic statements"], "domain": "computer-science-fundamentals", "subdomain": "discrete-math", "category": "concept", "definition": "Propositional logic studies declarative statements (true/false) combined with logical operators (AND, OR, NOT, implication, biconditional) evaluated via truth tables.", "source": "Rosen, Discrete Mathematics and Its Applications", "sourceType": "textbook", "verificationStatus": "verified", "version": "1.0.0" },
+    { "id": "dm_boolean_algebra", "canonicalName": "Boolean Algebra", "aliases": ["switching algebra"], "domain": "computer-science-fundamentals", "subdomain": "discrete-math", "category": "concept", "definition": "Boolean algebra operates on binary truth values {0, 1} using conjunction, disjunction, and negation — foundational to digital circuits and conditional logic.", "source": "Rosen, Discrete Mathematics and Its Applications", "sourceType": "textbook", "verificationStatus": "verified", "version": "1.0.0" },
+    { "id": "dm_induction", "canonicalName": "Mathematical Induction", "aliases": ["proof by induction"], "domain": "computer-science-fundamentals", "subdomain": "discrete-math", "category": "proof-method", "definition": "Mathematical induction proves a property holds for all integers n >= n0 via a base case and an inductive step showing P(k) implies P(k + 1).", "source": "Rosen, Discrete Mathematics and Its Applications", "sourceType": "textbook", "verificationStatus": "verified", "version": "1.0.0" },
+    { "id": "dm_modular_arith", "canonicalName": "Modular Arithmetic", "aliases": ["modulo arithmetic"], "domain": "computer-science-fundamentals", "subdomain": "discrete-math", "category": "concept", "definition": "Modular arithmetic computes remainders after division by modulus m (a ≡ b mod m), underpinning hashing, cyclic indexing, and modern public-key cryptography.", "source": "Rosen, Discrete Mathematics and Its Applications", "sourceType": "textbook", "verificationStatus": "verified", "version": "1.0.0" }
+  ]
+}
