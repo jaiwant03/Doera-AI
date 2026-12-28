@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "1.0.0",
+  "domain": "statistics",
+  "version": "1.0.0",
+  "records": [
+    {
+      "id": "ex_quartiles_iqr_worked",
+      "canonicalName": "Worked Example: Quartiles and IQR Outlier Detection",
+      "aliases": ["IQR worked example"],
+      "domain": "statistics",
+      "subdomain": "worked-examples",
+      "category": "example",
+      "definition": "For sorted data {4, 8, 10, 15, 20} (exclusive-median convention): Q2 = 10, lower half = {4, 8} => Q1 = 6, upper half = {15, 20} => Q3 = 17.5, IQR = 17.5 - 6 = 11.5, Lower fence = 6 - 17.25 = -11.25, Upper fence = 17.5 + 17.25 = 34.75. No potential outliers.",
+      "source": "Independently verified arithmetic calculation",
+      "sourceType": "reference",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    }
+  ]
+}

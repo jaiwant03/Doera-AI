@@ -1,0 +1,161 @@
+{
+  "schemaVersion": "1.0.0",
+  "domain": "statistics",
+  "version": "1.0.0",
+  "records": [
+    {
+      "id": "inf_clt",
+      "canonicalName": "Central Limit Theorem",
+      "aliases": ["CLT"],
+      "domain": "statistics",
+      "subdomain": "inferential-statistics",
+      "category": "theorem",
+      "definition": "The Central Limit Theorem states that the sampling distribution of the sample mean approaches a normal distribution as sample size n grows large, regardless of the population's original shape (given finite variance).",
+      "assumptions": ["Independent identically distributed samples", "Finite population variance"],
+      "source": "NIST Engineering Statistics Handbook",
+      "sourceType": "standard",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "inf_standard_error",
+      "canonicalName": "Standard Error",
+      "aliases": ["standard error of the mean", "SEM"],
+      "domain": "statistics",
+      "subdomain": "inferential-statistics",
+      "category": "estimation",
+      "definition": "Standard error is the standard deviation of a sampling distribution (typically the sample mean), measuring how precisely a sample statistic estimates its population parameter.",
+      "formula": "SE = \\frac{s}{\\sqrt{n}}",
+      "variables": [
+        { "symbol": "s", "meaning": "Sample standard deviation" },
+        { "symbol": "n", "meaning": "Sample size (n > 0)" }
+      ],
+      "assumptions": ["Independent observations"],
+      "source": "NIST Engineering Statistics Handbook",
+      "sourceType": "standard",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "inf_confidence_interval",
+      "canonicalName": "Confidence Interval",
+      "aliases": ["CI interval"],
+      "domain": "statistics",
+      "subdomain": "inferential-statistics",
+      "category": "estimation",
+      "definition": "A confidence interval gives a range of plausible values for an unknown population parameter computed from sample data at a chosen confidence level (e.g., 95%).",
+      "source": "NIST Engineering Statistics Handbook",
+      "sourceType": "standard",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "inf_hypothesis_testing",
+      "canonicalName": "Hypothesis Testing",
+      "aliases": ["significance testing"],
+      "domain": "statistics",
+      "subdomain": "inferential-statistics",
+      "category": "inference",
+      "definition": "Hypothesis testing uses sample evidence to decide whether to reject a null hypothesis (H0) in favor of an alternative hypothesis (H1) at a chosen significance level alpha.",
+      "source": "NIST Engineering Statistics Handbook",
+      "sourceType": "standard",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "inf_p_value",
+      "canonicalName": "P-Value",
+      "aliases": ["p value", "probability value"],
+      "domain": "statistics",
+      "subdomain": "inferential-statistics",
+      "category": "inference",
+      "definition": "The p-value is the probability of observing a test statistic at least as extreme as the one computed, assuming the null hypothesis H0 is true.",
+      "limitations": ["Does NOT measure the probability that H0 is true or the size/importance of an effect."],
+      "source": "ASA Statement on p-Values (2016) / NIST",
+      "sourceType": "standard",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "inf_type_errors",
+      "canonicalName": "Type I and Type II Errors",
+      "aliases": ["Type I error", "Type II error", "false positive false negative"],
+      "domain": "statistics",
+      "subdomain": "inferential-statistics",
+      "category": "inference",
+      "definition": "A Type I error (alpha) rejects a true null hypothesis (false positive); a Type II error (beta) fails to reject a false null hypothesis (false negative). Statistical power equals 1 - beta.",
+      "source": "NIST Engineering Statistics Handbook",
+      "sourceType": "standard",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "inf_t_test",
+      "canonicalName": "Student's t-Test",
+      "aliases": ["t-test", "independent t-test", "paired t-test"],
+      "domain": "statistics",
+      "subdomain": "inferential-statistics",
+      "category": "hypothesis-test",
+      "definition": "A t-test compares sample means (one-sample against a known value, paired within the same subjects, or independent across two groups) when population variance is unknown.",
+      "assumptions": ["Continuous outcome", "Approximate normality (or large n)", "Independence of observations (for independent t-test)"],
+      "source": "NIST Engineering Statistics Handbook",
+      "sourceType": "standard",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "inf_anova",
+      "canonicalName": "ANOVA",
+      "aliases": ["Analysis of Variance"],
+      "domain": "statistics",
+      "subdomain": "inferential-statistics",
+      "category": "hypothesis-test",
+      "definition": "Analysis of Variance (ANOVA) compares means across three or more groups by partitioning total variance into between-group and within-group components using an F-test.",
+      "assumptions": ["Independence", "Approximate normality within groups", "Homogeneity of variance (homoscedasticity)"],
+      "source": "NIST Engineering Statistics Handbook",
+      "sourceType": "standard",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "inf_covariance",
+      "canonicalName": "Covariance",
+      "aliases": ["sample covariance", "population covariance"],
+      "domain": "statistics",
+      "subdomain": "bivariate-statistics",
+      "category": "association",
+      "definition": "Covariance measures the direction of the joint linear variability between two numerical variables (positive if they move together, negative if opposite).",
+      "formula": "\\text{Cov}(X, Y) = \\frac{\\sum_{i=1}^{n} (x_i - \\bar{x})(y_i - \\bar{y})}{n - 1}",
+      "variables": [
+        { "symbol": "x_i, y_i", "meaning": "Paired observations" },
+        { "symbol": "\\bar{x}, \\bar{y}", "meaning": "Sample means" },
+        { "symbol": "n", "meaning": "Number of pairs (n >= 2)" }
+      ],
+      "assumptions": ["Scale-dependent; divide by product of standard deviations to obtain Pearson r"],
+      "source": "NIST Engineering Statistics Handbook",
+      "sourceType": "standard",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "inf_linear_regression",
+      "canonicalName": "Linear Regression",
+      "aliases": ["simple linear regression", "OLS regression"],
+      "domain": "statistics",
+      "subdomain": "modeling",
+      "category": "regression",
+      "definition": "Linear regression models the relationship between a continuous response variable y and one or more predictor variables x as a linear equation estimated via ordinary least squares.",
+      "formula": "\\hat{y} = \\beta_0 + \\beta_1 x",
+      "variables": [
+        { "symbol": "\\hat{y}", "meaning": "Predicted value of y" },
+        { "symbol": "\\beta_0", "meaning": "Intercept" },
+        { "symbol": "\\beta_1", "meaning": "Slope coefficient" }
+      ],
+      "assumptions": ["Linearity", "Independence of residuals", "Homoscedasticity", "Approximate normality of residuals for inference"],
+      "source": "NIST Engineering Statistics Handbook",
+      "sourceType": "standard",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    }
+  ]
+}

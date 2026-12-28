@@ -66,6 +66,68 @@
       "sourceType": "textbook",
       "verificationStatus": "verified",
       "version": "1.0.0"
+    },
+    {
+      "id": "math_logarithm",
+      "canonicalName": "Logarithm",
+      "aliases": ["log", "logarithms"],
+      "domain": "mathematics",
+      "subdomain": "algebra",
+      "category": "function",
+      "definition": "A logarithm answers what exponent a positive base b must be raised to in order to produce a positive number x: log_b(x) = y means b^y = x.",
+      "assumptions": ["b > 0, b != 1, x > 0"],
+      "source": "Standard Algebra & Precalculus Reference",
+      "sourceType": "textbook",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "math_derivative",
+      "canonicalName": "Differentiation",
+      "aliases": ["derivative", "differential calculus"],
+      "domain": "mathematics",
+      "subdomain": "calculus",
+      "category": "operation",
+      "definition": "Differentiation computes the instantaneous rate of change of a function with respect to its input variable.",
+      "formula": "f'(x) = \\lim_{h \\to 0} \\frac{f(x + h) - f(x)}{h}",
+      "variables": [
+        { "symbol": "f'(x)", "meaning": "First derivative of f at x" },
+        { "symbol": "h", "meaning": "Infinitesimal step approaching 0" }
+      ],
+      "assumptions": ["Function f must be differentiable at x"],
+      "source": "Stewart, Calculus",
+      "sourceType": "textbook",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "math_integration",
+      "canonicalName": "Integration",
+      "aliases": ["integral", "integral calculus"],
+      "domain": "mathematics",
+      "subdomain": "calculus",
+      "category": "operation",
+      "definition": "Integration accumulates continuous quantities, representing the signed area under a curve (definite integral) or the family of antiderivatives (indefinite integral).",
+      "source": "Stewart, Calculus",
+      "sourceType": "textbook",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "math_matrix_determinant",
+      "canonicalName": "Determinant",
+      "aliases": ["matrix determinant"],
+      "domain": "mathematics",
+      "subdomain": "linear-algebra",
+      "category": "concept",
+      "definition": "The determinant is a scalar value computed from a square matrix that measures volume scaling and indicates invertibility (a matrix is invertible iff det(A) != 0).",
+      "formula": "\\det\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} = ad - bc",
+      "variables": [{ "symbol": "a, b, c, d", "meaning": "Entries of a 2x2 matrix" }],
+      "assumptions": ["Defined only for square matrices"],
+      "source": "Strang, Introduction to Linear Algebra",
+      "sourceType": "textbook",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
     }
   ]
 }
