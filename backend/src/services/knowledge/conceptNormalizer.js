@@ -3,7 +3,7 @@
  * spelling variants, punctuation, and extracts optional explicit domain cues.
  */
 
-const WRAPPER_RE = /^(?:please\s+|can\s+you\s+|could\s+you\s+|i\s+want\s+to\s+(?:know|learn)\s+)*(?:what\s+(?:is|are)(?:\s+(?:meant\s+by|the\s+meaning\s+of|the\s+formula\s+for|a|an|the))?|what\s+does|formula\s+for|explain|define|describe|tell\s+me\s+about|meaning\s+of)\s+/i;
+const WRAPPER_RE = /^(?:please\s+|can\s+you\s+|could\s+you\s+|i\s+want\s+to\s+(?:know|learn)\s+)*(?:what\s+(?:is|are)(?:\s+(?:meant\s+by|the\s+(?:meaning|formula|complexity|steps|syntax|purpose)\s+(?:of|for)|a|an|the))?|what\s+does|formula\s+for|steps\s+(?:for|of)|complexity\s+(?:of|for)|explain|define|describe|tell\s+me\s+about|meaning\s+of)\s+/i;
 
 const SPELLING_MAP = new Map([
   ['normalisation', 'normalization'],

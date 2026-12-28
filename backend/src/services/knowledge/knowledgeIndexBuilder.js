@@ -60,6 +60,16 @@ export function buildKnowledgeIndex(options = {}) {
       if (!byDomainCanonical.has(domCanonKey)) byDomainCanonical.set(domCanonKey, []);
       byDomainCanonical.get(domCanonKey).push(rec);
 
+      // Also index parenthetical-stripped title inside its own domain (e.g., "Normalization (Machine Learning)" -> "machine-learning::normalization")
+      const noParenCanon = normalizeSpelling(String(rec.canonicalName || '').replace(/\s*\([^)]*\)\s*/g, ' ').trim());
+      if (noParenCanon && noParenCanon !== normCanon) {
+        const domNoParenKey = `${rec.domain}::${noParenCanon}`;
+        if (!byDomainCanonical.has(domNoParenKey)) byDomainCanonical.set(domNoParenKey, []);
+        if (!byDomainCanonical.get(domNoParenKey).some((x) => x.id === rec.id)) {
+          byDomainCanonical.get(domNoParenKey).push(rec);
+        }
+      }
+
       for (const alias of Array.isArray(rec.aliases) ? rec.aliases : []) {
         const na = normalizeSpelling(alias);
         if (!na) continue;
