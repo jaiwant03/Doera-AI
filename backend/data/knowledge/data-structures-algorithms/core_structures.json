@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0.0",
+  "domain": "data-structures-algorithms",
+  "version": "1.0.0",
+  "records": [
+    {
+      "id": "dsa_binary_search",
+      "canonicalName": "Binary Search",
+      "aliases": ["half-interval search"],
+      "domain": "data-structures-algorithms",
+      "subdomain": "searching",
+      "category": "algorithm",
+      "definition": "Binary search finds a target value in a sorted array by repeatedly halving the search interval.",
+      "assumptions": ["Input array must be sorted in monotonic order"],
+      "complexity": { "timeBest": "O(1)", "timeAverage": "O(log n)", "timeWorst": "O(log n)", "space": "O(1) iterative / O(log n) recursive" },
+      "source": "CLRS, Introduction to Algorithms",
+      "sourceType": "textbook",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    }
+  ]
+}

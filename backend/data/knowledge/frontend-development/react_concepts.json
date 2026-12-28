@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1.0.0",
+  "domain": "frontend-development",
+  "version": "1.0.0",
+  "records": [
+    {
+      "id": "fe_react_hooks",
+      "canonicalName": "React Hooks",
+      "aliases": ["hooks in react"],
+      "domain": "frontend-development",
+      "subdomain": "react",
+      "category": "framework-feature",
+      "definition": "React Hooks are functions that let function components use state, context, refs, and lifecycle-like side effects without writing class components.",
+      "source": "React Official Documentation",
+      "sourceType": "official-docs",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "fe_react_usecontext",
+      "canonicalName": "useContext Hook",
+      "aliases": ["useContext", "useContext()", "useContext in react"],
+      "domain": "frontend-development",
+      "subdomain": "react",
+      "category": "hook",
+      "parentId": "fe_react_hooks",
+      "definition": "useContext is a React Hook that lets a component read and subscribe to a React Context value without prop drilling.",
+      "syntax": "const value = useContext(SomeContext);",
+      "examples": ["const theme = useContext(ThemeContext);"],
+      "source": "React Official Documentation — useContext",
+      "sourceType": "official-docs",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "fe_react_controlled_component",
+      "canonicalName": "Controlled Component",
+      "aliases": ["controlled component in react", "controlled input"],
+      "domain": "frontend-development",
+      "subdomain": "react",
+      "category": "pattern",
+      "parentId": "fe_react_hooks",
+      "definition": "A controlled component is a React form input whose value is driven by React state and updated via an onChange handler, making React state the single source of truth.",
+      "syntax": "<input value={value} onChange={(e) => setValue(e.target.value)} />",
+      "source": "React Official Documentation — Forms",
+      "sourceType": "official-docs",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    }
+  ]
+}

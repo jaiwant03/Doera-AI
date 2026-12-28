@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0.0",
+  "domain": "data-analytics",
+  "version": "1.0.0",
+  "records": [
+    {
+      "id": "da_eda",
+      "canonicalName": "Exploratory Data Analysis",
+      "aliases": ["EDA", "exploratory analysis"],
+      "domain": "data-analytics",
+      "subdomain": "data-exploration",
+      "category": "methodology",
+      "definition": "Exploratory Data Analysis (EDA) systematically summarizes and visualizes a dataset's distributions, missing values, outliers, and relationships before formal modeling.",
+      "purpose": "Uncover data quality issues, patterns, and hypotheses before committing to statistical assumptions or models.",
+      "steps": ["Inspect schema and shape", "Check missing values and duplicates", "Compute summary statistics", "Visualize distributions and correlations", "Document anomalies and next steps"],
+      "source": "Tukey (1977) / NIST Engineering Statistics Handbook",
+      "sourceType": "standard",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    }
+  ]
+}

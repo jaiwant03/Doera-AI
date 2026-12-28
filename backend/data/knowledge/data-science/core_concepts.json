@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "domain": "data-science",
+  "version": "1.0.0",
+  "records": [
+    {
+      "id": "ds_data_science",
+      "canonicalName": "Data Science",
+      "aliases": ["data science field"],
+      "domain": "data-science",
+      "subdomain": "foundations",
+      "category": "discipline",
+      "relatedConceptIds": ["da_eda", "ml_normalization", "stats_arithmetic_mean"],
+      "definition": "Data science is an interdisciplinary field combining statistics, programming, and domain knowledge to extract actionable insights and build predictive models from structured and unstructured data.",
+      "simpleExplanation": "Using math, code, and domain understanding to turn raw data into reliable insights and predictions.",
+      "steps": ["Problem framing", "Data collection & cleaning", "Exploratory Data Analysis (EDA)", "Modeling & validation", "Communication & deployment"],
+      "source": "NIST Big Data Interoperability Framework",
+      "sourceType": "standard",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1.0.0",
+  "domain": "machine-learning",
+  "version": "1.0.0",
+  "records": [
+    {
+      "id": "ml_normalization",
+      "canonicalName": "Normalization (Machine Learning)",
+      "aliases": ["min-max scaling", "min-max normalization", "feature normalization"],
+      "domain": "machine-learning",
+      "subdomain": "feature-engineering",
+      "category": "preprocessing",
+      "relatedConceptIds": ["ml_standardization"],
+      "definition": "In machine learning, normalization (min-max scaling) rescales numeric features into a bounded range, typically [0, 1], so large-magnitude features do not dominate distance-based algorithms.",
+      "formula": "x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}",
+      "variables": [
+        { "symbol": "x'", "meaning": "Normalized feature value in [0, 1]" },
+        { "symbol": "x", "meaning": "Original feature value" },
+        { "symbol": "x_{\\min}", "meaning": "Minimum value of the feature" },
+        { "symbol": "x_{\\max}", "meaning": "Maximum value of the feature" }
+      ],
+      "assumptions": ["x_max != x_min", "Fit min/max on training set only to avoid data leakage"],
+      "limitations": ["Highly sensitive to outliers"],
+      "applications": ["KNN", "Neural networks", "Image pixel scaling"],
+      "source": "scikit-learn Preprocessing Documentation",
+      "sourceType": "official-docs",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "ml_standardization",
+      "canonicalName": "Standardization (Machine Learning)",
+      "aliases": ["z-score scaling", "z-score standardization", "feature standardization"],
+      "domain": "machine-learning",
+      "subdomain": "feature-engineering",
+      "category": "preprocessing",
+      "relatedConceptIds": ["ml_normalization", "stats_standard_deviation"],
+      "definition": "Standardization transforms numerical features to have a mean of 0 and a standard deviation of 1 using the z-score formula.",
+      "formula": "z = \\frac{x - \\mu}{\\sigma}",
+      "variables": [
+        { "symbol": "z", "meaning": "Standardized value (z-score)" },
+        { "symbol": "x", "meaning": "Original feature value" },
+        { "symbol": "\\mu", "meaning": "Feature mean (from training set)" },
+        { "symbol": "\\sigma", "meaning": "Feature standard deviation (sigma > 0)" }
+      ],
+      "assumptions": ["sigma > 0", "Fit mean and std on training set only"],
+      "applications": ["Linear/logistic regression", "SVM", "PCA"],
+      "source": "scikit-learn Preprocessing Documentation",
+      "sourceType": "official-docs",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    }
+  ]
+}

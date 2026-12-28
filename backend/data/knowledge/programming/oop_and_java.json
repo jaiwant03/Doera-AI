@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "domain": "programming",
+  "version": "1.0.0",
+  "records": [
+    {
+      "id": "prog_java_inheritance",
+      "canonicalName": "Inheritance in Java",
+      "aliases": ["java inheritance", "extends keyword"],
+      "domain": "programming",
+      "subdomain": "object-oriented-programming",
+      "category": "oop-concept",
+      "definition": "In Java, inheritance allows a subclass to acquire fields and methods of a superclass using the extends keyword, enabling code reuse and method overriding.",
+      "syntax": "class Child extends Parent { /* ... */ }",
+      "examples": ["class Dog extends Animal { @Override void sound() { System.out.println(\"Bark\"); } }"],
+      "limitations": ["Java does not support multiple inheritance with classes (use interfaces instead)."],
+      "source": "Oracle Java Tutorials — Inheritance",
+      "sourceType": "official-docs",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    }
+  ]
+}

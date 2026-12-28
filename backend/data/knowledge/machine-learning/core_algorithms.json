@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0.0",
+  "domain": "machine-learning",
+  "version": "1.0.0",
+  "records": [
+    {
+      "id": "ml_supervised_learning",
+      "canonicalName": "Supervised Learning",
+      "aliases": ["supervised ML"],
+      "domain": "machine-learning",
+      "subdomain": "paradigms",
+      "category": "learning-paradigm",
+      "definition": "Supervised learning trains a model on labeled input-output pairs so it can generalize predictions to unseen inputs.",
+      "examples": ["Spam classification", "House price regression"],
+      "source": "scikit-learn Supervised Learning Documentation",
+      "sourceType": "official-docs",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    }
+  ]
+}

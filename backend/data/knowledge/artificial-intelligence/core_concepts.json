@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "1.0.0",
+  "domain": "artificial-intelligence",
+  "version": "1.0.0",
+  "records": [
+    {
+      "id": "ai_artificial_intelligence",
+      "canonicalName": "Artificial Intelligence",
+      "aliases": ["AI"],
+      "domain": "artificial-intelligence",
+      "subdomain": "foundations",
+      "category": "discipline",
+      "definition": "Artificial intelligence is the branch of computer science focused on designing systems capable of performing tasks associated with intelligent behavior, such as reasoning, learning, perception, and language processing.",
+      "source": "Russell & Norvig, Artificial Intelligence: A Modern Approach",
+      "sourceType": "textbook",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    }
+  ]
+}

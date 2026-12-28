@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0.0",
+  "domain": "deep-learning",
+  "version": "1.0.0",
+  "records": [
+    {
+      "id": "dl_neural_network",
+      "canonicalName": "Neural Network",
+      "aliases": ["artificial neural network", "ANN"],
+      "domain": "deep-learning",
+      "subdomain": "architectures",
+      "category": "model",
+      "parentId": "ai_artificial_intelligence",
+      "definition": "An artificial neural network is a layered computational model inspired loosely by biological neurons that learns hierarchical representations through weighted connections and nonlinear activation functions.",
+      "source": "Goodfellow, Bengio & Courville, Deep Learning",
+      "sourceType": "textbook",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    }
+  ]
+}
