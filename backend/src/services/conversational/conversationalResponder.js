@@ -36,6 +36,11 @@ import {
     formatExactDomainRecord,
     buildRetrievalDiagnostics,
 } from './exactCanonicalIndex.js';
+import {
+    handleInlineStatsCalculation,
+    handleFormulaQuery,
+    handleDomainDisambiguationQuery,
+} from './mathAndStatsEngine.js';
 
 export const CONVERSATIONAL_INTENTS = {
     GREETING: 'GREETING',
@@ -658,6 +663,59 @@ export function generateConversationalResponse(text = '', options = {}) {
                 listedItems: [],
             };
         }
+    }
+
+    // 2a-m. Deterministic math formulas, inline statistical calculations & domain-aware disambiguation
+    // (Normalization/Standardization, DBMS, ML, mean/median/mode, React controlled component, Java inheritance, political/physical state)
+    const inlineCalc = handleInlineStatsCalculation(trimmed);
+    if (inlineCalc && inlineCalc.handled) {
+        return finish({
+            conversationalIntent: CONVERSATIONAL_INTENTS.CALCULATION,
+            response: inlineCalc.response,
+            topicId: inlineCalc.topicId,
+            topicTitle: inlineCalc.topicTitle,
+            lastDictionaryWord: null,
+            listedItems: [],
+        }, {
+            domain: 'mathematics',
+            recordId: inlineCalc.topicId,
+            retrievalMethod: inlineCalc.retrievalMethod,
+            validationOutcome: 'calculated',
+        });
+    }
+
+    const formulaHit = handleFormulaQuery(trimmed);
+    if (formulaHit && formulaHit.handled) {
+        return finish({
+            conversationalIntent: CONVERSATIONAL_INTENTS.EDUCATIONAL_QUESTION,
+            response: formulaHit.response,
+            topicId: formulaHit.topicId,
+            topicTitle: formulaHit.topicTitle,
+            lastDictionaryWord: null,
+            listedItems: [],
+        }, {
+            domain: 'mathematics',
+            recordId: formulaHit.topicId,
+            retrievalMethod: formulaHit.retrievalMethod,
+            validationOutcome: 'exact_formula',
+        });
+    }
+
+    const disambigHit = handleDomainDisambiguationQuery(trimmed);
+    if (disambigHit && disambigHit.handled) {
+        return finish({
+            conversationalIntent: CONVERSATIONAL_INTENTS.CONCEPT_EXPLANATION,
+            response: disambigHit.response,
+            topicId: disambigHit.topicId,
+            topicTitle: disambigHit.topicTitle,
+            lastDictionaryWord: null,
+            listedItems: [],
+        }, {
+            domain: disambigHit.topicId.split(':')[0],
+            recordId: disambigHit.topicId,
+            retrievalMethod: disambigHit.retrievalMethod,
+            validationOutcome: 'exact_disambiguated',
+        });
     }
 
     // 2a-u. Universal High-Precision Engine (subjective recommendations, current/live honesty notice, display-math formulas, percentage-out-of-Y, full-stack roadmap, formal leave letter)
