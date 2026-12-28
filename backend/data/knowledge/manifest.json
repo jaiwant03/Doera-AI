@@ -29,6 +29,7 @@
   ],
   "datasets": [
     { "id": "math_foundations", "domain": "mathematics", "path": "mathematics/foundations.json", "version": "1.0.0" },
+    { "id": "math_calculus_la", "domain": "mathematics", "path": "mathematics/calculus_and_linear_algebra.json", "version": "1.0.0" },
     { "id": "stats_central_tendency", "domain": "statistics", "path": "statistics/central_tendency.json", "version": "1.0.0" },
     { "id": "stats_dispersion_correlation", "domain": "statistics", "path": "statistics/dispersion_and_correlation.json", "version": "1.0.0" },
     { "id": "stats_descriptive", "domain": "statistics", "path": "statistics/descriptive_statistics.json", "version": "1.0.0" },
@@ -36,6 +37,7 @@
     { "id": "stats_distributions", "domain": "statistics", "path": "statistics/distributions.json", "version": "1.0.0" },
     { "id": "stats_inferential", "domain": "statistics", "path": "statistics/inferential_statistics.json", "version": "1.0.0" },
     { "id": "stats_worked_examples", "domain": "statistics", "path": "statistics/worked_examples.json", "version": "1.0.0" },
+    { "id": "stats_hypothesis_bayesian", "domain": "statistics", "path": "statistics/hypothesis_testing_and_bayesian.json", "version": "1.0.0" },
     { "id": "ds_core", "domain": "data-science", "path": "data-science/core_concepts.json", "version": "1.0.0" },
     { "id": "ds_data_types", "domain": "data-science", "path": "data-science/data_types.json", "version": "1.0.0" },
     { "id": "ds_preprocessing", "domain": "data-science", "path": "data-science/preprocessing.json", "version": "1.0.0" },
