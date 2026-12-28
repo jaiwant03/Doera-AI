@@ -28,6 +28,31 @@ export function queryDomainKnowledge(rawQuery = '', options = {}) {
   const q = String(rawQuery || '').trim();
   if (!q) return { status: 'not_found', handled: false };
 
+  // Universal parent -> children listing ("List all React Hooks", "List the sub-concepts of X")
+  const listMatch = q.match(/^\s*(?:list(?:\s+all)?|show(?:\s+all)?|what\s+are\s+(?:all\s+)?the)\s+(?:sub[\s-]*concepts?\s+of\s+|children\s+of\s+)?(.+?)[?.!\s]*$/i);
+  if (listMatch) {
+    const index = options.index || getSharedKnowledgeIndex();
+    const targetRes = resolveConcept(listMatch[1], index, { domain: options.domain || undefined });
+    if (targetRes.status === 'resolved' && targetRes.record) {
+      const children = index.childrenByParent.get(targetRes.record.id) || [];
+      if (children.length > 0) {
+        const listBody = children.map((c) => `- **${c.canonicalName}**`).join('\n');
+        return {
+          status: 'resolved',
+          handled: true,
+          matchTier: 'children_listing',
+          mode: 'children',
+          domain: targetRes.record.domain,
+          recordId: targetRes.record.id,
+          canonicalName: targetRes.record.canonicalName,
+          childrenIds: children.map((c) => c.id),
+          response: `**${targetRes.record.canonicalName} — Sub-concepts (${children.length}):**\n\n${listBody}`,
+          grounding: { valid: true, issues: [] },
+        };
+      }
+    }
+  }
+
   const mode = options.mode || detectRequestedFieldMode(q);
   const domainHint = options.domain || '';
   const cacheKey = `${domainHint}::${mode}::${q.toLowerCase()}`;

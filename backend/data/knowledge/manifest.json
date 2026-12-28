@@ -76,6 +76,7 @@
     { "id": "fe_html_css", "domain": "frontend-development", "path": "frontend-development/html_and_css.json", "version": "1.0.0" },
     { "id": "fe_js_ts", "domain": "frontend-development", "path": "frontend-development/javascript_and_ts.json", "version": "1.0.0" },
     { "id": "fe_react_eco", "domain": "frontend-development", "path": "frontend-development/react_ecosystem.json", "version": "1.0.0" },
+    { "id": "fe_react_hooks_complete", "domain": "frontend-development", "path": "frontend-development/react_hooks_complete.json", "version": "1.0.0" },
     { "id": "be_apis", "domain": "backend-development", "path": "backend-development/apis_and_runtime.json", "version": "1.0.0" },
     { "id": "be_node_apis", "domain": "backend-development", "path": "backend-development/node_express_and_apis.json", "version": "1.0.0" },
     { "id": "fs_core", "domain": "full-stack-development", "path": "full-stack-development/architecture.json", "version": "1.0.0" },
