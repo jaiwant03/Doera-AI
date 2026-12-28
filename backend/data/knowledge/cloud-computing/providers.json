@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "1.0.0",
+  "domain": "cloud-computing",
+  "version": "1.0.0",
+  "records": [
+    { "id": "cloud_aws", "canonicalName": "Amazon Web Services", "aliases": ["AWS"], "domain": "cloud-computing", "subdomain": "providers", "category": "provider", "definition": "AWS is Amazon's cloud platform providing compute (EC2, Lambda), object storage (S3), managed relational databases (RDS), container orchestration (EKS), and IAM services.", "source": "AWS Official Documentation", "sourceType": "official-docs", "verificationStatus": "verified", "version": "1.0.0" },
+    { "id": "cloud_azure", "canonicalName": "Microsoft Azure", "aliases": ["Azure"], "domain": "cloud-computing", "subdomain": "providers", "category": "provider", "definition": "Microsoft Azure provides cloud compute (Virtual Machines, Functions), Blob Storage, Azure SQL, managed Kubernetes (AKS), and Microsoft Entra ID identity management.", "source": "Microsoft Azure Official Documentation", "sourceType": "official-docs", "verificationStatus": "verified", "version": "1.0.0" },
+    { "id": "cloud_gcp", "canonicalName": "Google Cloud Platform", "aliases": ["GCP", "Google Cloud"], "domain": "cloud-computing", "subdomain": "providers", "category": "provider", "definition": "Google Cloud provides Compute Engine, Cloud Run, Cloud Storage, Cloud SQL, BigQuery analytics, and managed Kubernetes (GKE).", "source": "Google Cloud Official Documentation", "sourceType": "official-docs", "verificationStatus": "verified", "version": "1.0.0" }
+  ]
+}
