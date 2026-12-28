@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "campaign": "DOERA AI 1,000+ Unique Verified Concepts Per Domain",
-  "updatedAt": "2026-12-28T15:07:09.256Z",
+  "updatedAt": "2026-12-28T15:10:18.682Z",
   "policy": {
     "noFabrication": true,
     "noDuplicateInflation": true,
@@ -40,10 +40,11 @@
       "nextBatch": "metrics_bi_excel_sql_powerbi_tableau"
     },
     "machine-learning": {
-      "existing": 59,
+      "existing": 104,
       "target": 1000,
       "status": "in_progress",
-      "nextBatch": "feature_selection_calibration_model_ops"
+      "nextBatch": "time_series_ml_ranking_recommenders_svm_math",
+      "lastCompletedBatch": "algorithms_clustering_dimred_tuning_imbalance_rl_ops (+45 verified)"
     },
     "artificial-intelligence": {
       "existing": 38,
