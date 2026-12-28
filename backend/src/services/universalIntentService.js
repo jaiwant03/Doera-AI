@@ -156,11 +156,12 @@ class UniversalIntentService {
     // Separate mathematical knowledge/formulas & inline numerical calculations from dataset-analysis operations
     const hasExplicitDatasetEvidence =
       hasSpreadsheetAttachment ||
-      /\b(?:uploaded|attached|provided|this|my|the)\s+(?:[a-z]+\s+){0,2}(?:dataset|dataframe|csv|xlsx?|excel|spreadsheet|sheet|table|file)\b/i.test(normalizedLower) ||
+      /\b(?:uploaded|attached|provided|this|my|the)\s+(?:[a-z]+\s+){0,2}(?:dataset|dataframe|csv|xlsx?|excel|spreadsheet|sheet|table|file|data)\b/i.test(normalizedLower) ||
       /\b(?:dataset|dataframe|csv|xlsx?|excel|spreadsheet)\b/i.test(normalizedLower) ||
       /\b(?:column|columns|row|rows)\b/i.test(normalizedLower) ||
       /\bcorrelation\s+matrix\s+(?:from|for|of)\b/i.test(normalizedLower) ||
-      /\b(?:eda|exploratory\s+data\s+analysis)\s+(?:on|of|for)\b/i.test(normalizedLower);
+      /\b(?:eda|exploratory\s+data\s+analysis)\s+(?:on|of|for)\b/i.test(normalizedLower) ||
+      /\b(?:chart|graph|plot|visualize|visualise)\s+(?:from|of|for)\s+(?:the\s+|my\s+|this\s+)?(?:uploaded|attached|provided|financial|sales|expense|csv|excel)\b/i.test(normalizedLower);
 
     const isMathFormulaOrKnowledgeQuery =
       !hasExplicitDatasetEvidence &&
