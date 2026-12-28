@@ -1,0 +1,243 @@
+{
+  "schemaVersion": "1.0.0",
+  "domain": "backend-development",
+  "version": "1.0.0",
+  "records": [
+    {
+      "id": "be_connection_pooling",
+      "canonicalName": "Database Connection Pooling",
+      "aliases": ["connection pool", "DB pooling"],
+      "domain": "backend-development",
+      "subdomain": "databases",
+      "category": "pattern",
+      "definition": "Connection pooling maintains a reusable cache of open database connections so incoming backend requests borrow an existing connection instead of paying TCP/TLS handshake and authentication overhead on every query.",
+      "advantages": [
+        "Reduces query latency and caps maximum concurrent connections to protect the database server."
+      ],
+      "source": "PostgreSQL / Node-Postgres / HikariCP Documentation",
+      "sourceType": "official-docs",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "be_orm",
+      "canonicalName": "Object-Relational Mapping",
+      "aliases": ["ORM", "Prisma", "Sequelize", "Mongoose ODM"],
+      "domain": "backend-development",
+      "subdomain": "databases",
+      "category": "pattern",
+      "definition": "An ORM maps relational database tables and rows to application-language objects (e.g., Prisma, TypeORM, SQLAlchemy, Hibernate, Django ORM), enabling parameterized CRUD operations and schema migrations without hand-writing repetitive SQL.",
+      "limitations": [
+        "Can generate suboptimal SQL or N+1 queries for complex reporting workloads if misused."
+      ],
+      "source": "Fowler — Patterns of Enterprise Application Architecture",
+      "sourceType": "textbook",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "be_query_builder",
+      "canonicalName": "Query Builder",
+      "aliases": ["SQL query builder", "Knex.js", "Kysely"],
+      "domain": "backend-development",
+      "subdomain": "databases",
+      "category": "tool-category",
+      "definition": "A query builder (such as Knex.js, Kysely, or jOOQ) provides a fluent, programmatic API that compiles to parameterized SQL, offering more SQL control and transparency than a full ORM while preventing SQL injection.",
+      "syntax": "const rows = await db('users').select('id', 'email').where({ active: true }).limit(20);",
+      "source": "Knex.js / Kysely Official Documentation",
+      "sourceType": "official-docs",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "be_redis",
+      "canonicalName": "Redis In-Memory Store",
+      "aliases": ["Redis backend cache", "Redis store"],
+      "domain": "backend-development",
+      "subdomain": "caching",
+      "category": "database",
+      "definition": "Redis is an open-source, in-memory key-value data store supporting strings, hashes, lists, sets, sorted sets, streams, TTL expiration, and pub/sub—widely used for caching, session storage, rate limiting, and leaderboards.",
+      "syntax": "await redis.set('user:42', JSON.stringify(user), { EX: 300 });\nconst cached = await redis.get('user:42');",
+      "source": "Redis Official Documentation",
+      "sourceType": "official-docs",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "be_cache_aside",
+      "canonicalName": "Cache-Aside Pattern",
+      "aliases": ["lazy loading cache", "cache-aside"],
+      "domain": "backend-development",
+      "subdomain": "caching",
+      "category": "pattern",
+      "definition": "In Cache-Aside, the application checks the cache first; on a miss, it loads data from the database, writes it into the cache with a TTL, and returns it. On writes, the app updates the database and deletes the stale cache entry.",
+      "advantages": [
+        "Only frequently requested data occupies cache memory, and cache outages degrade gracefully to the database."
+      ],
+      "source": "Microsoft Azure Architecture Center (Caching Patterns)",
+      "sourceType": "official-docs",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "be_write_through_cache",
+      "canonicalName": "Write-Through Caching",
+      "aliases": ["write-through cache"],
+      "domain": "backend-development",
+      "subdomain": "caching",
+      "category": "pattern",
+      "definition": "Write-through caching writes every update synchronously to both the cache and the underlying database before acknowledging success, keeping the cache warm and consistent at the cost of higher write latency.",
+      "source": "AWS Caching Best Practices",
+      "sourceType": "official-docs",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "be_cache_invalidation",
+      "canonicalName": "Cache Invalidation",
+      "aliases": ["cache eviction", "TTL invalidation"],
+      "domain": "backend-development",
+      "subdomain": "caching",
+      "category": "concept",
+      "definition": "Cache invalidation removes or refreshes stale cached entries when underlying source data changes—using Time-To-Live (TTL) expiration, explicit key deletion on writes, versioned keys, or tag-based purging.",
+      "commonMistakes": [
+        "Allowing a thundering herd (cache stampede) when a hot key expires simultaneously under high traffic."
+      ],
+      "source": "MDN Web Docs / AWS Caching Best Practices",
+      "sourceType": "official-docs",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "be_message_queue",
+      "canonicalName": "Message Queue",
+      "aliases": ["message broker", "RabbitMQ", "SQS"],
+      "domain": "backend-development",
+      "subdomain": "messaging",
+      "category": "pattern",
+      "definition": "A message queue (e.g., RabbitMQ, Amazon SQS, BullMQ) decouples producers from consumers by storing asynchronous task messages until worker processes pull, execute, and acknowledge them.",
+      "advantages": [
+        "Absorbs traffic spikes, improves API response latency, and enables safe retries on transient failures."
+      ],
+      "source": "Hohpe & Woolf — Enterprise Integration Patterns",
+      "sourceType": "textbook",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "be_dlq",
+      "canonicalName": "Dead-Letter Queue",
+      "aliases": ["message DLQ", "dead-letter queue pattern"],
+      "domain": "backend-development",
+      "subdomain": "messaging",
+      "category": "pattern",
+      "parentId": "be_message_queue",
+      "definition": "A Dead-Letter Queue (DLQ) isolates messages that repeatedly fail processing after exhausting retry attempts so engineers can inspect, debug, alert on, and replay them without blocking healthy queue traffic.",
+      "source": "Amazon SQS / RabbitMQ Official Documentation",
+      "sourceType": "official-docs",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "be_eda",
+      "canonicalName": "Event-Driven Architecture",
+      "aliases": ["event-driven backend", "pub-sub architecture"],
+      "domain": "backend-development",
+      "subdomain": "architecture",
+      "category": "architecture-style",
+      "definition": "Event-driven architecture structures services around producing, routing, and reacting to immutable domain events (e.g., OrderPlaced) over brokers like Kafka or RabbitMQ, enabling loose coupling and independent scaling.",
+      "limitations": [
+        "Introduces eventual consistency, duplicate delivery handling (idempotency), and harder distributed debugging."
+      ],
+      "source": "Hohpe & Woolf — Enterprise Integration Patterns",
+      "sourceType": "textbook",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "be_background_jobs",
+      "canonicalName": "Background Jobs and Cron Scheduling",
+      "aliases": ["task queue", "BullMQ", "Celery", "cron jobs"],
+      "domain": "backend-development",
+      "subdomain": "async-processing",
+      "category": "pattern",
+      "definition": "Background job processors (e.g., BullMQ for Node.js, Celery for Python, Sidekiq for Ruby) execute slow or recurring work—emails, PDF exports, billing runs—outside the HTTP request-response cycle with retries and backoff.",
+      "source": "BullMQ / Celery Official Documentation",
+      "sourceType": "official-docs",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "be_multipart_upload",
+      "canonicalName": "Multipart File Upload",
+      "aliases": ["multipart/form-data", "Multer", "presigned URL upload"],
+      "domain": "backend-development",
+      "subdomain": "storage",
+      "category": "protocol",
+      "definition": "Multipart file upload transmits binary files and form fields over HTTP using Content-Type: multipart/form-data (e.g., parsed by Multer in Express); for large files, streaming directly to object storage via presigned URLs avoids exhausting app memory.",
+      "commonMistakes": [
+        "Trusting client-supplied file extensions or MIME headers without validating magic bytes, file size limits, and storage paths."
+      ],
+      "source": "IETF RFC 7578 / OWASP File Upload Cheat Sheet",
+      "sourceType": "standard",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "be_structured_logging",
+      "canonicalName": "Structured Logging",
+      "aliases": ["JSON logging", "Pino", "Winston"],
+      "domain": "backend-development",
+      "subdomain": "observability",
+      "category": "practice",
+      "definition": "Structured logging emits machine-parseable log records (typically JSON) containing consistent fields—timestamp, level, service, traceId, requestId, latencyMs, and error code—enabling fast filtering and aggregation.",
+      "syntax": "logger.info({ requestId: req.id, method: req.method, status: res.statusCode, ms: duration }, 'request completed');",
+      "commonMistakes": [
+        "Logging sensitive values such as passwords, tokens, API keys, or raw personally identifiable information (PII)."
+      ],
+      "source": "OpenTelemetry & Pino Official Documentation",
+      "sourceType": "official-docs",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "be_health_checks",
+      "canonicalName": "Health Check Endpoints",
+      "aliases": ["liveness probe", "readiness probe", "/healthz"],
+      "domain": "backend-development",
+      "subdomain": "observability",
+      "category": "pattern",
+      "definition": "Health check endpoints expose /livez (is the process running and responsive?) and /readyz (can it reach critical dependencies like the database to serve traffic?), enabling load balancers and orchestrators to route traffic safely.",
+      "source": "Kubernetes Documentation (Liveness & Readiness Probes)",
+      "sourceType": "official-docs",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "be_circuit_breaker",
+      "canonicalName": "Circuit Breaker Pattern",
+      "aliases": ["circuit breaker"],
+      "domain": "backend-development",
+      "subdomain": "reliability",
+      "category": "pattern",
+      "definition": "A circuit breaker wraps calls to unstable downstream services across Closed, Open, and Half-Open states: after repeated failures it opens to fail fast without cascading overload, then periodically probes recovery.",
+      "source": "Nygard — Release It! / Microsoft Cloud Design Patterns",
+      "sourceType": "textbook",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "be_modular_monolith",
+      "canonicalName": "Backend Modular Monolith",
+      "aliases": ["backend modular monolithic architecture"],
+      "domain": "backend-development",
+      "subdomain": "architecture",
+      "category": "architecture-style",
+      "definition": "A modular monolith deploys a single application unit while enforcing strict internal domain-module boundaries and public interfaces—gaining low operational complexity without sacrificing maintainability before microservices are justified.",
+      "source": "Fowler / Richards & Ford — Fundamentals of Software Architecture",
+      "sourceType": "textbook",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    }
+  ]
+}

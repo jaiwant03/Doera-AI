@@ -1,0 +1,291 @@
+{
+  "schemaVersion": "1.0.0",
+  "domain": "backend-development",
+  "version": "1.0.0",
+  "records": [
+    {
+      "id": "be_api_versioning",
+      "canonicalName": "API Versioning",
+      "aliases": ["REST API versioning", "URI versioning"],
+      "domain": "backend-development",
+      "subdomain": "api-design",
+      "category": "practice",
+      "definition": "API versioning allows backends to introduce breaking schema or behavior changes without breaking existing clients, commonly via URI paths (/v1/users), custom headers (API-Version: 2), or Accept media-type negotiation.",
+      "examples": [
+        "URI versioning: GET /api/v1/orders vs GET /api/v2/orders",
+        "Header versioning: Accept: application/vnd.example.v2+json"
+      ],
+      "source": "MDN Web Docs / Microsoft REST API Guidelines",
+      "sourceType": "official-docs",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "be_api_pagination",
+      "canonicalName": "API Pagination",
+      "aliases": ["cursor pagination", "offset pagination", "keyset pagination"],
+      "domain": "backend-development",
+      "subdomain": "api-design",
+      "category": "pattern",
+      "definition": "API pagination splits large result sets into bounded pages using either offset/limit (page number + size) or cursor/keyset pagination (opaque pointer to the last seen record).",
+      "advantages": [
+        "Cursor pagination remains fast and avoids duplicate or skipped rows under concurrent inserts on large datasets."
+      ],
+      "limitations": [
+        "Offset pagination degrades linearly at large offsets because the database scans and discards skipped rows."
+      ],
+      "source": "Slack & GitHub API Engineering Guides / PostgreSQL Docs",
+      "sourceType": "reference",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "be_graphql_ops",
+      "canonicalName": "GraphQL Queries and Mutations",
+      "aliases": ["GraphQL query", "GraphQL mutation"],
+      "domain": "backend-development",
+      "subdomain": "apis",
+      "category": "feature",
+      "parentId": "be_graphql",
+      "definition": "In GraphQL, Queries perform side-effect-free read operations (analogous to GET in REST) while Mutations perform write operations that create, update, or delete server state and return the updated fields.",
+      "syntax": "query GetUser($id: ID!) { user(id: $id) { id name } }\nmutation Rename($id: ID!, $name: String!) { updateUser(id: $id, name: $name) { id name } }",
+      "source": "GraphQL Official Specification (October 2021)",
+      "sourceType": "standard",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "be_graphql_subscriptions",
+      "canonicalName": "GraphQL Subscriptions",
+      "aliases": ["GraphQL real-time"],
+      "domain": "backend-development",
+      "subdomain": "apis",
+      "category": "feature",
+      "parentId": "be_graphql",
+      "definition": "GraphQL Subscriptions allow clients to receive real-time event streams pushed from the server—typically over WebSockets—whenever specified server-side events occur.",
+      "syntax": "subscription OnMessage($roomId: ID!) { messageAdded(roomId: $roomId) { id text sender } }",
+      "source": "GraphQL Official Specification",
+      "sourceType": "standard",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "be_graphql_n_plus_one",
+      "canonicalName": "GraphQL N+1 Problem",
+      "aliases": ["DataLoader pattern", "N+1 resolver problem"],
+      "domain": "backend-development",
+      "subdomain": "apis",
+      "category": "performance-issue",
+      "parentId": "be_graphql",
+      "definition": "The GraphQL N+1 problem occurs when fetching a list of N parent items triggers 1 query for the list plus N separate database queries inside nested field resolvers; mitigated by batching and caching per request with DataLoader.",
+      "source": "GraphQL Official Documentation / DataLoader Specification",
+      "sourceType": "official-docs",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "be_rpc",
+      "canonicalName": "Remote Procedure Call",
+      "aliases": ["RPC", "JSON-RPC"],
+      "domain": "backend-development",
+      "subdomain": "apis",
+      "category": "paradigm",
+      "definition": "RPC is an action-oriented communication paradigm where a client invokes a procedure or function on a remote server as if it were a local call, contrasting with resource-oriented REST APIs.",
+      "examples": [
+        "JSON-RPC 2.0 request: {\"jsonrpc\":\"2.0\",\"method\":\"sum\",\"params\":[2,3],\"id\":1}"
+      ],
+      "source": "JSON-RPC 2.0 Specification",
+      "sourceType": "standard",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "be_grpc",
+      "canonicalName": "gRPC",
+      "aliases": ["gRPC framework", "Google RPC"],
+      "domain": "backend-development",
+      "subdomain": "apis",
+      "category": "framework",
+      "definition": "gRPC is a high-performance, open-source RPC framework built on HTTP/2 and Protocol Buffers supporting unary, server-streaming, client-streaming, and bidirectional streaming calls across languages.",
+      "advantages": [
+        "Compact binary payloads and HTTP/2 multiplexing make it ideal for low-latency microservice-to-microservice calls.",
+        "Strongly typed service contracts generate client and server stubs automatically."
+      ],
+      "limitations": [
+        "Limited native browser support (requires gRPC-Web proxy) and less human-readable than JSON REST payloads."
+      ],
+      "source": "gRPC Official Documentation (CNCF)",
+      "sourceType": "official-docs",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "be_protobuf",
+      "canonicalName": "Protocol Buffers",
+      "aliases": ["Protobuf", "proto3"],
+      "domain": "backend-development",
+      "subdomain": "apis",
+      "category": "serialization",
+      "parentId": "be_grpc",
+      "definition": "Protocol Buffers (proto3) is Google's language-neutral, schema-driven binary serialization format used by gRPC to encode structured messages compactly with backward-compatible field numbers.",
+      "syntax": "syntax = \"proto3\";\nmessage User { int64 id = 1; string name = 2; }",
+      "source": "Protocol Buffers Official Documentation",
+      "sourceType": "official-docs",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "be_sse",
+      "canonicalName": "Server-Sent Events",
+      "aliases": ["SSE", "EventSource"],
+      "domain": "backend-development",
+      "subdomain": "realtime",
+      "category": "protocol",
+      "definition": "Server-Sent Events (SSE) is an HTTP standard (Content-Type: text/event-stream) for unidirectional real-time streaming from server to browser with automatic reconnection and event IDs, lighter than WebSockets when client-to-server streaming is not needed.",
+      "syntax": "res.setHeader('Content-Type', 'text/event-stream');\nres.write('data: {\"progress\": 50}\\n\\n');",
+      "source": "WHATWG HTML Living Standard / MDN Web Docs",
+      "sourceType": "standard",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "be_long_polling",
+      "canonicalName": "HTTP Long Polling",
+      "aliases": ["long polling"],
+      "domain": "backend-development",
+      "subdomain": "realtime",
+      "category": "pattern",
+      "definition": "Long polling holds an HTTP request open on the server until new data is available or a timeout expires, then returns the response so the client immediately opens the next request.",
+      "limitations": [
+        "Higher HTTP header and connection overhead than WebSockets or SSE at high message frequencies."
+      ],
+      "source": "MDN Web Docs / RFC 6202",
+      "sourceType": "standard",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "be_authentication",
+      "canonicalName": "Authentication",
+      "aliases": ["AuthN", "identity verification"],
+      "domain": "backend-development",
+      "subdomain": "security",
+      "category": "concept",
+      "definition": "Authentication (AuthN) is the process of verifying who a user or service is—using credentials such as passwords, passkeys, MFA codes, certificates, or signed tokens—typically returning HTTP 401 Unauthorized when verification fails.",
+      "commonMistakes": [
+        "Confusing authentication (who you are, HTTP 401) with authorization (what you are allowed to do, HTTP 403)."
+      ],
+      "source": "IETF RFC 9110 / OWASP Authentication Cheat Sheet",
+      "sourceType": "standard",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "be_authorization",
+      "canonicalName": "Authorization",
+      "aliases": ["AuthZ", "access control"],
+      "domain": "backend-development",
+      "subdomain": "security",
+      "category": "concept",
+      "definition": "Authorization (AuthZ) determines whether an already-authenticated user or service has permission to perform a specific action on a specific resource (via RBAC, ABAC, or ownership checks), typically returning HTTP 403 Forbidden when denied.",
+      "commonMistakes": [
+        "Checking only that a user is logged in without verifying ownership of the requested resource ID (leading to Broken Object Level Authorization / IDOR)."
+      ],
+      "source": "OWASP API Security Top 10 / IETF RFC 9110",
+      "sourceType": "standard",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "be_session_auth",
+      "canonicalName": "Session-Based Authentication",
+      "aliases": ["server-side sessions", "session cookies"],
+      "domain": "backend-development",
+      "subdomain": "security",
+      "category": "pattern",
+      "definition": "Session-based authentication stores session state on the server (e.g., Redis) and sends an opaque session ID in an HttpOnly, Secure, SameSite cookie; this allows instant server-side revocation on logout.",
+      "advantages": [
+        "Easy immediate revocation and small cookie payloads."
+      ],
+      "limitations": [
+        "Requires a shared session store (such as Redis) when scaling horizontally across multiple stateless app instances."
+      ],
+      "source": "OWASP Session Management Cheat Sheet",
+      "sourceType": "standard",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "be_jwt_refresh_rotation",
+      "canonicalName": "JWT Refresh Token Rotation",
+      "aliases": ["refresh token rotation"],
+      "domain": "backend-development",
+      "subdomain": "security",
+      "category": "pattern",
+      "definition": "Refresh token rotation pairs short-lived access JWTs with single-use refresh tokens: each refresh request issues a new refresh token and invalidates the old one, detecting stolen-token reuse immediately.",
+      "source": "IETF OAuth 2.0 Security Best Current Practice (RFC 9700)",
+      "sourceType": "standard",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "be_oauth_pkce",
+      "canonicalName": "OAuth 2.0 Authorization Code with PKCE",
+      "aliases": ["PKCE", "Authorization Code Flow"],
+      "domain": "backend-development",
+      "subdomain": "security",
+      "category": "standard",
+      "definition": "PKCE (Proof Key for Code Exchange, RFC 7636) extends the OAuth 2.0 Authorization Code flow with a cryptographic code_verifier and code_challenge, preventing authorization code interception attacks in public and confidential clients.",
+      "source": "IETF RFC 7636 / RFC 9700",
+      "sourceType": "standard",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "be_bcrypt",
+      "canonicalName": "bcrypt",
+      "aliases": ["bcrypt hashing"],
+      "domain": "backend-development",
+      "subdomain": "security",
+      "category": "algorithm",
+      "definition": "bcrypt is an adaptive, salted password-hashing function based on the Blowfish cipher that uses a configurable cost factor (work factor) to remain resistant to brute-force cracking as hardware speeds increase.",
+      "syntax": "const hash = await bcrypt.hash(plainPassword, 12);\nconst ok = await bcrypt.compare(plainPassword, hash);",
+      "limitations": [
+        "Truncates inputs beyond 72 bytes; long passphrases should be handled carefully."
+      ],
+      "source": "OWASP Password Storage Cheat Sheet",
+      "sourceType": "standard",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "be_argon2id",
+      "canonicalName": "Argon2id",
+      "aliases": ["Argon2"],
+      "domain": "backend-development",
+      "subdomain": "security",
+      "category": "algorithm",
+      "definition": "Argon2id (winner of the Password Hashing Competition, RFC 9106) is a memory-hard password-hashing algorithm combining resistance to side-channel attacks and GPU/ASIC brute-force attacks; it is OWASP's top recommended default.",
+      "source": "IETF RFC 9106 / OWASP Password Storage Cheat Sheet",
+      "sourceType": "standard",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "be_api_key_auth",
+      "canonicalName": "API Key Authentication",
+      "aliases": ["API keys", "x-api-key"],
+      "domain": "backend-development",
+      "subdomain": "security",
+      "category": "pattern",
+      "definition": "API key authentication identifies calling applications or projects via a secret token passed in a header (e.g., X-API-Key or Authorization: Bearer) for rate limiting, billing, and service-to-service access; keys should be stored hashed on the server and rotated regularly.",
+      "commonMistakes": [
+        "Passing API keys in URL query strings where they get logged in proxies, CDNs, and browser history."
+      ],
+      "source": "OWASP API Security Best Practices",
+      "sourceType": "standard",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    }
+  ]
+}

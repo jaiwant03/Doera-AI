@@ -1,0 +1,252 @@
+{
+  "schemaVersion": "1.0.0",
+  "domain": "full-stack-development",
+  "version": "1.0.0",
+  "records": [
+    {
+      "id": "fs_mern_stack",
+      "canonicalName": "MERN Stack",
+      "aliases": ["MongoDB Express React Node"],
+      "domain": "full-stack-development",
+      "subdomain": "stacks",
+      "category": "stack",
+      "definition": "The MERN stack combines MongoDB (document database), Express.js (HTTP API framework), React (component-based UI library), and Node.js (JavaScript runtime) so teams build the entire web application in JavaScript/TypeScript with JSON end to end.",
+      "advantages": [
+        "Unified language (JavaScript/TypeScript) across frontend, backend, and database documents.",
+        "Large ecosystem and rapid prototyping for RESTful JSON apps."
+      ],
+      "limitations": [
+        "Schema flexibility in MongoDB can lead to inconsistent documents if validation schemas (e.g., Mongoose/Zod) are not enforced."
+      ],
+      "source": "MongoDB Official Documentation (MERN Stack Guide)",
+      "sourceType": "official-docs",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "fs_mean_stack",
+      "canonicalName": "MEAN Stack",
+      "aliases": ["MongoDB Express Angular Node"],
+      "domain": "full-stack-development",
+      "subdomain": "stacks",
+      "category": "stack",
+      "definition": "The MEAN stack pairs MongoDB, Express.js, Angular (opinionated TypeScript SPA framework), and Node.js—suited for large enterprise applications that benefit from Angular's built-in dependency injection, routing, and strict structure.",
+      "source": "MongoDB Official Documentation (MEAN Stack)",
+      "sourceType": "official-docs",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "fs_pern_stack",
+      "canonicalName": "PERN Stack",
+      "aliases": ["PostgreSQL Express React Node"],
+      "domain": "full-stack-development",
+      "subdomain": "stacks",
+      "category": "stack",
+      "definition": "The PERN stack replaces MongoDB in MERN with PostgreSQL, combining ACID relational integrity, joins, and transactions with Express.js, React, and Node.js.",
+      "advantages": [
+        "Strong relational constraints, complex joins, and ACID guarantees for financial or transactional systems."
+      ],
+      "source": "PostgreSQL & Express.js Official Documentation",
+      "sourceType": "official-docs",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "fs_lamp_stack",
+      "canonicalName": "LAMP Stack",
+      "aliases": ["Linux Apache MySQL PHP"],
+      "domain": "full-stack-development",
+      "subdomain": "stacks",
+      "category": "stack",
+      "definition": "The LAMP stack comprises Linux (OS), Apache HTTP Server (web server), MySQL (relational database), and PHP (server-side scripting language)—a historically foundational open-source web hosting stack.",
+      "source": "MDN Web Docs / Apache & PHP Official Documentation",
+      "sourceType": "official-docs",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "fs_jamstack",
+      "canonicalName": "Jamstack Architecture",
+      "aliases": ["Jamstack"],
+      "domain": "full-stack-development",
+      "subdomain": "architecture",
+      "category": "architecture-style",
+      "definition": "Jamstack decouples the pre-rendered frontend (served directly from a CDN) from backend functionality delivered via reusable HTTP APIs and serverless functions, improving speed, security, and scaling.",
+      "source": "Jamstack Architecture Reference",
+      "sourceType": "reference",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "fs_three_tier_arch",
+      "canonicalName": "Three-Tier Web Architecture",
+      "aliases": ["three-tier architecture", "presentation logic data tiers"],
+      "domain": "full-stack-development",
+      "subdomain": "architecture",
+      "category": "architecture-style",
+      "definition": "Three-tier web architecture separates an application into Presentation tier (browser UI), Application/Logic tier (backend API server), and Data tier (database/storage), allowing independent scaling, testing, and security boundaries.",
+      "source": "IBM Cloud Architecture Center (Three-Tier Architecture)",
+      "sourceType": "official-docs",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "fs_request_response_flow",
+      "canonicalName": "Full Stack Request-Response Flow",
+      "aliases": ["end-to-end request lifecycle"],
+      "domain": "full-stack-development",
+      "subdomain": "architecture",
+      "category": "workflow",
+      "definition": "In a full stack app, a user action triggers a frontend fetch/HTTP request through DNS/TLS to the backend server, passes middleware (CORS, auth, validation), executes controller/service logic, queries the database, returns JSON, and updates frontend UI state.",
+      "steps": [
+        "User interacts with UI component; frontend dispatches HTTP request with headers/cookies.",
+        "Reverse proxy/load balancer terminates TLS and forwards to backend server.",
+        "Backend middleware runs logging, rate limiting, authentication, and input validation.",
+        "Controller calls domain service, which reads/writes the database or cache.",
+        "Backend serializes JSON response with appropriate HTTP status code.",
+        "Frontend parses response, updates state/cache, and re-renders the UI."
+      ],
+      "source": "MDN Web Docs — Client-Server Overview",
+      "sourceType": "official-docs",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "fs_bff_pattern",
+      "canonicalName": "Backend for Frontend",
+      "aliases": ["BFF pattern", "BFF"],
+      "domain": "full-stack-development",
+      "subdomain": "architecture",
+      "category": "pattern",
+      "definition": "The Backend for Frontend (BFF) pattern provides a dedicated backend aggregation layer tailored to each client type (e.g., web app vs mobile app), shaping payloads from multiple downstream services to minimize over-fetching and round-trips.",
+      "source": "Sam Newman — Pattern: Backends For Frontends",
+      "sourceType": "reference",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "fs_api_gateway_fs",
+      "canonicalName": "Full Stack API Gateway",
+      "aliases": ["frontend API gateway"],
+      "domain": "full-stack-development",
+      "subdomain": "architecture",
+      "category": "component",
+      "definition": "An API gateway sits between client apps and backend services as a single entry point responsible for request routing, TLS termination, token verification, rate limiting, and response aggregation.",
+      "source": "Microsoft Azure Architecture Center (API Gateway)",
+      "sourceType": "official-docs",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "fs_monorepo",
+      "canonicalName": "Full Stack Monorepo",
+      "aliases": ["monorepo architecture", "Turborepo", "Nx workspace"],
+      "domain": "full-stack-development",
+      "subdomain": "project-structure",
+      "category": "architecture-style",
+      "definition": "A full stack monorepo stores frontend, backend, and shared packages (types, validation schemas, UI kit) in one Git repository managed by tools like npm/pnpm workspaces, Turborepo, or Nx, enabling atomic cross-layer changes.",
+      "advantages": [
+        "Single pull request can update an API contract, backend handler, and frontend caller atomically."
+      ],
+      "limitations": [
+        "Requires selective CI caching so unrelated changes do not rebuild every package."
+      ],
+      "source": "Turborepo / Nx Official Documentation",
+      "sourceType": "official-docs",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "fs_polyrepo",
+      "canonicalName": "Multi-Repo Architecture",
+      "aliases": ["polyrepo"],
+      "domain": "full-stack-development",
+      "subdomain": "project-structure",
+      "category": "architecture-style",
+      "definition": "A polyrepo keeps frontend, backend, and infrastructure code in separate repositories with independent permissions, versioning, and release pipelines—trading atomic cross-repo edits for team autonomy.",
+      "source": "Software Engineering Repository Architecture Guides",
+      "sourceType": "reference",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "fs_headless_cms",
+      "canonicalName": "Headless CMS Integration",
+      "aliases": ["headless CMS", "API-first CMS"],
+      "domain": "full-stack-development",
+      "subdomain": "architecture",
+      "category": "pattern",
+      "definition": "A headless CMS manages structured content separately from presentation, exposing it over REST or GraphQL APIs so web, mobile, and kiosk frontends consume the same authoritative content source.",
+      "source": "MDN Web Docs / Jamstack Headless CMS Reference",
+      "sourceType": "reference",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "fs_nextjs_fullstack",
+      "canonicalName": "Next.js Full Stack Architecture",
+      "aliases": ["Next.js App Router", "Next.js Server Actions"],
+      "domain": "full-stack-development",
+      "subdomain": "stacks",
+      "category": "framework",
+      "definition": "Next.js (App Router) unifies React Server Components, Client Components, Route Handlers, Server Actions, SSR, and SSG in one TypeScript codebase, allowing direct server-side data access without maintaining a separate API repo.",
+      "source": "Next.js Official Documentation",
+      "sourceType": "official-docs",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "fs_remix_fullstack",
+      "canonicalName": "Remix Full Stack Architecture",
+      "aliases": ["Remix framework", "React Router framework mode"],
+      "domain": "full-stack-development",
+      "subdomain": "stacks",
+      "category": "framework",
+      "definition": "Remix embraces web standards (Request, Response, Form, fetch) by colocation of route loaders (server reads) and actions (server mutations) with React UI components for progressive enhancement.",
+      "source": "Remix Official Documentation",
+      "sourceType": "official-docs",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "fs_django_react_stack",
+      "canonicalName": "Django and React Integration",
+      "aliases": ["Django React full stack"],
+      "domain": "full-stack-development",
+      "subdomain": "stacks",
+      "category": "integration",
+      "definition": "Pairing Django (via Django REST Framework) with a React SPA separates Python-driven backend business logic, ORM, and admin tools from a dynamic JavaScript client communicating over JSON APIs with CSRF/session or token auth.",
+      "source": "Django REST Framework Documentation",
+      "sourceType": "official-docs",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "fs_fastapi_react_stack",
+      "canonicalName": "FastAPI and React Integration",
+      "aliases": ["FastAPI React full stack"],
+      "domain": "full-stack-development",
+      "subdomain": "stacks",
+      "category": "integration",
+      "definition": "FastAPI pairs naturally with React/TypeScript by exporting an OpenAPI schema from Pydantic models that can auto-generate typed frontend API clients, ensuring request/response contracts stay synchronized.",
+      "source": "FastAPI Official Documentation (Generate Clients)",
+      "sourceType": "official-docs",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "fs_spring_angular_stack",
+      "canonicalName": "Spring Boot and Angular Integration",
+      "aliases": ["Spring Boot Angular stack"],
+      "domain": "full-stack-development",
+      "subdomain": "stacks",
+      "category": "integration",
+      "definition": "An enterprise full stack pairing combining Java Spring Boot REST APIs (with Spring Security and JPA) and Angular TypeScript SPAs, typically fronted by an Nginx reverse proxy or API gateway with CORS configured for dev origins.",
+      "source": "Spring Boot & Angular Official Guides",
+      "sourceType": "official-docs",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    }
+  ]
+}

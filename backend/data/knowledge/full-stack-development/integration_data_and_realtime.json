@@ -1,0 +1,244 @@
+{
+  "schemaVersion": "1.0.0",
+  "domain": "full-stack-development",
+  "version": "1.0.0",
+  "records": [
+    {
+      "id": "fs_api_contract",
+      "canonicalName": "API Contract",
+      "aliases": ["interface contract", "OpenAPI contract"],
+      "domain": "full-stack-development",
+      "subdomain": "integration",
+      "category": "concept",
+      "definition": "An API contract is the formal agreement between frontend and backend specifying endpoint paths, HTTP methods, request schemas, response shapes, status codes, error formats, and authentication requirements (often expressed in OpenAPI or GraphQL SDL).",
+      "source": "OpenAPI Initiative Specification",
+      "sourceType": "standard",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "fs_cors_integration",
+      "canonicalName": "Full Stack CORS Configuration",
+      "aliases": ["Cross-Origin Resource Sharing config", "CORS preflight"],
+      "domain": "full-stack-development",
+      "subdomain": "integration",
+      "category": "security-config",
+      "definition": "CORS headers configured on the backend (Access-Control-Allow-Origin, Access-Control-Allow-Credentials, Access-Control-Allow-Methods) explicitly permit a browser-hosted frontend on a different origin (e.g., localhost:5173) to read responses from the API (e.g., localhost:5000).",
+      "commonMistakes": [
+        "Combining wildcard Access-Control-Allow-Origin: * with Access-Control-Allow-Credentials: true, which browsers block."
+      ],
+      "source": "MDN Web Docs — CORS",
+      "sourceType": "official-docs",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "fs_dto_pattern",
+      "canonicalName": "Data Transfer Object",
+      "aliases": ["DTO", "DTO pattern"],
+      "domain": "full-stack-development",
+      "subdomain": "integration",
+      "category": "pattern",
+      "definition": "A Data Transfer Object (DTO) defines the exact serialized payload sent across the frontend-backend boundary so internal database fields (like password hashes or internal flags) are never accidentally exposed.",
+      "source": "Fowler — Patterns of Enterprise Application Architecture",
+      "sourceType": "textbook",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "fs_shared_types",
+      "canonicalName": "End-to-End Type Safety",
+      "aliases": ["tRPC", "shared TypeScript types"],
+      "domain": "full-stack-development",
+      "subdomain": "integration",
+      "category": "practice",
+      "definition": "End-to-end type safety shares TypeScript types or schemas (via monorepo packages, tRPC, GraphQL Codegen, or OpenAPI code generation) so backend schema changes trigger immediate compile-time errors in the frontend.",
+      "source": "tRPC & OpenAPI TypeScript Official Documentation",
+      "sourceType": "official-docs",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "fs_data_fetching_patterns",
+      "canonicalName": "Client-Server Data Fetching Patterns",
+      "aliases": ["fetch vs axios", "data fetching lifecycle"],
+      "domain": "full-stack-development",
+      "subdomain": "integration",
+      "category": "pattern",
+      "definition": "Full stack data fetching tracks loading, success, empty, and error states around asynchronous HTTP requests while supporting abort signals (AbortController) to cancel stale requests when components unmount or filters change.",
+      "syntax": "const controller = new AbortController();\nconst res = await fetch('/api/items', { signal: controller.signal });",
+      "source": "MDN Web Docs — Fetch API & AbortController",
+      "sourceType": "official-docs",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "fs_optimistic_ui",
+      "canonicalName": "Optimistic UI Updates",
+      "aliases": ["optimistic updates"],
+      "domain": "full-stack-development",
+      "subdomain": "state-management",
+      "category": "pattern",
+      "definition": "Optimistic UI immediately applies an expected mutation result in the client interface before the backend confirms it, rolling back cleanly and notifying the user if the server request fails.",
+      "advantages": [
+        "Feels instantaneous for high-confidence actions like liking a post or toggling a todo item."
+      ],
+      "source": "TanStack Query & React 19 useOptimistic Docs",
+      "sourceType": "official-docs",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "fs_tanstack_query",
+      "canonicalName": "Server State Synchronization",
+      "aliases": ["TanStack Query", "React Query", "SWR"],
+      "domain": "full-stack-development",
+      "subdomain": "state-management",
+      "category": "pattern",
+      "definition": "Server state synchronization libraries (TanStack Query, SWR) cache remote API responses on the client, deduplicate concurrent requests, refetch stale data in the background, and invalidate affected queries after mutations.",
+      "source": "TanStack Query Official Documentation",
+      "sourceType": "official-docs",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "fs_form_validation_dual",
+      "canonicalName": "Dual Client-Server Validation",
+      "aliases": ["client and server validation"],
+      "domain": "full-stack-development",
+      "subdomain": "integration",
+      "category": "security-practice",
+      "definition": "Client-side validation improves UX with instant feedback, while server-side validation enforces security and data integrity because attackers can bypass browser forms and send raw HTTP requests directly (often sharing schemas via Zod or JSON Schema).",
+      "commonMistakes": [
+        "Relying solely on HTML/React form validation without validating the payload on the backend."
+      ],
+      "source": "OWASP Input Validation Cheat Sheet",
+      "sourceType": "standard",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "fs_error_boundary_api",
+      "canonicalName": "Full Stack Error Handling Flow",
+      "aliases": ["standardized API error response", "Problem Details RFC 9457"],
+      "domain": "full-stack-development",
+      "subdomain": "integration",
+      "category": "pattern",
+      "definition": "A consistent error pipeline maps backend failures to structured JSON responses (e.g., RFC 9457 Problem Details: type, title, status, detail, requestId) so the frontend can display actionable messages without exposing stack traces.",
+      "source": "IETF RFC 9457 — Problem Details for HTTP APIs",
+      "sourceType": "standard",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "fs_file_upload_s3_flow",
+      "canonicalName": "Presigned URL File Upload Flow",
+      "aliases": ["direct-to-S3 upload", "presigned upload URL"],
+      "domain": "full-stack-development",
+      "subdomain": "storage",
+      "category": "workflow",
+      "definition": "In a presigned URL upload flow, the client asks the authenticated backend for a short-lived, signed object-storage upload URL, uploads the binary file directly to storage (e.g., S3/GCS/R2), and then notifies the backend to save metadata.",
+      "advantages": [
+        "Prevents large binary uploads from saturating backend server memory and bandwidth."
+      ],
+      "source": "AWS S3 Developer Guide (Presigned URLs)",
+      "sourceType": "official-docs",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "fs_realtime_chat_arch",
+      "canonicalName": "Real-Time Chat Architecture",
+      "aliases": ["WebSocket chat architecture"],
+      "domain": "full-stack-development",
+      "subdomain": "realtime",
+      "category": "architecture-style",
+      "definition": "A scalable real-time chat system combines persistent WebSocket connections (e.g., Socket.IO), a pub/sub backplane (such as Redis Pub/Sub) to fan messages across multiple server instances, and durable database storage for message history.",
+      "source": "Socket.IO Official Documentation (Redis Adapter)",
+      "sourceType": "official-docs",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "fs_webhook_integration",
+      "canonicalName": "Webhook Integration",
+      "aliases": ["webhooks", "HMAC webhook signature"],
+      "domain": "full-stack-development",
+      "subdomain": "integration",
+      "category": "pattern",
+      "definition": "Webhooks deliver asynchronous server-to-server HTTP POST notifications when external events occur (e.g., payment succeeded); receivers must verify the HMAC cryptographic signature header, process events idempotently, and respond 2xx quickly.",
+      "source": "Stripe Webhooks Security Guide",
+      "sourceType": "official-docs",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "fs_payment_checkout_flow",
+      "canonicalName": "Payment Gateway Integration Flow",
+      "aliases": ["hosted checkout flow", "payment webhook flow"],
+      "domain": "full-stack-development",
+      "subdomain": "integration",
+      "category": "workflow",
+      "definition": "Secure payment integration creates a checkout session or payment intent on the backend using server-side prices, collects card data inside the gateway's PCI-compliant UI, and fulfills orders only after verifying the signed backend webhook.",
+      "commonMistakes": [
+        "Trusting a client-supplied price total or fulfilling orders solely from a browser success redirect URL."
+      ],
+      "source": "Stripe / Razorpay Integration Security Documentation",
+      "sourceType": "official-docs",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "fs_email_notification_flow",
+      "canonicalName": "Transactional Email Pipeline",
+      "aliases": ["transactional email flow"],
+      "domain": "full-stack-development",
+      "subdomain": "integration",
+      "category": "workflow",
+      "definition": "Transactional emails (verification, password reset, receipts) are enqueued from the backend onto a background worker and dispatched through an SMTP/API provider with SPF, DKIM, and DMARC authentication records.",
+      "source": "OWASP & IETF RFC 7208/6376/7489",
+      "sourceType": "standard",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "fs_search_indexing_flow",
+      "canonicalName": "Full-Text Search Integration",
+      "aliases": ["search index sync", "inverted index search"],
+      "domain": "full-stack-development",
+      "subdomain": "data",
+      "category": "pattern",
+      "definition": "Full-text search integrates a database text index (e.g., PostgreSQL tsvector, MongoDB Atlas Search) or dedicated engine (Elasticsearch, Meilisearch) with debounced frontend search inputs and paginated result APIs.",
+      "source": "PostgreSQL Full Text Search / Meilisearch Docs",
+      "sourceType": "official-docs",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "fs_feature_flags",
+      "canonicalName": "Feature Flags in Full Stack Apps",
+      "aliases": ["feature toggles", "gradual rollout flags"],
+      "domain": "full-stack-development",
+      "subdomain": "operations",
+      "category": "practice",
+      "definition": "Feature flags decouple code deployment from feature release by evaluating boolean or rule-based flags on the backend/frontend, enabling canary rollouts, A/B tests, and instant kill switches without redeploying.",
+      "source": "Martin Fowler — Feature Toggles",
+      "sourceType": "reference",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "fs_i18n_fullstack",
+      "canonicalName": "Full Stack Internationalization",
+      "aliases": ["i18n", "localization architecture"],
+      "domain": "full-stack-development",
+      "subdomain": "frontend-backend",
+      "category": "practice",
+      "definition": "Full stack internationalization (i18n) passes the user's locale via URL prefix, cookie, or Accept-Language header so both UI translation bundles and backend formatted dates, currencies, and error messages match the user's language.",
+      "source": "MDN Web Docs / ECMAScript Intl API",
+      "sourceType": "standard",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    }
+  ]
+}

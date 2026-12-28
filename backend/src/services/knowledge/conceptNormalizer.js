@@ -50,7 +50,7 @@ export function extractCoreConceptPhrase(rawQuery = '') {
 
 export function stripDomainQualifier(phrase = '') {
   return String(phrase || '')
-    .replace(/\s+(?:in|for|of)\s+(?:dbms|databases?|sql|machine\s+learning|ml|statistics|stats|math|mathematics|data\s+science|data\s+analytics|react|javascript|java|python|cloud|devops|cybersecurity|networks?|os|operating\s+systems?)$/i, '')
+    .replace(/\s+(?:in|for|of)\s+(?:dbms|databases?|sql|machine\s+learning|ml|statistics|stats|math|mathematics|data\s+science|data\s+analytics|react\s+hooks?|react|javascript|java|python|cloud|devops|cybersecurity|networks?|os|operating\s+systems?)$/i, '')
     .trim();
 }
 

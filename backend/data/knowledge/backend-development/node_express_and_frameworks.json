@@ -1,0 +1,335 @@
+{
+  "schemaVersion": "1.0.0",
+  "domain": "backend-development",
+  "version": "1.0.0",
+  "records": [
+    {
+      "id": "be_node_event_loop",
+      "canonicalName": "Node.js Event Loop",
+      "aliases": ["libuv event loop", "Node event loop"],
+      "domain": "backend-development",
+      "subdomain": "runtime",
+      "category": "mechanism",
+      "parentId": "be_nodejs",
+      "definition": "The Node.js event loop (powered by libuv) executes non-blocking asynchronous callbacks across ordered phases—timers, pending callbacks, poll, check, and close—allowing a single JavaScript thread to handle thousands of concurrent I/O operations.",
+      "simpleExplanation": "It is the traffic controller in Node.js that runs quick JavaScript code while offloading slow I/O like disk and network calls, then invokes callbacks when results are ready.",
+      "steps": [
+        "Execute synchronous code and drain process.nextTick and Promise microtask queues.",
+        "Timers phase: run scheduled setTimeout and setInterval callbacks whose threshold has expired.",
+        "Pending callbacks phase: execute deferred I/O callbacks from the previous loop iteration.",
+        "Poll phase: retrieve new I/O events and execute I/O-related callbacks.",
+        "Check phase: run setImmediate callbacks immediately after poll.",
+        "Close callbacks phase: invoke close event handlers such as socket.on('close')."
+      ],
+      "examples": [
+        "setTimeout(() => console.log('timer'), 0); setImmediate(() => console.log('immediate')); Promise.resolve().then(() => console.log('microtask'));"
+      ],
+      "commonMistakes": [
+        "Running CPU-heavy synchronous loops on the main thread, blocking all concurrent HTTP requests."
+      ],
+      "source": "Node.js Official Documentation (Event Loop, Timers, and process.nextTick)",
+      "sourceType": "official-docs",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "be_node_streams",
+      "canonicalName": "Node.js Streams",
+      "aliases": ["Readable stream", "Writable stream", "Transform stream"],
+      "domain": "backend-development",
+      "subdomain": "runtime",
+      "category": "api",
+      "parentId": "be_nodejs",
+      "definition": "Node.js Streams (node:stream) process data incrementally in chunks rather than buffering entire payloads in memory, supporting Readable, Writable, Duplex, and Transform interfaces with built-in backpressure.",
+      "simpleExplanation": "Streams let your server read, transform, and send large files piece by piece so memory stays low.",
+      "syntax": "import { pipeline } from 'node:stream/promises';\nawait pipeline(sourceStream, transformStream, destinationStream);",
+      "examples": [
+        "fs.createReadStream('large.csv').pipe(zlib.createGzip()).pipe(fs.createWriteStream('large.csv.gz'));"
+      ],
+      "advantages": [
+        "Low memory footprint for large files and HTTP responses.",
+        "Lower time-to-first-byte because downstream consumers start immediately."
+      ],
+      "commonMistakes": [
+        "Using .pipe() without error handlers instead of stream.pipeline(), which can leak file descriptors on failure."
+      ],
+      "source": "Node.js v20/v22 Official Documentation (node:stream)",
+      "sourceType": "official-docs",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "be_node_worker_threads",
+      "canonicalName": "Node.js Worker Threads",
+      "aliases": ["worker_threads", "Node worker threads"],
+      "domain": "backend-development",
+      "subdomain": "runtime",
+      "category": "concurrency",
+      "parentId": "be_nodejs",
+      "definition": "The node:worker_threads module (stable since Node.js 12) runs JavaScript in parallel OS threads, each with its own V8 isolate and event loop, ideal for CPU-intensive tasks without blocking the main HTTP event loop.",
+      "syntax": "import { Worker } from 'node:worker_threads';\nconst worker = new Worker('./hashWorker.js', { workerData: { rounds: 12 } });",
+      "advantages": [
+        "Offloads CPU-bound work such as image processing, compression, or cryptography.",
+        "Supports zero-copy sharing via SharedArrayBuffer and transferable ArrayBuffers."
+      ],
+      "limitations": [
+        "Spawning a worker has startup and memory overhead, so production apps should reuse a worker pool."
+      ],
+      "source": "Node.js v20/v22 Official Documentation (node:worker_threads)",
+      "sourceType": "official-docs",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "be_express_routing",
+      "canonicalName": "Express.js Routing",
+      "aliases": ["Express routes", "app.get", "app.post"],
+      "domain": "backend-development",
+      "subdomain": "express",
+      "category": "feature",
+      "definition": "Express.js routing maps HTTP methods (GET, POST, PUT, PATCH, DELETE) and URL path patterns—including route parameters and query strings—to handler functions that construct the HTTP response.",
+      "syntax": "app.get('/api/users/:id', async (req, res) => {\n  res.json({ id: req.params.id, filter: req.query.role });\n});",
+      "commonMistakes": [
+        "Registering a parameterized route like /users/:id before a static route like /users/me, causing 'me' to be captured as :id."
+      ],
+      "source": "Express.js 4.x / 5.x Official Documentation",
+      "sourceType": "official-docs",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "be_express_error_handling",
+      "canonicalName": "Express Error-Handling Middleware",
+      "aliases": ["Express error handler", "next(err)"],
+      "domain": "backend-development",
+      "subdomain": "express",
+      "category": "pattern",
+      "parentId": "be_express_middleware",
+      "definition": "Express error-handling middleware is identified by a four-argument signature (err, req, res, next) and must be mounted after all routes to catch forwarded or thrown errors and send consistent JSON responses.",
+      "syntax": "app.use((err, req, res, next) => {\n  const status = err.statusCode || 500;\n  res.status(status).json({ error: err.message || 'Internal Server Error' });\n});",
+      "commonMistakes": [
+        "Omitting the fourth parameter (next), which makes Express treat the function as regular middleware instead of an error handler.",
+        "Leaking full stack traces to clients in production."
+      ],
+      "source": "Express.js 4.x / 5.x Official Documentation (Error Handling)",
+      "sourceType": "official-docs",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "be_express_router",
+      "canonicalName": "Express.Router",
+      "aliases": ["Express Router", "modular Express routing"],
+      "domain": "backend-development",
+      "subdomain": "express",
+      "category": "api",
+      "definition": "express.Router() creates an isolated, mountable mini-application for grouping related routes and middleware by resource or feature (e.g., /api/v1/orders).",
+      "syntax": "import express from 'express';\nconst router = express.Router();\nrouter.get('/', listOrders);\napp.use('/api/v1/orders', router);",
+      "advantages": [
+        "Keeps route files modular and allows scoping middleware such as auth checks to a single resource prefix."
+      ],
+      "source": "Express.js 4.x / 5.x Official Documentation (express.Router)",
+      "sourceType": "official-docs",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "be_django",
+      "canonicalName": "Django",
+      "aliases": ["Django framework", "Python Django"],
+      "domain": "backend-development",
+      "subdomain": "python-frameworks",
+      "category": "framework",
+      "definition": "Django (v5.x) is a high-level, batteries-included Python web framework following the Model-View-Template (MVT) pattern, providing an ORM, admin interface, migrations, auth, and built-in security protections against CSRF, XSS, and SQL injection.",
+      "syntax": "from django.http import JsonResponse\ndef health(request):\n    return JsonResponse({'status': 'ok'})",
+      "advantages": [
+        "Rapid development with integrated ORM, admin UI, forms, and authentication.",
+        "Strong security defaults enabled out of the box."
+      ],
+      "limitations": [
+        "Heavier footprint and stricter conventions than micro-frameworks like Flask or FastAPI."
+      ],
+      "source": "Django 5.x Official Documentation",
+      "sourceType": "official-docs",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "be_django_orm",
+      "canonicalName": "Django ORM",
+      "aliases": ["Django QuerySet", "Django Models"],
+      "domain": "backend-development",
+      "subdomain": "python-frameworks",
+      "category": "orm",
+      "parentId": "be_django",
+      "definition": "Django's built-in Object-Relational Mapper maps Python model classes to relational database tables and provides a lazy, chainable QuerySet API with automatic SQL parameterization and schema migrations.",
+      "syntax": "active_users = User.objects.filter(is_active=True).select_related('profile').order_by('-created_at')",
+      "commonMistakes": [
+        "Triggering N+1 SQL queries by omitting select_related() for foreign keys or prefetch_related() for many-to-many relations."
+      ],
+      "source": "Django 5.x Official Documentation (Models and Queries)",
+      "sourceType": "official-docs",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "be_drf",
+      "canonicalName": "Django REST Framework",
+      "aliases": ["DRF"],
+      "domain": "backend-development",
+      "subdomain": "python-frameworks",
+      "category": "framework",
+      "parentId": "be_django",
+      "definition": "Django REST Framework (DRF) extends Django with serializers, viewsets, routers, throttling, permissions, and browsable APIs for building RESTful web services.",
+      "syntax": "class UserSerializer(serializers.ModelSerializer):\n    class Meta:\n        model = User\n        fields = ['id', 'username', 'email']",
+      "source": "Django REST Framework Official Documentation",
+      "sourceType": "official-docs",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "be_flask",
+      "canonicalName": "Flask",
+      "aliases": ["Python Flask", "Flask microframework"],
+      "domain": "backend-development",
+      "subdomain": "python-frameworks",
+      "category": "framework",
+      "definition": "Flask (v3.x) is a lightweight WSGI Python micro-framework built on Werkzeug and Jinja2 that provides routing and request/response primitives without imposing an ORM or project layout.",
+      "syntax": "from flask import Flask, jsonify\napp = Flask(__name__)\n@app.get('/api/ping')\ndef ping():\n    return jsonify(ok=True)",
+      "advantages": [
+        "Minimal core with easy extensibility (e.g., Flask-SQLAlchemy, Flask-Login)."
+      ],
+      "limitations": [
+        "Native async support is limited compared to ASGI frameworks like FastAPI."
+      ],
+      "source": "Flask 3.x Official Documentation",
+      "sourceType": "official-docs",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "be_fastapi",
+      "canonicalName": "FastAPI",
+      "aliases": ["Python FastAPI"],
+      "domain": "backend-development",
+      "subdomain": "python-frameworks",
+      "category": "framework",
+      "definition": "FastAPI is a modern, high-performance ASGI Python web framework built on Starlette and Pydantic that leverages standard Python type hints for automatic request validation, serialization, and interactive OpenAPI/Swagger documentation.",
+      "syntax": "from fastapi import FastAPI\napp = FastAPI()\n@app.get('/items/{item_id}')\nasync def read_item(item_id: int):\n    return {'item_id': item_id}",
+      "advantages": [
+        "Native async/await support on ASGI servers like Uvicorn.",
+        "Auto-generated OpenAPI 3.1 schema and /docs Swagger UI."
+      ],
+      "source": "FastAPI Official Documentation",
+      "sourceType": "official-docs",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "be_pydantic",
+      "canonicalName": "Pydantic Validation",
+      "aliases": ["Pydantic", "Pydantic BaseModel"],
+      "domain": "backend-development",
+      "subdomain": "python-frameworks",
+      "category": "library",
+      "parentId": "be_fastapi",
+      "definition": "Pydantic (v2, Rust-backed pydantic-core) validates and coerces runtime data against Python type annotations using BaseModel classes, throwing structured validation errors when inputs violate the schema.",
+      "syntax": "from pydantic import BaseModel, Field\nclass CreateUser(BaseModel):\n    name: str = Field(min_length=2)\n    age: int = Field(ge=0, le=150)",
+      "source": "Pydantic v2 Official Documentation",
+      "sourceType": "official-docs",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "be_spring_boot",
+      "canonicalName": "Spring Boot",
+      "aliases": ["Java Spring Boot", "Spring framework"],
+      "domain": "backend-development",
+      "subdomain": "java-frameworks",
+      "category": "framework",
+      "definition": "Spring Boot (v3.x, Java 17+) simplifies Java backend development with opinionated auto-configuration, embedded servlet servers (Tomcat/Jetty/Undertow), starter dependencies, and production-ready Actuator metrics.",
+      "syntax": "@RestController\n@RequestMapping(\"/api/users\")\npublic class UserController {\n  @GetMapping(\"/{id}\")\n  public UserDto getUser(@PathVariable Long id) { return service.findById(id); }\n}",
+      "advantages": [
+        "Strong enterprise ecosystem (Spring Security, Spring Data JPA, Spring Cloud)."
+      ],
+      "source": "Spring Boot 3.x Official Documentation",
+      "sourceType": "official-docs",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "be_spring_di",
+      "canonicalName": "Spring Dependency Injection",
+      "aliases": ["Spring IoC", "Spring Beans"],
+      "domain": "backend-development",
+      "subdomain": "java-frameworks",
+      "category": "pattern",
+      "parentId": "be_spring_boot",
+      "definition": "Spring's Inversion of Control (IoC) container creates, configures, and injects managed objects (Beans) via constructor injection, decoupling classes from instantiating their own dependencies.",
+      "syntax": "@Service\npublic class OrderService {\n  private final OrderRepository repo;\n  public OrderService(OrderRepository repo) { this.repo = repo; }\n}",
+      "commonMistakes": [
+        "Using field injection (@Autowired on private fields) instead of constructor injection, which hinders unit testing and hides required dependencies."
+      ],
+      "source": "Spring Framework 6.x Reference Documentation",
+      "sourceType": "official-docs",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "be_nestjs",
+      "canonicalName": "NestJS",
+      "aliases": ["Nest.js"],
+      "domain": "backend-development",
+      "subdomain": "node-frameworks",
+      "category": "framework",
+      "definition": "NestJS (v10/v11) is a progressive TypeScript Node.js backend framework built over Express or Fastify that enforces modular architecture with decorators, controllers, providers, guards, and dependency injection.",
+      "syntax": "@Controller('users')\nexport class UsersController {\n  @Get(':id')\n  findOne(@Param('id') id: string) { return this.usersService.findOne(id); }\n}",
+      "source": "NestJS Official Documentation",
+      "sourceType": "official-docs",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "be_rails",
+      "canonicalName": "Ruby on Rails",
+      "aliases": ["Rails", "RoR"],
+      "domain": "backend-development",
+      "subdomain": "other-frameworks",
+      "category": "framework",
+      "definition": "Ruby on Rails (v7/v8) is a full-stack MVC backend framework emphasizing Convention over Configuration and DRY principles, bundled with Active Record ORM and database migrations.",
+      "syntax": "class UsersController < ApplicationController\n  def show\n    render json: User.find(params[:id])\n  end\nend",
+      "source": "Ruby on Rails Guides",
+      "sourceType": "official-docs",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "be_aspnet_core",
+      "canonicalName": "ASP.NET Core",
+      "aliases": ["ASP.NET Core Web API", ".NET backend"],
+      "domain": "backend-development",
+      "subdomain": "other-frameworks",
+      "category": "framework",
+      "definition": "ASP.NET Core (.NET 8/9) is Microsoft's cross-platform, high-performance web framework for building REST APIs and real-time services in C# with built-in dependency injection, Kestrel server, and Minimal APIs.",
+      "syntax": "var app = WebApplication.CreateBuilder(args).Build();\napp.MapGet(\"/health\", () => Results.Ok(new { status = \"ok\" }));\napp.Run();",
+      "source": "Microsoft ASP.NET Core Documentation",
+      "sourceType": "official-docs",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "be_go_net_http",
+      "canonicalName": "Go net/http",
+      "aliases": ["Go HTTP server", "http.ServeMux"],
+      "domain": "backend-development",
+      "subdomain": "other-frameworks",
+      "category": "standard-library",
+      "definition": "Go's standard library package net/http (enhanced with method and path-parameter routing in Go 1.22+) provides production-grade HTTP/1.1 and HTTP/2 servers backed by lightweight goroutines for high concurrency.",
+      "syntax": "mux := http.NewServeMux()\nmux.HandleFunc(\"GET /users/{id}\", func(w http.ResponseWriter, r *http.Request) {\n  fmt.Fprintf(w, \"user=%s\", r.PathValue(\"id\"))\n})",
+      "source": "Go Standard Library Documentation (net/http)",
+      "sourceType": "official-docs",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    }
+  ]
+}

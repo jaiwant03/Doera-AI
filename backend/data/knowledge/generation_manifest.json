@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "campaign": "DOERA AI 1,000+ Unique Verified Concepts Per Domain",
-  "updatedAt": "2026-12-28T15:15:25.585Z",
+  "updatedAt": "2026-12-28T15:38:54.215Z",
   "policy": {
     "noFabrication": true,
     "noDuplicateInflation": true,
@@ -62,82 +62,95 @@
       "lastCompletedBatch": "layers_losses_init_opt_modern_architectures_efficiency (+30 verified)"
     },
     "programming": {
-      "existing": 17,
+      "existing": 47,
       "target": 1000,
       "status": "in_progress",
-      "nextBatch": "per_language_syntax_collections_concurrency"
+      "nextBatch": "c_cpp_java_python_js_go_rust_php_stdlibs_collections",
+      "lastCompletedBatch": "types_oop_generics_memory_runtime_concurrency (+30 verified)"
     },
     "data-structures-algorithms": {
-      "existing": 31,
+      "existing": 63,
       "target": 1000,
       "status": "in_progress",
-      "nextBatch": "trees_graphs_dp_bit_manipulation_math"
+      "nextBatch": "geometry_algos_network_flow_heavy_light_treap",
+      "lastCompletedBatch": "advanced_trees_lists_sorting_graphs_strings_dp_bits (+32 verified)"
     },
     "frontend-development": {
-      "existing": 39,
+      "existing": 71,
       "target": 1000,
       "status": "in_progress",
-      "nextBatch": "angular_vue_browser_apis_perf_testing"
+      "nextBatch": "web_components_pwa_service_workers_i18n_a11y_patterns",
+      "lastCompletedBatch": "react_frameworks_perf_testing_html_css_dom_ts_bundlers (+32 verified)"
     },
     "backend-development": {
-      "existing": 8,
+      "existing": 60,
       "target": 1000,
       "status": "in_progress",
-      "nextBatch": "django_flask_fastapi_spring_caching_queues"
+      "nextBatch": "express_middleware_recipes_testing_opentelemetry_microservices",
+      "lastCompletedBatch": "node_express_frameworks_apis_auth_security_caching_queues_arch (+52 verified)"
     },
     "full-stack-development": {
-      "existing": 9,
+      "existing": 59,
       "target": 1000,
       "status": "in_progress",
-      "nextBatch": "mern_mean_pern_realtime_uploads_payments"
+      "nextBatch": "graphql_mern_realtime_testing_observability_patterns",
+      "lastCompletedBatch": "stacks_architecture_integration_realtime_testing_deploy_sec (+50 verified)"
     },
     "databases": {
-      "existing": 39,
+      "existing": 71,
       "target": 1000,
       "status": "in_progress",
-      "nextBatch": "mysql_postgres_triggers_procs_5nf"
+      "nextBatch": "sql_dialects_window_recipes_raft_paxos_lsm_trees",
+      "lastCompletedBatch": "sql_algebra_indexes_procs_consistency_nosql_engines (+32 verified)"
     },
     "data-engineering": {
-      "existing": 8,
+      "existing": 40,
       "target": 1000,
       "status": "in_progress",
-      "nextBatch": "spark_internals_governance_quality_lineage"
+      "nextBatch": "flink_warehouse_tuning_governance_security_mesh",
+      "lastCompletedBatch": "formats_storage_cdc_streaming_spark_airflow_dbt_observability (+32 verified)"
     },
     "cloud-computing": {
-      "existing": 16,
+      "existing": 66,
       "target": 1000,
       "status": "in_progress",
-      "nextBatch": "aws_azure_gcp_services_iam_cost_dr"
+      "nextBatch": "eventbridge_sqs_dynamodb_cloudwatch_terraform_cloud_compliance",
+      "lastCompletedBatch": "storage_networking_security_aws_azure_gcp_resilience_finops (+50 verified)"
     },
     "devops": {
-      "existing": 24,
+      "existing": 74,
       "target": 1000,
       "status": "in_progress",
-      "nextBatch": "github_actions_jenkins_gitlab_gitops_linux"
+      "nextBatch": "linux_admin_systemd_kustomize_flux_service_mesh_supply_chain",
+      "lastCompletedBatch": "git_cicd_tools_docker_k8s_iac_observability_sre_devsecops (+50 verified)"
     },
     "computer-science-fundamentals": {
-      "existing": 18,
+      "existing": 68,
       "target": 1000,
       "status": "in_progress",
-      "nextBatch": "number_systems_cpu_scheduling_page_replace"
+      "nextBatch": "cache_coherence_raid_disk_scheduling_ll_lr_parsing_rice_theorem",
+      "lastCompletedBatch": "architecture_logic_numbers_os_deep_compilers_automata_theory (+50 verified)"
     },
     "computer-networks": {
-      "existing": 11,
+      "existing": 61,
       "target": 1000,
       "status": "in_progress",
-      "nextBatch": "ipv4_ipv6_vlan_vpn_wireless_routing"
+      "nextBatch": "mpls_eigrp_isis_http2_frames_dnssec_cellular_5g_ebpf_xdp",
+      "lastCompletedBatch": "addressing_switching_routing_tcp_http_tls_quic_wifi_vpn_sdn (+50 verified)"
     },
     "cybersecurity": {
-      "existing": 11,
+      "existing": 59,
       "target": 1000,
       "status": "in_progress",
-      "nextBatch": "owasp_threat_modeling_pki_incident_response"
+      "nextBatch": "secure_sdlc_soc2_gdpr_mtls_kms_cloud_sec_forensics_deep",
+      "lastCompletedBatch": "foundations_crypto_iam_appsec_owasp_governance_soc_ir_privacy (+48 verified)"
     },
     "software-engineering": {
-      "existing": 16,
+      "existing": 126,
       "target": 1000,
       "status": "in_progress",
-      "nextBatch": "design_patterns_uml_requirements_qa"
+      "nextBatch": "batch_4_requirements_elicitation_uml_remaining_release_mgmt_cocomo_iso25010",
+      "lastCompletedBatch": "gof_patterns_extended_ddd_distributed_arch_qa_agile_metrics (+60 verified)"
     }
   }
 }
