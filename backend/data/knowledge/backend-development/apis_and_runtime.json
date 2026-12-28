@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "1.0.0",
+  "domain": "backend-development",
+  "version": "1.0.0",
+  "records": [
+    {
+      "id": "be_rest_api",
+      "canonicalName": "REST API",
+      "aliases": ["RESTful API", "REST"],
+      "domain": "backend-development",
+      "subdomain": "web-apis",
+      "category": "architecture-style",
+      "definition": "A REST API exposes resources over HTTP using standard methods (GET, POST, PUT, PATCH, DELETE), stateless requests, and structured representations such as JSON.",
+      "source": "Fielding (2000) / MDN Web Docs",
+      "sourceType": "standard",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "1.0.0",
+  "domain": "cloud-computing",
+  "version": "1.0.0",
+  "records": [
+    {
+      "id": "cloud_computing",
+      "canonicalName": "Cloud Computing",
+      "aliases": ["cloud services"],
+      "domain": "cloud-computing",
+      "subdomain": "foundations",
+      "category": "paradigm",
+      "definition": "Cloud computing provides on-demand access to shared, configurable computing resources (servers, storage, databases, networking, software) over the internet with elastic scaling.",
+      "source": "NIST SP 800-145",
+      "sourceType": "standard",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    }
+  ]
+}

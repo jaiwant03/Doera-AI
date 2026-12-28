@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "1.0.0",
+  "domain": "computer-networks",
+  "version": "1.0.0",
+  "records": [
+    {
+      "id": "net_tcp",
+      "canonicalName": "Transmission Control Protocol",
+      "aliases": ["TCP"],
+      "domain": "computer-networks",
+      "subdomain": "transport-layer",
+      "category": "protocol",
+      "definition": "TCP is a connection-oriented transport-layer protocol providing reliable, ordered, and error-checked delivery of byte streams between applications over IP.",
+      "source": "IETF RFC 9293",
+      "sourceType": "standard",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "1.0.0",
+  "domain": "software-engineering",
+  "version": "1.0.0",
+  "records": [
+    {
+      "id": "se_solid",
+      "canonicalName": "SOLID Principles",
+      "aliases": ["SOLID"],
+      "domain": "software-engineering",
+      "subdomain": "design-principles",
+      "category": "principle-set",
+      "definition": "SOLID is an acronym for five object-oriented design principles (Single Responsibility, Open-Closed, Liskov Substitution, Interface Segregation, Dependency Inversion) that promote maintainable, extensible software.",
+      "source": "Martin (2000), Design Principles and Design Patterns",
+      "sourceType": "textbook",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    }
+  ]
+}

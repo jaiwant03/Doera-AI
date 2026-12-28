@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "1.0.0",
+  "domain": "computer-science-fundamentals",
+  "version": "1.0.0",
+  "records": [
+    {
+      "id": "cs_operating_system",
+      "canonicalName": "Operating System",
+      "aliases": ["OS"],
+      "domain": "computer-science-fundamentals",
+      "subdomain": "systems",
+      "category": "system-software",
+      "definition": "An operating system is system software that manages hardware resources (CPU, memory, storage, I/O) and provides a controlled environment and services for application programs.",
+      "source": "Silberschatz, Galvin & Gagne, Operating System Concepts",
+      "sourceType": "textbook",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    }
+  ]
+}

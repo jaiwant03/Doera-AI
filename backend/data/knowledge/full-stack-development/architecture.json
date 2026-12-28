@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0.0",
+  "domain": "full-stack-development",
+  "version": "1.0.0",
+  "records": [
+    {
+      "id": "fs_full_stack_development",
+      "canonicalName": "Full Stack Development",
+      "aliases": ["full stack", "fullstack development"],
+      "domain": "full-stack-development",
+      "subdomain": "architecture",
+      "category": "discipline",
+      "relatedConceptIds": ["fe_react_hooks", "be_rest_api", "db_normalization"],
+      "definition": "Full stack development is the practice of building both the client-side (frontend) user interface and the server-side (backend) APIs, business logic, and database layers of a web application.",
+      "source": "MDN Web Docs — Learn Web Development",
+      "sourceType": "official-docs",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    }
+  ]
+}

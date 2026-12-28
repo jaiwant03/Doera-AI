@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0.0",
+  "domain": "data-engineering",
+  "version": "1.0.0",
+  "records": [
+    {
+      "id": "de_etl_pipeline",
+      "canonicalName": "ETL Pipeline",
+      "aliases": ["ETL", "Extract Transform Load"],
+      "domain": "data-engineering",
+      "subdomain": "data-pipelines",
+      "category": "architecture",
+      "definition": "An ETL pipeline extracts raw data from source systems, transforms it into a clean and consistent schema, and loads it into a target warehouse or analytical store.",
+      "steps": ["Extract from source systems", "Validate, clean, and transform", "Load into destination store"],
+      "source": "Kleppmann, Designing Data-Intensive Applications",
+      "sourceType": "textbook",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    }
+  ]
+}

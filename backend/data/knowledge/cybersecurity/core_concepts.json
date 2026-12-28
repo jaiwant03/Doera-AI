@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "1.0.0",
+  "domain": "cybersecurity",
+  "version": "1.0.0",
+  "records": [
+    {
+      "id": "sec_cia_triad",
+      "canonicalName": "CIA Triad",
+      "aliases": ["confidentiality integrity availability"],
+      "domain": "cybersecurity",
+      "subdomain": "foundations",
+      "category": "security-model",
+      "definition": "The CIA Triad is a foundational information security model centered on three core properties: Confidentiality, Integrity, and Availability.",
+      "source": "NIST SP 800-53",
+      "sourceType": "standard",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    }
+  ]
+}

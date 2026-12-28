@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "1.0.0",
+  "domain": "devops",
+  "version": "1.0.0",
+  "records": [
+    {
+      "id": "devops_cicd",
+      "canonicalName": "CI/CD",
+      "aliases": ["continuous integration and continuous delivery", "CI/CD pipeline"],
+      "domain": "devops",
+      "subdomain": "automation",
+      "category": "practice",
+      "definition": "CI/CD automates building, testing (Continuous Integration), and packaging/releasing (Continuous Delivery or Deployment) software changes reliably and frequently.",
+      "source": "NIST DevSecOps Reference / DORA Research",
+      "sourceType": "standard",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    }
+  ]
+}

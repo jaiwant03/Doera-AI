@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0.0",
+  "domain": "databases",
+  "version": "1.0.0",
+  "records": [
+    {
+      "id": "db_normalization",
+      "canonicalName": "Database Normalization",
+      "aliases": ["DBMS normalization", "normalisation in DBMS", "normalization in DBMS", "relational normalization"],
+      "domain": "databases",
+      "subdomain": "relational-design",
+      "category": "design-process",
+      "definition": "Database normalization is the process of organizing relational database tables to reduce data redundancy and improve data integrity.",
+      "simpleExplanation": "Organizing database tables properly so unnecessary duplication is removed and updates stay consistent.",
+      "steps": [
+        "1NF: Ensure every column holds atomic values and eliminate repeating groups.",
+        "2NF: Meet 1NF and remove partial dependencies on composite candidate keys.",
+        "3NF: Meet 2NF and remove transitive dependencies of non-key attributes.",
+        "BCNF: Ensure every determinant is a candidate key."
+      ],
+      "source": "Codd (1970) / Silberschatz, Korth & Sudarshan, Database System Concepts",
+      "sourceType": "textbook",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    }
+  ]
+}
