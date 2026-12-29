@@ -776,13 +776,13 @@ export function generateConversationalResponse(text = '', options = {}) {
         && /\b(?:features?|database|architecture|limitations?|scalab\w*|security|integrations?|face\s+recognition|how\s+can\s+i\s+integrate|what\s+should\s+i\s+add)\b/i.test(trimmed)
     );
     const upiTriggers = [
+        [/\bdatabase\b.*\battendance\b/i, 'Database Design for Attendance Systems'],
+        [/\bintegrate\s+face\s+recognition\b|\bface\s+recognition\b.*\battendance\b/i, 'Face Recognition Integration in Attendance Systems'],
         [/\bsmart\s+attendance\b|\battendance\s+(?:management\s+)?system\b/i, 'Smart Attendance Management System'],
         [/\badd\s+ai\b.*\be[\s-]*commerce\b|\bai\b.*\be[\s-]*commerce\s+project\b/i, 'Integrating AI into an E-Commerce Project'],
         [/\be[\s-]*commerce\s+(?:platform|project|system)\b/i, 'E-Commerce Platform Blueprint'],
         [/\bintegrate\s+react\b.*\bexpress\b|\bintegrate\s+frontend\b.*\bbackend\b|\bconnect\s+frontend\b.*\bbackend\b/i, 'Frontend-Backend Integration Strategy'],
         [/\bintegrate\s+payment\b|\bpayment\s+gateway\s+integration\b/i, 'Payment Gateway Integration Strategy'],
-        [/\bintegrate\s+face\s+recognition\b|\bface\s+recognition\b.*\battendance\b/i, 'Face Recognition Integration in Attendance Systems'],
-        [/\bdatabase\b.*\battendance\b/i, 'Database Design for Attendance Systems'],
         [/\b(?:which|choose|select)\b.*\bdatabase\b.*\b(?:project|system|app)\b|\bdatabase\s+selection\s+strategy\b/i, 'Database Selection Strategy for Projects'],
         [/\bdoes\s+my\s+project\s+need\s+ai\b|\bneed\s+ai\b.*\bproject\b/i, 'Deciding Whether a Project Needs AI'],
         [/\bapproach\s+(?:this|a|my)\s+(?:cybersecurity|software|new)?\s*project\b/i, 'Universal Project Development Approach'],
