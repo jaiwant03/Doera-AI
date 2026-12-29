@@ -25,6 +25,7 @@ const DOMAIN_PATTERNS = [
   ['cybersecurity', /\b(?:cybersecurity|infosec|cia\s+triad|encryption|phishing)\b/i],
   ['software-engineering', /\b(?:software\s+engineering|solid\s+principles|design\s+patterns)\b/i],
   ['project-development', /\b(?:portfolio|project\s+(?:development|roadmap|report|viva|presentation|ideation|architecture|deployment)|final[\s-]*year\s+project|mini[\s-]*project|hackathon\s+project|readme|tech(?:nology)?\s+stack|mern\s+(?:stack\s+)?project|er\s+diagram|problem\s+statement|\bmvp\b|folder\s+structure)\b/i],
+  ['universal-project-intelligence', /\b(?:attendance\s+(?:management\s+)?system|e[\s-]*commerce\s+(?:platform|project|system)|ai\s+chatbot|hospital\s+management|food\s+delivery|real[\s-]*time\s+chat|fraud\s+detection|iot\s+monitoring|expense\s+tracker|cybersecurity\s+monitoring|recommendation\s+system|cloud\s+file\s+storage|college\s+management|inventory\s+management|job\s+portal|online\s+exam(?:ination)?|smart\s+agriculture|business\s+analytics\s+dashboard|payment\s+(?:gateway\s+)?integration|face\s+recognition|integrate\s+react\s+with\s+express|add\s+ai\s+to\s+my\s+e[\s-]*commerce)\b/i],
 ];
 
 export function resolveExplicitDomain(rawQuery = '') {

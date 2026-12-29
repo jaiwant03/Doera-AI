@@ -26,7 +26,8 @@
     "computer-networks",
     "cybersecurity",
     "software-engineering",
-    "project-development"
+    "project-development",
+    "universal-project-intelligence"
   ],
   "datasets": [
     { "id": "math_foundations", "domain": "mathematics", "path": "mathematics/foundations.json", "version": "1.0.0" },
@@ -168,6 +169,9 @@
     { "id": "se_qa_agile_met", "domain": "software-engineering", "path": "software-engineering/testing_qa_agile_and_metrics.json", "version": "1.0.0" },
     { "id": "pd_portfolio", "domain": "project-development", "path": "project-development/portfolio_fundamentals_and_sections.json", "version": "1.0.0" },
     { "id": "pd_lifecycle_arch", "domain": "project-development", "path": "project-development/project_lifecycle_planning_and_arch.json", "version": "1.0.0" },
-    { "id": "pd_types_academic", "domain": "project-development", "path": "project-development/project_types_mern_ai_cloud_academic.json", "version": "1.0.0" }
+    { "id": "pd_types_academic", "domain": "project-development", "path": "project-development/project_types_mern_ai_cloud_academic.json", "version": "1.0.0" },
+    { "id": "upi_blueprints", "domain": "universal-project-intelligence", "path": "universal-project-intelligence/project_blueprints_catalog.json", "version": "1.0.0" },
+    { "id": "upi_integrations", "domain": "universal-project-intelligence", "path": "universal-project-intelligence/integrations_and_connectivity.json", "version": "1.0.0" },
+    { "id": "upi_strategies", "domain": "universal-project-intelligence", "path": "universal-project-intelligence/strategy_db_ai_ux_and_ops.json", "version": "1.0.0" }
   ]
 }

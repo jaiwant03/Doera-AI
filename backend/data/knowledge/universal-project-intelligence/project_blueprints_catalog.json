@@ -1,0 +1,421 @@
+{
+  "schemaVersion": "1.0.0",
+  "domain": "universal-project-intelligence",
+  "version": "1.0.0",
+  "records": [
+    {
+      "id": "upi_ecommerce_platform",
+      "canonicalName": "E-Commerce Platform Blueprint",
+      "aliases": ["e-commerce project", "online shopping platform project", "e-commerce system"],
+      "domain": "universal-project-intelligence",
+      "subdomain": "blueprints",
+      "category": "project-blueprint",
+      "definition": "An e-commerce platform connects buyers and sellers online through product catalogs, search and filtering, shopping carts, secure checkout, order fulfillment tracking, inventory management, and customer notifications.",
+      "purpose": "Solve geographic and discovery friction for retail commerce while giving merchants centralized inventory, payment reconciliation, and sales visibility.",
+      "steps": [
+        "Core Features: Product catalog, category search/filters, user accounts, cart, checkout, order history, admin inventory console.",
+        "Architecture: Responsive storefront UI → Backend API layer (auth, catalog, cart, order services) → Relational/Document database + Cache + Payment & Notification integrations.",
+        "Technology Options: React/Next.js or Vue frontend; Node.js/Express, Django, or Spring Boot backend; PostgreSQL (strong order transactions) or MongoDB (flexible catalog attributes); Redis for cart/session caching.",
+        "Integrations: Payment gateway (verified via signed webhooks), object storage for product images, email/SMS order alerts, optional shipping tracking API.",
+        "Limitations & Trade-offs: Real payments require strict PCI compliance and fraud safeguards; real-time stock concurrency prevents overselling only with atomic transactions."
+      ],
+      "advantages": [
+        "Clear separation of catalog browsing (read-heavy, cacheable) from checkout/orders (transactional, consistency-critical)."
+      ],
+      "limitations": [
+        "Scope easily bloats with multi-vendor commissions, coupons, refunds, and tax engines—start with single-vendor MVP."
+      ],
+      "relatedConceptIds": ["upi_int_payment_gateway", "upi_int_ai_ecommerce", "upi_strat_db_selection"],
+      "source": "DOERA AI Verified Universal Project Architecture Reference",
+      "sourceType": "reference",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "upi_smart_attendance",
+      "canonicalName": "Smart Attendance Management System",
+      "aliases": ["smart attendance system", "attendance management system", "digital attendance project"],
+      "domain": "universal-project-intelligence",
+      "subdomain": "blueprints",
+      "category": "project-blueprint",
+      "definition": "A smart attendance management system replaces manual paper roll calls with automated identity verification (QR codes, RFID, biometric, or optional face recognition), timestamped attendance logs, role-based portals, absence alerts, and compliance reporting.",
+      "purpose": "Eliminate proxy attendance, manual entry errors, and delayed monthly report generation across classrooms or workplaces.",
+      "steps": [
+        "Core Features: Student/employee profiles, course/shift scheduling, check-in/check-out capture, duplicate-entry prevention, leave requests, real-time dashboards, and CSV/PDF export reports.",
+        "Architecture: Web/Mobile client (admin, faculty/manager, student/employee views) → Backend API (identity, schedule, attendance logging, reporting) → Relational database + optional computer vision verification service.",
+        "Database Strategy: Relational database (PostgreSQL or MySQL) is ideal because attendance records tie strictly to users, classes/departments, sessions, and dates with unique constraints preventing double check-ins.",
+        "Optional Integrations: Rotating time-bound QR codes, institutional SSO, email/SMS absence alerts, and optional face recognition service with explicit consent.",
+        "Limitations & Privacy: Biometric/facial systems raise privacy, lighting accuracy, and spoofing concerns—always provide a manual override workflow for accessibility and edge cases."
+      ],
+      "limitations": [
+        "Biometric storage creates legal and privacy obligations; prefer non-biometric rotating QR or ID-based flows unless biometrics are explicitly required and consented to."
+      ],
+      "relatedConceptIds": ["upi_strat_db_attendance", "upi_int_face_recognition", "upi_strat_security"],
+      "source": "DOERA AI Verified Universal Project Architecture Reference",
+      "sourceType": "reference",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "upi_ai_chatbot",
+      "canonicalName": "AI Chatbot System Blueprint",
+      "aliases": ["AI chatbot project", "conversational assistant project"],
+      "domain": "universal-project-intelligence",
+      "subdomain": "blueprints",
+      "category": "project-blueprint",
+      "definition": "An AI chatbot system interprets natural-language user messages, maintains multi-turn conversation context, classifies intent, retrieves grounded answers from knowledge sources or tools, and responds naturally with safety boundaries.",
+      "purpose": "Provide instant, consistent, 24/7 self-service answers, guided workflows, or knowledge lookup without forcing users to navigate rigid menus.",
+      "steps": [
+        "Core Components: Chat UI (with typing/error states and history) → Conversation & session manager → Intent classifier → Retrieval/knowledge engine (FAQ, docs, RAG, or database) → Response formatter & safety guard.",
+        "Data Flow: User message → Normalization & context lookup → Intent routing → Knowledge retrieval → Grounding check → Structured reply saved to conversation history.",
+        "Key Integrations: Document ingestion pipeline, optional vector/keyword search index, analytics logging for unanswered queries, and human-handoff ticketing.",
+        "Limitations: Unchecked generative answers can hallucinate; ground replies strictly in verified knowledge sources and state honest uncertainty when data is missing."
+      ],
+      "relatedConceptIds": ["upi_strat_rag_project", "upi_strat_ai_vs_conventional", "upi_strat_hybrid_ai"],
+      "source": "DOERA AI Verified Universal Project Architecture Reference",
+      "sourceType": "reference",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "upi_hospital_mgmt",
+      "canonicalName": "Hospital Management System",
+      "aliases": ["hospital management project", "healthcare management system"],
+      "domain": "universal-project-intelligence",
+      "subdomain": "blueprints",
+      "category": "project-blueprint",
+      "definition": "A hospital management system coordinates patient registration, appointment scheduling, doctor availability, electronic health record summaries, prescriptions, lab orders, billing, and role-restricted staff access.",
+      "purpose": "Reduce administrative wait times, prevent duplicate patient records, and maintain traceable clinical and billing workflows.",
+      "steps": [
+        "Core Features: Role-based portals (patient, doctor, nurse, lab tech, admin), appointment booking, electronic medical history, billing/invoicing, inventory for pharmacy/ward beds, and audit logs.",
+        "Architecture: Client portals → Secured API gateway (strict RBAC + MFA) → Core clinical & billing services → Encrypted relational database + encrypted object storage for reports.",
+        "Security & Privacy: Mandatory encryption at rest and in transit, least-privilege access per patient/department, immutable audit logs of every record view/edit, and automated backups.",
+        "Limitations: Real clinical deployments face strict healthcare privacy regulations (e.g., HIPAA/DPDP) and must never provide unvalidated automated medical diagnoses."
+      ],
+      "relatedConceptIds": ["upi_strat_data_privacy_health", "upi_strat_security"],
+      "source": "DOERA AI Verified Universal Project Architecture Reference",
+      "sourceType": "reference",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "upi_lms_platform",
+      "canonicalName": "Online Learning Platform",
+      "aliases": ["LMS project", "e-learning platform blueprint", "online learning platform"],
+      "domain": "universal-project-intelligence",
+      "subdomain": "blueprints",
+      "category": "project-blueprint",
+      "definition": "An online learning platform (LMS) enables instructors to publish structured courses (modules, videos, readings, quizzes) while learners enroll, track progress, submit assignments, and earn completion certificates.",
+      "purpose": "Scale structured education asynchronously with measurable learner progress tracking and self-paced assessments.",
+      "steps": [
+        "Core Features: Course catalog, enrollment, curriculum builder, video/document delivery, quizzes & auto-grading, progress bars, discussion forums, certificates, and instructor analytics.",
+        "Architecture: Student/Instructor web UI → API backend → Relational DB (users, enrollments, scores, progress) + Object storage/CDN for media assets + background workers for certificate generation.",
+        "Integrations: Payment gateway (for paid courses), video streaming CDN, email reminders, optional plagiarism check or live-class links.",
+        "Limitations: Video bandwidth and storage costs grow quickly—avoid hosting large raw video files directly on the application server."
+      ],
+      "source": "DOERA AI Verified Universal Project Architecture Reference",
+      "sourceType": "reference",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "upi_food_delivery",
+      "canonicalName": "Food Delivery Application Blueprint",
+      "aliases": ["food delivery project", "delivery tracking app project"],
+      "domain": "universal-project-intelligence",
+      "subdomain": "blueprints",
+      "category": "project-blueprint",
+      "definition": "A food delivery platform coordinates three distinct user groups—customers, restaurants, and delivery partners—across menu browsing, cart/checkout, real-time order status updates, route dispatch, and settlement.",
+      "purpose": "Connect local restaurants to nearby customers with predictable preparation, dispatch, and live delivery tracking.",
+      "steps": [
+        "Core Components: Customer app, Restaurant partner dashboard, Delivery rider app → Central API & Order State Machine → Realtime WebSocket broker → Geospatial database & Payment gateway.",
+        "Key Workflows: Order placed → Restaurant accepts → Preparing → Rider assigned → Picked up → Live location stream → Delivered → Rating & payout.",
+        "Integrations: Maps/routing/ETA service, payment gateway, push notifications, SMS OTP verification.",
+        "Limitations: Three-sided marketplaces require solving cold-start supply, ETA estimation accuracy, and peak-hour surge handling."
+      ],
+      "relatedConceptIds": ["upi_int_maps_location", "upi_int_websocket", "upi_int_payment_gateway"],
+      "source": "DOERA AI Verified Universal Project Architecture Reference",
+      "sourceType": "reference",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "upi_realtime_chat_app",
+      "canonicalName": "Real-Time Chat Application Blueprint",
+      "aliases": ["real-time chat application", "chat app project", "build a real-time chat application"],
+      "domain": "universal-project-intelligence",
+      "subdomain": "blueprints",
+      "category": "project-blueprint",
+      "definition": "A real-time chat application delivers instant bidirectional text and media messages between individuals or groups with online presence, typing indicators, read receipts, persistent history, and push notifications.",
+      "purpose": "Enable low-latency collaborative communication across web and mobile clients with reliable message ordering and offline history sync.",
+      "steps": [
+        "Architecture: Web/Mobile client ↔ Persistent WebSocket gateway ↔ Pub/Sub message broker (for scaling across multiple server nodes) ↔ Durable message database + Object storage for attachments.",
+        "Core Concepts: Authentication handshake, room/channel subscriptions, delivery acknowledgements, idempotent message IDs, presence heartbeats, and cursor pagination for older history.",
+        "Integrations: Push notifications for offline recipients, media CDN for images/files, moderation/spam rate limits.",
+        "Limitations: In-memory WebSocket state cannot scale horizontally alone—a shared pub/sub backplane is needed once running multiple backend instances."
+      ],
+      "relatedConceptIds": ["upi_int_websocket", "upi_int_push_notifications"],
+      "source": "DOERA AI Verified Universal Project Architecture Reference",
+      "sourceType": "reference",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "upi_fraud_detection",
+      "canonicalName": "Fraud Detection System Blueprint",
+      "aliases": ["fraud detection project", "anomaly detection system project"],
+      "domain": "universal-project-intelligence",
+      "subdomain": "blueprints",
+      "category": "project-blueprint",
+      "definition": "A fraud detection system scores transactions or account events in near real time using deterministic business rules combined with anomaly/classification models to flag suspicious activity for blocking or human review.",
+      "purpose": "Minimize financial loss from unauthorized transactions while keeping false-positive friction low for legitimate customers.",
+      "steps": [
+        "Architecture: Event stream/API → Feature enrichment (velocity, device, geo distance) → Rule engine + ML risk scorer → Decision router (allow / step-up MFA / hold for manual review) → Case management dashboard.",
+        "Key Concepts: Extreme class imbalance, precision vs recall trade-off, drift monitoring, explainable reason codes, and feedback loops from confirmed chargebacks.",
+        "Limitations: False positives block real users and hurt trust; high-stakes decisions benefit from human-in-the-loop review rather than fully opaque auto-bans."
+      ],
+      "relatedConceptIds": ["upi_strat_hybrid_ai", "upi_strat_ai_vs_conventional"],
+      "source": "DOERA AI Verified Universal Project Architecture Reference",
+      "sourceType": "reference",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "upi_iot_monitoring",
+      "canonicalName": "IoT Monitoring System Blueprint",
+      "aliases": ["IoT monitoring system", "sensor monitoring project"],
+      "domain": "universal-project-intelligence",
+      "subdomain": "blueprints",
+      "category": "project-blueprint",
+      "definition": "An IoT monitoring system ingests continuous telemetry from distributed edge sensors, validates and stores time-series readings, evaluates threshold alerts, and presents live status dashboards for remote assets.",
+      "purpose": "Provide continuous visibility into physical environments (energy, temperature, water quality, machinery health) without manual on-site inspection.",
+      "steps": [
+        "Architecture: Edge sensors/microcontrollers → Lightweight messaging gateway (MQTT/HTTPS) → Ingestion service → Time-series database → Alerting engine + Web dashboard.",
+        "Key Concepts: Device identity provisioning, offline buffering on intermittent links, retention/downsampling policies, anomaly thresholds, and OTA firmware update planning.",
+        "Limitations: Hardware power constraints, sensor calibration drift, and physical device security require careful lifecycle planning."
+      ],
+      "relatedConceptIds": ["upi_int_iot_ingestion", "upi_strat_db_selection"],
+      "source": "DOERA AI Verified Universal Project Architecture Reference",
+      "sourceType": "reference",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "upi_expense_tracker",
+      "canonicalName": "Expense Tracker Application Blueprint",
+      "aliases": ["expense tracker project", "personal finance tracker project"],
+      "domain": "universal-project-intelligence",
+      "subdomain": "blueprints",
+      "category": "project-blueprint",
+      "definition": "An expense tracker records personal or team income and spending across categories, tracks monthly budgets, visualizes cash-flow trends, flags overspending, and exports periodic summaries.",
+      "purpose": "Improve financial awareness and budgeting discipline by turning raw daily transactions into clear category and trend insights.",
+      "steps": [
+        "Core Features: Secure auth, income/expense CRUD, custom categories, recurring entries, budget limits, charts (monthly trend, category breakdown), CSV import/export.",
+        "Architecture: Clean responsive dashboard UI → REST API with strict per-user ownership checks → Relational or document DB with indexed date/user queries.",
+        "Optional Enhancements: Receipt OCR attachment storage, shared household/team wallets, multi-currency conversion, and automated budget alerts.",
+        "Limitations: Avoid claiming bank-grade automated account sync unless integrating an authorized financial aggregator API with strong privacy safeguards."
+      ],
+      "source": "DOERA AI Verified Universal Project Architecture Reference",
+      "sourceType": "reference",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "upi_cybersec_monitor",
+      "canonicalName": "Cybersecurity Monitoring Platform",
+      "aliases": ["cybersecurity monitoring project", "security dashboard project"],
+      "domain": "universal-project-intelligence",
+      "subdomain": "blueprints",
+      "category": "project-blueprint",
+      "definition": "A defensive cybersecurity monitoring platform aggregates structured security logs, correlates suspicious event patterns (failed logins, unusual access spikes, misconfigurations), raises prioritized alerts, and tracks remediation status.",
+      "purpose": "Give defenders unified visibility into authorized systems so anomalies are detected, triaged, and contained quickly.",
+      "steps": [
+        "Core Features: Log ingestion & parsing, normalized event schema, rule-based correlation engine, alert severity triage queue, audit trails, and compliance summary dashboard.",
+        "Key Defensive Concepts: Least privilege, immutable log retention, secret redaction before indexing, alert deduplication to avoid fatigue, and strict authorized-lab scope for student projects.",
+        "Limitations: High log volume increases storage costs rapidly; tune retention tiers and noise filters carefully."
+      ],
+      "relatedConceptIds": ["upi_strat_security"],
+      "source": "DOERA AI Verified Universal Project Architecture Reference",
+      "sourceType": "reference",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "upi_recommendation_sys",
+      "canonicalName": "Recommendation System Blueprint",
+      "aliases": ["recommendation system project", "recommender engine project"],
+      "domain": "universal-project-intelligence",
+      "subdomain": "blueprints",
+      "category": "project-blueprint",
+      "definition": "A recommendation system ranks relevant items (products, courses, movies, articles) for each user using content-based similarity, collaborative filtering, popularity baselines, or hybrid ranking strategies.",
+      "purpose": "Reduce choice overload and increase user discovery, engagement, and conversion inside large catalogs.",
+      "steps": [
+        "Architecture: Item metadata & user interaction events → Offline candidate generation / similarity pipeline → Fast serving cache/API → UI carousels + feedback tracking (clicks, saves, skips).",
+        "Cold-Start Strategy: New users receive trending/popular or onboarding-preference items; new items use content metadata similarity until interaction history accumulates.",
+        "Limitations: Over-personalization creates filter bubbles, and offline accuracy metrics (precision@k) do not always guarantee real user satisfaction."
+      ],
+      "relatedConceptIds": ["upi_int_ai_ecommerce", "upi_strat_ai_vs_conventional"],
+      "source": "DOERA AI Verified Universal Project Architecture Reference",
+      "sourceType": "reference",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "upi_cloud_file_storage",
+      "canonicalName": "Cloud File Storage Platform Blueprint",
+      "aliases": ["cloud file storage project", "file sharing platform project"],
+      "domain": "universal-project-intelligence",
+      "subdomain": "blueprints",
+      "category": "project-blueprint",
+      "definition": "A cloud file storage platform lets authenticated users upload, organize into folders, preview, version, search, and securely share files via access-controlled links backed by durable object storage.",
+      "purpose": "Replace fragmented local copies with centralized, accessible, backed-up document and media storage with granular sharing permissions.",
+      "steps": [
+        "Architecture: Web/Desktop UI → Metadata & permission API → Relational/Document DB (folders, ownership, ACLs, share links) + Object storage via short-lived presigned upload/download URLs.",
+        "Security Essentials: File type/size validation, malware scanning hook, expiring signed URLs, strict tenant isolation, and quota tracking.",
+        "Limitations: Proxying large file uploads directly through the backend exhausts memory—always prefer direct presigned uploads to object storage."
+      ],
+      "relatedConceptIds": ["upi_int_cloud_storage", "upi_strat_security"],
+      "source": "DOERA AI Verified Universal Project Architecture Reference",
+      "sourceType": "reference",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "upi_college_mgmt",
+      "canonicalName": "College Management System Blueprint",
+      "aliases": ["college management system", "campus ERP project"],
+      "domain": "universal-project-intelligence",
+      "subdomain": "blueprints",
+      "category": "project-blueprint",
+      "definition": "A college management system unifies student admissions, department/course catalogs, timetables, attendance, internal marks, exam results, fee tracking, library records, and institutional announcements under role-based portals.",
+      "purpose": "Replace siloed spreadsheets and paper registers with one authoritative source of truth for students, faculty, and administrators.",
+      "steps": [
+        "Core Modules: Auth & RBAC (Admin, HOD, Faculty, Student), Academic Structure, Enrollment, Attendance, Assessments/GPA, Fees/Receipts, Notices.",
+        "Database Strategy: Relational database enforcing referential integrity between students, departments, semesters, courses, and grades.",
+        "Limitations: Broad ERP scope can stall student builds—deliver 3 complete core modules (e.g., Auth, Attendance, Results) first before expanding."
+      ],
+      "relatedConceptIds": ["upi_smart_attendance", "upi_strat_db_selection"],
+      "source": "DOERA AI Verified Universal Project Architecture Reference",
+      "sourceType": "reference",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "upi_inventory_mgmt",
+      "canonicalName": "Inventory Management System Blueprint",
+      "aliases": ["inventory management system", "stock management project"],
+      "domain": "universal-project-intelligence",
+      "subdomain": "blueprints",
+      "category": "project-blueprint",
+      "definition": "An inventory management system tracks SKUs, stock quantities, suppliers, purchase orders, warehouse locations, low-stock reorder alerts, and audit-safe stock movement ledgers.",
+      "purpose": "Prevent costly stockouts and excess dead inventory while ensuring every quantity change is traceable.",
+      "steps": [
+        "Core Concept: Track stock using an append-only movement ledger (in, out, adjusted, damaged) rather than blindly overwriting a single integer without history.",
+        "Key Features: Product/SKU catalog, barcode/QR lookup, supplier & purchase orders, reorder-level alerts, valuation reports, and multi-warehouse transfers.",
+        "Limitations: Concurrent checkout or warehouse updates require atomic database transactions to avoid negative stock anomalies."
+      ],
+      "source": "DOERA AI Verified Universal Project Architecture Reference",
+      "sourceType": "reference",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "upi_job_portal",
+      "canonicalName": "Job Portal Platform Blueprint",
+      "aliases": ["job portal project", "recruitment platform blueprint"],
+      "domain": "universal-project-intelligence",
+      "subdomain": "blueprints",
+      "category": "project-blueprint",
+      "definition": "A job portal connects job seekers and recruiters with searchable job listings, candidate profiles, resume uploads, one-click applications, application status tracking, and recruiter shortlisting workflows.",
+      "purpose": "Streamline talent discovery and hiring pipelines with structured filtering, transparent status updates, and organized candidate tracking.",
+      "steps": [
+        "Core Roles: Job Seeker (profile, resume, saved jobs, applications), Recruiter (company page, job posting, applicant pipeline), Admin (moderation, verification).",
+        "Integrations: Object storage for PDF resumes, full-text search index for skill/location filtering, email status alerts, optional skill-matching engine.",
+        "Limitations: Spam postings and low-quality resumes degrade marketplace trust—include basic verification and moderation workflows."
+      ],
+      "relatedConceptIds": ["upi_int_cloud_storage", "upi_int_search_service"],
+      "source": "DOERA AI Verified Universal Project Architecture Reference",
+      "sourceType": "reference",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "upi_online_exam",
+      "canonicalName": "Online Examination Platform Blueprint",
+      "aliases": ["online examination platform", "online quiz system project"],
+      "domain": "universal-project-intelligence",
+      "subdomain": "blueprints",
+      "category": "project-blueprint",
+      "definition": "An online examination platform manages question banks, randomized exam assembly, timed test sessions, auto-saving responses, automated objective grading, manual descriptive review, and result analytics.",
+      "purpose": "Deliver reliable, fair, scalable assessments with instant objective scoring and structured item analysis.",
+      "steps": [
+        "Architecture: Distraction-free exam client → Server-authoritative timer & auto-save API → Relational DB (exams, attempts, responses, scores) + Admin grading dashboard.",
+        "Integrity Essentials: Enforce start/end deadlines strictly on the server (never trust the browser clock), randomize question/option order, handle brief network drops gracefully, and never expose correct answers in client API responses before submission.",
+        "Limitations: Automated proctoring introduces false-positive flags and privacy concerns; combine clear rules with thoughtful exam design."
+      ],
+      "source": "DOERA AI Verified Universal Project Architecture Reference",
+      "sourceType": "reference",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "upi_smart_agriculture",
+      "canonicalName": "Smart Agriculture System Blueprint",
+      "aliases": ["smart agriculture system", "AgriTech project blueprint"],
+      "domain": "universal-project-intelligence",
+      "subdomain": "blueprints",
+      "category": "project-blueprint",
+      "definition": "A smart agriculture system combines soil/weather sensor telemetry, crop health guidance, irrigation scheduling alerts, and yield/expense tracking to support data-informed farming decisions.",
+      "purpose": "Improve water efficiency, early pest/stress detection, and harvest planning while lowering avoidable input waste.",
+      "steps": [
+        "Core Components: Field sensors (soil moisture, temperature, humidity) or manual log app → Low-bandwidth ingestion API → Time-series + farm DB → Mobile-friendly alert dashboard.",
+        "Optional AI Layer: Leaf-disease image classification as decision support (paired with clear confidence scores and local agronomist verification).",
+        "Limitations: Rural connectivity can be intermittent—design offline-first mobile syncing and weather-resistant low-power hardware."
+      ],
+      "relatedConceptIds": ["upi_iot_monitoring", "upi_int_iot_ingestion"],
+      "source": "DOERA AI Verified Universal Project Architecture Reference",
+      "sourceType": "reference",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "upi_bi_dashboard",
+      "canonicalName": "Business Analytics Dashboard Blueprint",
+      "aliases": ["business analytics dashboard", "BI dashboard project"],
+      "domain": "universal-project-intelligence",
+      "subdomain": "blueprints",
+      "category": "project-blueprint",
+      "definition": "A business analytics dashboard transforms operational data into executive KPIs, trend charts, cohort/segment breakdowns, interactive filters, and exportable reports supporting timely business decisions.",
+      "purpose": "Replace slow manual spreadsheet consolidation with trusted, self-service visibility into revenue, growth, operations, and risk.",
+      "steps": [
+        "Architecture: Operational sources → ETL/cleaning pipeline → Analytics warehouse or materialized views → Query API with caching → Interactive dashboard UI (KPI cards, charts, filters, drill-downs).",
+        "Design Principles: Lead with 4–6 actionable KPIs, keep visual encoding simple, define every metric consistently, and show data freshness timestamps.",
+        "Limitations: Uncleaned source data or inconsistent KPI definitions destroy stakeholder trust faster than missing charts."
+      ],
+      "relatedConceptIds": ["upi_strat_dashboard_ux"],
+      "source": "DOERA AI Verified Universal Project Architecture Reference",
+      "sourceType": "reference",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "id": "upi_fintech_wallet",
+      "canonicalName": "Digital Wallet and FinTech Blueprint",
+      "aliases": ["FinTech project blueprint", "digital wallet project"],
+      "domain": "universal-project-intelligence",
+      "subdomain": "blueprints",
+      "category": "project-blueprint",
+      "definition": "A FinTech wallet blueprint models user identity verification (KYC concepts), double-entry immutable ledgers, atomic peer transfers, spending limits, fraud checks, reconciliation, and audit logs.",
+      "purpose": "Provide safe, traceable, instant value tracking and transfers backed by rigorous financial integrity rules.",
+      "steps": [
+        "Core Architectural Principle: Use an immutable double-entry ledger inside ACID database transactions rather than storing mutable wallet balances alone.",
+        "Key Safeguards: Idempotency keys for every transfer request, strict MFA/step-up confirmation, reconciliation jobs, and full audit trails.",
+        "Limitations: Production FinTech requires licensing, regulatory compliance, and security audits—student projects should run exclusively with simulated sandbox balances."
+      ],
+      "source": "DOERA AI Verified Universal Project Architecture Reference",
+      "sourceType": "reference",
+      "verificationStatus": "verified",
+      "version": "1.0.0"
+    }
+  ]
+}

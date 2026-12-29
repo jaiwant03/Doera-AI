@@ -769,6 +769,95 @@ export function generateConversationalResponse(text = '', options = {}) {
         }
     }
 
+    // 2a-upi. Universal Project Intelligence (blueprints, integration strategies, DB/AI/security/scalability decisions)
+    // Strictly conceptual & NO-CODE; supports multi-turn follow-ups within an active project topic.
+    const isUpiContextFollowUp = Boolean(
+        convState?.lastTopicId?.startsWith('dk:upi_')
+        && /\b(?:features?|database|architecture|limitations?|scalab\w*|security|integrations?|face\s+recognition|how\s+can\s+i\s+integrate|what\s+should\s+i\s+add)\b/i.test(trimmed)
+    );
+    const upiTriggers = [
+        [/\bsmart\s+attendance\b|\battendance\s+(?:management\s+)?system\b/i, 'Smart Attendance Management System'],
+        [/\badd\s+ai\b.*\be[\s-]*commerce\b|\bai\b.*\be[\s-]*commerce\s+project\b/i, 'Integrating AI into an E-Commerce Project'],
+        [/\be[\s-]*commerce\s+(?:platform|project|system)\b/i, 'E-Commerce Platform Blueprint'],
+        [/\bintegrate\s+react\b.*\bexpress\b|\bintegrate\s+frontend\b.*\bbackend\b|\bconnect\s+frontend\b.*\bbackend\b/i, 'Frontend-Backend Integration Strategy'],
+        [/\bintegrate\s+payment\b|\bpayment\s+gateway\s+integration\b/i, 'Payment Gateway Integration Strategy'],
+        [/\bintegrate\s+face\s+recognition\b|\bface\s+recognition\b.*\battendance\b/i, 'Face Recognition Integration in Attendance Systems'],
+        [/\bdatabase\b.*\battendance\b/i, 'Database Design for Attendance Systems'],
+        [/\b(?:which|choose|select)\b.*\bdatabase\b.*\b(?:project|system|app)\b|\bdatabase\s+selection\s+strategy\b/i, 'Database Selection Strategy for Projects'],
+        [/\bdoes\s+my\s+project\s+need\s+ai\b|\bneed\s+ai\b.*\bproject\b/i, 'Deciding Whether a Project Needs AI'],
+        [/\bapproach\s+(?:this|a|my)\s+(?:cybersecurity|software|new)?\s*project\b/i, 'Universal Project Development Approach'],
+        [/\bscalab(?:le|ility)\b.*\bproject\b|\bmake\s+(?:it|my\s+project)\s+scalable\b/i, 'Project Scalability Strategy'],
+        [/\bexplain\b.*\bproject\b.*\binterview\b/i, 'Explaining a Project in an Interview'],
+        [/\blimitations?\b.*\bproject\b|\bproject\s+limitations?\b/i, 'Identifying Project Limitations and Trade-Offs'],
+        [/\breal[\s-]*time\s+chat\s+(?:app|application)\b/i, 'Real-Time Chat Application Blueprint'],
+        [/\bhospital\s+management\s+system\b/i, 'Hospital Management System'],
+        [/\bonline\s+learning\s+platform\b/i, 'Online Learning Platform'],
+        [/\bfood\s+delivery\s+(?:app|application)\b/i, 'Food Delivery Application Blueprint'],
+        [/\bfraud\s+detection\s+system\b/i, 'Fraud Detection System Blueprint'],
+        [/\biot\s+monitoring\s+system\b/i, 'IoT Monitoring System Blueprint'],
+        [/\bexpense\s+tracker\b/i, 'Expense Tracker Application Blueprint'],
+        [/\bcybersecurity\s+monitoring\s+platform\b/i, 'Cybersecurity Monitoring Platform'],
+        [/\brecommendation\s+system\b.*\b(?:project|blueprint)\b/i, 'Recommendation System Blueprint'],
+        [/\bcloud\s+file\s+storage\s+platform\b/i, 'Cloud File Storage Platform Blueprint'],
+        [/\bcollege\s+management\s+system\b/i, 'College Management System Blueprint'],
+        [/\binventory\s+management\s+system\b/i, 'Inventory Management System Blueprint'],
+        [/\bjob\s+portal\b/i, 'Job Portal Platform Blueprint'],
+        [/\bonline\s+exam(?:ination)?\s+platform\b/i, 'Online Examination Platform Blueprint'],
+        [/\bsmart\s+agriculture\s+system\b/i, 'Smart Agriculture System Blueprint'],
+        [/\bbusiness\s+analytics\s+dashboard\b/i, 'Business Analytics Dashboard Blueprint'],
+        [/\bproof\s+of\s+concept\b.*\bmvp\b|\bpoc\s+vs\.?\s+mvp\b/i, 'Proof of Concept vs MVP vs Prototype'],
+        [/\bproduction\s+readiness\b/i, 'Project Production Readiness Checklist'],
+    ];
+    if (!/\b(?:ideas?|brainstorm|suggest(?:ions?)?)\b/i.test(trimmed)
+        && !/\b(?:write|give|show|generate)\s+(?:me\s+)?(?:the\s+)?(?:code|snippet|script|function)\b/i.test(trimmed)) {
+        let upiTarget = null;
+        for (const [re, canonical] of upiTriggers) {
+            if (re.test(trimmed)) {
+                upiTarget = canonical;
+                break;
+            }
+        }
+        // Context-aware follow-up when user stays inside an active UPI project blueprint
+        if (!upiTarget && isUpiContextFollowUp) {
+            if (/\bdatabase\b/i.test(trimmed) && /attendance/i.test(convState.lastTopicId)) {
+                upiTarget = 'Database Design for Attendance Systems';
+            } else if (/\bdatabase\b/i.test(trimmed)) {
+                upiTarget = 'Database Selection Strategy for Projects';
+            } else if (/\bface\s+recognition\b/i.test(trimmed)) {
+                upiTarget = 'Face Recognition Integration in Attendance Systems';
+            } else if (/\blimitations?\b/i.test(trimmed)) {
+                upiTarget = 'Identifying Project Limitations and Trade-Offs';
+            } else if (/\bscalab/i.test(trimmed)) {
+                upiTarget = 'Project Scalability Strategy';
+            } else if (/\bsecurity\b/i.test(trimmed)) {
+                upiTarget = 'Project Security Strategy';
+            } else if (convState.lastTopicTitle) {
+                upiTarget = convState.lastTopicTitle;
+            }
+        }
+        if (upiTarget) {
+            const upiHit = queryDomainKnowledge(upiTarget, {
+                domain: 'universal-project-intelligence',
+                mode: /\b(?:steps?|approach|features?|how|integrate|connect|architecture|strategy|checklist)\b/i.test(trimmed) ? 'steps' : 'definition',
+            });
+            if (upiHit && upiHit.handled && upiHit.status === 'resolved' && upiHit.domain === 'universal-project-intelligence') {
+                return finish({
+                    conversationalIntent: CONVERSATIONAL_INTENTS.CONCEPT_EXPLANATION,
+                    response: upiHit.response,
+                    topicId: `dk:${upiHit.recordId}`,
+                    topicTitle: upiHit.canonicalName,
+                    lastDictionaryWord: null,
+                    listedItems: [],
+                }, {
+                    domain: 'universal-project-intelligence',
+                    recordId: upiHit.recordId,
+                    retrievalMethod: `domain_knowledge:upi:${upiHit.matchTier}`,
+                    validationOutcome: upiHit.grounding?.valid ? 'grounded' : 'ok',
+                });
+            }
+        }
+    }
+
     // 2a-k. Modular Domain Knowledge Architecture exact resolver (backend/data/knowledge/, 20 domains)
     // Defers to existing richer core KNOWLEDGE_TOPICS entries when already covered (preserves topicId & multi-turn follow-ups).
     const existingCoreTopic = findKnowledgeTopic(trimmed);
