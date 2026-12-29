@@ -722,7 +722,8 @@ export function generateConversationalResponse(text = '', options = {}) {
     // 2a-pd. Dedicated Project-Development & Portfolio Intelligence resolver (backend/data/knowledge/project-development/)
     // Runs before broad education/career fallbacks so portfolio & project queries NEVER hit B.Arch/B.Des degrees.
     if (/\b(?:portfolio|project\s+(?:development|roadmap|report|viva|presentation|demo|ideation|deployment|testing|debugging|maintenance|cost|risk|objectives?)|final[\s-]*year\s+project|mini[\s-]*project|hackathon\s+project|readme|tech(?:nology)?\s+stack|mern\s+(?:stack\s+)?project|er\s+diagram|problem\s+statement|\bmvp\b|folder\s+structure|deploy(?:ing)?\s+(?:a\s+|my\s+)?react)\b/i.test(trimmed)
-        && !/\b(?:b\.?\s*arch|b\.?\s*des|architecture\s+degree|design\s+school|nata|uceed|nid\s+dat)\b/i.test(trimmed)) {
+        && !/\b(?:b\.?\s*arch|b\.?\s*des|architecture\s+degree|design\s+school|nata|uceed|nid\s+dat)\b/i.test(trimmed)
+        && !/\b(?:ideas?|brainstorm|suggest(?:ions?)?)\b/i.test(trimmed)) {
         const pdMap = [
             [/\b(?:fresher|student)\b.*\bportfolio\b|\bportfolio\b.*\b(?:fresher|student)\b/i, 'Fresher and Student Portfolio'],
             [/\bdifference\b.*\bportfolio\b.*\bresume\b|\bportfolio\b.*\b(?:vs\.?|versus)\b.*\bresume\b/i, 'Portfolio vs Resume'],
@@ -731,7 +732,7 @@ export function generateConversationalResponse(text = '', options = {}) {
             [/\b(?:create|build|make)\b.*\bportfolio\s+website\b|\bsteps\b.*\bportfolio\b/i, 'How to Create a Portfolio Website'],
             [/\b(?:sections?|include|need(?:ed)?|elements?)\b.*\bportfolio\b|\bportfolio\b.*\b(?:sections?|elements?)\b/i, 'Portfolio Website Sections'],
             [/\bfull[\s-]*stack\b.*\bfolder\s+structure\b|\bfolder\s+structure\b.*\bfull[\s-]*stack\b/i, 'Full-Stack Project Folder Structure'],
-            [/\bmern\b.*\bproject\b/i, 'Building a MERN Stack Project'],
+            [/\b(?:build|building|create|make|how\s+to)\b.*\bmern\b.*\bproject\b/i, 'Building a MERN Stack Project'],
             [/\bproject\b.*\broadmap\b/i, 'Project Development Roadmap'],
             [/\bfinal[\s-]*year\b.*\breport\b|\bproject\s+report\b.*\bcontain\b/i, 'Final-Year Project Report Structure'],
             [/\bproject\s+presentation\b|\bprepare\b.*\bpresentation\b/i, 'Project Presentation Preparation'],
