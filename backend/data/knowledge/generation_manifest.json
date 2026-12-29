@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "campaign": "DOERA AI 1,000+ Unique Verified Concepts Per Domain",
-  "updatedAt": "2026-12-28T15:38:54.215Z",
+  "updatedAt": "2026-12-29T14:55:13.264Z",
   "policy": {
     "noFabrication": true,
     "noDuplicateInflation": true,
@@ -151,6 +151,13 @@
       "status": "in_progress",
       "nextBatch": "batch_4_requirements_elicitation_uml_remaining_release_mgmt_cocomo_iso25010",
       "lastCompletedBatch": "gof_patterns_extended_ddd_distributed_arch_qa_agile_metrics (+60 verified)"
+    },
+    "project-development": {
+      "existing": 72,
+      "target": 1000,
+      "status": "in_progress",
+      "nextBatch": "portfolio_content_branding_project_diagrams_api_dev_collaboration_interview_prep",
+      "lastCompletedBatch": "portfolio_fundamentals_sections_lifecycle_arch_project_types (+72 verified)"
     }
   }
 }

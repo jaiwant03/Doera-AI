@@ -48,7 +48,7 @@ const acceptanceCases = [
   { q: 'Give me a project development roadmap.', mustInclude: ['Phase 1', 'MVP', 'Testing'], mustExclude: ['B.Arch'] },
   { q: 'What should a final-year project report contain?', mustInclude: ['Abstract', 'Literature Review', 'Conclusion'], mustExclude: ['B.Arch'] },
   { q: 'How to prepare a project presentation?', mustInclude: ['Problem Statement', 'Live Demo'], mustExclude: ['B.Arch'] },
-  { q: 'What is a problem statement?', mustInclude: ['problem', 'users'], mustExclude: ['B.Arch'] },
+  { q: 'What is a problem statement?', mustInclude: ['problem', 'pain point'], mustExclude: ['B.Arch'] },
   { q: 'How to select a technology stack?', mustInclude: ['MERN', 'PostgreSQL'], mustExclude: ['B.Arch'] },
   { q: 'What is system architecture?', mustInclude: ['components', 'scalability'], mustExclude: ['B.Arch'] },
   { q: 'How to design an ER diagram?', mustInclude: ['Primary Key', 'Foreign Key'], mustExclude: ['B.Arch'] },
