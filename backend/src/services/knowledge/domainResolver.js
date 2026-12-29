@@ -24,6 +24,7 @@ const DOMAIN_PATTERNS = [
   ['computer-networks', /\b(?:computer\s+networks?|networking|\btcp\b|\budp\b|\bhttp\b|\bdns\b)\b/i],
   ['cybersecurity', /\b(?:cybersecurity|infosec|cia\s+triad|encryption|phishing)\b/i],
   ['software-engineering', /\b(?:software\s+engineering|solid\s+principles|design\s+patterns)\b/i],
+  ['project-development', /\b(?:portfolio|project\s+(?:development|roadmap|report|viva|presentation|ideation|architecture|deployment)|final[\s-]*year\s+project|mini[\s-]*project|hackathon\s+project|readme|tech(?:nology)?\s+stack|mern\s+(?:stack\s+)?project|er\s+diagram|problem\s+statement|\bmvp\b|folder\s+structure)\b/i],
 ];
 
 export function resolveExplicitDomain(rawQuery = '') {

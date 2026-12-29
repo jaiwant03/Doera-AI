@@ -25,7 +25,8 @@
     "computer-science-fundamentals",
     "computer-networks",
     "cybersecurity",
-    "software-engineering"
+    "software-engineering",
+    "project-development"
   ],
   "datasets": [
     { "id": "math_foundations", "domain": "mathematics", "path": "mathematics/foundations.json", "version": "1.0.0" },
@@ -164,6 +165,9 @@
     { "id": "se_test_qa_proc", "domain": "software-engineering", "path": "software-engineering/testing_quality_process_and_collab.json", "version": "1.0.0" },
     { "id": "se_gof_ext", "domain": "software-engineering", "path": "software-engineering/gof_patterns_extended.json", "version": "1.0.0" },
     { "id": "se_ddd_dist", "domain": "software-engineering", "path": "software-engineering/ddd_and_distributed_architecture.json", "version": "1.0.0" },
-    { "id": "se_qa_agile_met", "domain": "software-engineering", "path": "software-engineering/testing_qa_agile_and_metrics.json", "version": "1.0.0" }
+    { "id": "se_qa_agile_met", "domain": "software-engineering", "path": "software-engineering/testing_qa_agile_and_metrics.json", "version": "1.0.0" },
+    { "id": "pd_portfolio", "domain": "project-development", "path": "project-development/portfolio_fundamentals_and_sections.json", "version": "1.0.0" },
+    { "id": "pd_lifecycle_arch", "domain": "project-development", "path": "project-development/project_lifecycle_planning_and_arch.json", "version": "1.0.0" },
+    { "id": "pd_types_academic", "domain": "project-development", "path": "project-development/project_types_mern_ai_cloud_academic.json", "version": "1.0.0" }
   ]
 }

@@ -5,7 +5,10 @@
 export function detectRequestedFieldMode(rawQuery = '') {
   const q = String(rawQuery || '').toLowerCase();
   if (/\bformula\b/i.test(q)) return 'formula';
-  if (/\b(?:steps?|process|how\s+to|procedure)\b/i.test(q)) return 'steps';
+  if (/\b(?:sections?|components?)\b/i.test(q)) return 'sections';
+  if (/\b(?:folder\s+structure|directory\s+structure|project\s+structure)\b/i.test(q)) return 'structure';
+  if (/\b(?:roadmap|steps?|process|how\s+(?:to|do\s+i)|procedure)\b/i.test(q)) return 'steps';
+  if (/\b(?:viva|interview\s+questions?)\b/i.test(q)) return 'steps';
   if (/\bsyntax\b/i.test(q)) return 'syntax';
   if (/\bexamples?\b/i.test(q)) return 'examples';
   if (/\b(?:advantages?|benefits?|pros)\b/i.test(q)) return 'advantages';
@@ -38,9 +41,14 @@ export function retrieveFieldsForMode(record, mode = 'definition') {
     return lines.join('\n');
   }
 
-  if (mode === 'steps' && Array.isArray(record.steps) && record.steps.length > 0) {
+  if ((mode === 'steps' || mode === 'sections') && Array.isArray(record.steps) && record.steps.length > 0) {
     lines.push('', record.definition, '');
     record.steps.forEach((s, i) => lines.push(`${i + 1}. ${s}`));
+    return lines.join('\n');
+  }
+
+  if (mode === 'structure' && record.syntax) {
+    lines.push('', record.definition, '', `\`\`\`\n${record.syntax}\n\`\`\``);
     return lines.join('\n');
   }
 

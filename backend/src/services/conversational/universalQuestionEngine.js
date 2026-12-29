@@ -426,6 +426,15 @@ export function isAnswerDomainGrounded(rawQuery = '', topicId = '', topicTitle =
     }
   }
 
+  // Explicit software/web portfolio or project-development query must NEVER return architecture/design degree entries (B.Arch / B.Des)
+  const isSoftwarePortfolioAsk = /\b(?:portfolio|developer\s+portfolio|personal\s+portfolio|fresher\s+portfolio|portfolio\s+website|portfolio\s+sections?|readme|final[\s-]*year\s+project|mern\s+project)\b/i.test(q)
+    && !/\b(?:b\.?\s*arch|b\.?\s*des|architecture\s+degree|design\s+school|nata|uceed|nid\s+dat)\b/i.test(q);
+  if (isSoftwarePortfolioAsk) {
+    if (String(topicId || '').includes('edu_architecture_design_edu') || /\bb\.?\s*arch\b|\bb\.?\s*des\b|architecture\s+and\s+design\s+degrees/i.test(ans)) {
+      return false;
+    }
+  }
+
   // Never leak internal exam-writing strategy instructions as factual answers
   if (/always score fastest|examiners love instant apples-to-apples/i.test(responseText) && !/\b(?:exam\s+tip|how\s+to\s+(?:write|format))\b/i.test(q)) {
     return false;
