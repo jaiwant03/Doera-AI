@@ -719,6 +719,55 @@ export function generateConversationalResponse(text = '', options = {}) {
         });
     }
 
+    // 2a-pd. Dedicated Project-Development & Portfolio Intelligence resolver (backend/data/knowledge/project-development/)
+    // Runs before broad education/career fallbacks so portfolio & project queries NEVER hit B.Arch/B.Des degrees.
+    if (/\b(?:portfolio|project\s+(?:development|roadmap|report|viva|presentation|demo|ideation|deployment|testing|debugging|maintenance|cost|risk|objectives?)|final[\s-]*year\s+project|mini[\s-]*project|hackathon\s+project|readme|tech(?:nology)?\s+stack|mern\s+(?:stack\s+)?project|er\s+diagram|problem\s+statement|\bmvp\b|folder\s+structure|deploy(?:ing)?\s+(?:a\s+|my\s+)?react)\b/i.test(trimmed)
+        && !/\b(?:b\.?\s*arch|b\.?\s*des|architecture\s+degree|design\s+school|nata|uceed|nid\s+dat)\b/i.test(trimmed)) {
+        const pdMap = [
+            [/\b(?:fresher|student)\b.*\bportfolio\b|\bportfolio\b.*\b(?:fresher|student)\b/i, 'Fresher and Student Portfolio'],
+            [/\bdifference\b.*\bportfolio\b.*\bresume\b|\bportfolio\b.*\b(?:vs\.?|versus)\b.*\bresume\b/i, 'Portfolio vs Resume'],
+            [/\bdifference\b.*\bportfolio\b.*\bcv\b|\bportfolio\b.*\b(?:vs\.?|versus)\b.*\bcv\b/i, 'Portfolio vs CV'],
+            [/\bportfolio\b.*\bfolder\s+structure\b|\bfolder\s+structure\b.*\bportfolio\b/i, 'Portfolio Website Folder Structure'],
+            [/\b(?:create|build|make)\b.*\bportfolio\s+website\b|\bsteps\b.*\bportfolio\b/i, 'How to Create a Portfolio Website'],
+            [/\b(?:sections?|include|need(?:ed)?|elements?)\b.*\bportfolio\b|\bportfolio\b.*\b(?:sections?|elements?)\b/i, 'Portfolio Website Sections'],
+            [/\bfull[\s-]*stack\b.*\bfolder\s+structure\b|\bfolder\s+structure\b.*\bfull[\s-]*stack\b/i, 'Full-Stack Project Folder Structure'],
+            [/\bmern\b.*\bproject\b/i, 'Building a MERN Stack Project'],
+            [/\bproject\b.*\broadmap\b/i, 'Project Development Roadmap'],
+            [/\bfinal[\s-]*year\b.*\breport\b|\bproject\s+report\b.*\bcontain\b/i, 'Final-Year Project Report Structure'],
+            [/\bproject\s+presentation\b|\bprepare\b.*\bpresentation\b/i, 'Project Presentation Preparation'],
+            [/\bviva\b/i, 'Project Viva Questions and Preparation'],
+            [/\bproblem\s+statement\b/i, 'Problem Statement'],
+            [/\b(?:select|choose)\b.*\btech(?:nology)?\s+stack\b|\btech(?:nology)?\s+stack\b/i, 'Selecting a Technology Stack'],
+            [/\ber\s+diagram\b/i, 'ER Diagram Design'],
+            [/\bdeploy(?:ing)?\b.*\breact\b/i, 'Deploying a React Application'],
+            [/\breadme\b/i, 'Writing a README File'],
+            [/\btest\b.*\bweb\s+app(?:lication)?\b/i, 'Web Application Testing Strategy'],
+        ];
+        let pdQuery = trimmed;
+        for (const [re, canonical] of pdMap) {
+            if (re.test(trimmed)) {
+                pdQuery = canonical;
+                break;
+            }
+        }
+        const pdHit = queryDomainKnowledge(pdQuery, { domain: 'project-development', mode: pdQuery === trimmed ? undefined : (/\bfolder\s+structure\b/i.test(trimmed) ? 'structure' : (/\b(?:sections?|steps?|roadmap|how\s+to|prepare|include|contain|viva)\b/i.test(trimmed) ? 'steps' : 'definition')) });
+        if (pdHit && pdHit.handled && pdHit.status === 'resolved' && pdHit.domain === 'project-development') {
+            return finish({
+                conversationalIntent: CONVERSATIONAL_INTENTS.CONCEPT_EXPLANATION,
+                response: pdHit.response,
+                topicId: `dk:${pdHit.recordId}`,
+                topicTitle: pdHit.canonicalName,
+                lastDictionaryWord: null,
+                listedItems: [],
+            }, {
+                domain: 'project-development',
+                recordId: pdHit.recordId,
+                retrievalMethod: `domain_knowledge:pd:${pdHit.matchTier}`,
+                validationOutcome: pdHit.grounding?.valid ? 'grounded' : 'ok',
+            });
+        }
+    }
+
     // 2a-k. Modular Domain Knowledge Architecture exact resolver (backend/data/knowledge/, 20 domains)
     // Defers to existing richer core KNOWLEDGE_TOPICS entries when already covered (preserves topicId & multi-turn follow-ups).
     const existingCoreTopic = findKnowledgeTopic(trimmed);
