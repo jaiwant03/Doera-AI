@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "campaign": "DOERA AI 1,000+ Unique Verified Concepts Per Domain",
-  "updatedAt": "2026-12-29T15:27:45.998Z",
+  "updatedAt": "2026-12-29T15:28:05.495Z",
   "policy": {
     "noFabrication": true,
     "noDuplicateInflation": true,
@@ -158,6 +158,13 @@
       "status": "in_progress",
       "nextBatch": "portfolio_content_branding_project_diagrams_api_dev_collaboration_interview_prep",
       "lastCompletedBatch": "portfolio_fundamentals_sections_lifecycle_arch_project_types (+72 verified)"
+    },
+    "universal-project-intelligence": {
+      "existing": 60,
+      "target": 1000,
+      "status": "in_progress",
+      "nextBatch": "domain_specific_project_blueprints_robotics_blockchain_edtech_healthtech_smartcity",
+      "lastCompletedBatch": "project_blueprints_20_integrations_20_strategy_frameworks_20 (+60 verified no-code)"
     }
   }
 }
