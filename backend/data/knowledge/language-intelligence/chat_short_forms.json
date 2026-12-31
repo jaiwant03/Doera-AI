@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "1.0.0",
+  "domain": "language-intelligence",
+  "version": "1.0.0",
+  "standaloneReplies": {
+    "wdym": "WDYM means **\"What do you mean?\"** It's used in casual chat to ask for clarification when something isn't clear.",
+    "wyd": "WYD means **\"What are you doing?\"** It's an informal greeting asking what someone is currently up to.",
+    "hru": "HRU means **\"How are you?\"** — I'm doing great and ready to help! What would you like to ask or work on?",
+    "idk": "IDK means **\"I don't know.\"**",
+    "tbh": "TBH means **\"To be honest.\"**",
+    "imo": "IMO means **\"In my opinion.\"**",
+    "imho": "IMHO means **\"In my humble opinion.\"**",
+    "rn": "RN means **\"Right now.\"**",
+    "asap": "ASAP means **\"As soon as possible.\"**",
+    "btw": "BTW means **\"By the way.\"**",
+    "fyi": "FYI means **\"For your information.\"**",
+    "brb": "BRB means **\"Be right back.\"**",
+    "gtg": "GTG means **\"Got to go.\"**",
+    "nvm": "NVM means **\"Never mind.\"**",
+    "lol": "LOL means **\"Laughing out loud.\"**",
+    "thx": "THX means **\"Thanks\"** — you're welcome!",
+    "ty": "TY means **\"Thank you\"** — happy to help!"
+  },
+  "inlineExpansions": {
+    "u": "you",
+    "ur": "your",
+    "pls": "please",
+    "plz": "please",
+    "diff": "difference",
+    "bcoz": "because",
+    "bc": "because",
+    "cuz": "because",
+    "proj": "project",
+    "doc": "document",
+    "pic": "picture",
+    "msg": "message",
+    "info": "information",
+    "app": "application",
+    "defs": "definition",
+    "exp": "explain"
+  }
+}
