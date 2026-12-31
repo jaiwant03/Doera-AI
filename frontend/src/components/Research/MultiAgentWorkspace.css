@@ -30,9 +30,30 @@
   gap: 0.75rem;
 }
 
-.doera-workspace-home > .doera-research-input-card {
+.doera-workspace-home > .doera-research-input-card.is-expanded {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
   margin-bottom: 0;
-  flex-shrink: 0;
+  min-height: 0;
+}
+
+.doera-workspace-home > .doera-research-input-card.is-expanded .doera-research-input-form {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  gap: 0.9rem;
+}
+
+.doera-workspace-home > .doera-research-input-card.is-expanded .doera-research-textarea {
+  flex: 1 1 auto;
+  min-height: 140px;
+  max-height: none;
+  resize: none;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  padding: 1rem 1.1rem;
 }
 
 .doera-research-workspace *,
@@ -305,33 +326,60 @@
 
 .doera-research-suggestions-row {
   display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.48rem;
 }
 
 .doera-suggestions-label {
-  font-size: 0.74rem;
-  color: #8E8A99;
-  font-weight: 600;
-  margin-right: 0.2rem;
+  font-size: 0.72rem;
+  color: #9E94B8;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 0 0 0.1rem 0.1rem;
+}
+
+.doera-suggestions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  width: 100%;
 }
 
 .doera-research-suggestion-pill {
-  padding: 0.28rem 0.7rem;
-  background: rgba(255, 255, 255, 0.04);
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: 100%;
+  text-align: left;
+  padding: 0.58rem 0.88rem;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.018) 100%);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 999px;
-  color: #C5BFD2;
-  font-size: 0.74rem;
+  border-radius: 10px;
+  color: #DDD5ED;
+  font-size: 0.84rem;
+  font-weight: 450;
   cursor: pointer;
-  transition: all 0.18s ease;
+  transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.doera-suggestion-arrow {
+  color: #C084FC;
+  flex-shrink: 0;
+  transition: transform 0.18s ease, color 0.18s ease;
 }
 
 .doera-research-suggestion-pill:hover {
-  background: rgba(255, 85, 189, 0.16);
-  border-color: rgba(255, 85, 189, 0.4);
-  color: #FFF;
+  background: linear-gradient(90deg, rgba(255, 85, 189, 0.15) 0%, rgba(156, 82, 232, 0.12) 100%);
+  border-color: rgba(255, 126, 202, 0.42);
+  color: #FFFFFF;
+  transform: translateX(3px);
+}
+
+.doera-research-suggestion-pill:hover .doera-suggestion-arrow {
+  color: #FF7ECA;
+  transform: translateX(2px);
 }
 
 .doera-research-submit-bar {

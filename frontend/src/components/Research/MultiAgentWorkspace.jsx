@@ -988,7 +988,7 @@ export const MultiAgentWorkspace = ({ onClose, initialPrompt = '', conversationI
       {/* TAB 1: UNIFIED RESEARCH WORKSPACE */}
       {activeTab === 'workspace' && (
         <div className="doera-workspace-home">
-          <div className="doera-research-input-card">
+          <div className={`doera-research-input-card ${!missionResult ? 'is-expanded' : ''}`}>
             <form
               className="doera-research-input-form"
               onSubmit={(e) => {
@@ -1011,20 +1011,23 @@ export const MultiAgentWorkspace = ({ onClose, initialPrompt = '', conversationI
               />
 
               <div className="doera-research-suggestions-row">
-                <span className="doera-suggestions-label">Try:</span>
-                {SUGGESTIONS.map((s, idx) => (
-                  <button
-                    type="button"
-                    key={idx}
-                    className="doera-research-suggestion-pill"
-                    onClick={() => {
-                      setPrompt(s);
-                      handleExecuteMission(s);
-                    }}
-                  >
-                    {s}
-                  </button>
-                ))}
+                <span className="doera-suggestions-label">Try a research prompt</span>
+                <div className="doera-suggestions-list">
+                  {SUGGESTIONS.map((s, idx) => (
+                    <button
+                      type="button"
+                      key={idx}
+                      className="doera-research-suggestion-pill"
+                      onClick={() => {
+                        setPrompt(s);
+                        handleExecuteMission(s);
+                      }}
+                    >
+                      <ChevronRight size={14} className="doera-suggestion-arrow" />
+                      <span>{s}</span>
+                    </button>
+                  ))}
+                </div>
               </div>
 
               <div className="doera-research-submit-bar">
@@ -1231,75 +1234,7 @@ export const MultiAgentWorkspace = ({ onClose, initialPrompt = '', conversationI
 
               {reportData && renderReportBlock(reportData)}
             </div>
-          ) : (
-            <div className="doera-empty-state">
-              <div className="doera-empty-state-hero">
-                <div className="doera-empty-state-hero-icon">
-                  <Layers size={26} />
-                </div>
-                <h3>Autonomous Intelligence Swarm Ready</h3>
-                <p>
-                  Enter any query above, pick a preset prompt, or launch a specialized research agent below.
-                </p>
-              </div>
-              <div className="doera-capability-grid">
-                <button type="button" className="doera-capability-card" onClick={() => setActiveTab('academic')}>
-                  <div className="doera-capability-card-top">
-                    <span className="doera-capability-card-icon" style={{ color: '#FF7ECA', borderColor: 'rgba(255,126,202,0.28)', background: 'rgba(255,85,189,0.12)' }}>
-                      <BookOpen size={17} />
-                    </span>
-                    <span>Academic Papers</span>
-                  </div>
-                  <span className="doera-capability-card-desc">Search arXiv, Crossref &amp; OpenAlex and compare papers side by side.</span>
-                </button>
-                <button type="button" className="doera-capability-card" onClick={() => setActiveTab('wikipedia')}>
-                  <div className="doera-capability-card-top">
-                    <span className="doera-capability-card-icon" style={{ color: '#C084FC', borderColor: 'rgba(192,132,252,0.28)', background: 'rgba(156,82,232,0.14)' }}>
-                      <Globe size={17} />
-                    </span>
-                    <span>Wikipedia Knowledge</span>
-                  </div>
-                  <span className="doera-capability-card-desc">Structured encyclopedic summaries, sections &amp; key concepts.</span>
-                </button>
-                <button type="button" className="doera-capability-card" onClick={() => setActiveTab('web')}>
-                  <div className="doera-capability-card-top">
-                    <span className="doera-capability-card-icon" style={{ color: '#60A5FA', borderColor: 'rgba(96,165,250,0.28)', background: 'rgba(59,130,246,0.12)' }}>
-                      <Search size={17} />
-                    </span>
-                    <span>Web Research</span>
-                  </div>
-                  <span className="doera-capability-card-desc">Multi-query deep search with attributed public web sources.</span>
-                </button>
-                <button type="button" className="doera-capability-card" onClick={() => setActiveTab('news')}>
-                  <div className="doera-capability-card-top">
-                    <span className="doera-capability-card-icon" style={{ color: '#FBBF24', borderColor: 'rgba(251,191,36,0.28)', background: 'rgba(245,158,11,0.12)' }}>
-                      <Newspaper size={17} />
-                    </span>
-                    <span>News Discovery</span>
-                  </div>
-                  <span className="doera-capability-card-desc">Track recent science, AI, and technology headlines via RSS.</span>
-                </button>
-                <button type="button" className="doera-capability-card" onClick={() => setActiveTab('verify')}>
-                  <div className="doera-capability-card-top">
-                    <span className="doera-capability-card-icon" style={{ color: '#34D399', borderColor: 'rgba(52,211,153,0.28)', background: 'rgba(16,185,129,0.12)' }}>
-                      <CheckCircle2 size={17} />
-                    </span>
-                    <span>Fact Verification</span>
-                  </div>
-                  <span className="doera-capability-card-desc">Cross-check empirical claims against retrieved evidence.</span>
-                </button>
-                <button type="button" className="doera-capability-card" onClick={() => setActiveTab('reports')}>
-                  <div className="doera-capability-card-top">
-                    <span className="doera-capability-card-icon" style={{ color: '#F472B6', borderColor: 'rgba(244,114,182,0.28)', background: 'rgba(236,72,153,0.12)' }}>
-                      <FileText size={17} />
-                    </span>
-                    <span>Citations &amp; Reports</span>
-                  </div>
-                  <span className="doera-capability-card-desc">Export IEEE/APA/MLA citations and structured Markdown reports.</span>
-                </button>
-              </div>
-            </div>
-          )}
+          ) : null}
         </div>
       )}
 
