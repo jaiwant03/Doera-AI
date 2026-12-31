@@ -7,17 +7,32 @@
   width: 100%;
   min-width: 0;
   height: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0.85rem clamp(0.85rem, 2vw, 1.4rem) 1rem;
+  min-height: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0.7rem 1.25rem 0.85rem;
   background:
-    radial-gradient(650px 220px at 18% 0%, rgba(255, 85, 189, 0.09), transparent 70%),
-    radial-gradient(580px 240px at 85% 4%, rgba(156, 82, 232, 0.11), transparent 70%);
-  color: #F1F0F5;
+    radial-gradient(900px 340px at 14% -4%, rgba(255, 85, 189, 0.13), transparent 68%),
+    radial-gradient(820px 360px at 88% 2%, rgba(156, 82, 232, 0.15), transparent 68%),
+    radial-gradient(700px 280px at 50% 100%, rgba(192, 132, 252, 0.08), transparent 70%);
+  color: #F5F2FA;
   box-sizing: border-box;
   overflow-y: auto;
   overflow-x: hidden;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+.doera-workspace-home {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  gap: 0.75rem;
+}
+
+.doera-workspace-home > .doera-research-input-card {
+  margin-bottom: 0;
+  flex-shrink: 0;
 }
 
 .doera-research-workspace *,
@@ -237,17 +252,20 @@
   }
 }
 
-/* Primary Workspace Command Composer */
+/* Primary Workspace Command Composer — Luxury Obsidian Glass */
 .doera-research-input-card {
-  background: linear-gradient(180deg, rgba(22, 12, 32, 0.82) 0%, rgba(13, 8, 20, 0.88) 100%);
-  backdrop-filter: blur(18px);
+  background: linear-gradient(160deg, rgba(28, 15, 40, 0.86) 0%, rgba(14, 9, 22, 0.92) 100%);
+  backdrop-filter: blur(22px);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 14px;
-  padding: 0.85rem 1rem;
+  border-radius: 16px;
+  padding: 0.95rem 1.15rem;
   margin-bottom: 0.85rem;
   width: 100%;
   min-width: 0;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  box-shadow:
+    0 18px 44px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 -1px 0 rgba(255, 85, 189, 0.06);
   transition: border-color 0.22s ease, box-shadow 0.22s ease;
 }
 
@@ -1121,51 +1139,75 @@ a.doera-wiki-section-tag:hover {
   gap: 0.45rem;
 }
 
-/* Clean Empty States & Interactive Quick-Launch Capability Grid (Symmetrical 3x2) */
+/* Luxury Full-Height Swarm Ready Panel (Zero Dead Bottom Space) */
 .doera-empty-state {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   text-align: center;
-  padding: 1.35rem 1.2rem;
-  background: linear-gradient(180deg, rgba(20, 11, 30, 0.58) 0%, rgba(12, 8, 19, 0.68) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 14px;
+  padding: 1.5rem 1.35rem 1.35rem;
+  background:
+    radial-gradient(620px 200px at 50% 0%, rgba(192, 132, 252, 0.12), transparent 72%),
+    linear-gradient(180deg, rgba(24, 13, 36, 0.78) 0%, rgba(12, 7, 19, 0.9) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 18px;
   color: #A9A2B8;
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
   animation: doeraFadeUp 0.28s ease;
+}
+
+.doera-empty-state-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35rem 0 1.15rem;
 }
 
 .doera-empty-state-hero-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 13px;
-  margin: 0 auto 0.6rem;
-  background: linear-gradient(135deg, rgba(255, 85, 189, 0.18), rgba(156, 82, 232, 0.24));
-  border: 1px solid rgba(255, 85, 189, 0.35);
-  color: #FF7ECA;
-  box-shadow: 0 0 22px rgba(156, 82, 232, 0.26);
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  margin: 0 auto 0.75rem;
+  background: linear-gradient(135deg, rgba(255, 85, 189, 0.22), rgba(156, 82, 232, 0.3));
+  border: 1px solid rgba(255, 126, 202, 0.45);
+  color: #FF8FD4;
+  box-shadow:
+    0 0 32px rgba(255, 85, 189, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 
 .doera-empty-state h3 {
-  color: #FFF;
-  font-size: 1.04rem;
+  color: #FFFFFF;
+  font-size: 1.28rem;
   font-weight: 700;
-  letter-spacing: -0.015em;
-  margin: 0 0 0.28rem;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.35rem;
+  background: linear-gradient(135deg, #FFFFFF 25%, #E7D6FF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .doera-empty-state p {
-  max-width: 560px;
-  margin: 0 auto 0.95rem;
-  font-size: 0.82rem;
-  line-height: 1.45;
-  color: #A49CB5;
+  max-width: 600px;
+  margin: 0 auto;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: #AFA5C4;
 }
 
 .doera-capability-grid {
+  flex: 1 1 auto;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.7rem;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
   text-align: left;
   width: 100%;
   margin: 0;
@@ -1174,49 +1216,75 @@ a.doera-wiki-section-tag:hover {
 @media (max-width: 960px) {
   .doera-capability-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
   }
 }
 
 @media (max-width: 600px) {
   .doera-capability-grid {
     grid-template-columns: 1fr;
+    grid-template-rows: auto;
   }
 }
 
 .doera-capability-card {
+  position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
-  gap: 0.28rem;
+  justify-content: center;
+  gap: 0.48rem;
   height: 100%;
-  padding: 0.75rem 0.9rem;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 11px;
+  padding: 1.1rem 1.25rem;
+  background:
+    radial-gradient(240px 100px at 0% 0%, rgba(255, 85, 189, 0.07), transparent 70%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.015) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  border-radius: 14px;
   color: #EAE4F5;
   cursor: pointer;
-  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
 }
 
 .doera-capability-card:hover {
-  transform: translateY(-2px);
-  background: rgba(255, 85, 189, 0.08);
-  border-color: rgba(255, 85, 189, 0.38);
+  transform: translateY(-3px);
+  background:
+    radial-gradient(260px 120px at 0% 0%, rgba(255, 85, 189, 0.14), transparent 70%),
+    linear-gradient(160deg, rgba(156, 82, 232, 0.14) 0%, rgba(255, 85, 189, 0.06) 100%);
+  border-color: rgba(255, 126, 202, 0.48);
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.36),
+    0 0 24px rgba(255, 85, 189, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
 .doera-capability-card-top {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  font-size: 0.84rem;
-  font-weight: 600;
-  color: #FFF;
+  gap: 0.65rem;
+  font-size: 0.94rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: #FFFFFF;
+}
+
+.doera-capability-card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  flex-shrink: 0;
 }
 
 .doera-capability-card-desc {
-  font-size: 0.74rem;
-  color: #9A92AC;
-  line-height: 1.4;
+  font-size: 0.8rem;
+  color: #A99FBE;
+  line-height: 1.48;
+  padding-left: 0.05rem;
 }
 
 .doera-report-card,
