@@ -1160,13 +1160,104 @@ a.doera-wiki-section-tag:hover {
   color: #C084FC;
 }
 
-.doera-history-preview-body {
-  padding: 0.95rem 1.1rem;
-  background: rgba(0, 0, 0, 0.26);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+.doera-history-card.is-expanded {
+  border-color: rgba(255, 126, 202, 0.38);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+}
+
+.doera-history-badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.28rem;
+}
+
+.doera-history-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.14rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(156, 82, 232, 0.16);
+  border: 1px solid rgba(192, 132, 252, 0.3);
+  color: #D8B4FE;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.doera-danger-pill {
+  border-color: rgba(239, 68, 68, 0.35);
+  color: #FCA5A5;
+  background: rgba(239, 68, 68, 0.08);
+}
+
+.doera-danger-pill:hover:not(:disabled) {
+  background: rgba(239, 68, 68, 0.2);
+  border-color: rgba(248, 113, 113, 0.6);
+  color: #FECACA;
+}
+
+.doera-danger-solid-pill {
+  border-color: rgba(239, 68, 68, 0.7);
+  background: rgba(220, 38, 38, 0.85);
+  color: #FFFFFF;
+}
+
+.doera-danger-solid-pill:hover:not(:disabled) {
+  background: rgba(239, 68, 68, 0.95);
+  border-color: #FCA5A5;
+}
+
+.doera-history-summary-box {
+  padding: 0.85rem 1.05rem;
+  background: rgba(156, 82, 232, 0.07);
+  border: 1px solid rgba(192, 132, 252, 0.18);
   border-radius: 10px;
-  max-height: 460px;
-  overflow-y: auto;
+}
+
+.doera-history-preview-body {
+  padding: 1.15rem 1.3rem;
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 12px;
+  max-height: none;
+  overflow: visible;
+}
+
+.doera-history-sources-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0.6rem;
+}
+
+.doera-history-source-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  padding: 0.7rem 0.9rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  text-decoration: none;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.doera-history-source-card:hover {
+  border-color: rgba(255, 126, 202, 0.42);
+  background: rgba(255, 85, 189, 0.08);
+}
+
+.doera-history-source-title {
+  color: #F3EEFC;
+  font-size: 0.81rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.doera-history-source-snippet {
+  color: #9F95B5;
+  font-size: 0.74rem;
+  line-height: 1.4;
 }
 
 .doera-history-sources {
@@ -1187,24 +1278,32 @@ a.doera-wiki-section-tag:hover {
   gap: 0.45rem;
 }
 
-/* Luxury Full-Height Swarm Ready Panel (Zero Dead Bottom Space) */
+/* Luxury Centered Empty States (fixes stretched buttons in secondary tabs) */
 .doera-empty-state {
-  flex: 1 1 auto;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
   text-align: center;
-  padding: 1.5rem 1.35rem 1.35rem;
+  padding: 2.6rem 1.5rem;
   background:
-    radial-gradient(620px 200px at 50% 0%, rgba(192, 132, 252, 0.12), transparent 72%),
+    radial-gradient(560px 180px at 50% 0%, rgba(192, 132, 252, 0.12), transparent 72%),
     linear-gradient(180deg, rgba(24, 13, 36, 0.78) 0%, rgba(12, 7, 19, 0.9) 100%);
   border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 18px;
+  border-radius: 16px;
   color: #A9A2B8;
   box-shadow:
-    0 20px 50px rgba(0, 0, 0, 0.42),
-    inset 0 1px 0 rgba(255, 255, 255, 0.09);
-  animation: doeraFadeUp 0.28s ease;
+    0 18px 44px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  animation: doeraFadeUp 0.25s ease;
+}
+
+.doera-empty-state .doera-research-submit-btn {
+  width: auto;
+  align-self: center;
+  margin-top: 0.35rem;
+  padding: 0.62rem 1.35rem;
 }
 
 .doera-empty-state-hero {

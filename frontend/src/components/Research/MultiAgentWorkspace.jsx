@@ -21,6 +21,7 @@ import {
   ShieldCheck,
   ChevronRight,
   GitCompare,
+  Trash2,
 } from 'lucide-react';
 import multiAgentResearchService from '../../services/multiAgentResearchService';
 import MarkdownRenderer from '../Message/MarkdownRenderer';
@@ -207,6 +208,40 @@ export const MultiAgentWorkspace = ({ onClose, initialPrompt = '', conversationI
   const [selectedReportType, setSelectedReportType] = useState('literature_review');
   const [historySessions, setHistorySessions] = useState([]);
   const [expandedSessionIdx, setExpandedSessionIdx] = useState(null);
+  const [confirmClearHistory, setConfirmClearHistory] = useState(false);
+  const [isClearingHistory, setIsClearingHistory] = useState(false);
+  const [deletingSessionId, setDeletingSessionId] = useState(null);
+
+  const handleDeleteHistorySession = async (sessionId, idx) => {
+    if (!sessionId || deletingSessionId) return;
+    setDeletingSessionId(sessionId);
+    setError(null);
+    try {
+      await multiAgentResearchService.deleteSession(sessionId);
+      setHistorySessions((prev) => prev.filter((s) => (s._id || s.id) !== sessionId));
+      if (expandedSessionIdx === idx) setExpandedSessionIdx(null);
+    } catch (err) {
+      setError(err.response?.data?.error || err.message || 'Failed to delete research session');
+    } finally {
+      setDeletingSessionId(null);
+    }
+  };
+
+  const handleClearAllHistory = async () => {
+    if (isClearingHistory) return;
+    setIsClearingHistory(true);
+    setError(null);
+    try {
+      await multiAgentResearchService.clearSessions(conversationId);
+      setHistorySessions([]);
+      setExpandedSessionIdx(null);
+      setConfirmClearHistory(false);
+    } catch (err) {
+      setError(err.response?.data?.error || err.message || 'Failed to clear research history');
+    } finally {
+      setIsClearingHistory(false);
+    }
+  };
 
   const refreshHistory = useCallback(() => {
     multiAgentResearchService
@@ -1605,51 +1640,117 @@ export const MultiAgentWorkspace = ({ onClose, initialPrompt = '', conversationI
           <div className="doera-section-header">
             <div>
               <h3>Recent Research Sessions ({historySessions.length})</h3>
-              <span style={{ fontSize: '0.78rem', color: '#8E8A99' }}>
-                Saved across workspace missions and web research queries
+              <span style={{ fontSize: '0.78rem', color: '#9E94B8' }}>
+                Click any session to inspect complete saved findings, notes, and all sources
               </span>
             </div>
-            <button type="button" className="doera-link-pill" onClick={refreshHistory}>
-              <RefreshCw size={13} />
-              <span>Refresh</span>
-            </button>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+              <button type="button" className="doera-link-pill" onClick={refreshHistory}>
+                <RefreshCw size={13} />
+                <span>Refresh</span>
+              </button>
+              {historySessions.length > 0 && !confirmClearHistory && (
+                <button
+                  type="button"
+                  className="doera-link-pill doera-danger-pill"
+                  onClick={() => setConfirmClearHistory(true)}
+                >
+                  <Trash2 size={13} />
+                  <span>Clear History</span>
+                </button>
+              )}
+              {confirmClearHistory && (
+                <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
+                  <button
+                    type="button"
+                    className="doera-link-pill doera-danger-solid-pill"
+                    disabled={isClearingHistory}
+                    onClick={handleClearAllHistory}
+                  >
+                    <Trash2 size={13} />
+                    <span>{isClearingHistory ? 'Clearing...' : 'Confirm Clear All'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    className="doera-link-pill"
+                    disabled={isClearingHistory}
+                    onClick={() => setConfirmClearHistory(false)}
+                  >
+                    <span>Cancel</span>
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
 
           {historySessions.length === 0 ? (
             <div className="doera-empty-state">
-              <History size={34} style={{ margin: '0 auto 0.75rem', opacity: 0.45, color: '#C084FC' }} />
+              <div className="doera-empty-state-hero-icon">
+                <History size={26} />
+              </div>
               <h3>No Research History Yet</h3>
-              <p>Run a mission in the Workspace tab or Web Search tab to record reproducible research history here.</p>
+              <p>Run a mission in the Workspace tab or Web Search tab to record complete research history here.</p>
               <button type="button" className="doera-research-submit-btn" onClick={() => setActiveTab('workspace')}>
                 <Sparkles size={14} />
                 <span>Start in Workspace</span>
               </button>
             </div>
           ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
               {historySessions.map((session, i) => {
+                const sessionId = session._id || session.id || String(i);
                 const isExpanded = expandedSessionIdx === i;
-                const srcCount = session.sources?.length || 0;
+                const allSources = Array.isArray(session.sources) ? session.sources : [];
+                const srcCount = allSources.length;
                 const formattedNotes = session.findingsReport
                   ? normalizeResearchMarkdown(session.findingsReport)
                   : '';
+                const hasDetails = Boolean(
+                  formattedNotes
+                  || session.summary
+                  || (Array.isArray(session.keyFindings) && session.keyFindings.length > 0)
+                  || srcCount > 0
+                );
+                const exportableMd = [
+                  `# ${session.query}`,
+                  `**Date:** ${new Date(session.createdAt).toLocaleString()}`,
+                  `**Type:** ${MISSION_DISPLAY_NAMES[session.missionType] || session.mode || 'Research Session'}`,
+                  session.summary ? `\n## Summary\n\n${session.summary}` : '',
+                  Array.isArray(session.keyFindings) && session.keyFindings.length > 0
+                    ? `\n## Key Findings\n\n${session.keyFindings.map((k) => `- ${typeof k === 'string' ? k : (k.title || k.text || JSON.stringify(k))}`).join('\n')}`
+                    : '',
+                  formattedNotes ? `\n## Complete Research Notes\n\n${formattedNotes}` : '',
+                  srcCount > 0
+                    ? `\n## All Sources (${srcCount})\n\n${allSources.map((s, idx) => `${idx + 1}. [${s.title || s.url}](${s.url || '#'})`).join('\n')}`
+                    : '',
+                ].filter(Boolean).join('\n');
+
                 return (
-                  <div key={session._id || i} className="doera-history-card">
-                    <div className="doera-history-card-top">
-                      <div>
+                  <div key={sessionId} className={`doera-history-card ${isExpanded ? 'is-expanded' : ''}`}>
+                    <div
+                      className="doera-history-card-top"
+                      style={{ cursor: hasDetails ? 'pointer' : 'default' }}
+                      onClick={() => hasDetails && setExpandedSessionIdx(isExpanded ? null : i)}
+                    >
+                      <div style={{ minWidth: 0, flex: '1 1 280px' }}>
                         <h4 className="doera-history-query">{session.query}</h4>
-                        <span className="doera-history-meta">
-                          {new Date(session.createdAt).toLocaleString()} • {MISSION_DISPLAY_NAMES[session.missionType] || session.mode} • {srcCount} {srcCount === 1 ? 'source' : 'sources'}
-                        </span>
+                        <div className="doera-history-badges">
+                          <span className="doera-history-badge">{MISSION_DISPLAY_NAMES[session.missionType] || session.mode || 'Research'}</span>
+                          <span className="doera-history-meta">{new Date(session.createdAt).toLocaleString()}</span>
+                          <span className="doera-history-meta">• {srcCount} {srcCount === 1 ? 'source' : 'sources'}</span>
+                        </div>
                       </div>
-                      <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-                        {formattedNotes && (
+                      <div
+                        style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap', flexShrink: 0 }}
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        {hasDetails && (
                           <button
                             type="button"
                             className="doera-link-pill"
                             onClick={() => setExpandedSessionIdx(isExpanded ? null : i)}
                           >
-                            <span>{isExpanded ? 'Hide Notes' : 'Preview'}</span>
+                            <span>{isExpanded ? 'Collapse' : 'View Full Details'}</span>
                           </button>
                         )}
                         <button
@@ -1664,26 +1765,37 @@ export const MultiAgentWorkspace = ({ onClose, initialPrompt = '', conversationI
                           <span>Re-run</span>
                           <ChevronRight size={14} />
                         </button>
+                        {session._id && (
+                          <button
+                            type="button"
+                            className="doera-link-pill doera-danger-pill"
+                            title="Delete this session"
+                            disabled={deletingSessionId === session._id}
+                            onClick={() => handleDeleteHistorySession(session._id, i)}
+                          >
+                            <Trash2 size={13} />
+                          </button>
+                        )}
                       </div>
                     </div>
 
-                    {isExpanded && formattedNotes && (
+                    {isExpanded && hasDetails && (
                       <div className="doera-history-preview">
                         <div className="doera-history-preview-header">
-                          <span>Formatted Research Notes</span>
+                          <span>Complete Saved Research Session</span>
                           <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap' }}>
                             <button
                               type="button"
                               className="doera-link-pill"
-                              onClick={() => handleCopyText(formattedNotes, `hist_${session._id || i}`)}
+                              onClick={() => handleCopyText(exportableMd, `hist_${sessionId}`)}
                             >
-                              {copiedId === `hist_${session._id || i}` ? <Check size={12} color="#34D399" /> : <Copy size={12} />}
-                              <span>{copiedId === `hist_${session._id || i}` ? 'Copied' : 'Copy Notes'}</span>
+                              {copiedId === `hist_${sessionId}` ? <Check size={12} color="#34D399" /> : <Copy size={12} />}
+                              <span>{copiedId === `hist_${sessionId}` ? 'Copied Full Notes' : 'Copy Full Notes'}</span>
                             </button>
                             <button
                               type="button"
                               className="doera-link-pill"
-                              onClick={() => handleDownloadText(formattedNotes, 'doera-research-notes.md', 'text/markdown')}
+                              onClick={() => handleDownloadText(exportableMd, 'doera-research-session.md', 'text/markdown')}
                             >
                               <Download size={12} />
                               <span>Export .md</span>
@@ -1691,26 +1803,53 @@ export const MultiAgentWorkspace = ({ onClose, initialPrompt = '', conversationI
                           </div>
                         </div>
 
-                        <div className="doera-history-preview-body">
-                          <MarkdownRenderer content={formattedNotes} />
-                        </div>
+                        {session.summary && (
+                          <div className="doera-history-summary-box">
+                            <span className="doera-history-sources-label">Executive Summary</span>
+                            <p style={{ margin: '0.35rem 0 0', fontSize: '0.88rem', lineHeight: 1.6, color: '#E8E2F5' }}>
+                              {session.summary}
+                            </p>
+                          </div>
+                        )}
+
+                        {Array.isArray(session.keyFindings) && session.keyFindings.length > 0 && (
+                          <div className="doera-history-summary-box">
+                            <span className="doera-history-sources-label">Key Findings ({session.keyFindings.length})</span>
+                            <ul style={{ margin: '0.4rem 0 0', paddingLeft: '1.2rem', fontSize: '0.86rem', color: '#DED7EC', lineHeight: 1.55 }}>
+                              {session.keyFindings.map((item, kIdx) => (
+                                <li key={kIdx}>{typeof item === 'string' ? item : (item.title || item.text || JSON.stringify(item))}</li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
+
+                        {formattedNotes && (
+                          <div className="doera-history-preview-body">
+                            <MarkdownRenderer content={formattedNotes} />
+                          </div>
+                        )}
 
                         {srcCount > 0 && (
                           <div className="doera-history-sources">
-                            <span className="doera-history-sources-label">Sources ({srcCount}):</span>
-                            <div className="doera-history-sources-list">
-                              {session.sources.slice(0, 8).map((src, sIdx) => (
+                            <span className="doera-history-sources-label">All Verified Sources ({srcCount})</span>
+                            <div className="doera-history-sources-grid">
+                              {allSources.map((src, sIdx) => (
                                 src?.url ? (
                                   <a
                                     key={sIdx}
                                     href={src.url}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="doera-link-pill"
-                                    title={src.title}
+                                    className="doera-history-source-card"
+                                    title={src.title || src.url}
                                   >
-                                    <ExternalLink size={11} />
-                                    <span>{src.title?.length > 44 ? `${src.title.slice(0, 44)}...` : src.title}</span>
+                                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem' }}>
+                                      <span className="doera-history-source-title">[{sIdx + 1}] {src.title || src.url}</span>
+                                      <ExternalLink size={12} style={{ color: '#C084FC', flexShrink: 0 }} />
+                                    </div>
+                                    {src.snippet && (
+                                      <span className="doera-history-source-snippet">{src.snippet}</span>
+                                    )}
                                   </a>
                                 ) : null
                               ))}
