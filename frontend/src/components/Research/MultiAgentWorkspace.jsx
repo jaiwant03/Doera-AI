@@ -1029,25 +1029,38 @@ export const MultiAgentWorkspace = ({ onClose, initialPrompt = '', conversationI
 
               <div className="doera-research-submit-bar">
                 <span className="doera-submit-hint">
-                  Automatically selects Academic, Wikipedia, News, Verification, Citation & Report agents • Ctrl+Enter to run
+                  Automatically selects Academic, Wikipedia, News, Verification, Citation &amp; Report agents • Ctrl+Enter to run
                 </span>
-                <button
-                  type="submit"
-                  className="doera-research-submit-btn"
-                  disabled={isLoading || !prompt.trim()}
-                >
-                  {isLoading ? (
-                    <>
-                      <RefreshCw size={15} className="animate-spin" />
-                      <span>Orchestrating Agents...</span>
-                    </>
-                  ) : (
-                    <>
-                      <Send size={15} />
-                      <span>Execute Mission</span>
-                    </>
+                <div className="doera-submit-actions">
+                  {prompt.trim() && !isLoading && (
+                    <button
+                      type="button"
+                      className="doera-clear-btn"
+                      onClick={() => setPrompt('')}
+                      title="Clear prompt"
+                    >
+                      <X size={14} />
+                      <span>Clear</span>
+                    </button>
                   )}
-                </button>
+                  <button
+                    type="submit"
+                    className="doera-research-submit-btn"
+                    disabled={isLoading || !prompt.trim()}
+                  >
+                    {isLoading ? (
+                      <>
+                        <RefreshCw size={15} className="animate-spin" />
+                        <span>Orchestrating...</span>
+                      </>
+                    ) : (
+                      <>
+                        <Send size={15} />
+                        <span>Execute Mission</span>
+                      </>
+                    )}
+                  </button>
+                </div>
               </div>
             </form>
           </div>
@@ -1220,11 +1233,57 @@ export const MultiAgentWorkspace = ({ onClose, initialPrompt = '', conversationI
             </div>
           ) : (
             <div className="doera-empty-state">
-              <Layers size={38} style={{ margin: '0 auto 0.85rem', opacity: 0.45, color: '#C084FC' }} />
+              <div className="doera-empty-state-hero-icon">
+                <Layers size={28} />
+              </div>
               <h3>Autonomous Intelligence Swarm Ready</h3>
               <p>
-                Enter any query above or choose one of the preset prompts to orchestrate Academic Discovery, Wikipedia Knowledge, Web Search, News Discovery, Fact Verification, Citations, and Reports.
+                Enter any query above, pick a preset prompt, or jump straight into a specialized research agent below.
               </p>
+              <div className="doera-capability-grid">
+                <button type="button" className="doera-capability-card" onClick={() => setActiveTab('academic')}>
+                  <div className="doera-capability-card-top">
+                    <BookOpen size={16} style={{ color: '#FF7ECA' }} />
+                    <span>Academic Papers</span>
+                  </div>
+                  <span className="doera-capability-card-desc">Search arXiv, Crossref &amp; OpenAlex and compare papers side by side.</span>
+                </button>
+                <button type="button" className="doera-capability-card" onClick={() => setActiveTab('wikipedia')}>
+                  <div className="doera-capability-card-top">
+                    <Globe size={16} style={{ color: '#C084FC' }} />
+                    <span>Wikipedia Knowledge</span>
+                  </div>
+                  <span className="doera-capability-card-desc">Structured encyclopedic summaries, sections &amp; key concepts.</span>
+                </button>
+                <button type="button" className="doera-capability-card" onClick={() => setActiveTab('web')}>
+                  <div className="doera-capability-card-top">
+                    <Search size={16} style={{ color: '#60A5FA' }} />
+                    <span>Web Research</span>
+                  </div>
+                  <span className="doera-capability-card-desc">Multi-query deep search with attributed public web sources.</span>
+                </button>
+                <button type="button" className="doera-capability-card" onClick={() => setActiveTab('news')}>
+                  <div className="doera-capability-card-top">
+                    <Newspaper size={16} style={{ color: '#FBBF24' }} />
+                    <span>News Discovery</span>
+                  </div>
+                  <span className="doera-capability-card-desc">Track recent science, AI, and technology headlines via RSS.</span>
+                </button>
+                <button type="button" className="doera-capability-card" onClick={() => setActiveTab('verify')}>
+                  <div className="doera-capability-card-top">
+                    <CheckCircle2 size={16} style={{ color: '#34D399' }} />
+                    <span>Fact Verification</span>
+                  </div>
+                  <span className="doera-capability-card-desc">Cross-check empirical claims against retrieved evidence.</span>
+                </button>
+                <button type="button" className="doera-capability-card" onClick={() => setActiveTab('reports')}>
+                  <div className="doera-capability-card-top">
+                    <FileText size={16} style={{ color: '#F472B6' }} />
+                    <span>Citations &amp; Reports</span>
+                  </div>
+                  <span className="doera-capability-card-desc">Export IEEE/APA/MLA citations and structured Markdown reports.</span>
+                </button>
+              </div>
             </div>
           )}
         </div>
