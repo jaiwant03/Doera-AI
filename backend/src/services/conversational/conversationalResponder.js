@@ -42,6 +42,10 @@ import {
     handleDomainDisambiguationQuery,
 } from './mathAndStatsEngine.js';
 import { queryDomainKnowledge } from '../knowledge/knowledgeRetriever.js';
+import {
+    interpretInput,
+    resolveAcronymOrShortForm,
+} from './inputInterpreter.js';
 
 export const CONVERSATIONAL_INTENTS = {
     GREETING: 'GREETING',
@@ -581,6 +585,30 @@ export function generateConversationalResponse(text = '', options = {}) {
     }
 
     const intent = classifyConversationalIntent(trimmed, { convState });
+
+    // 0b. Universal Input Interpretation (chat short forms, Tanglish frames, typos, context-disambiguated acronyms)
+    const interpreted = interpretInput(trimmed, convState);
+    const acronymHit = resolveAcronymOrShortForm(trimmed, convState, interpreted);
+    if (acronymHit && acronymHit.handled) {
+        return finish({
+            conversationalIntent: CONVERSATIONAL_INTENTS.CONCEPT_EXPLANATION,
+            response: acronymHit.response,
+            topicId: acronymHit.topicId,
+            topicTitle: acronymHit.topicTitle,
+            lastDictionaryWord: null,
+            listedItems: [],
+        }, {
+            domain: 'language-intelligence',
+            recordId: acronymHit.topicId,
+            retrievalMethod: acronymHit.retrievalMethod,
+            validationOutcome: 'grounded',
+        });
+    }
+
+    // Use typo- & short-form-normalized query for downstream intent routing where safe
+    const effectiveQuery = interpreted.normalizedForRouting && interpreted.normalizedForRouting !== trimmed
+        ? interpreted.normalizedForRouting
+        : trimmed;
 
     // 1. Greetings, farewells, and casual conversation
     if (
