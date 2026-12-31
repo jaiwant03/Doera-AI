@@ -172,8 +172,8 @@ export function interpretInput(rawText = '', convState = {}) {
 }
 
 function extractAcronymCandidate(query = '', li) {
-  const cleaned = String(query || '')
-    .replace(/[?!.,]+$/g, '')
+  const firstClause = String(query || '').split(/[?!.]+/)[0].trim();
+  const cleaned = firstClause
     .replace(/\b(?:pls|plz|please|bro|dude|give\s+me|tell\s+me|the|a|an)\b/gi, ' ')
     .replace(/\s+/g, ' ')
     .trim();
