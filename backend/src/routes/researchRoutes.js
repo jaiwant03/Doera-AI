@@ -14,6 +14,8 @@ import {
   startResearch,
   getResearchSessions,
   getResearchSession,
+  deleteResearchSession,
+  clearResearchSessions,
 } from '../controllers/researchController.js';
 
 const router = express.Router();
@@ -37,7 +39,9 @@ router.post('/report', researchLimiter, researchDedup, generateReport);
 router.post('/', researchLimiter, researchDedup, startResearch);
 router.get('/', getResearchSessions);
 router.get('/sessions', getResearchSessions);
+router.delete('/sessions', clearResearchSessions);
 router.get('/sessions/:id', getResearchSession);
+router.delete('/sessions/:id', deleteResearchSession);
 router.get('/:id', getResearchSession);
 
 export default router;

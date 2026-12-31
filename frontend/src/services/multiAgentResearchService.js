@@ -89,6 +89,24 @@ export const multiAgentResearchService = {
     });
     return res.data;
   },
+
+  /**
+   * Delete a single research history session
+   */
+  async deleteSession(id) {
+    const res = await api.delete(`/research/sessions/${id}`);
+    return res.data;
+  },
+
+  /**
+   * Clear all research history sessions for the current user
+   */
+  async clearSessions(conversationId) {
+    const res = await api.delete('/research/sessions', {
+      params: conversationId ? { conversationId } : {},
+    });
+    return res.data;
+  },
 };
 
 export default multiAgentResearchService;

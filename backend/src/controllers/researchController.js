@@ -401,3 +401,28 @@ export const getResearchSession = async (req, res) => {
     res.status(500).json({ error: err.message || 'Failed to fetch research session' });
   }
 };
+
+export const deleteResearchSession = async (req, res) => {
+  try {
+    const deleted = await ResearchSession.findOneAndDelete({
+      _id: req.params.id,
+      userId: req.user._id,
+    });
+    if (!deleted) return res.status(404).json({ error: 'Research session not found' });
+    res.json({ success: true, deletedId: req.params.id });
+  } catch (err) {
+    res.status(500).json({ error: err.message || 'Failed to delete research session' });
+  }
+};
+
+export const clearResearchSessions = async (req, res) => {
+  try {
+    const { conversationId } = req.query;
+    const filter = { userId: req.user._id };
+    if (conversationId) filter.conversationId = conversationId;
+    const result = await ResearchSession.deleteMany(filter);
+    res.json({ success: true, deletedCount: result.deletedCount || 0 });
+  } catch (err) {
+    res.status(500).json({ error: err.message || 'Failed to clear research history' });
+  }
+};
